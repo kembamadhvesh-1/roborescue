@@ -4,22 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STEMsphere: Logic &amp; Launch!</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        page: '#f4f7f5', card: '#ffffff', raised: '#ecf1ee', line: '#dbe3de',
-                        ink: '#17231d', ink2: '#46564d', ink3: '#5f6f66',
-                        leaf: '#1f6f47', leafsoft: '#e0efe6',
-                        sea: '#2a6680', clay: '#a5392c', ochre: '#8a5510'
-                    }
-                }
-            }
-        };
-    </script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +26,9 @@
         b { font-weight: 600; }
         button { font-family: inherit; }
         button, input, select { touch-action: manipulation; }
+        main:focus { outline: none; }
+        .skip { position: absolute; left: 16px; top: -60px; z-index: 60; padding: 8px 16px; border-radius: 8px; background: var(--leaf); color: #fff; }
+        .skip:focus { top: 12px; }
         :focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
         .icon {
             width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
@@ -79,6 +66,7 @@
             font-weight: 500; color: var(--ink); background: var(--card); border: 1px solid var(--line);
             transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
         }
+        .opt { text-wrap: balance; }
         .opt:hover, .seg:hover { background: var(--raised); }
         .seg.is-on { background: var(--leaf-soft); border-color: var(--leaf); color: var(--leaf-dark); }
 
@@ -136,6 +124,7 @@
             background: radial-gradient(circle, #8da197 1.5px, transparent 1.6px) center / 7px 4px repeat-x;
         }
         @media (max-width: 480px) { .leg { width: 12px; } .stop { width: 34px; height: 34px; } }
+        @media (max-width: 359px) { .leg { width: 6px; } }
 
         /* Command blocks, colored by what they do: drive, turn, decide */
         .block-item {
@@ -162,8 +151,11 @@
             *, *::before, *::after { transition-duration: 0.01ms !important; }
         }
     </style>
+    <!-- Built from the classes in this file. After adding a new class, run: npm --prefix tools run css -->
+    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-1{margin-left: -0.25rem;margin-right: -0.25rem}.mx-auto{margin-left: auto;margin-right: auto}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.mb-0\.5{margin-bottom: 0.125rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.mb-6{margin-bottom: 1.5rem}.ml-3{margin-left: 0.75rem}.ml-6{margin-left: 1.5rem}.ml-auto{margin-left: auto}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.mt-8{margin-top: 2rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-10{height: 2.5rem}.h-11{height: 2.75rem}.h-3{height: 0.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[320px\]{max-height: 320px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[120px\]{min-height: 120px}.min-h-\[40px\]{min-height: 40px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-screen{min-height: 100vh}.w-10{width: 2.5rem}.w-24{width: 6rem}.w-4{width: 1rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-7xl{max-width: 80rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.grow{flex-grow: 1}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1{gap: 0.25rem}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-3{column-gap: 0.75rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-2{row-gap: 0.5rem}.gap-y-4{row-gap: 1rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity: 1;border-color: rgb(219 227 222 / var(--tw-divide-opacity,1))}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.text-wrap{text-wrap: wrap}.rounded{border-radius: 0.25rem}.rounded-2xl{border-radius: 1rem}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#b9c7bf\]{--tw-border-opacity: 1;border-color: rgb(185 199 191 / var(--tw-border-opacity,1))}.border-line{--tw-border-opacity: 1;border-color: rgb(219 227 222 / var(--tw-border-opacity,1))}.bg-\[\#17231d\]\/50{background-color: rgb(23 35 29 / 0.5)}.bg-\[\#9fb3a8\]{--tw-bg-opacity: 1;background-color: rgb(159 179 168 / var(--tw-bg-opacity,1))}.bg-\[\#a9d3dc\]{--tw-bg-opacity: 1;background-color: rgb(169 211 220 / var(--tw-bg-opacity,1))}.bg-\[\#dcecef\]{--tw-bg-opacity: 1;background-color: rgb(220 236 239 / var(--tw-bg-opacity,1))}.bg-card{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.bg-leaf{--tw-bg-opacity: 1;background-color: rgb(31 111 71 / var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity: 1;background-color: rgb(244 247 245 / var(--tw-bg-opacity,1))}.bg-raised{--tw-bg-opacity: 1;background-color: rgb(236 241 238 / var(--tw-bg-opacity,1))}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-1{padding-top: 0.25rem;padding-bottom: 0.25rem}.py-1\.5{padding-top: 0.375rem;padding-bottom: 0.375rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.py-8{padding-top: 2rem;padding-bottom: 2rem}.pb-6{padding-bottom: 1.5rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-3xl{font-size: 1.875rem;line-height: 2.25rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-9{line-height: 2.25rem}.leading-relaxed{line-height: 1.625}.leading-tight{line-height: 1.25}.text-ink{--tw-text-opacity: 1;color: rgb(23 35 29 / var(--tw-text-opacity,1))}.text-ink2{--tw-text-opacity: 1;color: rgb(70 86 77 / var(--tw-text-opacity,1))}.text-ink3{--tw-text-opacity: 1;color: rgb(95 111 102 / var(--tw-text-opacity,1))}.text-ochre{--tw-text-opacity: 1;color: rgb(138 85 16 / var(--tw-text-opacity,1))}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-leaf{accent-color: #1f6f47}.shadow-lg{--tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:bg-black\/20:hover{background-color: rgb(0 0 0 / 0.2)}.hover\:bg-raised:hover{--tw-bg-opacity: 1;background-color: rgb(236 241 238 / var(--tw-bg-opacity,1))}@media (min-width: 640px){.sm\:ml-auto{margin-left: auto}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:px-6{padding-left: 1.5rem;padding-right: 1.5rem}}@media (min-width: 768px){.md\:w-64{width: 16rem}.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction: row}.md\:items-end{align-items: flex-end}.md\:items-center{align-items: center}}@media (min-width: 1024px){.lg\:col-span-4{grid-column: span 4 / span 4}.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:col-span-8{grid-column: span 8 / span 8}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}@media (min-width: 1160px){.min-\[1160px\]\:ml-0{margin-left: 0px}}</style>
 </head>
 <body class="flex flex-col min-h-screen">
+    <a href="#main" class="skip">Skip to content</a>
 
     <!-- Icons: lucide.dev (ISC license) -->
     <svg width="0" height="0" class="absolute" aria-hidden="true">
@@ -258,7 +250,7 @@
     </header>
 
     <!-- Main Dynamic Body -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <main id="main" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
         <!-- ======================================================== -->
         <!-- TAB 1: 14 STEM MISSIONS (CODING LOGIC + PHYSICS TRAJECTORY) -->
@@ -270,6 +262,7 @@
                 <div class="text-sm text-ink2">
                     <span id="uiStarsEarnedLabel" class="sr-only">Missions completed</span>
                     <span id="starsEarnedText" class="tabular-nums">0 of 14 completed</span>
+                    <button id="startOverBtn" onclick="startOver()" class="text-btn ml-3 hidden">Start over</button>
                 </div>
             </div>
 
@@ -374,9 +367,9 @@
                             <span id="gravityValueLabel" class="mono-font text-ink2">Earth (9.8 m/s²)</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2" id="planetSelectorContainer">
-                            <button onclick="setPlanetaryGravity(9.81, 'Earth (9.8 m/s²)')" id="planetBtnEarth" class="seg is-on">Earth</button>
-                            <button onclick="setPlanetaryGravity(3.72, 'Mars (3.7 m/s²)')" id="planetBtnMars" class="seg">Mars</button>
-                            <button onclick="setPlanetaryGravity(1.62, 'Moon (1.6 m/s²)')" id="planetBtnMoon" class="seg">Moon</button>
+                            <button onclick="setPlanetaryGravity(9.81, 'Earth (9.8 m/s²)')" id="planetBtnEarth" class="seg is-on" aria-pressed="true">Earth</button>
+                            <button onclick="setPlanetaryGravity(3.72, 'Mars (3.7 m/s²)')" id="planetBtnMars" class="seg" aria-pressed="false">Mars</button>
+                            <button onclick="setPlanetaryGravity(1.62, 'Moon (1.6 m/s²)')" id="planetBtnMoon" class="seg" aria-pressed="false">Moon</button>
                         </div>
                     </div>
                     <div>
@@ -385,9 +378,9 @@
                             <span id="massValueLabel" class="mono-font text-ink2">1.0 kg</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
-                            <button onclick="setSeedMass(1)" id="massBtn1" class="seg is-on">Acorn<br>1 kg</button>
-                            <button onclick="setSeedMass(2)" id="massBtn2" class="seg">Coconut<br>2 kg</button>
-                            <button onclick="setSeedMass(3)" id="massBtn3" class="seg">MegaPod<br>3 kg</button>
+                            <button onclick="setSeedMass(1)" id="massBtn1" class="seg is-on" aria-pressed="true">Acorn<br>1 kg</button>
+                            <button onclick="setSeedMass(2)" id="massBtn2" class="seg" aria-pressed="false">Coconut<br>2 kg</button>
+                            <button onclick="setSeedMass(3)" id="massBtn3" class="seg" aria-pressed="false">MegaPod<br>3 kg</button>
                         </div>
                     </div>
                     <div>
@@ -464,7 +457,7 @@
 
                     <div class="space-y-2 border-t border-line pt-4">
                         <div class="flex items-center justify-between">
-                            <label id="apInputLabel" class="text-sm font-medium text-ink">Test Input Value:</label>
+                            <label id="apInputLabel" for="apInteractiveSlider" class="text-sm font-medium text-ink">Test Input Value:</label>
                             <span id="apInputValueDisplay" class="text-sm mono-font font-medium text-ink">25</span>
                         </div>
                         <input id="apInteractiveSlider" type="range" min="1" max="50" value="25" oninput="updateApSandboxPreview()" class="w-full accent-leaf cursor-pointer">
@@ -541,7 +534,7 @@
                                     Fix 3: <span class="text-ink">chosenPod ← seedList[3]</span>
                                 </button>
                             </div>
-                            <div id="bugHunterFeedback" class="fb">
+                            <div id="bugHunterFeedback" role="status" class="fb">
                                 Pick a fix to test it
                             </div>
                         </div>
@@ -574,7 +567,7 @@ DISPLAY(power)</pre>
 
                         <div class="space-y-2">
                             <div id="traceOptionsContainer" class="grid grid-cols-3 gap-2"></div>
-                            <div id="tracePuzzleFeedback" class="fb">
+                            <div id="tracePuzzleFeedback" role="status" class="fb">
                                 Pick your prediction to check it
                             </div>
                         </div>
@@ -613,7 +606,7 @@ DISPLAY(power)</pre>
                             <div id="logicLiveMath" class="mono-font text-[13px] text-ink2">
                                 (FALSE AND NOT(TRUE)) → FALSE
                             </div>
-                            <div id="logicVaultStatusBox" class="fb">
+                            <div id="logicVaultStatusBox" role="status" class="fb">
                                 Vault door: locked (FALSE)
                             </div>
                         </div>
@@ -684,27 +677,27 @@ DISPLAY(power)</pre>
                         <div id="statsBarChartContainer" class="grid grid-cols-5 gap-4 items-end h-44"></div>
                         <div class="space-y-1.5 pt-1">
                             <div class="flex items-center gap-2 text-sm">
-                                <span class="w-10 font-medium text-ink3">Mon:</span>
+                                <label for="statDay0" class="w-10 font-medium text-ink3">Mon:</label>
                                 <input id="statDay0" type="range" min="0" max="12" value="3" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal0" class="w-6 text-right mono-font font-medium text-ink">3</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
-                                <span class="w-10 font-medium text-ink3">Tue:</span>
+                                <label for="statDay1" class="w-10 font-medium text-ink3">Tue:</label>
                                 <input id="statDay1" type="range" min="0" max="12" value="5" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal1" class="w-6 text-right mono-font font-medium text-ink">5</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
-                                <span class="w-10 font-medium text-ink3">Wed:</span>
+                                <label for="statDay2" class="w-10 font-medium text-ink3">Wed:</label>
                                 <input id="statDay2" type="range" min="0" max="12" value="4" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal2" class="w-6 text-right mono-font font-medium text-ink">4</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
-                                <span class="w-10 font-medium text-ink3">Thu:</span>
+                                <label for="statDay3" class="w-10 font-medium text-ink3">Thu:</label>
                                 <input id="statDay3" type="range" min="0" max="12" value="10" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal3" class="w-6 text-right mono-font font-medium text-ink">10</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
-                                <span class="w-10 font-medium text-ink3">Fri:</span>
+                                <label for="statDay4" class="w-10 font-medium text-ink3">Fri:</label>
                                 <input id="statDay4" type="range" min="0" max="12" value="3" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal4" class="w-6 text-right mono-font font-medium text-ink">3</span>
                             </div>
@@ -777,7 +770,7 @@ DISPLAY(power)</pre>
                                 <span id="statsChallengeLiveState">Now: mean 5.0, median 4, range 7</span>
                                 <button onclick="fillStatsChallengeHint()" class="text-btn">Show me</button>
                             </div>
-                            <div id="statsChallengeFeedback" class="fb">
+                            <div id="statsChallengeFeedback" role="status" class="fb">
                                 Move the Mon to Fri sliders above
                             </div>
                         </div>
@@ -816,7 +809,7 @@ DISPLAY(power)</pre>
                                     <div id="outlierMedianCompare" class="font-medium text-ink">74.0 m</div>
                                 </div>
                             </div>
-                            <div id="outlierDetectiveFeedback" class="fb">
+                            <div id="outlierDetectiveFeedback" role="status" class="fb">
                                 Tap the distance that looks wrong
                             </div>
                         </div>
@@ -859,7 +852,7 @@ DISPLAY(power)</pre>
                                     <span id="probExperimentalPct" class="font-medium text-ink">0 (0.0%), expected 10%</span>
                                 </div>
                             </div>
-                            <div id="probSpinnerFeedback" class="fb">
+                            <div id="probSpinnerFeedback" role="status" class="fb">
                                 Draw 100 or more pods and watch the percentage
                             </div>
                         </div>
@@ -922,21 +915,21 @@ DISPLAY(power)</pre>
                     <div class="space-y-2 border-t border-line pt-4">
                         <div class="space-y-1">
                             <div class="flex justify-between text-sm font-medium">
-                                <span class="text-ink">Trees planted</span>
+                                <label for="apesTreeSlider" class="text-ink">Trees planted</label>
                                 <span id="apesTreesLabel" class="text-ink mono-font">35</span>
                             </div>
                             <input id="apesTreeSlider" type="range" min="0" max="50" value="35" oninput="updateApesSimulation()" class="w-full accent-leaf cursor-pointer">
                         </div>
                         <div class="space-y-1">
                             <div class="flex justify-between text-sm font-medium">
-                                <span class="text-ink">Solar power</span>
+                                <label for="apesSolarSlider" class="text-ink">Solar power</label>
                                 <span id="apesSolarLabel" class="text-ink mono-font">50%</span>
                             </div>
                             <input id="apesSolarSlider" type="range" min="0" max="100" value="50" oninput="updateApesSimulation()" class="w-full accent-leaf cursor-pointer">
                         </div>
                         <div class="space-y-1">
                             <div class="flex justify-between text-sm font-medium">
-                                <span class="text-ink">Riverbank buffer</span>
+                                <label for="apesBufferSlider" class="text-ink">Riverbank buffer</label>
                                 <span id="apesBufferLabel" class="text-ink mono-font">12 m</span>
                             </div>
                             <input id="apesBufferSlider" type="range" min="0" max="25" value="12" oninput="updateApesSimulation()" class="w-full accent-leaf cursor-pointer">
@@ -1010,7 +1003,7 @@ DISPLAY(power)</pre>
                                 <span id="apesCrisisLiveState">Now: health 74%, buffer 12 m, 16 species</span>
                                 <button onclick="autoSolveApesSliderCrisis()" class="text-btn">Show me</button>
                             </div>
-                            <div id="apesCrisisFeedback" class="fb">
+                            <div id="apesCrisisFeedback" role="status" class="fb">
                                 Move the island sliders above
                             </div>
                         </div>
@@ -1046,7 +1039,7 @@ DISPLAY(power)</pre>
                                     48 trees
                                 </button>
                             </div>
-                            <div id="netZeroMathFeedback" class="fb">
+                            <div id="netZeroMathFeedback" role="status" class="fb">
                                 Pick the number of trees that takes in 836 kg
                             </div>
                         </div>
@@ -1066,10 +1059,10 @@ DISPLAY(power)</pre>
                                 Choose a riverbank and start the rain to see how much mud the roots stop before it reaches the river.
                             </p>
                             <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                <button id="bankBtnBare" onclick="selectRiverbankType('BARE')" class="seg is-on">
+                                <button id="bankBtnBare" onclick="selectRiverbankType('BARE')" class="seg is-on" aria-pressed="true">
                                     Bank A: bare dirt
                                 </button>
-                                <button id="bankBtnBuffer" onclick="selectRiverbankType('BUFFER')" class="seg">
+                                <button id="bankBtnBuffer" onclick="selectRiverbankType('BUFFER')" class="seg" aria-pressed="false">
                                     Bank B: 20 m buffer
                                 </button>
                             </div>
@@ -1083,7 +1076,7 @@ DISPLAY(power)</pre>
                                 <span class="text-ink3">Mud stopped</span>
                                 <span id="runoffFilterPct" class="font-medium text-ink">Not tested yet</span>
                             </div>
-                            <div id="runoffLabFeedback" class="fb">
+                            <div id="runoffLabFeedback" role="status" class="fb">
                                 Compare both banks
                             </div>
                         </div>
@@ -1154,14 +1147,14 @@ DISPLAY(power)</pre>
                     <div class="space-y-2 border-t border-line pt-4">
                         <div class="space-y-0.5">
                             <div class="flex justify-between text-sm font-medium">
-                                <span id="precalcParam1Label" class="text-ink">Vertex Horizontal Distance (h):</span>
+                                <label id="precalcParam1Label" for="precalcParam1Slider" class="text-ink">Vertex Horizontal Distance (h):</label>
                                 <span id="precalcParam1Val" class="text-ink mono-font">40 m</span>
                             </div>
                             <input id="precalcParam1Slider" type="range" min="20" max="65" value="40" oninput="updatePrecalcSimulation()" class="w-full accent-leaf cursor-pointer">
                         </div>
                         <div class="space-y-0.5">
                             <div class="flex justify-between text-sm font-medium">
-                                <span id="precalcParam2Label" class="text-ink">Vertex Peak Height (k):</span>
+                                <label id="precalcParam2Label" for="precalcParam2Slider" class="text-ink">Vertex Peak Height (k):</label>
                                 <span id="precalcParam2Val" class="text-ink mono-font">32 m</span>
                             </div>
                             <input id="precalcParam2Slider" type="range" min="12" max="48" value="32" oninput="updatePrecalcSimulation()" class="w-full accent-leaf cursor-pointer">
@@ -1225,7 +1218,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     (36 m, 50 m)
                                 </button>
                             </div>
-                            <div id="precalcActAFeedback" class="fb">
+                            <div id="precalcActAFeedback" role="status" class="fb">
                                 Put t = 2 into both x(t) and y(t)
                             </div>
                         </div>
@@ -1261,7 +1254,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     60° (π/3)
                                 </button>
                             </div>
-                            <div id="precalcActBFeedback" class="fb">
+                            <div id="precalcActBFeedback" role="status" class="fb">
                                 Hint: where on the unit circle is cos(θ) = sin(θ)?
                             </div>
                         </div>
@@ -1297,7 +1290,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     400 trees
                                 </button>
                             </div>
-                            <div id="precalcActCFeedback" class="fb">
+                            <div id="precalcActCFeedback" role="status" class="fb">
                                 Pick the tree count where the curve stops speeding up
                             </div>
                         </div>
@@ -1340,13 +1333,13 @@ y(t) = 25 · t − 5 · t²</pre>
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button id="physAgeBtn0" onclick="setPhysicsCAgeGroup(0)" class="seg is-on">
+                        <button id="physAgeBtn0" onclick="setPhysicsCAgeGroup(0)" class="seg is-on" aria-pressed="true">
                             Grades 5–7
                         </button>
-                        <button id="physAgeBtn1" onclick="setPhysicsCAgeGroup(1)" class="seg">
+                        <button id="physAgeBtn1" onclick="setPhysicsCAgeGroup(1)" class="seg" aria-pressed="false">
                             Grades 8–9
                         </button>
-                        <button id="physAgeBtn2" onclick="setPhysicsCAgeGroup(2)" class="seg">
+                        <button id="physAgeBtn2" onclick="setPhysicsCAgeGroup(2)" class="seg" aria-pressed="false">
                             Grades 10–12
                         </button>
                     </div>
@@ -1419,22 +1412,22 @@ y(t) = 25 · t − 5 · t²</pre>
                             </thead>
                             <tbody class="divide-y divide-line">
                                 <tr onclick="loadPhysicsCSandbox(1)" class="hover:bg-raised cursor-pointer transition-colors">
-                                    <td class="p-3 font-medium text-ink mono-font">Mass (m)</td>
+                                    <td class="p-3 font-medium text-ink mono-font"><button class="text-left underline decoration-dotted underline-offset-4">Mass (m)</button></td>
                                     <td class="p-3 font-medium text-ink mono-font">Moment of Inertia (I)</td>
                                     <td class="p-3 text-ink2">How hard it is to start or stop the object moving (or spinning).</td>
                                 </tr>
                                 <tr onclick="loadPhysicsCSandbox(2)" class="hover:bg-raised cursor-pointer transition-colors">
-                                    <td class="p-3 font-medium text-ink mono-font">Force (F)</td>
+                                    <td class="p-3 font-medium text-ink mono-font"><button class="text-left underline decoration-dotted underline-offset-4">Force (F)</button></td>
                                     <td class="p-3 font-medium text-ink mono-font">Torque (τ)</td>
                                     <td class="p-3 text-ink2">A straight push or pull, or a <b>twist</b> like turning a wrench or a door handle.</td>
                                 </tr>
                                 <tr onclick="loadPhysicsCSandbox(0)" class="hover:bg-raised cursor-pointer transition-colors">
-                                    <td class="p-3 font-medium text-ink mono-font">Velocity (v)</td>
+                                    <td class="p-3 font-medium text-ink mono-font"><button class="text-left underline decoration-dotted underline-offset-4">Velocity (v)</button></td>
                                     <td class="p-3 font-medium text-ink mono-font">Angular Velocity (ω)</td>
                                     <td class="p-3 text-ink2">How fast it moves forward (m/s), or how fast it spins (rad/s or RPM).</td>
                                 </tr>
                                 <tr onclick="loadPhysicsCSandbox(2)" class="hover:bg-raised cursor-pointer transition-colors">
-                                    <td class="p-3 font-medium text-ink mono-font">F = m · a</td>
+                                    <td class="p-3 font-medium text-ink mono-font"><button class="text-left underline decoration-dotted underline-offset-4">F = m · a</button></td>
                                     <td class="p-3 font-medium text-ink mono-font">τ = I · α</td>
                                     <td class="p-3 text-ink2">Heavy things are hard to push. Things with mass far from the center are hard to spin.</td>
                                 </tr>
@@ -1483,14 +1476,14 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div class="space-y-2 border-t border-line pt-4">
                         <div class="space-y-0.5">
                             <div class="flex justify-between text-sm font-medium">
-                                <span id="physCParam1Label" class="text-ink">Acceleration (Slope a = dv/dt):</span>
+                                <label id="physCParam1Label" for="physCParam1Slider" class="text-ink">Acceleration (Slope a = dv/dt):</label>
                                 <span id="physCParam1Val" class="text-ink mono-font">2.0 m/s²</span>
                             </div>
                             <input id="physCParam1Slider" type="range" min="1" max="6" step="1" value="2" oninput="updatePhysicsCSimulation()" class="w-full accent-leaf cursor-pointer">
                         </div>
                         <div class="space-y-0.5">
                             <div class="flex justify-between text-sm font-medium">
-                                <span id="physCParam2Label" class="text-ink">Stop-Motion Time Tick (t):</span>
+                                <label id="physCParam2Label" for="physCParam2Slider" class="text-ink">Stop-Motion Time Tick (t):</label>
                                 <span id="physCParam2Val" class="text-ink mono-font">4 s</span>
                             </div>
                             <input id="physCParam2Slider" type="range" min="1" max="6" step="1" value="4" oninput="updatePhysicsCSimulation()" class="w-full accent-leaf cursor-pointer">
@@ -1555,7 +1548,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     C) E = m · g · h (gravitational potential energy)
                                 </button>
                             </div>
-                            <div id="physCActAFeedback" class="fb">
+                            <div id="physCActAFeedback" role="status" class="fb">
                                 Hint: force → torque (τ), mass → inertia (I), acceleration → α
                             </div>
                         </div>
@@ -1591,7 +1584,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     C) It stays at 3 rad/s
                                 </button>
                             </div>
-                            <div id="physCActBFeedback" class="fb">
+                            <div id="physCActBFeedback" role="status" class="fb">
                                 Think of an ice skater pulling their arms in during a spin
                             </div>
                         </div>
@@ -1627,7 +1620,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     25 squares (25 m)
                                 </button>
                             </div>
-                            <div id="physCActCFeedback" class="fb">
+                            <div id="physCActCFeedback" role="status" class="fb">
                                 Count a rectangle 5 squares high and 4 squares wide
                             </div>
                         </div>
@@ -1674,11 +1667,11 @@ y(t) = 25 · t − 5 · t²</pre>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="text-[15px] text-ink3 block mb-0.5">Student name or number</label>
+                                <label for="studentNameInput" class="text-[15px] text-ink3 block mb-0.5">Student name or number</label>
                                 <input id="studentNameInput" type="text" placeholder="e.g., Student #1 (Jordan)" class="w-full bg-card border border-line rounded-lg px-3 h-11 text-[15px]">
                             </div>
                             <div>
-                                <label class="text-[15px] text-ink3 block mb-0.5">Grade</label>
+                                <label for="studentGradeInput" class="text-[15px] text-ink3 block mb-0.5">Grade</label>
                                 <select id="studentGradeInput" class="w-full bg-card border border-line rounded-lg px-3 h-11 text-[15px]">
                                     <option value="5th Grade">5th grade</option>
                                     <option value="6th Grade" selected>6th grade</option>
@@ -1689,6 +1682,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
                         <div id="quizQuestionsContainer" class="space-y-5 pt-1"></div>
 
+                        <p id="quizWarning" role="status" class="fb fb-warn hidden"></p>
                         <button id="submitQuizBtn" onclick="submitQuizAttempt()" class="btn btn-primary w-full">
                             Save this quiz
                         </button>
@@ -1696,7 +1690,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
                     <!-- Right: Growth Analytics & Logs -->
                     <div class="lg:col-span-5 flex flex-col gap-8">
-                        <p id="exampleDataNote" class="fb fb-warn">These are made-up example students. Press Reset to clear them before you save real quizzes.</p>
+                        <p id="exampleDataNote" class="fb fb-warn">These are made-up example students. They disappear when you save your first real quiz.</p>
                         <div class="grid grid-cols-3 gap-3">
                             <div class="border-t border-line pt-3">
                                 <div class="metric-label">Average before</div>
@@ -1754,6 +1748,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     <tbody id="researchLogTableBody" class="divide-y divide-line text-ink2 text-sm"></tbody>
                                 </table>
                             </div>
+                            <p class="tag">Quizzes are saved in this browser only.</p>
                         </div>
                     </div>
                 </div>
@@ -1817,14 +1812,14 @@ y(t) = 25 · t − 5 · t²</pre>
 
     <!-- ACCESSIBLE MODAL DIALOG -->
     <div id="customModalOverlay" class="fixed inset-0 bg-[#17231d]/50 z-50 hidden items-center justify-center p-4">
-        <div class="bg-card rounded-2xl max-w-md w-full p-6 shadow-lg space-y-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-card rounded-2xl max-w-md w-full max-h-full overflow-y-auto p-6 shadow-lg space-y-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="flex items-center justify-between">
                 <span id="uiModalLabel" class="tag">Sparky says</span>
                 <button onclick="speakModalContent()" class="btn btn-sm shrink-0">
                     <svg class="icon"><use href="#i-speech"/></svg>Listen
                 </button>
             </div>
-            <h3 id="modalTitle" class="text-2xl font-medium">Mission complete</h3>
+            <h3 id="modalTitle" tabindex="-1" class="text-2xl font-medium">Mission complete</h3>
             <p id="modalMessage" class="text-base text-ink2"></p>
             <div id="modalScienceTakeaway" class="fb"></div>
             <div class="flex items-center justify-end gap-2 pt-1">
@@ -1896,10 +1891,14 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
+            showSoundButton();
+            if (soundEnabled) playSoundEffect('click');
+        }
+
+        function showSoundButton() {
             const btn = document.getElementById('soundToggleBtn');
             btn.innerHTML = icon(soundEnabled ? 'volume-2' : 'volume-x');
             btn.setAttribute('aria-pressed', String(soundEnabled));
-            if (soundEnabled) playSoundEffect('click');
         }
 
         /* ==========================================================
@@ -1980,6 +1979,8 @@ y(t) = 25 · t − 5 · t²</pre>
         function switchAppTab(tab) {
             toggleMenu(false);
             playSoundEffect('click');
+            stopSpeech();
+            scrollTo(0, 0);
             const tabMap = {
                 game:       { viewId: 'viewGame',       btnId: 'tabBtnGame' },
                 apcsp:      { viewId: 'viewApCsp',      btnId: 'tabBtnApCsp' },
@@ -2687,7 +2688,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "6th grade": "6.º grado",
             "7th grade": "7.º grado",
             "Save this quiz": "Guardar esta prueba",
-            "These are made-up example students. Press Reset to clear them before you save real quizzes.": "Estos estudiantes son ejemplos inventados. Pulsa Reiniciar para borrarlos antes de guardar pruebas reales.",
+            "These are made-up example students. They disappear when you save your first real quiz.": "Estos estudiantes son ejemplos inventados. Desaparecen cuando guardas la primera prueba real.",
             "Average before": "Promedio antes",
             "Average after": "Promedio después",
             "Relative growth": "Mejora relativa",
@@ -2699,9 +2700,14 @@ y(t) = 25 · t − 5 · t²</pre>
             "Taken": "Momento",
             "Score": "Nota",
             "No quizzes saved yet": "Aún no hay pruebas guardadas",
+            "The data was not copied": "No se copiaron los datos",
+            "This browser blocked copying. Try again in another browser.": "Este navegador no dejó copiar. Prueba en otro navegador.",
             "Data copied": "Datos copiados",
             "Paste it into a spreadsheet to make your own charts.": "Pégalos en una hoja de cálculo para hacer tus propias gráficas.",
             "Real data from before and after a lesson is stronger evidence than an opinion.": "Los datos reales de antes y después de una lección son mejor evidencia que una opinión.",
+            "Quizzes are saved in this browser only.": "Las pruebas se guardan solo en este navegador.",
+            "Start over": "Empezar de nuevo",
+            "Skip to content": "Ir al contenido",
             "Quiz saved": "Prueba guardada",
             "The averages and the list of saved quizzes are up to date.": "Los promedios y la lista de pruebas están al día.",
             "Q1 • Loops & Optimization": "P1 • Bucles",
@@ -2786,7 +2792,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     }
                 });
             };
-            document.querySelectorAll('header, main, #customModalOverlay').forEach(visit);
+            document.querySelectorAll('.skip, header, main, #customModalOverlay').forEach(visit);
         }
 
         // Feedback that changes as you play. Each line is kept as a function, so it can switch language too
@@ -2828,6 +2834,30 @@ y(t) = 25 · t − 5 · t²</pre>
             document.querySelectorAll(`#${gridId} .concept`).forEach((el, i) => el.setAttribute('aria-pressed', String(i === idx)));
         }
 
+        function bringIntoView(id) {
+            const el = document.getElementById(id);
+            const box = el.getBoundingClientRect();
+            const header = document.querySelector('header').offsetHeight;
+            const hidden = Math.max(0, header - box.top) + Math.max(0, box.bottom - innerHeight);
+            if (hidden < box.height * 0.25) return;
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            scrollTo({ top: scrollY + box.top - header - 12, behavior: calm ? 'auto' : 'smooth' });
+        }
+
+        // Runs a redraw and puts keyboard focus back on the same button, matched by its data-key
+        function keepFocus(container, redraw) {
+            const key = container.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+            redraw();
+            const same = key && Array.from(container.querySelectorAll('[data-key]')).find(el => el.dataset.key === key);
+            if (same) same.focus({ preventScroll: true });
+        }
+
+        // Marks one choice in a group as chosen
+        function pick(btn, on) {
+            btn.className = on ? 'seg is-on' : 'seg';
+            btn.setAttribute('aria-pressed', String(on));
+        }
+
         function icon(name) {
             return `<svg class="icon"><use href="#i-${name}"/></svg>`;
         }
@@ -2854,10 +2884,51 @@ y(t) = 25 · t − 5 · t²</pre>
             { dx: 0, dy: -1 }
         ];
 
-        function initApp() {
-            collectFixedText();
+        // Progress, language and saved quizzes stay in this browser. Nothing is sent anywhere.
+        const SAVE_KEY = 'stemsphere-v1';
+        function saveProgress() {
+            const data = {
+                lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
+                labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved],
+                quizzes: hasExampleData ? null : researchLog
+            };
+            try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) { /* private browsing: play without saving */ }
+        }
+
+        function loadProgress() {
+            try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
+        }
+
+        function restoreProgress(saved) {
+            if (Array.isArray(saved.done)) completedLevels = new Set(saved.done.filter(id => LEVELS.some(l => l.id === id)));
+            if (Array.isArray(saved.labs)) {
+                [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
+                    .forEach((solved, i) => ['a', 'b', 'c'].forEach(k => { solved[k] = Boolean(saved.labs[i] && saved.labs[i][k]); }));
+            }
+            if (Array.isArray(saved.quizzes)) {
+                hasExampleData = false;
+                researchLog = saved.quizzes;
+                renderResearchAnalytics();
+            }
+        }
+
+        function startOver() {
+            if (!confirm(tr('Clear your finished missions and lab puzzles? Saved quizzes stay.', '¿Borrar las misiones y los retos completados? Las pruebas guardadas se quedan.'))) return;
+            completedLevels = new Set();
+            [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
+                .forEach(solved => ['a', 'b', 'c'].forEach(k => { solved[k] = false; }));
+            updateAllBadges();
+            loadLevel(0);
+        }
+
+        function updateAllBadges() {
             [updateApActivitiesBadge, updateApStatsActivitiesBadge, updateApesActivitiesBadge, updateApPrecalcActivitiesBadge, updateApPhysicsCActivitiesBadge].forEach(update => update());
-            renderLevelButtons();
+        }
+
+        function initApp() {
+            const saved = loadProgress();
+            collectFixedText();
+            soundEnabled = false; // no clicks while the page sets itself up
             renderApCspCards();
             renderStatsConceptsGrid();
             renderApesConceptsGrid();
@@ -2866,7 +2937,6 @@ y(t) = 25 · t − 5 · t²</pre>
             renderCodeTracePuzzle();
             renderQuizQuestions();
 
-            loadLevel(0);
             loadApSandboxDemo(0);
             updateStatsPlayground();
             loadSampleResearchData();
@@ -2874,6 +2944,22 @@ y(t) = 25 · t − 5 · t²</pre>
             loadPrecalcTopic(0);
             loadPhysicsCSandbox(0);
 
+            // Loading each lab with its starting values must not count as solving it
+            restoreProgress(saved);
+            updateAllBadges();
+            loadLevel(LEVELS[saved.level] ? saved.level : 0);
+            soundEnabled = saved.sound !== false;
+            showSoundButton();
+            ttsEnabled = saved.tts !== false;
+            document.getElementById('ttsToggleBtn').setAttribute('aria-pressed', String(ttsEnabled));
+            if (saved.lang === 'es') switchLanguage('es');
+            window.addEventListener('pagehide', saveProgress);
+            document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
+
+            document.addEventListener('keydown', handleModalKeys);
+            document.getElementById('customModalOverlay').addEventListener('click', e => {
+                if (e.target === e.currentTarget) closeCustomModal();
+            });
             window.addEventListener('resize', () => {
                 drawPhysicsScene();
                 updatePrecalcSimulation();
@@ -2882,6 +2968,10 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function renderLevelButtons() {
+            keepFocus(document.getElementById('levelSelectorContainer'), drawLevelButtons);
+        }
+
+        function drawLevelButtons() {
             const container = document.getElementById('levelSelectorContainer');
             if (!container) return;
             container.innerHTML = '';
@@ -2905,6 +2995,7 @@ y(t) = 25 · t − 5 · t²</pre>
                             loadLevel(idx);
                         }
                     };
+                    btn.dataset.key = `level-${lvl.id}`;
                     btn.title = lvlText(lvl, 'title');
                     btn.setAttribute('aria-label', lvlText(lvl, 'title') + (isDone ? tr(', completed', ', completada') : ''));
                     if (isCurrent) btn.setAttribute('aria-current', 'step');
@@ -2915,6 +3006,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 container.appendChild(group);
             });
 
+            document.getElementById('startOverBtn').classList.toggle('hidden', completedLevels.size === 0);
             document.getElementById('starsEarnedText').textContent = tr(
                 `${completedLevels.size} of ${LEVELS.length} completed`,
                 `${completedLevels.size} de ${LEVELS.length} completadas`
@@ -3176,6 +3268,10 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function renderProgramWorkspace() {
+            keepFocus(document.getElementById('programWorkspaceList'), drawProgramWorkspace);
+        }
+
+        function drawProgramWorkspace() {
             const lvl = LEVELS[currentLevelIndex];
             const list = document.getElementById('programWorkspaceList');
             if (!list || lvl.type !== 'CODING') return;
@@ -3229,15 +3325,16 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div class="flex items-center gap-2 pl-2 pr-1 min-h-[40px] text-white text-[15px] font-medium">
                         <span class="w-5 text-sm tabular-nums">${idx + 1}</span>${icon('repeat')}
                         <span>${tr('Repeat', 'Repetir')}</span>
-                        <button onclick="changeRepeatCount('${blk.id}', -1)" class="${step}" aria-label="${tr('Fewer times', 'Menos veces')}">${icon('minus')}</button>
+                        <button onclick="changeRepeatCount('${blk.id}', -1)" class="${step}" data-key="less-${blk.id}" aria-label="${tr('Fewer times', 'Menos veces')}">${icon('minus')}</button>
                         <span class="tabular-nums">${blk.count}</span>
-                        <button onclick="changeRepeatCount('${blk.id}', 1)" class="${step}" aria-label="${tr('More times', 'Más veces')}">${icon('plus')}</button>
+                        <button onclick="changeRepeatCount('${blk.id}', 1)" class="${step}" data-key="more-${blk.id}" aria-label="${tr('More times', 'Más veces')}">${icon('plus')}</button>
                         ${removeBtn(blk.id)}
                     </div>
                     <div class="bg-card rounded-md p-2 space-y-2" id="loopChildren_${blk.id}"></div>`;
                 const inner = wrap.lastElementChild;
                 blk.children.forEach(ch => inner.appendChild(blockRow(ch)));
                 const add = document.createElement('button');
+                add.dataset.key = `loop-${blk.id}`;
                 add.onclick = () => selectLoopContainer(blk.id);
                 add.setAttribute('aria-pressed', String(isSelected));
                 add.className = `seg w-full ${isSelected ? 'is-on' : ''}`;
@@ -3278,6 +3375,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
             isRunningCode = true;
             const thisRun = ++runId;
+            bringIntoView('codingGridBoard');
             const runBtn = document.getElementById('runCodeBtn');
             setRunLabel();
             runBtn.disabled = true;
@@ -3377,6 +3475,7 @@ y(t) = 25 · t − 5 · t²</pre>
             if (onGoal && sparkyState.hasBattery) {
                 playSoundEffect('win');
                 completedLevels.add(lvl.id);
+                saveProgress();
                 renderLevelButtons();
                 showModal(
                     tr('Mission complete', 'Misión cumplida'),
@@ -3432,7 +3531,7 @@ y(t) = 25 · t − 5 · t²</pre>
             Object.entries(btns).forEach(([val, id]) => {
                 const btn = document.getElementById(id);
                 if (btn) {
-                    btn.className = Math.abs(parseFloat(val) - g) < 0.05 ? 'seg is-on' : 'seg';
+                    pick(btn, Math.abs(parseFloat(val) - g) < 0.05);
                 }
             });
 
@@ -3466,7 +3565,7 @@ y(t) = 25 · t − 5 · t²</pre>
             [1, 2, 3].forEach(val => {
                 const btn = document.getElementById(`massBtn${val}`);
                 if (btn) {
-                    btn.className = val === m ? 'seg is-on' : 'seg';
+                    pick(btn, val === m);
                 }
             });
 
@@ -3707,6 +3806,7 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('launch');
             physicsState.isAnimating = true;
             document.getElementById('launchPodBtn').disabled = true;
+            bringIntoView('physicsCanvas');
 
             const accel = physicsState.force / physicsState.mass;
             const v0 = Math.sqrt(accel * 18.5);
@@ -3806,6 +3906,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 const allPlanted = lvl.requiredMasses.every(m => physicsState.plantedMasses.has(m));
                 if (allPlanted) {
                     completedLevels.add(lvl.id);
+                    saveProgress();
                     renderLevelButtons();
                     showModal(
                         tr('Seed pod planted', 'Cápsula plantada'),
@@ -4583,8 +4684,8 @@ y(t) = 25 · t − 5 · t²</pre>
             selectedBankType = type;
             const bareBtn = document.getElementById('bankBtnBare');
             const bufBtn = document.getElementById('bankBtnBuffer');
-            bareBtn.className = type === 'BARE' ? 'seg is-on' : 'seg';
-            bufBtn.className = type === 'BUFFER' ? 'seg is-on' : 'seg';
+            pick(bareBtn, type === 'BARE');
+            pick(bufBtn, type === 'BUFFER');
         }
 
         function triggerRainstormSim() {
@@ -5016,7 +5117,7 @@ y(t) = 25 · t − 5 · t²</pre>
             [0, 1, 2].forEach(i => {
                 const btn = document.getElementById(`physAgeBtn${i}`);
                 if (btn) {
-                    btn.className = i === ageIdx ? 'seg is-on' : 'seg';
+                    pick(btn, i === ageIdx);
                 }
             });
 
@@ -5403,6 +5504,7 @@ y(t) = 25 · t − 5 · t²</pre>
         const QUIZ_MAX_SCORE = 10;
 
         function loadSampleResearchData() {
+            if (researchLog.length && !hasExampleData && !confirm(tr('Replace your saved quizzes with made-up examples?', '¿Cambiar tus pruebas guardadas por ejemplos inventados?'))) return;
             hasExampleData = true;
             researchLog = [
                 { name: 'Student #1 (Jordan)', grade: '6th Grade', stage: 'PRE', score: 5 },
@@ -5418,14 +5520,27 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function clearResearchData() {
+            if (!hasExampleData && researchLog.length && !confirm(tr('Delete every saved quiz in this browser?', '¿Borrar todas las pruebas guardadas en este navegador?'))) return;
             playSoundEffect('click');
             researchLog = [];
             hasExampleData = false;
+            saveProgress();
             renderResearchAnalytics();
         }
 
         function submitQuizAttempt() {
-            const name = document.getElementById('studentNameInput').value.trim() || tr(`Student ${researchLog.length + 1}`, `Estudiante ${researchLog.length + 1}`);
+            const skipped = QUIZ_DATA.map((_, i) => i + 1).filter(i => !document.querySelector(`input[name="q${i}"]:checked`));
+            const warning = document.getElementById('quizWarning');
+            if (skipped.length && warning.classList.contains('hidden')) {
+                playSoundEffect('fail');
+                warning.classList.remove('hidden');
+                say(warning, 'fb fb-warn', () => tr(`No answer yet for ${skipped.join(', ')}. Answer them, or press Save again to count them as wrong.`, `Falta responder: ${skipped.join(', ')}. Respóndelas o pulsa Guardar otra vez para contarlas como incorrectas.`));
+                return;
+            }
+            feedback.delete(warning);
+            warning.className = 'fb fb-warn hidden';
+
+            const name = document.getElementById('studentNameInput').value.trim() || tr('No name', 'Sin nombre');
             const grade = document.getElementById('studentGradeInput').value;
             const stage = document.getElementById('quizTypeSelect').value;
 
@@ -5435,7 +5550,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 if (checked && checked.value === '1') score += 1;
             }
 
+            // The first real quiz replaces the made-up examples
+            if (hasExampleData) {
+                researchLog = [];
+                hasExampleData = false;
+            }
             researchLog.push({ name, grade, stage, score });
+            saveProgress();
             playSoundEffect('win');
             renderResearchAnalytics();
 
@@ -5490,18 +5611,29 @@ y(t) = 25 · t − 5 · t²</pre>
             });
         }
 
-        function exportResearchCSV() {
+        async function exportResearchCSV() {
             playSoundEffect('click');
             let csv = 'Subject,Grade,Stage,Score,Max_Score,Percentage\n';
+            // Quotes are doubled, and a leading = + - @ gets an apostrophe so a spreadsheet reads it as text
+            const cell = value => `"${String(value).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
             researchLog.forEach(r => {
-                csv += `"${String(r.name).replace(/"/g, '""')}","${String(r.grade).replace(/"/g, '""')}","${r.stage}",${r.score},${QUIZ_MAX_SCORE},${Math.round((r.score / QUIZ_MAX_SCORE) * 100)}%\n`;
+                csv += `${cell(r.name)},${cell(r.grade)},"${r.stage}",${r.score},${QUIZ_MAX_SCORE},${Math.round((r.score / QUIZ_MAX_SCORE) * 100)}%\n`;
             });
-            const ta = document.createElement('textarea');
-            ta.value = csv;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
+            let copied = true;
+            try {
+                await navigator.clipboard.writeText(csv);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = csv;
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand('copy');
+                ta.remove();
+            }
+            if (!copied) {
+                showModal(t('The data was not copied'), t('This browser blocked copying. Try again in another browser.'), t('Real data from before and after a lesson is stronger evidence than an opinion.'), false);
+                return;
+            }
 
             showModal(
                 t('Data copied'),
@@ -5557,6 +5689,19 @@ y(t) = 25 · t − 5 · t²</pre>
             showModal(tr('Hint', 'Pista'), lvlText(lvl, 'hint'), lvlText(lvl, 'concept'), false);
         }
 
+        let focusBeforeModal = null;
+        function handleModalKeys(e) {
+            const overlay = document.getElementById('customModalOverlay');
+            if (overlay.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeCustomModal();
+            if (e.key !== 'Tab') return;
+            const stops = Array.from(overlay.querySelectorAll('button')).filter(b => b.offsetParent);
+            const last = stops[stops.length - 1];
+            const active = document.activeElement;
+            if (e.shiftKey && (active === stops[0] || !stops.includes(active))) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && (active === last || !overlay.contains(active))) { e.preventDefault(); stops[0].focus(); }
+        }
+
         function showModal(title, message, takeaway, showNextBtn) {
             const overlay = document.getElementById('customModalOverlay');
             document.getElementById('modalTitle').textContent = title;
@@ -5570,8 +5715,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 nextBtn.classList.add('hidden');
             }
 
+            if (overlay.classList.contains('hidden')) focusBeforeModal = document.activeElement;
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
+            document.getElementById('modalTitle').focus();
 
             if (ttsEnabled) {
                 speakTextInstant(`${title}. ${message}. ${tr('Principle', 'Principio')}: ${takeaway}`);
@@ -5584,6 +5731,10 @@ y(t) = 25 · t − 5 · t²</pre>
             const overlay = document.getElementById('customModalOverlay');
             overlay.classList.add('hidden');
             overlay.classList.remove('flex');
+            // The run button is disabled while Sparky moves, which drops the focus, so fall back to it.
+            const lost = !focusBeforeModal || !focusBeforeModal.isConnected || focusBeforeModal === document.body;
+            const target = lost ? [...document.querySelectorAll('#runCodeBtn, #launchPodBtn')].find(b => b.offsetParent) : focusBeforeModal;
+            if (target) target.focus({ preventScroll: true });
         }
 
         function goToNextLevel() {
@@ -5634,7 +5785,13 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function toggleLanguage() {
             playSoundEffect('click');
-            currentLang = currentLang === 'en' ? 'es' : 'en';
+            switchLanguage(currentLang === 'en' ? 'es' : 'en');
+            speakTextInstant(tr('English language enabled', 'Idioma español activado'), true);
+            saveProgress();
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
             const isEs = currentLang === 'es';
             document.documentElement.lang = currentLang;
 
@@ -5718,7 +5875,6 @@ y(t) = 25 · t − 5 · t²</pre>
             setRunLabel();
             setShotResult(shotResult);
             updatePhysicsStatusBadges();
-            speakTextInstant(isEs ? 'Idioma Español activado' : 'English language enabled', true);
         }
 
         window.onload = function () {

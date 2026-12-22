@@ -1,1 +1,43 @@
-# STEMsphere
+# STEMsphere: Logic & Launch!
+
+A learning game in one web page. Help Sparky the robot repair an island by writing small programs and launching seed pods, then try the hands-on labs.
+
+Live at https://roborescue.onrender.com
+
+## What is in it
+
+- 7 coding missions: moves, turns, jumps, loops and if statements on a 6 by 6 map
+- 7 launch missions: force, mass, angle, wind and gravity
+- Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C
+- A 10-question quiz to take before and after playing, with a results table you can copy as CSV
+- English and Spanish. Program code in the labs stays in English
+
+## Run it
+
+Open `index.html` in a browser. There is nothing to install.
+
+The two fonts come from Google Fonts. Without a connection the page still works and uses the device's own fonts.
+
+## Where data goes
+
+Finished missions, settings and quiz results are saved in the browser on that device. The page does not send them anywhere, and clearing the browser's site data removes them.
+
+## Change it
+
+Everything is in `index.html`.
+
+- **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
+- **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
+
+  ```sh
+  npm --prefix tools install
+  npm --prefix tools run css
+  ```
+
+  The color names, such as `leaf` and `clay`, are set in `tools/build-css.js`.
+
+Pushing to `main` updates the live site.
+
+## Credits
+
+Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Bricolage Grotesque and JetBrains Mono.
