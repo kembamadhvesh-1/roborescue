@@ -6,6 +6,9 @@
     <title>STEMsphere: Logic &amp; Launch!</title>
     <meta name="description" content="Help Sparky the robot repair an island. Coding and physics missions and AP labs, in English and Spanish.">
     <meta name="theme-color" content="#d6eff0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="STEMsphere">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 12V7' stroke='%231f7145' stroke-width='2.5'/%3E%3Cpath d='M16 8C10 9 7 6 7 2c5-1 9 1 9 6zM16 7c0-4 3-6 8-6 0 4-3 7-8 6z' fill='%233f9a57'/%3E%3Crect x='3' y='11' width='26' height='19' rx='8' fill='%23ff7d48'/%3E%3Ccircle cx='11' cy='20' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='20' r='4' fill='%23fff'/%3E%3Ccircle cx='12' cy='20' r='1.900' fill='%230f2e36'/%3E%3Ccircle cx='22' cy='20' r='1.900' fill='%230f2e36'/%3E%3C/svg%3E">
     <!-- The fonts are in the fonts folder, so no visitor's browser has to contact Google. Text shows right away while they load -->
     <style>
@@ -6382,6 +6385,12 @@ y(t) = 25 · t − 5 · t²</pre>
 
         // Not window.onload: that would wait for the fonts, and a filtered network can hold them up
         initApp();
+
+        // sw.js saves the site on this device for offline use. It needs a web address, not a file opened from a folder
+        if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+                .catch(error => console.warn('Offline copy not saved:', error));
+        }
     </script>
 </body>
 </html>

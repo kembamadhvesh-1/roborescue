@@ -19,13 +19,19 @@ Open `index.html` in a browser. There is nothing to install.
 
 The fonts are in the `fonts` folder. If you copy `index.html` somewhere without that folder, the page still works and uses the device's own fonts.
 
+## Use it offline
+
+Open the live site once with internet and wait a few seconds. `sw.js` saves the page, fonts and icons on that device, and after that the site opens without internet. When there is internet, it loads the newest version.
+
+On an iPad or iPhone, Safari can delete saved sites after about a week without a visit. To avoid that, tap Share, then Add to Home Screen, and open STEMsphere from the new icon once while online. The icon keeps its own progress, separate from Safari's.
+
 ## Where data goes
 
 Finished missions, settings, quiz results and whether the tutorial was finished or skipped are saved in the browser on that device. The page does not send them anywhere and loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
 
 ## Change it
 
-Everything except the fonts is in `index.html`.
+The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and icon on a Home Screen) and `sw.js` (offline use) are separate files.
 
 - **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
 - **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
@@ -36,6 +42,8 @@ Everything except the fonts is in `index.html`.
   ```
 
   - **Colors:** they are CSS variables at the top of `index.html`. Each section sets its own `--lab` color, and orange (`--go`) is only for the main action.
+
+- **Files:** if the page starts using a new file, or a font or icon changes, update the list in `sw.js` and raise the number in `CACHE`. Changes to `index.html` need nothing extra.
 
 Pushing to `main` updates the live site.
 
