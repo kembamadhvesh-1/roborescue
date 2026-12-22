@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STEMsphere: Logic & Launch. | STEM Learning Engine</title>
+    <title>STEMsphere: Logic &amp; Launch!</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -278,8 +278,8 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-x-3 text-sm text-ink3">
                         <span id="uiSelectMissionLabel" class="sr-only">Mission</span>
-                        <span id="missionBadge">Module A: Coding Logic</span>
-                        <span id="missionConcept" class="text-ink2">Step-by-Step Sequencing</span>
+                        <span id="missionBadge"></span>
+                        <span id="missionConcept" class="text-ink2"></span>
                     </div>
                     <h2 id="currentLevelHeader" class="text-3xl font-medium leading-9 mt-1">Coding 1: Wake Up, Sparky</h2>
                     <p id="missionDescription" class="text-base text-ink2 leading-6 max-w-2xl mt-2"></p>
@@ -353,9 +353,10 @@
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 mt-3 text-sm text-ink2">
                         <span id="physicsTargetStatus">Planted: 0 of 1</span>
-                        <span id="physicsWindBadge">Wind: calm (0 m/s²)</span>
+                        <span id="physicsWindBadge">Wind: calm (0 N)</span>
                         <button id="uiClearTrailsBtn" onclick="clearPhysicsTrails()" class="text-btn">Clear trails</button>
                     </div>
+                    <p id="shotResult" role="status" class="text-base font-medium mt-3"></p>
                     <div class="mono-font text-[13px] leading-6 text-ink2 border-t border-line mt-3 pt-3">
                         <div id="telemetryFormula">a = F / m = 55 N / 1 kg = 55.0 m/s²</div>
                         <div id="telemetryEnergy">Kinetic (Ek): -- J | Potential (Ep): -- J</div>
@@ -884,7 +885,7 @@ DISPLAY(power)</pre>
                     </div>
                     <div class="shrink-0 text-sm text-ink2 space-y-1 md:w-64">
                         <div class="text-ink3">You will practice</div>
-                        <div>Carbon storage (48 kg per tree)</div>
+                        <div>Carbon storage (22 kg per tree)</div>
                         <div>Riverbank runoff filters</div>
                         <div>Biodiversity and clean energy</div>
                     </div>
@@ -950,8 +951,8 @@ DISPLAY(power)</pre>
                         </div>
                         <div class="border-t border-line pt-3">
                             <div class="tag">CO₂ per year</div>
-                            <div id="apesCarbonAbsorbed" class="metric-value">1680 kg</div>
-                            <div class="text-[13px] text-ink3">48 kg per tree</div>
+                            <div id="apesCarbonAbsorbed" class="metric-value">770 kg</div>
+                            <div class="text-[13px] text-ink3">22 kg per tree</div>
                         </div>
                         <div class="border-t border-line pt-3">
                             <div class="tag">Biodiversity</div>
@@ -973,7 +974,7 @@ DISPLAY(power)</pre>
                     <div>
                         <span class="tag">Practice</span>
                         <h3 class="text-2xl font-medium">Three island problems</h3>
-                        <p class="text-sm text-ink2">Stop a mudslide, work out how many trees cancel out a factory and test a riverbank in a storm.</p>
+                        <p class="text-sm text-ink2">Stop a mudslide, work out how many trees cancel out a generator and test a riverbank in a storm.</p>
                     </div>
                     <div class="text-sm text-ink2 tabular-nums shrink-0">
                         <span id="apesActivitiesScoreBadge" class="text-sm font-medium text-ink">0 of 3 solved</span>
@@ -999,7 +1000,7 @@ DISPLAY(power)</pre>
                             <div class="space-y-1">
                                 <div id="apesCrisisTitle" class="text-sm font-medium text-ink">The monsoon mudslide</div>
                                 <p id="apesCrisisPrompt" class="text-[15px] text-ink2 leading-relaxed">
-                                    Heavy monsoon rains are causing sediment runoff. Set <b>Buffer ≥ 18m</b>, <b>Trees ≥ 28</b>, and <b>Eco-Health ≥ 80%</b>.
+                                    Heavy rain is washing soil into the river. Get the <b>buffer to 18 m or more</b>, <b>28 trees or more</b> and <b>eco-health to 80% or more</b>.
                                 </p>
                             </div>
                         </div>
@@ -1026,10 +1027,10 @@ DISPLAY(power)</pre>
                             </div>
                             <h4 class="text-lg font-medium">Smog Island: reach net zero</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                An old factory released <b>1,824 kg of CO₂</b> this year. Each mature tree absorbs <b>48 kg CO₂/year</b>. How many trees must Sparky plant to reach <b>100% Net-Zero</b>?
+                                An old generator released <b>836 kg of CO₂</b> this year. Each mature tree takes in about <b>22 kg of CO₂ a year</b>. How many trees cancel it out, so the island reaches <b>net zero</b>?
                             </p>
                             <div class="code mono-font">
-                                Trees = 1,824 kg CO₂ ÷ 48 kg/tree = <b>?</b>
+                                Trees = 836 kg CO₂ ÷ 22 kg/tree = <b>?</b>
                             </div>
                         </div>
 
@@ -1046,7 +1047,7 @@ DISPLAY(power)</pre>
                                 </button>
                             </div>
                             <div id="netZeroMathFeedback" class="fb">
-                                Pick the number of trees that absorbs 1,824 kg
+                                Pick the number of trees that takes in 836 kg
                             </div>
                         </div>
                     </div>
@@ -1766,42 +1767,42 @@ y(t) = 25 · t − 5 · t²</pre>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div class="space-y-3">
                     <div class="tag">
-                        CSTA computer science standards, grades 5–7
+                        CSTA standards, Level 2 (ages 11–14)
                     </div>
                     <h3 class="text-2xl font-medium">Algorithms and programming</h3>
                     <ul class="space-y-4 text-base text-ink2">
                         <li class="flex items-start gap-3">
                             <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">2-AP-10:</span>
-                            <span>Deconstruct navigation tasks using <b>flowcharts and structured algorithms</b> comprising iterative loops, linear sequences, and conditional branches.</span>
+                            <span>Write algorithms for real problems. Students plan each route with <b>sequences, loops and conditions</b>, then read the same ideas as pseudocode in the AP CSP lab.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">2-AP-11:</span>
-                            <span>Create variables that represent <b>dynamic values</b> (battery states, Cartesian 6x6 coordinates, and iteration counters).</span>
+                            <span>Use clearly named <b>variables</b> and do operations on them. The AP CSP lab covers assignment, lists and Boolean values.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">2-AP-13:</span>
-                            <span>Decompose complex tasks into <b>procedures, reusable loops, and decision points</b> under strict memory bounds.</span>
+                            <span><b>Break a problem into parts.</b> Block limits push students to split a route into short loops.</span>
                         </li>
                     </ul>
                 </div>
 
                 <div class="space-y-3">
                     <div class="tag">
-                        NGSS science standards, grades 5–7
+                        NGSS standards, middle school
                     </div>
                     <h3 class="text-2xl font-medium">Forces, motion and energy</h3>
                     <ul class="space-y-4 text-base text-ink2">
                         <li class="flex items-start gap-3">
                             <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">MS-PS2-2:</span>
-                            <span>Plan an investigation demonstrating that <b>change in an object’s motion depends on sum of forces</b> and object mass (F = m × a).</span>
+                            <span>Investigate how a change in motion depends on the <b>sum of the forces</b> and the <b>mass</b>. Students change one at a time and compare landings.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">MS-PS3-1:</span>
-                            <span>Analyze graphical data detailing relationships of <b>kinetic energy (E<sub>k</sub> = ½mv²) to mass and launch velocity</b>.</span>
+                            <span>Describe how <b>kinetic energy</b> depends on <b>mass and speed</b>. The launcher shows E<sub>k</sub> = ½mv² through the flight.</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">MS-ESS1-2:</span>
-                            <span>Compare how varying celestial gravitational fields (<b>Earth vs. Mars vs. Moon</b>) affect projectile ballistic paths.</span>
+                            <span class="mono-font text-sm text-ink shrink-0 w-24 pt-0.5">MS-PS2-4:</span>
+                            <span>Use evidence that <b>gravity depends on mass</b>. The same launch flies farther on Mars and the Moon, which have less mass than Earth.</span>
                         </li>
                     </ul>
                 </div>
@@ -2040,11 +2041,11 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 1, moduleNum: 1, type: 'CODING',
                 title: 'Coding 1: Wake Up, Sparky',
-                badge: 'Module A: Coding Logic (1 of 7)',
-                concept: 'Step-by-Step Sequencing',
-                description: 'Guide Sparky 3 spaces East to collect the Solar Battery, then turn South and advance 2 spaces to reach the Goal Soil.',
-                hint: 'Use 3 Move Forward blocks, 1 Turn Right, and 2 more Move Forward blocks.',
-                takeaway: 'Sequencing mastered. Robots execute instructions in exact sequential order.',
+                badge: 'Coding mission 1 of 7',
+                concept: 'Step-by-step sequences',
+                description: 'Drive Sparky 3 tiles east to the battery, then turn south and go 2 tiles to the goal soil.',
+                hint: 'Use 3 Move forward blocks, 1 Turn right, then 2 more Move forward blocks.',
+                takeaway: 'Robots follow instructions in exact order, one at a time. That is a sequence.',
                 maxBlocks: 7,
                 start: { x: 1, y: 1, dir: 0 },
                 battery: { x: 4, y: 1 },
@@ -2054,11 +2055,11 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 2, moduleNum: 2, type: 'CODING',
                 title: 'Coding 2: The Long Eco-Bridge',
-                badge: 'Module A: Coding Logic (2 of 7)',
-                concept: 'Repeat Loops & Memory Optimization',
-                description: 'Cross the 5-tile bridge using at most 3 blocks. Enclose Move Forward inside a Repeat Loop.',
-                hint: 'Add a Repeat Loop block, set count to 5, and insert 1 Move Forward block inside it.',
-                takeaway: 'Repeat loops execute iterative operations with minimal program memory.',
+                badge: 'Coding mission 2 of 7',
+                concept: 'Repeat loops',
+                description: 'Cross the 5-tile bridge with 3 blocks or fewer. Put a Move forward block inside a Repeat loop.',
+                hint: 'Add a Repeat loop, set its number to 5 and put 1 Move forward block inside.',
+                takeaway: 'A loop repeats steps without writing them again, so the program stays short.',
                 maxBlocks: 3,
                 start: { x: 0, y: 2, dir: 0 },
                 battery: { x: 3, y: 2 },
@@ -2071,11 +2072,11 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 3, moduleNum: 3, type: 'CODING',
                 title: 'Coding 3: Vine Hop Alley',
-                badge: 'Module A: Coding Logic (3 of 7)',
-                concept: 'Obstacle Leaping & Coordinates',
-                description: 'Two thorny vines block the pathway. Use Jump Over Vine (leaps 2 tiles) to clear hazards and collect the battery.',
-                hint: 'Try: Jump Over Vine → Jump Over Vine → Move Forward.',
-                takeaway: 'Specialized navigation primitives allow autonomous robots to navigate non-contiguous terrain.',
+                badge: 'Coding mission 3 of 7',
+                concept: 'Jumping over obstacles',
+                description: 'Two thorny vines block the path. Jump 2 tiles lands Sparky on the far side of a vine. Pick up the battery on the way.',
+                hint: 'Try Jump 2 tiles, Jump 2 tiles, then Move forward.',
+                takeaway: 'Special commands help robots get past ground they cannot drive over.',
                 maxBlocks: 4,
                 start: { x: 0, y: 4, dir: 0 },
                 battery: { x: 2, y: 4 },
@@ -2088,11 +2089,11 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 4, moduleNum: 4, type: 'CODING',
                 title: 'Coding 4: Thorny Vine Swamp',
-                badge: 'Module A: Coding Logic (4 of 7)',
-                concept: 'Conditionals (IF / ELSE Branching)',
-                description: 'Embed "If Vine → Jump" inside a Repeat 3 Loop so Sparky dynamically reacts to obstacles or advances when clear.',
-                hint: 'Insert Repeat Loop (count=3), then place the "If vine, jump" block inside it.',
-                takeaway: 'Conditionals allow robots to make real-time decisions based on active sensor feedback.',
+                badge: 'Coding mission 4 of 7',
+                concept: 'Conditionals (if and else)',
+                description: 'Put If vine, jump inside a Repeat loop. Sparky jumps when there is a vine ahead and drives forward when the path is clear.',
+                hint: 'Add a Repeat loop set to 3 and put the If vine, jump block inside.',
+                takeaway: 'A conditional lets a robot decide what to do from what its sensors see right now.',
                 maxBlocks: 3,
                 start: { x: 0, y: 3, dir: 0 },
                 battery: { x: 2, y: 3 },
@@ -2106,11 +2107,11 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 5, moduleNum: 5, type: 'CODING',
                 title: 'Coding 5: Staircase to the Sun',
-                badge: 'Module A: Coding Logic (5 of 7)',
-                concept: 'Multi-Step Structural Patterning',
-                description: 'Ascend the diagonal ridge. Encapsulate the 4-block stair pattern inside a Repeat 3 Loop.',
-                hint: 'In a Repeat 3 Loop: Move Forward → Turn Left → Move Forward → Turn Right.',
-                takeaway: 'Pattern recognition enables execution of complex 12-step navigation with compact code.',
+                badge: 'Coding mission 5 of 7',
+                concept: 'Patterns with several steps',
+                description: 'Climb the hill diagonally. Find the 4 steps that make one stair, then repeat them 3 times.',
+                hint: 'In a Repeat loop set to 3: Move forward, Turn left, Move forward, Turn right.',
+                takeaway: 'Spotting a pattern turned a 12-step trip into 5 blocks.',
                 maxBlocks: 6,
                 start: { x: 0, y: 5, dir: 0 },
                 battery: { x: 2, y: 3 },
@@ -2120,11 +2121,11 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 6, moduleNum: 6, type: 'CODING',
                 title: 'Coding 6: Perimeter Patrol',
-                badge: 'Module A: Coding Logic (6 of 7)',
-                concept: 'Algorithmic Loop Decomposition',
-                description: 'Patrol around the boundary. Use Repeat 5 to reach (5,0), Turn Right, then Repeat 5 to reach (5,5).',
-                hint: 'Chain Repeat 5 [Move Forward], Turn Right, and Repeat 5 [Move Forward].',
-                takeaway: 'Decomposing large routes into modular linear loops optimizes programmatic clarity.',
+                badge: 'Coding mission 6 of 7',
+                concept: 'Splitting a route into parts',
+                description: 'Patrol the edge of the island: drive to the corner at (5, 0), then down to the soil at (5, 5). Use one loop for each side.',
+                hint: 'Repeat 5 with Move forward inside, then Turn right, then Repeat 5 with Move forward inside.',
+                takeaway: 'Big problems get easier when you split them into small parts. Programmers call this decomposition.',
                 maxBlocks: 6,
                 start: { x: 0, y: 0, dir: 0 },
                 battery: { x: 5, y: 0 },
@@ -2136,12 +2137,12 @@ y(t) = 25 · t − 5 · t²</pre>
             },
             {
                 id: 7, moduleNum: 7, type: 'CODING',
-                title: 'Coding 7: Autonomous Eco-Maze',
-                badge: 'Module A: Coding Logic (7 of 7)',
-                concept: 'Integrated Autonomous Navigation',
-                description: 'Final Logic Challenge. Traverse the corridor with Repeat 4 [If Vine → Jump], Turn Right, and leap to the goal.',
-                hint: '1) Repeat 4 [If Vine]. 2) Turn Right. 3) Jump Over Vine.',
-                takeaway: 'Module A Complete. You combined sequencing, loops, conditions, and spatial orientation.',
+                title: 'Coding 7: The Eco-Maze',
+                badge: 'Coding mission 7 of 7',
+                concept: 'Everything together',
+                description: 'Last coding mission. One vine blocks the corridor and another blocks the way south. Reach the soil with 5 blocks or fewer.',
+                hint: 'Repeat 4 with If vine, jump inside. Then Turn right and Jump 2 tiles.',
+                takeaway: 'You combined a sequence, a loop, a condition and directions in one program.',
                 maxBlocks: 5,
                 start: { x: 0, y: 1, dir: 0 },
                 battery: { x: 3, y: 1 },
@@ -2154,133 +2155,133 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 id: 8, moduleNum: 1, type: 'PHYSICS',
                 title: 'Physics 1: Calibration Sprout',
-                badge: 'Module B: Physics Launcher (1 of 7)',
-                concept: 'Force, Mass, and Acceleration',
-                description: 'Calibrate Launch Force (F) to lob a 1 kg Acorn across the inlet into the near fertile bed at 58m.',
-                hint: 'Keep Angle at 45° and Mass at 1 kg. Set Force to approx 31 N.',
-                takeaway: 'Increasing force elevates initial takeoff velocity, extending horizontal ballistic range.',
+                badge: 'Physics mission 1 of 7',
+                concept: 'Force, mass and acceleration',
+                description: 'Set the launch force so a 1 kg acorn flies over the water and lands in the soil at 58 m.',
+                hint: 'Keep the angle at 45° and the mass at 1 kg. Set the force to about 31 N.',
+                takeaway: 'More force gives the pod a faster start, so it lands farther away.',
                 targetX: 58, targetWidth: 14, wall: null, wind: 0, requiredMasses: [1]
             },
             {
                 id: 9, moduleNum: 2, type: 'PHYSICS',
                 title: 'Physics 2: River Crossing',
-                badge: 'Module B: Physics Launcher (2 of 7)',
-                concept: 'Newton\'s 2nd Law (F = m × a)',
-                description: 'Plant both a 1 kg Acorn and a 2 kg Coconut at 75m. Observe how doubling mass demands doubled force.',
-                hint: 'At 45°: ~40 N for 1 kg. For the 2 kg pod, scale force to ~80 N.',
-                takeaway: 'Newton\'s Second Law confirmed: double mass requires double force to maintain equal acceleration.',
+                badge: 'Physics mission 2 of 7',
+                concept: 'Newton\'s second law (F = m × a)',
+                description: 'Plant a 1 kg acorn and a 2 kg coconut at 75 m. How much more force does twice the mass need?',
+                hint: 'At 45°, use about 40 N for 1 kg and about 80 N for 2 kg.',
+                takeaway: 'Newton\'s second law: twice the mass needs twice the force for the same acceleration.',
                 targetX: 75, targetWidth: 14, wall: null, wind: 0, requiredMasses: [1, 2]
             },
             {
                 id: 10, moduleNum: 3, type: 'PHYSICS',
                 title: 'Physics 3: Heavy Cargo Trials',
-                badge: 'Module B: Physics Launcher (3 of 7)',
-                concept: 'Proportional Force Scaling',
-                description: 'Plant all three pod masses (1 kg, 2 kg, and 3 kg) into the delta at 68m using proportional force scaling.',
-                hint: 'At 45°: ~36 N (1 kg), ~72 N (2 kg), and ~108 N (3 kg).',
-                takeaway: 'Linear proportionality: Tripling mass requires tripling launch force to maintain target range.',
+                badge: 'Physics mission 3 of 7',
+                concept: 'Force in proportion',
+                description: 'Plant all three pods (1 kg, 2 kg and 3 kg) at 68 m. Look for the pattern in the force you need.',
+                hint: 'At 45°, use about 36 N for 1 kg, 72 N for 2 kg and 108 N for 3 kg.',
+                takeaway: 'Three times the mass needs three times the force to land in the same place.',
                 targetX: 68, targetWidth: 14, wall: null, wind: 0, requiredMasses: [1, 2, 3]
             },
             {
                 id: 11, moduleNum: 4, type: 'PHYSICS',
                 title: 'Physics 4: Canyon Cliff Obstacle',
-                badge: 'Module B: Physics Launcher (4 of 7)',
-                concept: 'High-Angle Parabolic Arcs',
-                description: 'A 22m cliff obstructs flat trajectories. Increase Launch Angle above 60° to arc cleanly over.',
-                hint: 'Try: Mass=1 kg, Angle=~68°, and Force=~50 N.',
-                takeaway: 'Steeper angles convert kinetic energy into vertical displacement, clearing high topographic barriers.',
+                badge: 'Physics mission 4 of 7',
+                concept: 'High arcs',
+                description: 'A 22 m cliff blocks flat shots. Raise the launch angle above 60° to fly over it.',
+                hint: 'Try 1 kg, an angle of about 68° and a force of about 50 N.',
+                takeaway: 'A steeper launch sends more of the speed upward, so the pod can clear a tall cliff.',
                 targetX: 65, targetWidth: 14, wall: { x: 42, height: 22 }, wind: 0, requiredMasses: [1]
             },
             {
                 id: 12, moduleNum: 5, type: 'PHYSICS',
                 title: 'Physics 5: Far Peninsula Reach',
-                badge: 'Module B: Physics Launcher (5 of 7)',
-                concept: 'Optimal 45° Projectile Range',
-                description: 'Target soil is situated at 88m. Utilize the mathematically optimal 45° angle with a 2 kg Coconut Pod.',
-                hint: 'Set Mass to 2 kg, Angle to 45°, and Force to ~94 N.',
-                takeaway: '45° maximizes horizontal range on planar surfaces by balancing vertical flight duration and horizontal velocity.',
+                badge: 'Physics mission 5 of 7',
+                concept: 'Best angle for distance',
+                description: 'The soil is far away at 88 m. Use a 2 kg coconut and the angle that flies farthest on flat ground.',
+                hint: 'Set the mass to 2 kg, the angle to 45° and the force to about 94 N.',
+                takeaway: 'On flat ground with no wind, 45° goes farthest. It balances time in the air with forward speed.',
                 targetX: 88, targetWidth: 14, wall: null, wind: 0, requiredMasses: [2]
             },
             {
                 id: 13, moduleNum: 6, type: 'PHYSICS',
                 title: 'Physics 6: Tailwind Assist',
-                badge: 'Module B: Physics Launcher (6 of 7)',
-                concept: 'Net Environmental Forces (+3.0 m/s²)',
-                description: 'A positive tailwind (+3.0 m/s²) provides supplementary acceleration. Lower Force to land at 72m without overshooting.',
-                hint: 'Keep Angle at 45° and reduce Force to ~62 N for 2 kg.',
-                takeaway: 'Net force represents vector summation: positive wind adds forward acceleration.',
+                badge: 'Physics mission 6 of 7',
+                concept: 'Adding forces together',
+                description: 'A tailwind pushes the pod forward with 3 N. Use less force than usual to land a 2 kg coconut at 72 m.',
+                hint: 'Keep the angle at 45° and lower the force to about 62 N for 2 kg.',
+                takeaway: 'The net force is all the forces added together. A tailwind adds a push forward.',
                 targetX: 72, targetWidth: 14, wall: null, wind: 3.0, requiredMasses: [2]
             },
             {
                 id: 14, moduleNum: 7, type: 'PHYSICS',
-                title: 'Physics 7: Ridge & Gale Boss',
-                badge: 'Module B: Physics Launcher (7 of 7)',
-                concept: 'Complex Environmental Vector Integration',
-                description: 'Final Physics Boss. Clear a 12m ridge against a -3.5 m/s² headwind with BOTH 2 kg and 3 kg pods at 70m.',
-                hint: 'Angle ~50°: Launch 2 kg at ~92 N, then 3 kg at ~138 N.',
-                takeaway: 'All 14 Missions Complete. You have mastered foundational CS algorithms and Newtonian kinematics.',
+                title: 'Physics 7: Ridge and Gale',
+                badge: 'Physics mission 7 of 7',
+                concept: 'Wind, a ridge and two masses',
+                description: 'Last physics mission. Clear a 12 m ridge against a 3.5 N headwind and plant both a 2 kg and a 3 kg pod at 70 m.',
+                hint: 'Set the angle to about 50°. Launch 2 kg with about 92 N, then 3 kg with about 138 N.',
+                takeaway: 'You used force, mass, angle and wind together. That is how engineers plan a real launch.',
                 targetX: 70, targetWidth: 15, wall: { x: 38, height: 12 }, wind: -3.5, requiredMasses: [2, 3]
             }
         ];
 
 
         const LEVELS_ES = {
-            1: { title: 'Código 1: Despierta, Sparky', badge: 'Módulo A: Lógica de Código (1 de 7)', concept: 'Secuencias Paso a Paso',
-                 description: 'Guía a Sparky 3 casillas al Este para recoger la Batería Solar, luego gira al Sur y avanza 2 casillas para llegar a la Tierra Meta.',
-                 hint: 'Usa 3 bloques Avanzar, 1 Girar Derecha y 2 bloques Avanzar más.',
-                 takeaway: 'Secuencias dominadas. Los robots ejecutan las instrucciones en orden exacto.' },
-            2: { title: 'Código 2: El Largo Eco-Puente', badge: 'Módulo A: Lógica de Código (2 de 7)', concept: 'Bucles Repetir y Ahorro de Memoria',
-                 description: 'Cruza el puente de 5 casillas usando como máximo 3 bloques. Pon Avanzar dentro de un Bucle Repetir.',
-                 hint: 'Añade un Bucle Repetir, pon el número en 5 y coloca 1 bloque Avanzar dentro.',
-                 takeaway: 'Los bucles repiten acciones usando muy poca memoria del programa.' },
-            3: { title: 'Código 3: Callejón de Saltos', badge: 'Módulo A: Lógica de Código (3 de 7)', concept: 'Saltar Obstáculos y Coordenadas',
-                 description: 'Dos lianas espinosas bloquean el camino. Usa Saltar Liana (salta 2 casillas) para esquivarlas y recoger la batería.',
-                 hint: 'Prueba: Saltar Liana → Saltar Liana → Avanzar.',
-                 takeaway: 'Los comandos especiales permiten a los robots moverse por terrenos con huecos.' },
-            4: { title: 'Código 4: Pantano de Lianas', badge: 'Módulo A: Lógica de Código (4 de 7)', concept: 'Condicionales (SI / SI NO)',
-                 description: 'Pon "Si Hay Liana → Saltar" dentro de un Bucle Repetir 3 para que Sparky salte los obstáculos o avance si el camino está libre.',
-                 hint: 'Añade un Bucle Repetir (número = 3) y coloca dentro el bloque "Si hay liana".',
-                 takeaway: 'Los condicionales permiten a los robots decidir en tiempo real según lo que detectan sus sensores.' },
-            5: { title: 'Código 5: Escalera al Sol', badge: 'Módulo A: Lógica de Código (5 de 7)', concept: 'Patrones de Varios Pasos',
-                 description: 'Sube la colina en diagonal. Pon el patrón de escalón de 4 bloques dentro de un Bucle Repetir 3.',
-                 hint: 'En un Bucle Repetir 3: Avanzar → Girar Izquierda → Avanzar → Girar Derecha.',
-                 takeaway: 'Reconocer patrones permite hacer un recorrido de 12 pasos con muy poco código.' },
-            6: { title: 'Código 6: Patrulla del Borde', badge: 'Módulo A: Lógica de Código (6 de 7)', concept: 'Dividir Rutas en Bucles',
-                 description: 'Patrulla por el borde. Usa Repetir 5 para llegar a (5,0), Gira a la Derecha y usa Repetir 5 para llegar a (5,5).',
-                 hint: 'Encadena Repetir 5 [Avanzar], Girar Derecha y Repetir 5 [Avanzar].',
-                 takeaway: 'Dividir rutas largas en bucles más pequeños hace el código más claro.' },
-            7: { title: 'Código 7: Eco-Laberinto Autónomo', badge: 'Módulo A: Lógica de Código (7 de 7)', concept: 'Navegación Autónoma Completa',
-                 description: 'Reto Final de Lógica. Cruza el pasillo con Repetir 4 [Si Hay Liana → Saltar], Gira a la Derecha y salta hasta la meta.',
-                 hint: '1) Repetir 4 [Si Hay Liana]. 2) Girar Derecha. 3) Saltar Liana.',
-                 takeaway: 'Módulo A completado. Combinaste secuencias, bucles, condicionales y orientación espacial.' },
-            8: { title: 'Física 1: Brote de Calibración', badge: 'Módulo B: Lanzador Físico (1 de 7)', concept: 'Fuerza, Masa y Aceleración',
-                 description: 'Ajusta la Fuerza de Lanzamiento (F) para lanzar una Bellota de 1 kg sobre el agua hasta la tierra fértil a 58 m.',
-                 hint: 'Deja el Ángulo en 45° y la Masa en 1 kg. Pon la Fuerza en unos 31 N.',
-                 takeaway: 'Más fuerza da más velocidad inicial, y eso aumenta la distancia horizontal.' },
-            9: { title: 'Física 2: Cruzar el Río', badge: 'Módulo B: Lanzador Físico (2 de 7)', concept: 'Segunda Ley de Newton (F = m × a)',
-                 description: 'Planta una Bellota de 1 kg y un Coco de 2 kg a 75 m. Observa cómo el doble de masa necesita el doble de fuerza.',
-                 hint: 'A 45°: unos 40 N para 1 kg. Para la cápsula de 2 kg, sube la fuerza a unos 80 N.',
-                 takeaway: 'Segunda Ley de Newton confirmada: el doble de masa necesita el doble de fuerza para la misma aceleración.' },
-            10: { title: 'Física 3: Pruebas de Carga Pesada', badge: 'Módulo B: Lanzador Físico (3 de 7)', concept: 'Fuerza Proporcional',
-                 description: 'Planta las tres cápsulas (1 kg, 2 kg y 3 kg) en el delta a 68 m ajustando la fuerza en proporción.',
-                 hint: 'A 45°: unos 36 N (1 kg), 72 N (2 kg) y 108 N (3 kg).',
-                 takeaway: 'Proporción lineal: el triple de masa necesita el triple de fuerza para llegar igual de lejos.' },
-            11: { title: 'Física 4: El Acantilado', badge: 'Módulo B: Lanzador Físico (4 de 7)', concept: 'Arcos Parabólicos Altos',
-                 description: 'Un acantilado de 22 m bloquea los tiros planos. Sube el Ángulo por encima de 60° para pasar por arriba.',
-                 hint: 'Prueba: Masa = 1 kg, Ángulo ≈ 68° y Fuerza ≈ 50 N.',
-                 takeaway: 'Los ángulos más altos convierten más energía en altura, así se superan obstáculos altos.' },
-            12: { title: 'Física 5: La Península Lejana', badge: 'Módulo B: Lanzador Físico (5 de 7)', concept: 'Alcance Máximo a 45°',
-                 description: 'La tierra meta está a 88 m. Usa el ángulo óptimo de 45° con un Coco de 2 kg.',
-                 hint: 'Pon la Masa en 2 kg, el Ángulo en 45° y la Fuerza en unos 94 N.',
-                 takeaway: 'En terreno plano, 45° da el mayor alcance porque equilibra el tiempo de vuelo y la velocidad horizontal.' },
-            13: { title: 'Física 6: Viento a Favor', badge: 'Módulo B: Lanzador Físico (6 de 7)', concept: 'Fuerzas del Entorno (+3.0 m/s²)',
-                 description: 'Un viento a favor (+3.0 m/s²) te empuja más. Baja la Fuerza para caer a 72 m sin pasarte.',
-                 hint: 'Deja el Ángulo en 45° y baja la Fuerza a unos 62 N para 2 kg.',
-                 takeaway: 'La fuerza neta es la suma de todas las fuerzas: el viento a favor añade aceleración hacia adelante.' },
-            14: { title: 'Física 7: Jefe de la Cresta y el Vendaval', badge: 'Módulo B: Lanzador Físico (7 de 7)', concept: 'Combinar Fuerzas del Entorno',
-                 description: 'Jefe Final de Física. Pasa una cresta de 12 m contra un viento en contra de -3.5 m/s² con las cápsulas de 2 kg y 3 kg hasta 70 m.',
-                 hint: 'Ángulo ≈ 50°: lanza 2 kg con unos 92 N y luego 3 kg con unos 138 N.',
-                 takeaway: 'Las 14 Misiones completadas. Dominas los algoritmos básicos y la cinemática de Newton.' }
+            1: { title: 'Código 1: Despierta, Sparky', badge: 'Misión de código 1 de 7', concept: 'Secuencias paso a paso',
+                 description: 'Lleva a Sparky 3 casillas al este hasta la batería, luego gira al sur y avanza 2 casillas hasta la tierra meta.',
+                 hint: 'Usa 3 bloques Avanzar, 1 Girar derecha y 2 bloques Avanzar más.',
+                 takeaway: 'Los robots siguen las instrucciones en orden exacto, una por una. Eso es una secuencia.' },
+            2: { title: 'Código 2: El Largo Eco-Puente', badge: 'Misión de código 2 de 7', concept: 'Bucles repetir',
+                 description: 'Cruza el puente de 5 casillas con 3 bloques o menos. Pon un bloque Avanzar dentro de un Bucle repetir.',
+                 hint: 'Añade un Bucle repetir, pon el número en 5 y coloca 1 bloque Avanzar dentro.',
+                 takeaway: 'Un bucle repite pasos sin escribirlos otra vez, así el programa queda corto.' },
+            3: { title: 'Código 3: Callejón de Saltos', badge: 'Misión de código 3 de 7', concept: 'Saltar obstáculos',
+                 description: 'Dos lianas espinosas bloquean el camino. Saltar 2 casillas deja a Sparky al otro lado de una liana. Recoge la batería al pasar.',
+                 hint: 'Prueba Saltar 2 casillas, Saltar 2 casillas y luego Avanzar.',
+                 takeaway: 'Los comandos especiales ayudan a los robots a pasar por donde no pueden rodar.' },
+            4: { title: 'Código 4: Pantano de Lianas', badge: 'Misión de código 4 de 7', concept: 'Condicionales (si y si no)',
+                 description: 'Pon Si hay liana, saltar dentro de un Bucle repetir. Sparky salta cuando hay una liana delante y avanza cuando el camino está libre.',
+                 hint: 'Añade un Bucle repetir con el número 3 y coloca dentro el bloque Si hay liana, saltar.',
+                 takeaway: 'Un condicional permite que el robot decida según lo que ven sus sensores en ese momento.' },
+            5: { title: 'Código 5: Escalera al Sol', badge: 'Misión de código 5 de 7', concept: 'Patrones de varios pasos',
+                 description: 'Sube la colina en diagonal. Encuentra los 4 pasos que forman un escalón y repítelos 3 veces.',
+                 hint: 'En un Bucle repetir con el número 3: Avanzar, Girar izquierda, Avanzar, Girar derecha.',
+                 takeaway: 'Al ver el patrón, un viaje de 12 pasos cabe en 5 bloques.' },
+            6: { title: 'Código 6: Patrulla del Borde', badge: 'Misión de código 6 de 7', concept: 'Dividir una ruta en partes',
+                 description: 'Patrulla el borde de la isla: ve hasta la esquina en (5, 0) y luego baja a la tierra en (5, 5). Usa un bucle para cada lado.',
+                 hint: 'Repetir 5 con Avanzar dentro, luego Girar derecha y luego Repetir 5 con Avanzar dentro.',
+                 takeaway: 'Los problemas grandes son más fáciles si los divides en partes pequeñas. Los programadores lo llaman descomposición.' },
+            7: { title: 'Código 7: El Eco-Laberinto', badge: 'Misión de código 7 de 7', concept: 'Todo junto',
+                 description: 'Última misión de código. Una liana bloquea el pasillo y otra bloquea el camino al sur. Llega a la tierra con 5 bloques o menos.',
+                 hint: 'Repetir 4 con Si hay liana, saltar dentro. Luego Girar derecha y Saltar 2 casillas.',
+                 takeaway: 'Combinaste una secuencia, un bucle, una condición y direcciones en un solo programa.' },
+            8: { title: 'Física 1: Brote de Calibración', badge: 'Misión de física 1 de 7', concept: 'Fuerza, masa y aceleración',
+                 description: 'Ajusta la fuerza para que una bellota de 1 kg vuele sobre el agua y caiga en la tierra a 58 m.',
+                 hint: 'Deja el ángulo en 45° y la masa en 1 kg. Pon la fuerza en unos 31 N.',
+                 takeaway: 'Más fuerza hace que la cápsula salga más rápido, así que cae más lejos.' },
+            9: { title: 'Física 2: Cruzar el Río', badge: 'Misión de física 2 de 7', concept: 'Segunda ley de Newton (F = m × a)',
+                 description: 'Planta una bellota de 1 kg y un coco de 2 kg a 75 m. ¿Cuánta fuerza más necesita el doble de masa?',
+                 hint: 'A 45°, usa unos 40 N para 1 kg y unos 80 N para 2 kg.',
+                 takeaway: 'Segunda ley de Newton: el doble de masa necesita el doble de fuerza para la misma aceleración.' },
+            10: { title: 'Física 3: Pruebas de Carga Pesada', badge: 'Misión de física 3 de 7', concept: 'Fuerza en proporción',
+                 description: 'Planta las tres cápsulas (1 kg, 2 kg y 3 kg) a 68 m. Busca el patrón en la fuerza que necesitas.',
+                 hint: 'A 45°, usa unos 36 N para 1 kg, 72 N para 2 kg y 108 N para 3 kg.',
+                 takeaway: 'El triple de masa necesita el triple de fuerza para caer en el mismo lugar.' },
+            11: { title: 'Física 4: El Acantilado', badge: 'Misión de física 4 de 7', concept: 'Arcos altos',
+                 description: 'Un acantilado de 22 m bloquea los tiros planos. Sube el ángulo por encima de 60° para pasar por arriba.',
+                 hint: 'Prueba con 1 kg, un ángulo de unos 68° y una fuerza de unos 50 N.',
+                 takeaway: 'Un lanzamiento más empinado usa más velocidad hacia arriba, y la cápsula pasa sobre el acantilado.' },
+            12: { title: 'Física 5: La Península Lejana', badge: 'Misión de física 5 de 7', concept: 'El mejor ángulo para llegar lejos',
+                 description: 'La tierra está lejos, a 88 m. Usa un coco de 2 kg y el ángulo que llega más lejos en terreno plano.',
+                 hint: 'Pon la masa en 2 kg, el ángulo en 45° y la fuerza en unos 94 N.',
+                 takeaway: 'En terreno plano y sin viento, 45° llega más lejos. Equilibra el tiempo en el aire y la velocidad hacia adelante.' },
+            13: { title: 'Física 6: Viento a Favor', badge: 'Misión de física 6 de 7', concept: 'Sumar fuerzas',
+                 description: 'Un viento a favor empuja la cápsula con 3 N. Usa menos fuerza de lo normal para plantar un coco de 2 kg a 72 m.',
+                 hint: 'Deja el ángulo en 45° y baja la fuerza a unos 62 N para 2 kg.',
+                 takeaway: 'La fuerza neta es la suma de todas las fuerzas. El viento a favor añade un empuje hacia adelante.' },
+            14: { title: 'Física 7: La Cresta y el Vendaval', badge: 'Misión de física 7 de 7', concept: 'Viento, una cresta y dos masas',
+                 description: 'Última misión de física. Pasa una cresta de 12 m contra un viento en contra de 3.5 N y planta una cápsula de 2 kg y otra de 3 kg a 70 m.',
+                 hint: 'Pon el ángulo en unos 50°. Lanza 2 kg con unos 92 N y luego 3 kg con unos 138 N.',
+                 takeaway: 'Usaste fuerza, masa, ángulo y viento a la vez. Así planean los ingenieros un lanzamiento real.' }
         };
 
         // Returns a level field in the current language
@@ -2320,6 +2321,7 @@ y(t) = 25 · t − 5 · t²</pre>
         let selectedContainerId = null;
         let sparkyState = { x: 0, y: 0, dir: 0, hasBattery: false };
         let isRunningCode = false;
+        let runId = 0; // goes up whenever a run starts or is cancelled
         let activeBlockHighlightId = null;
 
         const DIR_NAMES = ['East', 'South', 'West', 'North'];
@@ -2434,7 +2436,10 @@ y(t) = 25 · t − 5 · t²</pre>
         function resetCodingStage() {
             const lvl = LEVELS[currentLevelIndex];
             if (lvl.type !== 'CODING') return;
+            runId++;
             isRunningCode = false;
+            setRunLabel();
+            document.getElementById('runCodeBtn').disabled = false;
             activeBlockHighlightId = null;
             sparkyState = {
                 x: lvl.start.x,
@@ -2569,8 +2574,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('fail');
                 showModal(
                     tr('No room for more blocks', 'No caben más bloques'),
-                    tr(`This mission allows up to ${lvl.maxBlocks} blocks. A repeat loop does the same work with fewer.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Usa Bucles Repetir para ahorrar memoria.`),
-                    tr('Space probes have very little memory, so engineers write short programs.', 'Los ingenieros de robótica escriben algoritmos compactos para que quepan en la memoria de las sondas espaciales.'),
+                    tr(`This mission allows up to ${lvl.maxBlocks} blocks. A repeat loop does the same work with fewer.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Un bucle repetir hace lo mismo con menos.`),
+                    tr('Space probes have very little memory, so engineers write short programs.', 'Las sondas espaciales tienen muy poca memoria, por eso los ingenieros escriben programas cortos.'),
                     false
                 );
                 return;
@@ -2749,6 +2754,7 @@ y(t) = 25 · t − 5 · t²</pre>
             renderCodingGrid();
 
             isRunningCode = true;
+            const thisRun = ++runId;
             const runBtn = document.getElementById('runCodeBtn');
             setRunLabel();
             runBtn.disabled = true;
@@ -2774,6 +2780,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 renderProgramWorkspace();
 
                 await sleep(380);
+                if (thisRun !== runId) return;
 
                 const vec = DIR_VECTORS[sparkyState.dir];
 
@@ -2814,7 +2821,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
                 // Obstacle collision verification
                 if (lvl.obstacles.some(o => o.x === sparkyState.x && o.y === sparkyState.y)) {
-                    crashedReason = tr('Sparky hit a thorny vine. Use Jump or If vine to get over it.', 'Sparky chocó con una Liana Espinosa. Usa Saltar o Si Hay Liana para esquivarla.');
+                    crashedReason = tr('Sparky hit a thorny vine. Use Jump or If vine to get over it.', 'Sparky chocó con una liana espinosa. Usa Saltar o Si hay liana para pasarla.');
                     break;
                 }
 
@@ -2835,6 +2842,7 @@ y(t) = 25 · t − 5 · t²</pre>
             runBtn.disabled = false;
 
             await sleep(150);
+            if (thisRun !== runId) return;
 
             if (crashedReason) {
                 playSoundEffect('fail');
@@ -2849,7 +2857,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 renderLevelButtons();
                 showModal(
                     tr('Mission complete', 'Misión cumplida'),
-                    tr(`Sparky got the battery and planted a tree with ${countTotalBlocks(programBlocks)} blocks.`, `Sparky consiguió la batería solar y plantó el árbol con ${countTotalBlocks(programBlocks)} bloques.`),
+                    tr(`Sparky got the battery and planted a tree with ${countTotalBlocks(programBlocks)} blocks.`, `Sparky consiguió la batería y plantó un árbol con ${countTotalBlocks(programBlocks)} bloques.`),
                     lvlText(lvl, 'takeaway'),
                     true
                 );
@@ -2857,8 +2865,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('fail');
                 showModal(
                     tr('Sparky needs the battery', 'Falta la batería'),
-                    tr('Sparky reached the soil without picking up the battery first.', 'Sparky llegó a la tierra meta sin recoger antes la Batería Solar.'),
-                    tr('Order matters in a program. Drive to the battery, then to the soil.', 'Organiza tu algoritmo para pasar por la batería antes de llegar a la zona de plantación.'),
+                    tr('Sparky reached the soil without picking up the battery first.', 'Sparky llegó a la tierra sin recoger antes la batería.'),
+                    tr('Order matters in a program. Drive to the battery, then to the soil.', 'El orden importa en un programa. Ve primero a la batería y luego a la tierra.'),
                     false
                 );
             } else {
@@ -2914,6 +2922,7 @@ y(t) = 25 · t − 5 · t²</pre>
             physicsState.projectile = null;
             physicsState.isAnimating = false;
             physicsState.sproutedTrees = [];
+            setShotResult(null);
             setPlanetaryGravity(9.81, 'Earth (9.8 m/s²)');
 
             setSeedMass(lvl.requiredMasses[0]);
@@ -2964,8 +2973,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 `${m} kg: ${physicsState.plantedMasses.has(m) ? tr('planted', 'plantada') : tr('to plant', 'por plantar')}`
             ).join(', ');
             const wind = lvl.wind === 0
-                ? tr('calm (0 m/s²)', 'calma (0 m/s²)')
-                : `${lvl.wind > 0 ? tr('tailwind', 'a favor') : tr('headwind', 'en contra')} (${lvl.wind > 0 ? '+' : ''}${lvl.wind} m/s²)`;
+                ? tr('calm (0 N)', 'calma (0 N)')
+                : `${lvl.wind > 0 ? tr('tailwind', 'a favor') : tr('headwind', 'en contra')} (${lvl.wind > 0 ? '+' : ''}${lvl.wind} N)`;
             document.getElementById('physicsWindBadge').textContent = `${tr('Wind', 'Viento')}: ${wind}`;
         }
 
@@ -3214,30 +3223,40 @@ y(t) = 25 · t − 5 · t²</pre>
                 if (stepCount % 2 === 0) currentTrail.push({ x, y });
 
                 physicsState.projectile = { x, y };
-                drawPhysicsScene();
 
                 // Wall collision check
                 if (lvl.wall && Math.abs(x - lvl.wall.x) < 1.8 && y <= lvl.wall.height) {
                     finishShot(x, maxH, currentTrail, 'WALL');
-                    return;
+                    return true;
                 }
 
                 // Ground contact check
                 if (y <= 0) {
                     finishShot(x, maxH, currentTrail, 'GROUND');
-                    return;
+                    return true;
                 }
 
                 // Out of range check
                 if (x > 115 || x < -10) {
                     finishShot(x, maxH, currentTrail, 'OUT');
-                    return;
+                    return true;
                 }
-
-                requestAnimationFrame(stepSimulation);
+                return false;
             }
 
-            requestAnimationFrame(stepSimulation);
+            // Fixed time steps, so a 120 Hz screen shows the same flight as a 60 Hz one
+            let last = null, owed = 0;
+            function frame(now) {
+                if (last !== null) owed += Math.min(now - last, 100);
+                last = now;
+                while (owed >= 1000 / 60) {
+                    owed -= 1000 / 60;
+                    if (stepSimulation()) return;
+                }
+                drawPhysicsScene();
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
         }
 
         function finishShot(finalX, maxH, trail, outcome) {
@@ -3255,6 +3274,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
             if (outcome === 'GROUND' && finalX >= minTarget && finalX <= maxTarget) {
                 playSoundEffect('win');
+                setShotResult(() => tr(`Landed at ${finalX.toFixed(1)} m, on the soil.`, `Cayó a ${finalX.toFixed(1)} m, en la tierra.`));
                 physicsState.sproutedTrees.push(finalX);
                 physicsState.plantedMasses.add(physicsState.mass);
                 updatePhysicsStatusBadges();
@@ -3275,7 +3295,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     setSeedMass(remaining);
                     showModal(
                         tr('Planted. Now try the next mass', 'Plantada. Prueba la siguiente masa'),
-                        tr(`It landed at ${finalX.toFixed(1)} m. Now switch to the ${remaining} kg pod and scale Force proportionally (F = m × a).`, `Acierto a ${finalX.toFixed(1)} m. Ahora cambia a la cápsula de ${remaining} kg y ajusta la Fuerza en proporción (F = m × a).`),
+                        tr(`It landed at ${finalX.toFixed(1)} m. The launcher now holds the ${remaining} kg pod. Change the force to match its mass (F = m × a).`, `Cayó a ${finalX.toFixed(1)} m. El lanzador ya tiene la cápsula de ${remaining} kg. Ajusta la fuerza según su masa (F = m × a).`),
                         tr('Remember: more mass needs more force to fly at the same speed.', 'Recuerda: si la masa aumenta, sube la fuerza para mantener la misma velocidad de vuelo.'),
                         false
                     );
@@ -3283,7 +3303,27 @@ y(t) = 25 · t − 5 · t²</pre>
             } else {
                 playSoundEffect('fail');
                 drawPhysicsScene();
+                if (outcome === 'WALL') {
+                    setShotResult(() => tr(`The pod hit the ${lvl.wall.height} m wall. Try a steeper angle or more force.`, `La cápsula chocó con la pared de ${lvl.wall.height} m. Prueba un ángulo más alto o más fuerza.`));
+                } else if (outcome === 'OUT') {
+                    setShotResult(() => tr('The pod flew off the map. Use less force.', 'La cápsula se salió del mapa. Usa menos fuerza.'));
+                } else {
+                    const gap = finalX < minTarget ? minTarget - finalX : finalX - maxTarget;
+                    const short = finalX < minTarget;
+                    const wet = finalX > 16 && finalX < 54;
+                    setShotResult(() => `${tr(`Landed at ${finalX.toFixed(1)} m`, `Cayó a ${finalX.toFixed(1)} m`)}${wet ? tr(', in the river', ', en el río') : ''}, ${short
+                        ? tr(`${gap.toFixed(1)} m short of the soil.`, `${gap.toFixed(1)} m antes de la tierra.`)
+                        : tr(`${gap.toFixed(1)} m past the soil.`, `${gap.toFixed(1)} m después de la tierra.`)}`);
+                }
             }
+        }
+
+        // The latest launch in words, kept as a function so it can switch language
+        let shotResult = null;
+        function setShotResult(text) {
+            shotResult = text;
+            const el = document.getElementById('shotResult');
+            el.textContent = text ? text() : tr('Choose a force and an angle, then launch.', 'Elige una fuerza y un ángulo y lanza.');
         }
 
         /* ==========================================================
@@ -3757,7 +3797,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     apStatsActivitiesSolved.a = true;
                     updateApStatsActivitiesBadge();
                 }
-                playSoundEffect('win');
+                if (!fb.classList.contains('fb-ok')) playSoundEffect('win');
                 fb.className = 'fb fb-ok';
                 fb.innerHTML = ch.successMsg;
             } else {
@@ -3859,6 +3899,7 @@ y(t) = 25 · t − 5 · t²</pre>
         /* ==========================================================
          * 10. APES (ENVIRONMENTAL SCIENCE) LAB & CRISES ENGINE
          * ========================================================== */
+        const TREE_KG = 22; // CO₂ a mature tree takes in per year, about 48 pounds (Arbor Day Foundation)
         const APES_TOPICS = [
             { title: '1. Reforestation (Unit 5)', text: 'New trees hold the soil with their roots and store carbon.', trees: 35, solar: 50, buffer: 12 },
             { title: '2. Solar Energy (Unit 6)', text: 'Solar panels make electricity without burning fossil fuels.', trees: 20, solar: 95, buffer: 8 },
@@ -3928,7 +3969,7 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('apesBufferLabel').textContent = `${buffer} m`;
 
             const health = Math.min(100, Math.round((trees / 50) * 40 + (solar / 100) * 35 + (buffer / 25) * 25));
-            const carbonKg = trees * 48;
+            const carbonKg = trees * TREE_KG;
             const species = Math.max(3, Math.round(3 + (trees / 5) * 1.5 + (buffer / 5) * 1.2));
 
             document.getElementById('apesHealthScore').textContent = `${health}%`;
@@ -3946,7 +3987,7 @@ y(t) = 25 · t − 5 · t²</pre>
             } else if (health >= 50) {
                 statusEl.textContent = 'Balanced';
                 statusEl.className = 'text-[13px] text-ink font-medium';
-                summaryMsg.textContent = 'The island is stable. A wider buffer would support more species.';
+                summaryMsg.textContent = buffer < 18 ? 'The island is stable. A wider buffer would support more species.' : 'The island is stable. More trees or solar power would help.';
             } else {
                 statusEl.textContent = 'At risk';
                 statusEl.className = 'text-[13px] text-ink font-medium';
@@ -3963,21 +4004,21 @@ y(t) = 25 · t − 5 · t²</pre>
         const APES_SLIDER_CRISES = [
             {
                 title: 'The monsoon mudslide',
-                prompt: 'Heavy monsoon rains are causing sediment runoff. Set <b>Buffer ≥ 18m</b>, <b>Trees ≥ 28</b>, and <b>Eco-Health ≥ 80%</b>.',
+                prompt: 'Heavy rain is washing soil into the river. Get the <b>buffer to 18 m or more</b>, <b>28 trees or more</b> and <b>eco-health to 80% or more</b>.',
                 preset: { trees: 32, solar: 75, buffer: 20 },
                 check: (trees, solar, buffer, health) => buffer >= 18 && trees >= 28 && health >= 80,
                 successMsg: 'Solved. The buffer and the roots hold the soil in place.'
             },
             {
                 title: 'Switching to clean power',
-                prompt: 'Fossil emissions threaten air quality. Set <b>Solar ≥ 85%</b> and sequester at least <b>1,680 kg CO₂/yr</b> (≥ 35 trees).',
+                prompt: 'Burning fossil fuels is polluting the air. Get <b>solar power to 85% or more</b> and store at least <b>770 kg of CO₂ a year</b> (35 trees).',
                 preset: { trees: 38, solar: 90, buffer: 15 },
-                check: (trees, solar, buffer, health, carbonKg) => solar >= 85 && carbonKg >= 1680,
+                check: (trees, solar, buffer, health, carbonKg) => solar >= 85 && carbonKg >= 770,
                 successMsg: 'Solved. Solar power cuts emissions and the trees store carbon.'
             },
             {
                 title: 'Broken-up habitats',
-                prompt: 'Wildlife corridors are disrupted. Restore foliage until <b>Biodiversity ≥ 18 Species</b> and <b>Eco-Health ≥ 85%</b>.',
+                prompt: 'Animals cannot move between patches of forest. Grow it back until there are <b>18 species or more</b> and <b>eco-health is 85% or more</b>.',
                 preset: { trees: 42, solar: 80, buffer: 22 },
                 check: (trees, solar, buffer, health, carbonKg, species) => species >= 18 && health >= 85,
                 successMsg: 'Solved. The forest is connected again, so animals can move through it.'
@@ -4010,7 +4051,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     apesCrisesSolved.a = true;
                     updateApesActivitiesBadge();
                 }
-                playSoundEffect('win');
+                if (!fb.classList.contains('fb-ok')) playSoundEffect('win');
                 fb.className = 'fb fb-ok';
                 fb.innerHTML = crisis.successMsg;
             } else {
@@ -4051,13 +4092,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 document.getElementById('apesTreeSlider').value = 38;
                 updateApesSimulation();
                 fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Net zero.</b> 38 trees × 48 kg CO₂/yr = <b>1,824 kg CO₂</b>.';
-                speakTextInstant('Net-Zero achieved. 38 trees times 48 kilograms equals 1,824 kilograms of CO2 captured.');
+                fb.innerHTML = '<b>Net zero.</b> 38 trees × 22 kg = <b>836 kg of CO₂ a year</b>.';
+                speakTextInstant('Net-Zero achieved. 38 trees times 22 kilograms is 836 kilograms of CO2.');
             } else {
                 playSoundEffect('fail');
-                const absorbed = treesPicked * 48;
+                const absorbed = treesPicked * TREE_KG;
                 fb.className = 'fb fb-no';
-                fb.innerHTML = `<b>${treesPicked} trees</b> × 48 kg = <b>${absorbed} kg CO₂</b>. Calculate 1,824 ÷ 48.`;
+                fb.innerHTML = `<b>${treesPicked} trees</b> × 22 kg = <b>${absorbed} kg of CO₂</b>. Work out 836 ÷ 22.`;
             }
         }
 
@@ -4081,7 +4122,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 pctEl.textContent = '95%, clear water';
                 pctEl.className = 'font-medium text-ink';
                 fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Clear water.</b> Plants on the riverbank stopped 95% of the mud.';
+                fb.innerHTML = '<b>Clear water.</b> Plants on the riverbank stopped 95% of the mud in this model.';
                 speakTextInstant('Riparian buffer filtered 95 percent of storm sediment, preserving river clarity.');
             } else {
                 playSoundEffect('fail');
@@ -4100,7 +4141,7 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 unitBadge: 'Unit 1 • Polynomial & Quadratic',
                 title: '1. Parabolic Vertex Form',
-                text: 'A seed pod\'s arch is a quadratic parabola h(x) = a(x − h)² + k, where (h, k) is the maximum peak vertex.',
+                text: 'A seed pod\'s arch is a parabola: y = a(x − h)² + k. The vertex (h, k) is its highest point.',
                 p1Label: 'Horizontal Peak Distance (h):',
                 p1Min: 20, p1Max: 65, p1Val: 40, p1Unit: 'm',
                 p2Label: 'Maximum Vertex Height (k):',
@@ -4252,7 +4293,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 const root2 = p1 * 2;
                 set('precalcParam1Val', `${p1} m`);
                 set('precalcParam2Val', `${p2} m`);
-                set('precalcLiveFormulaBadge', `h(x) = ${a.toFixed(4)}(x − ${p1})² + ${p2}`);
+                set('precalcLiveFormulaBadge', `y = ${a.toFixed(4)}(x − ${p1})² + ${p2}`);
                 set('precalcMetric1Val', `(${p1} m, ${p2} m)`);
                 set('precalcMetric2Val', `x = ${root2.toFixed(1)} m`);
 
@@ -4317,8 +4358,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 const tSec = p2 / 10;
                 const v = p1 * Math.cos(Math.PI / 4);
                 const g = 9.8;
-                const curX = v * tSec;
-                const curY = Math.max(0, v * tSec - 0.5 * g * tSec * tSec);
+                const landed = (2 * v) / g;
+                const tAir = Math.min(tSec, landed); // the pod stays where it lands
+                const curX = v * tAir;
+                const curY = Math.max(0, v * tAir - 0.5 * g * tAir * tAir);
                 set('precalcParam1Val', `${p1} m/s`);
                 set('precalcParam2Val', `t = ${tSec.toFixed(1)} s`);
                 set('precalcLiveFormulaBadge', `x(${tSec.toFixed(1)}) = ${curX.toFixed(1)} m  |  y(${tSec.toFixed(1)}) = ${curY.toFixed(1)} m`);
@@ -4327,9 +4370,8 @@ y(t) = 25 · t − 5 · t²</pre>
 
                 const { X, Y } = plotFrame(ctx, w, h, { xMax: 440, xStep: 100, yMax: 120, yStep: 40 });
                 const pts = [];
-                const flight = (2 * v) / g;
                 for (let i = 0; i <= 80; i++) {
-                    const t = (flight * i) / 80;
+                    const t = (landed * i) / 80;
                     pts.push([X(v * t), Y(v * t - 0.5 * g * t * t)]);
                 }
                 plotDots(ctx, pts, INK.leaf);
@@ -4429,7 +4471,7 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 title: 'Grades 8–9',
                 tag: 'Explained for grades 8–9',
-                banner: 'Connect Position vs. Time and Velocity vs. Time graphs as visual stories. "Look at the slope—what is the steepness telling us?" Use simple proportions to link Force (F=ma) and Torque (τ=Iα).'
+                banner: 'Connect Position vs. Time and Velocity vs. Time graphs as visual stories. Ask what the steepness of the line tells you. Use simple proportions to link Force (F=ma) and Torque (τ=Iα).'
             },
             {
                 title: 'Grades 10–12',
