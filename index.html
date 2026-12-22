@@ -293,7 +293,7 @@
                 <!-- Left: the island -->
                 <div class="lg:col-span-7">
                     <h3 id="uiGridMapTitle" class="sr-only">Sparky's island map</h3>
-                    <div id="codingGridBoard" class="w-full rounded-2xl overflow-hidden bg-[#a9d3dc]"></div>
+                    <div id="codingGridBoard" role="img" class="w-full rounded-2xl overflow-hidden bg-[#a9d3dc]"></div>
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-sm text-ink2">
                         <span class="inline-flex items-center gap-1.5"><svg width="20" height="20" viewBox="-18 -18 36 36"><use href="#m-battery"/></svg><span id="uiLegendBattery">Battery</span></span>
                         <span class="inline-flex items-center gap-1.5"><svg width="20" height="20" viewBox="-30 -30 60 60"><use href="#m-soil"/></svg><span id="uiLegendSoil">Goal soil</span></span>
@@ -3136,6 +3136,9 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function updateCodingBadges() {
+            const lvl = LEVELS[currentLevelIndex];
+            if (lvl.type !== 'CODING') return;
+            document.getElementById('codingGridBoard').setAttribute('aria-label', describeMap(lvl));
             document.getElementById('batteryStatusBadge').textContent = sparkyState.hasBattery
                 ? tr('Battery: collected', 'Batería: recogida')
                 : tr('Battery: needed', 'Batería: falta');
@@ -3196,7 +3199,18 @@ y(t) = 25 · t − 5 · t²</pre>
                 </svg>`;
         }
 
+        // The map in words for screen readers: column first, then row, as the numbers on the map
+        function describeMap(lvl) {
+            const at = o => `(${o.x}, ${o.y})`;
+            const vines = lvl.obstacles.map(at).join(', ');
+            return tr(
+                `Map, 6 columns by 6 rows, positions are (column, row). Sparky is at ${at(sparkyState)} facing ${DIR_NAMES[sparkyState.dir].toLowerCase()}. ${sparkyState.hasBattery ? 'Battery collected' : `Battery at ${at(lvl.battery)}`}. Goal soil at ${at(lvl.goal)}. Vines at ${vines}.`,
+                `Mapa de 6 columnas por 6 filas, posiciones (columna, fila). Sparky está en ${at(sparkyState)} mirando al ${DIR_NAMES_ES[sparkyState.dir].toLowerCase()}. ${sparkyState.hasBattery ? 'Batería recogida' : `Batería en ${at(lvl.battery)}`}. Tierra de siembra en ${at(lvl.goal)}. Lianas en ${vines}.`
+            );
+        }
+
         function renderCodingGrid() {
+
             const lvl = LEVELS[currentLevelIndex];
             const board = document.getElementById('codingGridBoard');
             if (!board || lvl.type !== 'CODING') return;
