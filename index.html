@@ -7,13 +7,18 @@
     <meta name="description" content="Help Sparky the robot repair an island. Coding and physics missions and AP labs, in English and Spanish.">
     <meta name="theme-color" content="#d6eff0">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 12V7' stroke='%231f7145' stroke-width='2.5'/%3E%3Cpath d='M16 8C10 9 7 6 7 2c5-1 9 1 9 6zM16 7c0-4 3-6 8-6 0 4-3 7-8 6z' fill='%233f9a57'/%3E%3Crect x='3' y='11' width='26' height='19' rx='8' fill='%23ff7d48'/%3E%3Ccircle cx='11' cy='20' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='20' r='4' fill='%23fff'/%3E%3Ccircle cx='12' cy='20' r='1.900' fill='%230f2e36'/%3E%3Ccircle cx='22' cy='20' r='1.900' fill='%230f2e36'/%3E%3C/svg%3E">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Loaded without blocking, so a slow or filtered network still shows the page right away -->
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..600&family=Gabarito:wght@500..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <!-- Only the digit 0: the main font draws it with a slash, which reads as a different symbol in math problems -->
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&text=0&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <!-- The fonts are in the fonts folder, so no visitor's browser has to contact Google. Text shows right away while they load -->
+    <style>
+        @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 600; font-display: swap; src: url(fonts/atkinson-hyperlegible-next-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+        @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 600; font-display: swap; src: url(fonts/atkinson-hyperlegible-next-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+        @font-face { font-family: 'Gabarito'; font-weight: 500 700; font-display: swap; src: url(fonts/gabarito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+        @font-face { font-family: 'Gabarito'; font-weight: 500 700; font-display: swap; src: url(fonts/gabarito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+        @font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url(fonts/jetbrains-mono-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+        @font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+        @font-face { font-family: 'JetBrains Mono'; font-weight: 400 500; font-display: swap; src: url(fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+        /* Only the digit 0: the main font draws it with a slash, which reads as a different symbol in math problems */
+        @font-face { font-family: 'Figtree'; font-weight: 400 600; font-display: swap; src: url(fonts/figtree-zero.woff2) format('woff2'); unicode-range: U+30; }
+    </style>
     <style>
         :root {
             --page: #eef6f6; --card: #ffffff; --raised: #e8f1f1; --line: #cddcdd;
@@ -1751,8 +1756,9 @@ y(t) = 25 · t − 5 · t²</pre>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label for="studentNameInput" class="text-[15px] font-medium block mb-1">Student name or number</label>
-                                <input id="studentNameInput" type="text" placeholder="e.g., Student #1 (Jordan)" class="w-full bg-card border-2 border-line rounded-xl px-3 h-11 text-[15px]">
+                                <label for="studentNumberInput" class="text-[15px] font-medium block mb-1">Student number</label>
+                                <input id="studentNumberInput" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="e.g., 7" aria-describedby="studentNumberNote" oninput="this.value = this.value.replace(/\D/g, '')" class="w-full bg-card border-2 border-line rounded-xl px-3 h-11 text-[15px]">
+                                <p id="studentNumberNote" class="text-sm text-ink3 mt-2">Use a number, not a name.</p>
                             </div>
                             <div>
                                 <label for="studentGradeInput" class="text-[15px] font-medium block mb-1">Grade</label>
@@ -2812,8 +2818,9 @@ y(t) = 25 · t − 5 · t²</pre>
             "When is this quiz taken": "Cuándo se hace esta prueba",
             "Before playing": "Antes de jugar",
             "After playing": "Después de jugar",
-            "Student name or number": "Nombre o número del estudiante",
-            "e.g., Student #1 (Jordan)": "p. ej., Estudiante 1",
+            "Student number": "Número del estudiante",
+            "e.g., 7": "p. ej., 7",
+            "Use a number, not a name.": "Usa un número, no un nombre.",
             "Grade": "Grado",
             "5th grade": "5.º grado",
             "6th grade": "6.º grado",
@@ -5781,14 +5788,14 @@ y(t) = 25 · t − 5 · t²</pre>
         function loadSampleResearchData() {
             hasExampleData = true;
             researchLog = [
-                { name: 'Student #1 (Jordan)', grade: '6th Grade', stage: 'PRE', score: 5 },
-                { name: 'Student #1 (Jordan)', grade: '6th Grade', stage: 'POST', score: 10 },
-                { name: 'Student #2 (Marcus)', grade: '5th Grade', stage: 'PRE', score: 4 },
-                { name: 'Student #2 (Marcus)', grade: '5th Grade', stage: 'POST', score: 9 },
-                { name: 'Student #3 (Sophia)', grade: '7th Grade', stage: 'PRE', score: 6 },
-                { name: 'Student #3 (Sophia)', grade: '7th Grade', stage: 'POST', score: 10 },
-                { name: 'Student #4 (Taylor)', grade: '6th Grade', stage: 'PRE', score: 4 },
-                { name: 'Student #4 (Taylor)', grade: '6th Grade', stage: 'POST', score: 8 }
+                { name: '1', grade: '6th Grade', stage: 'PRE', score: 5 },
+                { name: '1', grade: '6th Grade', stage: 'POST', score: 10 },
+                { name: '2', grade: '5th Grade', stage: 'PRE', score: 4 },
+                { name: '2', grade: '5th Grade', stage: 'POST', score: 9 },
+                { name: '3', grade: '7th Grade', stage: 'PRE', score: 6 },
+                { name: '3', grade: '7th Grade', stage: 'POST', score: 10 },
+                { name: '4', grade: '6th Grade', stage: 'PRE', score: 4 },
+                { name: '4', grade: '6th Grade', stage: 'POST', score: 8 }
             ];
             renderResearchAnalytics();
         }
@@ -5814,7 +5821,9 @@ y(t) = 25 · t − 5 · t²</pre>
             feedback.delete(warning);
             warning.className = 'fb fb-warn hidden';
 
-            const name = document.getElementById('studentNameInput').value.trim() || tr('No name', 'Sin nombre');
+            const number = document.getElementById('studentNumberInput').value.replace(/\D/g, '');
+            const name = number || tr('No number', 'Sin número');
+            const who = number ? tr(`Student ${number}`, `Estudiante ${number}`) : name;
             const grade = document.getElementById('studentGradeInput').value;
             const stage = document.getElementById('quizTypeSelect').value;
 
@@ -5835,7 +5844,7 @@ y(t) = 25 · t − 5 · t²</pre>
             document.querySelectorAll('#quizQuestionsContainer input[type="radio"]').forEach(r => r.checked = false);
             showModal(
                 t('Quiz saved'),
-                `${name}, ${t(stage === 'PRE' ? 'Before playing' : 'After playing').toLowerCase()}: ${score} / ${QUIZ_MAX_SCORE} (${Math.round((score / QUIZ_MAX_SCORE) * 100)}%).`,
+                `${who}, ${t(stage === 'PRE' ? 'Before playing' : 'After playing').toLowerCase()}: ${score} / ${QUIZ_MAX_SCORE} (${Math.round((score / QUIZ_MAX_SCORE) * 100)}%).`,
                 t('The averages and the list of saved quizzes are up to date.'),
                 false
             );

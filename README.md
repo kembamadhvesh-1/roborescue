@@ -16,15 +16,15 @@ Live at https://roborescue.onrender.com
 
 Open `index.html` in a browser. There is nothing to install.
 
-The fonts come from Google Fonts. Without a connection the page still works and uses the device's own fonts.
+The fonts are in the `fonts` folder. If you copy `index.html` somewhere without that folder, the page still works and uses the device's own fonts.
 
 ## Where data goes
 
-Finished missions, settings and quiz results are saved in the browser on that device. The page does not send them anywhere, and clearing the browser's site data removes them.
+Finished missions, settings and quiz results are saved in the browser on that device. The page does not send them anywhere and loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
 
 ## Change it
 
-Everything is in `index.html`.
+Everything except the fonts is in `index.html`.
 
 - **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
 - **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
@@ -40,4 +40,4 @@ Pushing to `main` updates the live site.
 
 ## Credits
 
-Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Gabarito, Atkinson Hyperlegible Next, JetBrains Mono and Figtree (only for the digit 0).
+Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Gabarito, Atkinson Hyperlegible Next, JetBrains Mono and Figtree (only for the digit 0), under the SIL Open Font License in `fonts/OFL.txt`.
