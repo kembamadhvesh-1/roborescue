@@ -1693,7 +1693,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
                     <!-- Right: Growth Analytics & Logs -->
                     <div class="lg:col-span-5 flex flex-col gap-8">
-                        <p id="exampleDataNote" class="fb fb-warn">These are made-up example students. They disappear when you save your first real quiz.</p>
+                        <p id="exampleDataNote" class="fb fb-warn">These are made-up example students. They disappear when you save a real quiz.</p>
                         <div class="grid grid-cols-3 gap-3">
                             <div class="border-t border-line pt-3">
                                 <div class="metric-label">Average before</div>
@@ -1752,6 +1752,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                 </table>
                             </div>
                             <p class="tag">Quizzes are saved in this browser only.</p>
+                            <p id="quizNotSaved" class="fb fb-warn hidden" role="status">This browser did not save the quiz. Copy the list as CSV before you close the page.</p>
                         </div>
                     </div>
                 </div>
@@ -2691,7 +2692,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "6th grade": "6.º grado",
             "7th grade": "7.º grado",
             "Save this quiz": "Guardar esta prueba",
-            "These are made-up example students. They disappear when you save your first real quiz.": "Estos estudiantes son ejemplos inventados. Desaparecen cuando guardas la primera prueba real.",
+            "These are made-up example students. They disappear when you save a real quiz.": "Estos estudiantes son ejemplos inventados. Desaparecen cuando guardas una prueba real.",
             "Average before": "Promedio antes",
             "Average after": "Promedio después",
             "Relative growth": "Mejora relativa",
@@ -2708,6 +2709,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "Data copied": "Datos copiados",
             "Paste it into a spreadsheet to make your own charts.": "Pégalos en una hoja de cálculo para hacer tus propias gráficas.",
             "Real data from before and after a lesson is stronger evidence than an opinion.": "Los datos reales de antes y después de una lección son mejor evidencia que una opinión.",
+            "This browser did not save the quiz. Copy the list as CSV before you close the page.": "Este navegador no guardó la prueba. Copia la lista como CSV antes de cerrar la página.",
             "Quizzes are saved in this browser only.": "Las pruebas se guardan solo en este navegador.",
             "Start over": "Empezar de nuevo",
             "Skip to content": "Ir al contenido",
@@ -2900,14 +2902,28 @@ y(t) = 25 · t − 5 · t²</pre>
         function saveProgress() {
             const data = {
                 lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
-                labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved],
-                quizzes: hasExampleData ? null : researchLog
+                labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
             };
             try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) { /* private browsing: play without saving */ }
         }
 
         function loadProgress() {
-            try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
+            try { return Object(JSON.parse(localStorage.getItem(SAVE_KEY))); } catch (e) { return {}; }
+        }
+
+        // Quizzes have their own key and are read again before each change, so a second open tab cannot erase them
+        const QUIZ_KEY = 'stemsphere-quizzes-v1';
+        function readQuizzes() {
+            let list = null;
+            try { list = JSON.parse(localStorage.getItem(QUIZ_KEY)); } catch (e) { /* unreadable: treat as none */ }
+            if (!Array.isArray(list)) return null;
+            return list.filter(q => q && typeof q.name === 'string' && typeof q.grade === 'string' && ['PRE', 'POST'].includes(q.stage) && Number.isFinite(q.score));
+        }
+
+        function writeQuizzes(list) {
+            let saved = true;
+            try { localStorage.setItem(QUIZ_KEY, JSON.stringify(list)); } catch (e) { saved = false; }
+            document.getElementById('quizNotSaved').classList.toggle('hidden', saved);
         }
 
         function restoreProgress(saved) {
@@ -2916,9 +2932,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
                     .forEach((solved, i) => ['a', 'b', 'c'].forEach(k => { solved[k] = Boolean(saved.labs[i] && saved.labs[i][k]); }));
             }
-            if (Array.isArray(saved.quizzes)) {
+            const quizzes = readQuizzes();
+            if (quizzes) {
                 hasExampleData = false;
-                researchLog = saved.quizzes;
+                researchLog = quizzes;
                 renderResearchAnalytics();
             }
         }
@@ -5516,7 +5533,6 @@ y(t) = 25 · t − 5 · t²</pre>
         const QUIZ_MAX_SCORE = 10;
 
         function loadSampleResearchData() {
-            if (researchLog.length && !hasExampleData && !confirm(tr('Replace your saved quizzes with made-up examples?', '¿Cambiar tus pruebas guardadas por ejemplos inventados?'))) return;
             hasExampleData = true;
             researchLog = [
                 { name: 'Student #1 (Jordan)', grade: '6th Grade', stage: 'PRE', score: 5 },
@@ -5536,7 +5552,7 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             researchLog = [];
             hasExampleData = false;
-            saveProgress();
+            writeQuizzes(researchLog);
             renderResearchAnalytics();
         }
 
@@ -5563,12 +5579,10 @@ y(t) = 25 · t − 5 · t²</pre>
             }
 
             // The first real quiz replaces the made-up examples
-            if (hasExampleData) {
-                researchLog = [];
-                hasExampleData = false;
-            }
+            researchLog = readQuizzes() || (hasExampleData ? [] : researchLog);
+            hasExampleData = false;
             researchLog.push({ name, grade, stage, score });
-            saveProgress();
+            writeQuizzes(researchLog);
             playSoundEffect('win');
             renderResearchAnalytics();
 
@@ -5595,14 +5609,14 @@ y(t) = 25 · t − 5 · t²</pre>
 
             const prePct = Math.round((preAvg / QUIZ_MAX_SCORE) * 100);
             const postPct = Math.round((postAvg / QUIZ_MAX_SCORE) * 100);
-            const growthPct = preAvg > 0 ? Math.round(((postAvg - preAvg) / preAvg) * 100) : 0;
+            const growthPct = preAvg > 0 && postScores.length ? Math.round(((postAvg - preAvg) / preAvg) * 100) : null;
 
-            document.getElementById('metricPreAvg').textContent = `${prePct}%`;
-            document.getElementById('metricPostAvg').textContent = `${postPct}%`;
-            document.getElementById('metricImprovement').textContent = `${growthPct >= 0 ? '+' : ''}${growthPct}%`;
+            document.getElementById('metricPreAvg').textContent = preScores.length ? `${prePct}%` : '–';
+            document.getElementById('metricPostAvg').textContent = postScores.length ? `${postPct}%` : '–';
+            document.getElementById('metricImprovement').textContent = growthPct === null ? '–' : `${growthPct >= 0 ? '+' : ''}${growthPct}%`;
 
-            document.getElementById('barPreLabel').textContent = `${preAvg.toFixed(1)} / ${QUIZ_MAX_SCORE}.0 (${prePct}%)`;
-            document.getElementById('barPostLabel').textContent = `${postAvg.toFixed(1)} / ${QUIZ_MAX_SCORE}.0 (${postPct}%)`;
+            document.getElementById('barPreLabel').textContent = preScores.length ? `${preAvg.toFixed(1)} / ${QUIZ_MAX_SCORE}.0 (${prePct}%)` : '–';
+            document.getElementById('barPostLabel').textContent = postScores.length ? `${postAvg.toFixed(1)} / ${QUIZ_MAX_SCORE}.0 (${postPct}%)` : '–';
             document.getElementById('barPreFill').style.width = `${prePct}%`;
             document.getElementById('barPostFill').style.width = `${postPct}%`;
 
