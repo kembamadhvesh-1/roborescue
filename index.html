@@ -139,6 +139,7 @@
         .blk-drive { background: #2a6680; } button.blk-drive:hover { background: #22556b; }
         .blk-turn { background: #4b5d54; } button.blk-turn:hover { background: #3d4d45; }
         .blk-logic { background: #8a5510; } button.blk-logic:hover { background: #73460b; }
+        .stuck-block { outline: 3px solid var(--clay); outline-offset: 1px; }
         .active-executing-block { outline: 3px solid #e3a521; outline-offset: 1px; }
 
         /* Island map */
@@ -2051,6 +2052,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 1 of 7',
                 concept: 'Step-by-step sequences',
                 description: 'Drive Sparky 3 tiles east to the battery, then turn south and go 2 tiles to the goal soil.',
+                nudge: 'Sparky already faces east. Count the tiles to the battery. Then think about which way Sparky must turn to face south.',
                 hint: 'Use 3 Move forward blocks, 1 Turn right, then 2 more Move forward blocks.',
                 takeaway: 'Robots follow instructions in exact order, one at a time. That is a sequence.',
                 maxBlocks: 7,
@@ -2065,6 +2067,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 2 of 7',
                 concept: 'Repeat loops',
                 description: 'Cross the 5-tile bridge with 3 blocks or fewer. Put a Move forward block inside a Repeat loop.',
+                nudge: 'You only have 3 blocks for 5 tiles. Which one block would you repeat, and how many times?',
                 hint: 'Add a Repeat loop, set its number to 5 and put 1 Move forward block inside.',
                 takeaway: 'A loop repeats steps without writing them again, so the program stays short.',
                 maxBlocks: 3,
@@ -2082,6 +2085,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 3 of 7',
                 concept: 'Jumping over obstacles',
                 description: 'Two thorny vines block the path. Jump 2 tiles lands Sparky on the far side of a vine. Pick up the battery on the way.',
+                nudge: 'Look at the tile right in front of Sparky. Can Sparky drive there, or only jump over it?',
                 hint: 'Try Jump 2 tiles, Jump 2 tiles, then Move forward.',
                 takeaway: 'Special commands help robots get past ground they cannot drive over.',
                 maxBlocks: 4,
@@ -2099,6 +2103,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 4 of 7',
                 concept: 'Conditionals (if and else)',
                 description: 'Put If vine, jump inside a Repeat loop. Sparky jumps when there is a vine ahead and drives forward when the path is clear.',
+                nudge: 'You do not need to plan each step here. One smart block can check for vines. How many times must it run?',
                 hint: 'Add a Repeat loop set to 3 and put the If vine, jump block inside.',
                 takeaway: 'A conditional lets a robot decide what to do from what its sensors see right now.',
                 maxBlocks: 3,
@@ -2117,6 +2122,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 5 of 7',
                 concept: 'Patterns with several steps',
                 description: 'Climb the hill diagonally. Find the 4 steps that make one stair, then repeat them 3 times.',
+                nudge: 'Trace one stair with your finger: along, then up. Sparky must face east again before the next stair.',
                 hint: 'In a Repeat loop set to 3: Move forward, Turn left, Move forward, Turn right.',
                 takeaway: 'Spotting a pattern turned a 12-step trip into 5 blocks.',
                 maxBlocks: 6,
@@ -2131,6 +2137,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 6 of 7',
                 concept: 'Splitting a route into parts',
                 description: 'Patrol the edge of the island: drive to the corner at (5, 0), then down to the soil at (5, 5). Use one loop for each side.',
+                nudge: 'Split the trip in two: along the top edge, then down the side. What must Sparky do at the corner?',
                 hint: 'Repeat 5 with Move forward inside, then Turn right, then Repeat 5 with Move forward inside.',
                 takeaway: 'Big problems get easier when you split them into small parts. Programmers call this decomposition.',
                 maxBlocks: 6,
@@ -2148,6 +2155,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Coding mission 7 of 7',
                 concept: 'Everything together',
                 description: 'Last coding mission. One vine blocks the corridor and another blocks the way south. Reach the soil with 5 blocks or fewer.',
+                nudge: 'Get to the battery corridor\'s east end first, checking for the vine as you go. Then deal with the vine to the south.',
                 hint: 'Repeat 4 with If vine, jump inside. Then Turn right and Jump 2 tiles.',
                 takeaway: 'You combined a sequence, a loop, a condition and directions in one program.',
                 maxBlocks: 5,
@@ -2165,6 +2173,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 1 of 7',
                 concept: 'Force, mass and acceleration',
                 description: 'Set the launch force so a 1 kg acorn flies over the water and lands in the soil at 58 m.',
+                nudge: 'Launch once and read where the pod landed. If it fell short, does it need more force or less?',
                 hint: 'Keep the angle at 45° and the mass at 1 kg. Set the force to about 31 N.',
                 takeaway: 'More force gives the pod a faster start, so it lands farther away.',
                 targetX: 58, targetWidth: 14, wall: null, wind: 0, requiredMasses: [1]
@@ -2175,6 +2184,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 2 of 7',
                 concept: 'Newton\'s second law (F = m × a)',
                 description: 'Plant a 1 kg acorn and a 2 kg coconut at 75 m. How much more force does twice the mass need?',
+                nudge: 'Find the force that works for 1 kg. Then the pod gets twice as heavy. What should happen to the force?',
                 hint: 'At 45°, use about 40 N for 1 kg and about 80 N for 2 kg.',
                 takeaway: 'Newton\'s second law: twice the mass needs twice the force for the same acceleration.',
                 targetX: 75, targetWidth: 14, wall: null, wind: 0, requiredMasses: [1, 2]
@@ -2185,6 +2195,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 3 of 7',
                 concept: 'Force in proportion',
                 description: 'Plant all three pods (1 kg, 2 kg and 3 kg) at 68 m. Look for the pattern in the force you need.',
+                nudge: 'Find the force for 1 kg and write it down. Use it to predict 2 kg and 3 kg before you launch.',
                 hint: 'At 45°, use about 36 N for 1 kg, 72 N for 2 kg and 108 N for 3 kg.',
                 takeaway: 'Three times the mass needs three times the force to land in the same place.',
                 targetX: 68, targetWidth: 14, wall: null, wind: 0, requiredMasses: [1, 2, 3]
@@ -2195,6 +2206,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 4 of 7',
                 concept: 'High arcs',
                 description: 'A 22 m cliff blocks flat shots. Raise the launch angle above 60° to fly over it.',
+                nudge: 'Raise the angle first until the pod clears the cliff. Then change only the force.',
                 hint: 'Try 1 kg, an angle of about 68° and a force of about 50 N.',
                 takeaway: 'A steeper launch sends more of the speed upward, so the pod can clear a tall cliff.',
                 targetX: 65, targetWidth: 14, wall: { x: 42, height: 22 }, wind: 0, requiredMasses: [1]
@@ -2205,6 +2217,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 5 of 7',
                 concept: 'Best angle for distance',
                 description: 'The soil is far away at 88 m. Use a 2 kg coconut and the angle that flies farthest on flat ground.',
+                nudge: 'One angle balances height and forward speed on flat ground. It is halfway between flat and straight up.',
                 hint: 'Set the mass to 2 kg, the angle to 45° and the force to about 94 N.',
                 takeaway: 'On flat ground with no wind, 45° goes farthest. It balances time in the air with forward speed.',
                 targetX: 88, targetWidth: 14, wall: null, wind: 0, requiredMasses: [2]
@@ -2215,6 +2228,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 6 of 7',
                 concept: 'Adding forces together',
                 description: 'A tailwind pushes the pod forward with 3 N. Use less force than usual to land a 2 kg coconut at 72 m.',
+                nudge: 'The wind already pushes the pod forward. Try the force you would use with no wind, then lower it a little.',
                 hint: 'Keep the angle at 45° and lower the force to about 62 N for 2 kg.',
                 takeaway: 'The net force is all the forces added together. A tailwind adds a push forward.',
                 targetX: 72, targetWidth: 14, wall: null, wind: 3.0, requiredMasses: [2]
@@ -2225,6 +2239,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Physics mission 7 of 7',
                 concept: 'Wind, a ridge and two masses',
                 description: 'Last physics mission. Clear a 12 m ridge against a 3.5 N headwind and plant both a 2 kg and a 3 kg pod at 70 m.',
+                nudge: 'Clear the ridge first by raising the angle a little. The headwind pushes back, so add extra force. Heavier pods need more.',
                 hint: 'Set the angle to about 50°. Launch 2 kg with about 92 N, then 3 kg with about 138 N.',
                 takeaway: 'You used force, mass, angle and wind together. That is how engineers plan a real launch.',
                 targetX: 70, targetWidth: 15, wall: { x: 38, height: 12 }, wind: -3.5, requiredMasses: [2, 3]
@@ -2235,58 +2250,72 @@ y(t) = 25 · t − 5 · t²</pre>
         const LEVELS_ES = {
             1: { title: 'Código 1: Despierta, Sparky', badge: 'Misión de código 1 de 7', concept: 'Secuencias paso a paso',
                  description: 'Lleva a Sparky 3 casillas al este hasta la batería, luego gira al sur y avanza 2 casillas hasta la tierra meta.',
+                 nudge: 'Sparky ya mira al este. Cuenta las casillas hasta la batería. Luego piensa hacia qué lado debe girar para mirar al sur.',
                  hint: 'Usa 3 bloques Avanzar, 1 Girar derecha y 2 bloques Avanzar más.',
                  takeaway: 'Los robots siguen las instrucciones en orden exacto, una por una. Eso es una secuencia.' },
             2: { title: 'Código 2: El Largo Eco-Puente', badge: 'Misión de código 2 de 7', concept: 'Bucles repetir',
                  description: 'Cruza el puente de 5 casillas con 3 bloques o menos. Pon un bloque Avanzar dentro de un Bucle repetir.',
+                 nudge: 'Solo tienes 3 bloques para 5 casillas. ¿Qué bloque repetirías y cuántas veces?',
                  hint: 'Añade un Bucle repetir, pon el número en 5 y coloca 1 bloque Avanzar dentro.',
                  takeaway: 'Un bucle repite pasos sin escribirlos otra vez, así el programa queda corto.' },
             3: { title: 'Código 3: Callejón de Saltos', badge: 'Misión de código 3 de 7', concept: 'Saltar obstáculos',
                  description: 'Dos lianas espinosas bloquean el camino. Saltar 2 casillas deja a Sparky al otro lado de una liana. Recoge la batería al pasar.',
+                 nudge: 'Mira la casilla justo delante de Sparky. ¿Puede avanzar ahí o solo saltarla?',
                  hint: 'Prueba Saltar 2 casillas, Saltar 2 casillas y luego Avanzar.',
                  takeaway: 'Los comandos especiales ayudan a los robots a pasar por donde no pueden rodar.' },
             4: { title: 'Código 4: Pantano de Lianas', badge: 'Misión de código 4 de 7', concept: 'Condicionales (si y si no)',
                  description: 'Pon Si hay liana, saltar dentro de un Bucle repetir. Sparky salta cuando hay una liana delante y avanza cuando el camino está libre.',
+                 nudge: 'Aquí no hace falta planear cada paso. Un solo bloque puede detectar las lianas. ¿Cuántas veces debe ejecutarse?',
                  hint: 'Añade un Bucle repetir con el número 3 y coloca dentro el bloque Si hay liana, saltar.',
                  takeaway: 'Un condicional permite que el robot decida según lo que ven sus sensores en ese momento.' },
             5: { title: 'Código 5: Escalera al Sol', badge: 'Misión de código 5 de 7', concept: 'Patrones de varios pasos',
                  description: 'Sube la colina en diagonal. Encuentra los 4 pasos que forman un escalón y repítelos 3 veces.',
+                 nudge: 'Sigue un escalón con el dedo: hacia el lado y luego hacia arriba. Sparky debe volver a mirar al este antes del siguiente escalón.',
                  hint: 'En un Bucle repetir con el número 3: Avanzar, Girar izquierda, Avanzar, Girar derecha.',
                  takeaway: 'Al ver el patrón, un viaje de 12 pasos cabe en 5 bloques.' },
             6: { title: 'Código 6: Patrulla del Borde', badge: 'Misión de código 6 de 7', concept: 'Dividir una ruta en partes',
                  description: 'Patrulla el borde de la isla: ve hasta la esquina en (5, 0) y luego baja a la tierra en (5, 5). Usa un bucle para cada lado.',
+                 nudge: 'Divide el viaje en dos: por el borde de arriba y luego por el lado hacia abajo. ¿Qué debe hacer Sparky en la esquina?',
                  hint: 'Repetir 5 con Avanzar dentro, luego Girar derecha y luego Repetir 5 con Avanzar dentro.',
                  takeaway: 'Los problemas grandes son más fáciles si los divides en partes pequeñas. Los programadores lo llaman descomposición.' },
             7: { title: 'Código 7: El Eco-Laberinto', badge: 'Misión de código 7 de 7', concept: 'Todo junto',
                  description: 'Última misión de código. Una liana bloquea el pasillo y otra bloquea el camino al sur. Llega a la tierra con 5 bloques o menos.',
+                 nudge: 'Primero llega al final del pasillo, al este, y revisa si hay lianas. Después ocúpate de la liana del sur.',
                  hint: 'Repetir 4 con Si hay liana, saltar dentro. Luego Girar derecha y Saltar 2 casillas.',
                  takeaway: 'Combinaste una secuencia, un bucle, una condición y direcciones en un solo programa.' },
             8: { title: 'Física 1: Brote de Calibración', badge: 'Misión de física 1 de 7', concept: 'Fuerza, masa y aceleración',
                  description: 'Ajusta la fuerza para que una bellota de 1 kg vuele sobre el agua y caiga en la tierra a 58 m.',
+                 nudge: 'Lanza una vez y lee dónde cayó la cápsula. Si se quedó corta, ¿necesita más fuerza o menos?',
                  hint: 'Deja el ángulo en 45° y la masa en 1 kg. Pon la fuerza en unos 31 N.',
                  takeaway: 'Más fuerza hace que la cápsula salga más rápido, así que cae más lejos.' },
             9: { title: 'Física 2: Cruzar el Río', badge: 'Misión de física 2 de 7', concept: 'Segunda ley de Newton (F = m × a)',
                  description: 'Planta una bellota de 1 kg y un coco de 2 kg a 75 m. ¿Cuánta fuerza más necesita el doble de masa?',
+                 nudge: 'Encuentra la fuerza que sirve para 1 kg. Luego la cápsula pesa el doble. ¿Qué debe pasar con la fuerza?',
                  hint: 'A 45°, usa unos 40 N para 1 kg y unos 80 N para 2 kg.',
                  takeaway: 'Segunda ley de Newton: el doble de masa necesita el doble de fuerza para la misma aceleración.' },
             10: { title: 'Física 3: Pruebas de Carga Pesada', badge: 'Misión de física 3 de 7', concept: 'Fuerza en proporción',
                  description: 'Planta las tres cápsulas (1 kg, 2 kg y 3 kg) a 68 m. Busca el patrón en la fuerza que necesitas.',
+                 nudge: 'Encuentra la fuerza para 1 kg y anótala. Úsala para predecir la de 2 kg y 3 kg antes de lanzar.',
                  hint: 'A 45°, usa unos 36 N para 1 kg, 72 N para 2 kg y 108 N para 3 kg.',
                  takeaway: 'El triple de masa necesita el triple de fuerza para caer en el mismo lugar.' },
             11: { title: 'Física 4: El Acantilado', badge: 'Misión de física 4 de 7', concept: 'Arcos altos',
                  description: 'Un acantilado de 22 m bloquea los tiros planos. Sube el ángulo por encima de 60° para pasar por arriba.',
+                 nudge: 'Primero sube el ángulo hasta que la cápsula pase sobre el acantilado. Después cambia solo la fuerza.',
                  hint: 'Prueba con 1 kg, un ángulo de unos 68° y una fuerza de unos 50 N.',
                  takeaway: 'Un lanzamiento más empinado usa más velocidad hacia arriba, y la cápsula pasa sobre el acantilado.' },
             12: { title: 'Física 5: La Península Lejana', badge: 'Misión de física 5 de 7', concept: 'El mejor ángulo para llegar lejos',
                  description: 'La tierra está lejos, a 88 m. Usa un coco de 2 kg y el ángulo que llega más lejos en terreno plano.',
+                 nudge: 'Hay un ángulo que equilibra la altura y la velocidad hacia adelante en terreno plano. Está a la mitad entre horizontal y vertical.',
                  hint: 'Pon la masa en 2 kg, el ángulo en 45° y la fuerza en unos 94 N.',
                  takeaway: 'En terreno plano y sin viento, 45° llega más lejos. Equilibra el tiempo en el aire y la velocidad hacia adelante.' },
             13: { title: 'Física 6: Viento a Favor', badge: 'Misión de física 6 de 7', concept: 'Sumar fuerzas',
                  description: 'Un viento a favor empuja la cápsula con 3 N. Usa menos fuerza de lo normal para plantar un coco de 2 kg a 72 m.',
+                 nudge: 'El viento ya empuja la cápsula hacia adelante. Prueba la fuerza que usarías sin viento y luego bájala un poco.',
                  hint: 'Deja el ángulo en 45° y baja la fuerza a unos 62 N para 2 kg.',
                  takeaway: 'La fuerza neta es la suma de todas las fuerzas. El viento a favor añade un empuje hacia adelante.' },
             14: { title: 'Física 7: La Cresta y el Vendaval', badge: 'Misión de física 7 de 7', concept: 'Viento, una cresta y dos masas',
                  description: 'Última misión de física. Pasa una cresta de 12 m contra un viento en contra de 3.5 N y planta una cápsula de 2 kg y otra de 3 kg a 70 m.',
+                 nudge: 'Primero pasa la cresta subiendo un poco el ángulo. El viento frena la cápsula, así que añade más fuerza. Las cápsulas pesadas necesitan más.',
                  hint: 'Pon el ángulo en unos 50°. Lanza 2 kg con unos 92 N y luego 3 kg con unos 138 N.',
                  takeaway: 'Usaste fuerza, masa, ángulo y viento a la vez. Así planean los ingenieros un lanzamiento real.' }
         };
@@ -2883,6 +2912,8 @@ y(t) = 25 · t − 5 · t²</pre>
          * ========================================================== */
         let programBlocks = [];
         let selectedContainerId = null;
+        let gap = null;          // where a block was just removed: { loopId, index }
+        let stuckBlockId = null; // the block Sparky got stuck on, marked until the program changes
         let sparkyState = { x: 0, y: 0, dir: 0, hasBattery: false };
         let isRunningCode = false;
         let runId = 0; // goes up whenever a run starts or is cancelled
@@ -3044,6 +3075,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function loadLevel(idx) {
             currentLevelIndex = idx;
+            hintsSeen = 0;
             const lvl = LEVELS[idx];
 
             renderMissionText();
@@ -3057,6 +3089,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 physicsEl.classList.remove('grid');
                 programBlocks = [];
                 selectedContainerId = null;
+                gap = null;
                 resetCodingStage();
                 renderProgramWorkspace();
             } else {
@@ -3085,6 +3118,7 @@ y(t) = 25 · t − 5 · t²</pre>
             setRunLabel();
             document.getElementById('runCodeBtn').disabled = false;
             activeBlockHighlightId = null;
+            stuckBlockId = null;
             sparkyState = {
                 x: lvl.start.x,
                 y: lvl.start.y,
@@ -3233,19 +3267,15 @@ y(t) = 25 · t − 5 · t²</pre>
                 children: []
             };
 
-            if (type === 'REPEAT') {
-                programBlocks.push(newBlock);
-                selectedContainerId = newBlock.id;
-            } else if (selectedContainerId) {
-                const parent = programBlocks.find(b => b.id === selectedContainerId);
-                if (parent && parent.type === 'REPEAT') {
-                    parent.children.push(newBlock);
-                } else {
-                    programBlocks.push(newBlock);
-                }
-            } else {
-                programBlocks.push(newBlock);
-            }
+            // A new block fills the gap left by a removed one. Loops only go in the main program.
+            const loopId = gap ? gap.loopId : selectedContainerId;
+            const loop = type !== 'REPEAT' && programBlocks.find(b => b.id === loopId);
+            const target = loop ? loop.children : programBlocks;
+            const fits = gap && (loop || !gap.loopId);
+            target.splice(fits ? gap.index : target.length, 0, newBlock);
+            gap = null;
+            stuckBlockId = null;
+            if (type === 'REPEAT') selectedContainerId = newBlock.id;
 
             renderProgramWorkspace();
         }
@@ -3255,16 +3285,19 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             programBlocks = [];
             selectedContainerId = null;
+            gap = null;
             resetCodingStage();
         }
 
         function removeBlockById(blockId) {
             if (isRunningCode) return;
             playSoundEffect('click');
-            programBlocks = programBlocks.filter(b => b.id !== blockId);
-            programBlocks.forEach(b => {
-                if (b.children) b.children = b.children.filter(c => c.id !== blockId);
-            });
+            const loop = programBlocks.find(b => b.children.some(c => c.id === blockId));
+            const blocks = loop ? loop.children : programBlocks;
+            const index = blocks.findIndex(b => b.id === blockId);
+            blocks.splice(index, 1);
+            gap = index < blocks.length ? { loopId: loop ? loop.id : null, index } : null;
+            stuckBlockId = null;
             if (selectedContainerId === blockId) selectedContainerId = null;
             renderProgramWorkspace();
         }
@@ -3275,13 +3308,14 @@ y(t) = 25 · t − 5 · t²</pre>
             const blk = programBlocks.find(b => b.id === blockId);
             if (blk) {
                 blk.count = Math.max(2, Math.min(6, blk.count + delta));
+                stuckBlockId = null;
                 renderProgramWorkspace();
             }
         }
 
         function getBlockMeta(type) {
             switch (type) {
-                case 'MOVE': return { icon: 'arrow-up', label: tr('Move forward', 'Avanzar 1 casilla'), color: 'blk-drive' };
+                case 'MOVE': return { icon: 'arrow-up', label: tr('Move forward', 'Avanzar'), color: 'blk-drive' };
                 case 'JUMP': return { icon: 'chevrons-up', label: tr('Jump 2 tiles', 'Saltar 2 casillas'), color: 'blk-drive' };
                 case 'LEFT': return { icon: 'corner-up-left', label: tr('Turn left', 'Girar izquierda'), color: 'blk-turn' };
                 case 'RIGHT': return { icon: 'corner-up-right', label: tr('Turn right', 'Girar derecha'), color: 'blk-turn' };
@@ -3312,10 +3346,14 @@ y(t) = 25 · t − 5 · t²</pre>
             counterEl.className = `text-sm tabular-nums ${total >= lvl.maxBlocks ? 'text-ochre font-medium' : 'text-ink2'}`;
 
             const badgeEl = document.getElementById('targetInsertionBadge');
-            if (selectedContainerId) {
-                badgeEl.innerHTML = `<button class="text-btn">${tr('Adding to: loop (leave loop)', 'Añadiendo a: bucle (salir)')}</button>`;
+            if (gap || selectedContainerId) {
+                const label = gap
+                    ? tr(`Next block goes in step ${gap.index + 1}${gap.loopId ? ' of the loop' : ''} (go to the end)`, `El próximo bloque va en el paso ${gap.index + 1}${gap.loopId ? ' del bucle' : ''} (ir al final)`)
+                    : tr('Adding to: loop (leave loop)', 'Añadiendo a: bucle (salir)');
+                badgeEl.innerHTML = `<button class="text-btn text-right">${label}</button>`;
                 badgeEl.firstElementChild.onclick = () => {
-                    selectedContainerId = null;
+                    if (gap) gap = null;
+                    else selectedContainerId = null;
                     renderProgramWorkspace();
                 };
             } else {
@@ -3335,8 +3373,8 @@ y(t) = 25 · t − 5 · t²</pre>
             const blockRow = (blk, num) => {
                 const meta = getBlockMeta(blk.type);
                 const el = document.createElement('div');
-                el.className = `block-item ${meta.color} ${activeBlockHighlightId === blk.id ? 'active-executing-block' : ''}`;
-                el.innerHTML = `${num ? `<span class="w-5 text-sm tabular-nums">${num}</span>` : ''}${icon(meta.icon)}<span>${meta.label}</span>${removeBtn(blk.id)}`;
+                el.className = `block-item ${meta.color} ${activeBlockHighlightId === blk.id ? 'active-executing-block' : ''} ${stuckBlockId === blk.id ? 'stuck-block' : ''}`;
+                el.innerHTML = `${num ? `<span class="w-5 text-sm tabular-nums">${num}</span>` : ''}${icon(meta.icon)}<span>${meta.label}${stuckBlockId === blk.id ? `<span class="block text-xs font-medium">${tr('Stopped here', 'Se detuvo aquí')}</span>` : ''}</span>${removeBtn(blk.id)}`;
                 return el;
             };
 
@@ -3377,6 +3415,7 @@ y(t) = 25 · t − 5 · t²</pre>
             if (isRunningCode) return;
             playSoundEffect('click');
             selectedContainerId = (selectedContainerId === loopId) ? null : loopId;
+            gap = null;
             renderProgramWorkspace();
         }
 
@@ -3386,8 +3425,19 @@ y(t) = 25 · t − 5 · t²</pre>
 
         async function runSparkyCode() {
             if (isRunningCode) return;
-            if (programBlocks.length === 0) {
+            const emptyLoop = programBlocks.some(b => b.type === 'REPEAT' && !b.children.length);
+            if (programBlocks.length === 0 || emptyLoop) {
                 playSoundEffect('fail');
+                showModal(
+                    emptyLoop ? tr('This loop is empty', 'Este bucle está vacío') : tr('Sparky has no program yet', 'Sparky aún no tiene programa'),
+                    emptyLoop
+                        ? tr('A Repeat loop needs at least one block inside it.', 'Un Bucle repetir necesita al menos un bloque dentro.')
+                        : tr('Tap a command block, such as Move forward, to add it. Then press Run program.', 'Toca un comando, como Avanzar, para añadirlo. Luego pulsa Ejecutar programa.'),
+                    emptyLoop
+                        ? tr('Press Add blocks to this loop, then choose a command.', 'Pulsa Añadir bloques a este bucle y elige un comando.')
+                        : tr('Robots do nothing until someone writes them a program.', 'Los robots no hacen nada hasta que alguien les escribe un programa.'),
+                    false
+                );
                 return;
             }
 
@@ -3422,7 +3472,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 }
             });
 
+            stuckBlockId = null;
             let crashedReason = null;
+            let passedGoal = false;
 
             for (let i = 0; i < executionQueue.length; i++) {
                 const step = executionQueue[i];
@@ -3465,15 +3517,19 @@ y(t) = 25 · t − 5 · t²</pre>
 
                 // Boundary verification
                 if (sparkyState.x < 0 || sparkyState.x >= 6 || sparkyState.y < 0 || sparkyState.y >= 6) {
-                    crashedReason = tr('Sparky drove off the island and into the sea.', 'Sparky se salió de la isla y cayó al mar.');
+                    crashedReason = tr(`Move ${i + 1}, ${getBlockMeta(step.type).label}, took Sparky off the island.`, `El movimiento ${i + 1}, ${getBlockMeta(step.type).label}, sacó a Sparky de la isla.`);
+                    stuckBlockId = step.id;
                     break;
                 }
 
                 // Obstacle collision verification
                 if (lvl.obstacles.some(o => o.x === sparkyState.x && o.y === sparkyState.y)) {
-                    crashedReason = tr('Sparky hit a thorny vine. Use Jump or If vine to get over it.', 'Sparky chocó con una liana espinosa. Usa Saltar o Si hay liana para pasarla.');
+                    crashedReason = tr(`Move ${i + 1}, ${getBlockMeta(step.type).label}, ran Sparky into a thorny vine.`, `El movimiento ${i + 1}, ${getBlockMeta(step.type).label}, hizo chocar a Sparky con una liana espinosa.`);
+                    stuckBlockId = step.id;
                     break;
                 }
+
+                if (sparkyState.x === lvl.goal.x && sparkyState.y === lvl.goal.y) passedGoal = true;
 
                 // Solar Battery collection
                 if (!sparkyState.hasBattery && sparkyState.x === lvl.battery.x && sparkyState.y === lvl.battery.y) {
@@ -3496,7 +3552,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
             if (crashedReason) {
                 playSoundEffect('fail');
-                showModal(tr('Sparky got stuck', 'Sparky se atascó'), crashedReason, tr('Every programmer debugs. Change one block, then run it again.', 'Todos los programadores depuran. Cambia un bloque y vuelve a ejecutar.'), false);
+                showModal(tr('Sparky got stuck', 'Sparky se atascó'), crashedReason, tr('The block with the red outline is where it stopped. Check that block and the ones before it, then run again.', 'El bloque con borde rojo es donde se detuvo. Revisa ese bloque y los anteriores, y vuelve a ejecutar.'), false);
                 return;
             }
 
@@ -3523,9 +3579,13 @@ y(t) = 25 · t − 5 · t²</pre>
             } else {
                 playSoundEffect('fail');
                 showModal(
-                    tr('Sparky is not there yet', 'Sparky aún no llega'),
-                    tr('The program ended before Sparky reached the soil.', 'El programa terminó, pero Sparky no llegó a la tierra meta.'),
-                    tr('Check how many times your loops repeat, or add more blocks.', 'Revisa cuántas veces se repiten tus bucles o añade más comandos de movimiento.'),
+                    passedGoal ? tr('Sparky went too far', 'Sparky se pasó') : tr('Sparky is not there yet', 'Sparky aún no llega'),
+                    passedGoal
+                        ? tr('Sparky reached the soil but kept going.', 'Sparky llegó a la tierra meta, pero siguió de largo.')
+                        : tr('The program ended before Sparky reached the soil.', 'El programa terminó antes de que Sparky llegara a la tierra meta.'),
+                    passedGoal
+                        ? tr('Take away the extra moves at the end, or repeat the loop fewer times.', 'Quita los movimientos que sobran al final o repite el bucle menos veces.')
+                        : tr('Check how many times your loops repeat, or add more blocks.', 'Revisa cuántas veces se repiten tus bucles o añade más bloques.'),
                     false
                 );
             }
@@ -5709,10 +5769,17 @@ y(t) = 25 · t − 5 · t²</pre>
             speakTextInstant(`${q}. ${opts}`, true);
         }
 
+        let hintsSeen = 0;
         function openHintModal() {
             playSoundEffect('click');
             const lvl = LEVELS[currentLevelIndex];
-            showModal(tr('Hint', 'Pista'), lvlText(lvl, 'hint'), lvlText(lvl, 'concept'), false);
+            // The first press gives a nudge, the next one gives the steps
+            hintsSeen += 1;
+            if (hintsSeen === 1) {
+                showModal(tr('Hint', 'Pista'), lvlText(lvl, 'nudge'), tr('Try it first. Press Hint again to see the steps.', 'Inténtalo primero. Pulsa Pista otra vez para ver los pasos.'), false);
+            } else {
+                showModal(tr('Steps', 'Pasos'), lvlText(lvl, 'hint'), lvlText(lvl, 'concept'), false, tr('Big idea', 'Idea principal'));
+            }
         }
 
         let focusBeforeModal = null;
@@ -5728,11 +5795,12 @@ y(t) = 25 · t − 5 · t²</pre>
             else if (!e.shiftKey && (active === last || !overlay.contains(active))) { e.preventDefault(); stops[0].focus(); }
         }
 
-        function showModal(title, message, takeaway, showNextBtn) {
+        function showModal(title, message, takeaway, showNextBtn, label) {
+            label = label || (showNextBtn ? tr('Why it works', 'Por qué funciona') : tr('Tip', 'Consejo'));
             const overlay = document.getElementById('customModalOverlay');
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalMessage').textContent = message;
-            document.getElementById('modalScienceTakeaway').innerHTML = `<b>${tr('Why it works', 'Por qué funciona')}</b><br>${takeaway}`;
+            document.getElementById('modalScienceTakeaway').innerHTML = `<b>${label}</b><br>${takeaway}`;
 
             const nextBtn = document.getElementById('modalNextBtn');
             if (showNextBtn && currentLevelIndex < LEVELS.length - 1) {
@@ -5747,7 +5815,7 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('modalTitle').focus();
 
             if (ttsEnabled) {
-                speakTextInstant(`${title}. ${message}. ${tr('Principle', 'Principio')}: ${takeaway}`);
+                speakTextInstant(`${title}. ${message}. ${label}: ${takeaway}`);
             }
         }
 
