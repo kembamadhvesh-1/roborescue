@@ -10,6 +10,7 @@ Live at https://roborescue.onrender.com
 - 7 launch missions: force, mass, angle, wind and gravity
 - Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C
 - A 10-question quiz to take before and after playing, with a results table you can copy as CSV
+- A short tutorial on the first visit. It can be skipped, and it does not come back in that browser
 - English and Spanish. Program code in the labs stays in English
 
 ## Run it
@@ -20,7 +21,7 @@ The fonts are in the `fonts` folder. If you copy `index.html` somewhere without 
 
 ## Where data goes
 
-Finished missions, settings and quiz results are saved in the browser on that device. The page does not send them anywhere and loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
+Finished missions, settings, quiz results and whether the tutorial was finished or skipped are saved in the browser on that device. The page does not send them anywhere and loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
 
 ## Change it
 
