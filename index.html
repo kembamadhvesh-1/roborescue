@@ -10,7 +10,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Loaded without blocking, so a slow or filtered network still shows the page right away -->
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         :root {
             --page: #f4f7f5; --card: #ffffff; --raised: #ecf1ee; --line: #dbe3de;
@@ -2249,11 +2250,11 @@ y(t) = 25 · t − 5 · t²</pre>
 
         const LEVELS_ES = {
             1: { title: 'Código 1: Despierta, Sparky', badge: 'Misión de código 1 de 7', concept: 'Secuencias paso a paso',
-                 description: 'Lleva a Sparky 3 casillas al este hasta la batería, luego gira al sur y avanza 2 casillas hasta la tierra meta.',
+                 description: 'Lleva a Sparky 3 casillas al este hasta la batería, luego gira al sur y avanza 2 casillas hasta la tierra de siembra.',
                  nudge: 'Sparky ya mira al este. Cuenta las casillas hasta la batería. Luego piensa hacia qué lado debe girar para mirar al sur.',
                  hint: 'Usa 3 bloques Avanzar, 1 Girar derecha y 2 bloques Avanzar más.',
                  takeaway: 'Los robots siguen las instrucciones en orden exacto, una por una. Eso es una secuencia.' },
-            2: { title: 'Código 2: El Largo Eco-Puente', badge: 'Misión de código 2 de 7', concept: 'Bucles repetir',
+            2: { title: 'Código 2: El Ecopuente Largo', badge: 'Misión de código 2 de 7', concept: 'Bucles repetir',
                  description: 'Cruza el puente de 5 casillas con 3 bloques o menos. Pon un bloque Avanzar dentro de un Bucle repetir.',
                  nudge: 'Solo tienes 3 bloques para 5 casillas. ¿Qué bloque repetirías y cuántas veces?',
                  hint: 'Añade un Bucle repetir, pon el número en 5 y coloca 1 bloque Avanzar dentro.',
@@ -2347,7 +2348,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "Sound effects": "Efectos de sonido",
             "Menu": "Menú",
             "Sections": "Secciones",
-            "Side view of the seed launcher, the river and the target soil": "Vista lateral del lanzador, el río y la tierra meta",
+            "Side view of the seed launcher, the river and the target soil": "Vista lateral del lanzador, el río y la tierra de siembra",
             "Based on AP® Computer Science Principles topics": "Basado en temas de AP® Computer Science Principles",
             "AP® Computer Science Principles lab": "Laboratorio de AP® Computer Science Principles",
             "Go from Sparky's blocks to the pseudocode used in AP® Computer Science Principles. Pick one of 7 ideas, change the input and run the code.": "Pasa de los bloques de Sparky al pseudocódigo de AP® Computer Science Principles, que se escribe en inglés. Elige una de las 7 ideas, cambia la entrada y ejecuta el código.",
@@ -2620,11 +2621,11 @@ y(t) = 25 · t − 5 · t²</pre>
             "Explained for grades 8–9": "Explicado para grados 8–9",
             "Explained for grades 10–12": "Explicado para grados 10–12",
             "Two ideas from calculus": "Dos ideas del cálculo",
-            "Stop-motion and collecting": "Fotogramas y acumular",
+            "Stop-motion and collecting": "Fotogramas y acumulación",
             "Derivatives: position → velocity → acceleration": "Derivadas: posición → velocidad → aceleración",
             "Integrals: acceleration → velocity → position": "Integrales: aceleración → velocidad → posición",
             "Where you are is your <b>position</b>. How fast you are moving right now is your <b>velocity</b>. Pressing the gas or the brakes is <b>acceleration</b>. A derivative asks one question: how fast is this changing right now?": "Dónde estás es tu <b>posición</b>. Qué tan rápido te mueves ahora es tu <b>velocidad</b>. Pisar el acelerador o el freno es <b>aceleración</b>. Una derivada hace una sola pregunta: ¿qué tan rápido cambia esto ahora mismo?",
-            "Picture a bucket in a rainstorm where the rain keeps changing. To find all the water after an hour, you <b>add up every drop collected</b>. Counting the squares under a velocity graph works the same way, and that is an integral.": "Imagina un cubo en una tormenta donde la lluvia cambia todo el tiempo. Para saber cuánta agua hay después de una hora, <b>sumas cada gota</b>. Contar los cuadros bajo una gráfica de velocidad funciona igual, y eso es una integral.",
+            "Picture a bucket in a rainstorm where the rain keeps changing. To find all the water after an hour, you <b>add up every drop collected</b>. Counting the squares under a velocity graph works the same way, and that is an integral.": "Imagina un balde en una tormenta donde la lluvia cambia todo el tiempo. Para saber cuánta agua hay después de una hora, <b>sumas cada gota</b>. Contar los cuadros bajo una gráfica de velocidad funciona igual, y eso es una integral.",
             "Same rule, two kinds of motion": "Una regla, dos tipos de movimiento",
             "The translation table": "La tabla de traducción",
             "Everything that moves in a straight line has a <b>twin that spins in a circle</b>. Tap a row to try it below.": "Todo lo que se mueve en línea recta tiene un <b>gemelo que gira en círculo</b>. Toca una fila para probarlo abajo.",
@@ -2640,7 +2641,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "Velocity (v)": "Velocidad (v)",
             "Angular Velocity (ω)": "Velocidad angular (ω)",
             "How fast it moves forward (m/s), or how fast it spins (rad/s or RPM).": "Qué tan rápido avanza (m/s) o qué tan rápido gira (rad/s o RPM).",
-            "Heavy things are hard to push. Things with mass far from the center are hard to spin.": "Las cosas pesadas cuestan más de empujar. Las cosas con la masa lejos del centro cuestan más de girar.",
+            "Heavy things are hard to push. Things with mass far from the center are hard to spin.": "Las cosas pesadas son difíciles de empujar. Las que tienen la masa lejos del centro son difíciles de hacer girar.",
             "4 experiments": "4 experimentos",
             "Experiment": "Experimento",
             "Drawing of the current experiment": "Dibujo del experimento actual",
@@ -2657,7 +2658,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 1 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 0.5 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?": "Sparky gira en una silla sin fricción con un libro pesado en cada mano, <b>brazos abiertos en r = 1 m</b>, a <b>ω = 3 rad/s</b>. Luego <b>acerca los libros a r = 0.5 m</b>, y la inercia rotacional (I = mr² por cada libro) baja a <b>1/4</b>. ¿Qué pasa con la velocidad de giro (ω)?",
             "Angular momentum stays the same: L = I₁·ω₁ = I₂·ω₂": "El momento angular no cambia: L = I₁·ω₁ = I₂·ω₂",
             "A) It slows to 0 rad/s because the books are closer": "A) Baja a 0 rad/s porque los libros están más cerca",
-            "B) It goes up 4 times, to 12 rad/s, because the inertia shrank": "B) Sube 4 veces, a 12 rad/s, porque la inercia bajó",
+            "B) It goes up 4 times, to 12 rad/s, because the inertia shrank": "B) Se multiplica por 4, a 12 rad/s, porque la inercia bajó",
             "C) It stays at 3 rad/s": "C) Sigue en 3 rad/s",
             "Think of an ice skater pulling their arms in during a spin": "Piensa en alguien que patina sobre hielo y cierra los brazos al girar",
             "Count squares to find ∫ v dt": "Cuenta cuadros para hallar ∫ v dt",
@@ -2678,15 +2679,15 @@ y(t) = 25 · t − 5 · t²</pre>
             "Speed at time t (v)": "Velocidad en el tiempo t (v)",
             "Distance (∫v dt)": "Distancia (∫v dt)",
             "2. Inertia & Rotational Mass (I)": "2. Inercia rotacional (I)",
-            "Spin on an office chair with a heavy book in each hand. Pull your arms in and you spin faster. Mass closer to the center is easier to spin.": "Gira en una silla de oficina con un libro pesado en cada mano. Acerca los brazos y giras más rápido. La masa cerca del centro es más fácil de girar.",
-            "Rotational inertia (I) depends on mass and on how far out it sits (r²). Pulling the books in to half the radius makes I 4 times smaller, so the spin speed (ω) goes up 4 times.": "La inercia rotacional (I) depende de la masa y de qué tan lejos está (r²). Acercar los libros a la mitad del radio hace I 4 veces menor, así que la velocidad de giro (ω) sube 4 veces.",
+            "Spin on an office chair with a heavy book in each hand. Pull your arms in and you spin faster. Mass closer to the center is easier to spin.": "Gira en una silla de oficina con un libro pesado en cada mano. Acerca los brazos y giras más rápido. Con la masa cerca del centro es más fácil girar.",
+            "Rotational inertia (I) depends on mass and on how far out it sits (r²). Pulling the books in to half the radius makes I 4 times smaller, so the spin speed (ω) goes up 4 times.": "La inercia rotacional (I) depende de la masa y de qué tan lejos está (r²). Acercar los libros a la mitad del radio hace I 4 veces menor, así que la velocidad de giro (ω) se multiplica por 4.",
             "Angular momentum is conserved (L = Iω is constant) and I = Σm·r². A smaller r shrinks I with the square of r, so ω rises even though there is no external torque.": "El momento angular se conserva (L = Iω es constante) e I = Σm·r². Un r menor reduce I con el cuadrado de r, así que ω sube aunque no haya un torque externo.",
             "Book Mass in Hands (m):": "Masa de cada libro (m):",
             "Arm Reach Radius (r):": "Alcance de los brazos (r):",
             "Rotational Inertia (I)": "Inercia rotacional (I)",
             "Spin Speed (ω)": "Velocidad de giro (ω)",
             "3. Linear F = ma ↔ Rotational τ = Iα": "3. Lineal F = ma ↔ Rotación τ = Iα",
-            "Pushing a heavy cart in a straight line (force) has a spinning twin: twisting a heavy bicycle wheel (torque). A wider wheel is harder to twist.": "Empujar un carrito pesado en línea recta (fuerza) tiene un gemelo de giro: girar una rueda pesada de bicicleta (torque). Una rueda más ancha cuesta más de girar.",
+            "Pushing a heavy cart in a straight line (force) has a spinning twin: twisting a heavy bicycle wheel (torque). A wider wheel is harder to twist.": "Empujar un carrito pesado en línea recta (fuerza) tiene un gemelo de giro: girar una rueda pesada de bicicleta (torque). Una rueda más ancha es más difícil de hacer girar.",
             "Compare the twins. In a straight line a = F / m, and in a spin α = τ / I. Twice the torque (τ) makes the spin speed up twice as fast.": "Compara los gemelos. En línea recta a = F / m, y en un giro α = τ / I. El doble de torque (τ) hace que el giro acelere el doble.",
             "Newton's second law for rotation, τ_net = I·α = I·(dω/dt), mirrors F_net = m·a = m·(dv/dt). For a solid disk I = ½MR², so doubling the radius makes it 4 times harder to spin up.": "La segunda ley de Newton para el giro, τ_net = I·α = I·(dω/dt), refleja F_net = m·a = m·(dv/dt). Para un disco sólido I = ½MR², así que el doble de radio lo hace 4 veces más difícil de girar.",
             "Force F and torque τ:": "Fuerza F y torque τ:",
@@ -2703,7 +2704,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "Kinetic Energy (KE)": "Energía cinética (KE)",
             "<b>Correct.</b> Force (F) becomes torque (τ), mass (m) becomes moment of inertia (I) and acceleration (a) becomes angular acceleration (α): <b>τ = I · α</b>.": "<b>Correcto.</b> La fuerza (F) pasa a ser torque (τ), la masa (m) momento de inercia (I) y la aceleración (a) aceleración angular (α): <b>τ = I · α</b>.",
             "Not that one. Check the translation table: force becomes torque (τ) and mass becomes rotational inertia (I).": "Esa no. Mira la tabla de traducción: la fuerza pasa a ser torque (τ) y la masa, inercia rotacional (I).",
-            "<b>Correct.</b> Pulling the books in cuts rotational inertia (I) to 1/4, so the spin speed (ω) goes up <b>4 times, to 12 rad/s</b>. Angular momentum stays the same.": "<b>Correcto.</b> Acercar los libros baja la inercia rotacional (I) a 1/4, así que la velocidad de giro (ω) sube <b>4 veces, a 12 rad/s</b>. El momento angular no cambia.",
+            "<b>Correct.</b> Pulling the books in cuts rotational inertia (I) to 1/4, so the spin speed (ω) goes up <b>4 times, to 12 rad/s</b>. Angular momentum stays the same.": "<b>Correcto.</b> Acercar los libros baja la inercia rotacional (I) a 1/4, así que la velocidad de giro (ω) <b>se multiplica por 4, a 12 rad/s</b>. El momento angular no cambia.",
             "Not quite. Try experiment 2 above. With the arms in, rotational inertia (I) drops and the spin speed (ω) goes up.": "No exactamente. Prueba el experimento 2 de arriba. Con los brazos cerca, la inercia rotacional (I) baja y la velocidad de giro (ω) sube.",
             "<b>Correct.</b> 5 squares tall × 4 squares wide = <b>20 squares, or 20 meters</b>. Counting squares under a velocity graph is a definite integral.": "<b>Correcto.</b> 5 cuadros de alto × 4 de ancho = <b>20 cuadros, o 20 metros</b>. Contar cuadros bajo una gráfica de velocidad es una integral definida.",
             "Research tool": "Herramienta de investigación",
@@ -3021,11 +3022,13 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('customModalOverlay').addEventListener('click', e => {
                 if (e.target === e.currentTarget) closeCustomModal();
             });
-            window.addEventListener('resize', () => {
+            const redraw = () => {
                 drawPhysicsScene();
                 updatePrecalcSimulation();
                 updatePhysicsCSimulation();
-            });
+            };
+            window.addEventListener('resize', redraw);
+            if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', redraw);
         }
 
         function renderLevelButtons() {
@@ -3582,8 +3585,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 showModal(
                     passedGoal ? tr('Sparky went too far', 'Sparky se pasó') : tr('Sparky is not there yet', 'Sparky aún no llega'),
                     passedGoal
-                        ? tr('Sparky reached the soil but kept going.', 'Sparky llegó a la tierra meta, pero siguió de largo.')
-                        : tr('The program ended before Sparky reached the soil.', 'El programa terminó antes de que Sparky llegara a la tierra meta.'),
+                        ? tr('Sparky reached the soil but kept going.', 'Sparky llegó a la tierra de siembra, pero siguió de largo.')
+                        : tr('The program ended before Sparky reached the soil.', 'El programa terminó antes de que Sparky llegara a la tierra de siembra.'),
                     passedGoal
                         ? tr('Take away the extra moves at the end, or repeat the loop fewer times.', 'Quita los movimientos que sobran al final o repite el bucle menos veces.')
                         : tr('Check how many times your loops repeat, or add more blocks.', 'Revisa cuántas veces se repiten tus bucles o añade más bloques.'),
@@ -5918,7 +5921,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 uiStemHintBtn: ['Hint', 'Pista'],
                 uiGridMapTitle: ["Sparky's island map", 'Mapa de la isla de Sparky'],
                 uiLegendBattery: ['Battery', 'Batería'],
-                uiLegendSoil: ['Goal soil', 'Tierra meta'],
+                uiLegendSoil: ['Goal soil', 'Tierra de siembra'],
                 uiLegendVine: ['Thorny vine', 'Liana espinosa'],
                 resetMapBtn: ['Reset', 'Reiniciar'],
                 uiToolboxTitle: ['Command blocks', 'Bloques de comandos'],
@@ -5940,7 +5943,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 uiMassLabel: ['Seed pod mass (m)', 'Masa de la cápsula (m)'],
                 uiForceLabel: ['Launch force (F)', 'Fuerza de lanzamiento (F)'],
                 uiAngleLabel: ['Launch angle (θ)', 'Ángulo de lanzamiento (θ)'],
-                uiFlatLabel: ['Flat (15°)', 'Plano (15°)'],
+                uiFlatLabel: ['Flat (15°)', 'Bajo (15°)'],
                 uiSteepLabel: ['Steep (80°)', 'Alto (80°)'],
                 launchPodBtn: ['Launch seed pod', 'Lanzar cápsula'],
                 uiPhysicsTip: [
@@ -5983,9 +5986,8 @@ y(t) = 25 · t − 5 · t²</pre>
             updatePhysicsStatusBadges();
         }
 
-        window.onload = function () {
-            initApp();
-        };
+        // Not window.onload: that would wait for the fonts, and a filtered network can hold them up
+        initApp();
     </script>
 </body>
 </html>
