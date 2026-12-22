@@ -12,11 +12,10 @@ const config = {
     content: [{ raw: page.replace(block, ''), extension: 'html' }],
     theme: {
         extend: {
+            // Set as CSS variables at the top of index.html, because each section has its own color
             colors: {
-                page: '#f4f7f5', card: '#ffffff', raised: '#ecf1ee', line: '#dbe3de',
-                ink: '#17231d', ink2: '#46564d', ink3: '#5f6f66',
-                leaf: '#1f6f47', leafsoft: '#e0efe6',
-                sea: '#2a6680', clay: '#a5392c', ochre: '#8a5510'
+                page: 'var(--page)', card: 'var(--card)', raised: 'var(--raised)', line: 'var(--line)',
+                ink: 'var(--ink)', ink2: 'var(--ink2)', ink3: 'var(--ink3)', leaf: 'var(--lab)'
             }
         }
     }

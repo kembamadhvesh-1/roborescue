@@ -16,7 +16,7 @@ Live at https://roborescue.onrender.com
 
 Open `index.html` in a browser. There is nothing to install.
 
-The two fonts come from Google Fonts. Without a connection the page still works and uses the device's own fonts.
+The fonts come from Google Fonts. Without a connection the page still works and uses the device's own fonts.
 
 ## Where data goes
 
@@ -34,10 +34,10 @@ Everything is in `index.html`.
   npm --prefix tools run css
   ```
 
-  The color names, such as `leaf` and `clay`, are set in `tools/build-css.js`.
+  - **Colors:** they are CSS variables at the top of `index.html`. Each section sets its own `--lab` color, and orange (`--go`) is only for the main action.
 
 Pushing to `main` updates the live site.
 
 ## Credits
 
-Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Bricolage Grotesque and JetBrains Mono.
+Icons from [Lucide](https://lucide.dev) (ISC license). Fonts: Gabarito, Atkinson Hyperlegible Next, JetBrains Mono and Figtree (only for the digit 0).
