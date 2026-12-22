@@ -11,6 +11,7 @@ Live at https://roborescue.onrender.com
 - Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C
 - A 10-question quiz to take before and after playing, with a results table you can copy as CSV
 - A short tutorial on the first visit. It can be skipped, and it does not come back in that browser
+- A page after the tutorial that asks which related courses, AP or not, someone has taken and suggests labs to match
 - English and Spanish. Program code in the labs stays in English
 
 ## Run it
@@ -27,7 +28,7 @@ On an iPad or iPhone, Safari can delete saved sites after about a week without a
 
 ## Where data goes
 
-Finished missions, settings, quiz results and whether the tutorial was finished or skipped are saved in the browser on that device. The page does not send them anywhere and loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
+Finished missions, settings, quiz results and whether the tutorial was finished or skipped are saved in the browser on that device. The answers on the past-courses page are not saved. The page does not send anything anywhere, and it loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
 
 ## Change it
 
