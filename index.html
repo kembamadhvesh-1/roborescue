@@ -682,27 +682,27 @@ DISPLAY(power)</pre>
                         <div class="space-y-1.5 pt-1">
                             <div class="flex items-center gap-2 text-sm">
                                 <label for="statDay0" class="w-10 font-medium text-ink3">Mon:</label>
-                                <input id="statDay0" type="range" min="0" max="12" value="3" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
+                                <input id="statDay0" type="range" min="0" max="12" value="3" oninput="updateStatsPlayground(true)" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal0" class="w-6 text-right mono-font font-medium text-ink">3</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
                                 <label for="statDay1" class="w-10 font-medium text-ink3">Tue:</label>
-                                <input id="statDay1" type="range" min="0" max="12" value="5" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
+                                <input id="statDay1" type="range" min="0" max="12" value="5" oninput="updateStatsPlayground(true)" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal1" class="w-6 text-right mono-font font-medium text-ink">5</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
                                 <label for="statDay2" class="w-10 font-medium text-ink3">Wed:</label>
-                                <input id="statDay2" type="range" min="0" max="12" value="4" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
+                                <input id="statDay2" type="range" min="0" max="12" value="4" oninput="updateStatsPlayground(true)" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal2" class="w-6 text-right mono-font font-medium text-ink">4</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
                                 <label for="statDay3" class="w-10 font-medium text-ink3">Thu:</label>
-                                <input id="statDay3" type="range" min="0" max="12" value="10" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
+                                <input id="statDay3" type="range" min="0" max="12" value="10" oninput="updateStatsPlayground(true)" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal3" class="w-6 text-right mono-font font-medium text-ink">10</span>
                             </div>
                             <div class="flex items-center gap-2 text-sm">
                                 <label for="statDay4" class="w-10 font-medium text-ink3">Fri:</label>
-                                <input id="statDay4" type="range" min="0" max="12" value="3" oninput="updateStatsPlayground()" class="flex-1 accent-leaf cursor-pointer">
+                                <input id="statDay4" type="range" min="0" max="12" value="3" oninput="updateStatsPlayground(true)" class="flex-1 accent-leaf cursor-pointer">
                                 <span id="statVal4" class="w-6 text-right mono-font font-medium text-ink">3</span>
                             </div>
                         </div>
@@ -922,21 +922,21 @@ DISPLAY(power)</pre>
                                 <label for="apesTreeSlider" class="text-ink">Trees planted</label>
                                 <span id="apesTreesLabel" class="text-ink mono-font">35</span>
                             </div>
-                            <input id="apesTreeSlider" type="range" min="0" max="50" value="35" oninput="updateApesSimulation()" class="w-full accent-leaf cursor-pointer">
+                            <input id="apesTreeSlider" type="range" min="0" max="50" value="35" oninput="updateApesSimulation(true)" class="w-full accent-leaf cursor-pointer">
                         </div>
                         <div class="space-y-1">
                             <div class="flex justify-between text-sm font-medium">
                                 <label for="apesSolarSlider" class="text-ink">Solar power</label>
                                 <span id="apesSolarLabel" class="text-ink mono-font">50%</span>
                             </div>
-                            <input id="apesSolarSlider" type="range" min="0" max="100" value="50" oninput="updateApesSimulation()" class="w-full accent-leaf cursor-pointer">
+                            <input id="apesSolarSlider" type="range" min="0" max="100" value="50" oninput="updateApesSimulation(true)" class="w-full accent-leaf cursor-pointer">
                         </div>
                         <div class="space-y-1">
                             <div class="flex justify-between text-sm font-medium">
                                 <label for="apesBufferSlider" class="text-ink">Riverbank buffer</label>
                                 <span id="apesBufferLabel" class="text-ink mono-font">12 m</span>
                             </div>
-                            <input id="apesBufferSlider" type="range" min="0" max="25" value="12" oninput="updateApesSimulation()" class="w-full accent-leaf cursor-pointer">
+                            <input id="apesBufferSlider" type="range" min="0" max="25" value="12" oninput="updateApesSimulation(true)" class="w-full accent-leaf cursor-pointer">
                         </div>
                     </div>
 
@@ -1569,7 +1569,7 @@ y(t) = 25 · t − 5 · t²</pre>
                             </div>
                             <h4 class="text-lg font-medium">The spinning chair</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 2 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 1 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?
+                                Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 1 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 0.5 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?
                             </p>
                             <div class="code mono-font">
                                 Angular momentum stays the same: L = I₁·ω₁ = I₂·ω₂
@@ -2330,6 +2330,7 @@ y(t) = 25 · t − 5 · t²</pre>
         // Spanish for fixed text, keyed by the English on the page. Text with numbers in it uses tr().
         const ES_TEXT = {
             "Listen": "Escuchar",
+            "These numbers work. Move the sliders to find your own answer.": "Estos números sirven. Mueve los controles para encontrar tu propia respuesta.",
             "You will practice": "Vas a practicar",
             "Practice": "Práctica",
             "Next": "Siguiente",
@@ -2653,7 +2654,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "C) E = m · g · h (gravitational potential energy)": "C) E = m · g · h (energía potencial gravitatoria)",
             "Hint: force → torque (τ), mass → inertia (I), acceleration → α": "Pista: fuerza → torque (τ), masa → inercia (I), aceleración → α",
             "The spinning chair": "La silla giratoria",
-            "Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 2 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 1 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?": "Sparky gira en una silla sin fricción con un libro pesado en cada mano, <b>brazos abiertos en r = 2 m</b>, a <b>ω = 3 rad/s</b>. Luego <b>acerca los libros a r = 1 m</b>, y la inercia rotacional (I = mr² por cada libro) baja a <b>1/4</b>. ¿Qué pasa con la velocidad de giro (ω)?",
+            "Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 1 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 0.5 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?": "Sparky gira en una silla sin fricción con un libro pesado en cada mano, <b>brazos abiertos en r = 1 m</b>, a <b>ω = 3 rad/s</b>. Luego <b>acerca los libros a r = 0.5 m</b>, y la inercia rotacional (I = mr² por cada libro) baja a <b>1/4</b>. ¿Qué pasa con la velocidad de giro (ω)?",
             "Angular momentum stays the same: L = I₁·ω₁ = I₂·ω₂": "El momento angular no cambia: L = I₁·ω₁ = I₂·ω₂",
             "A) It slows to 0 rad/s because the books are closer": "A) Baja a 0 rad/s porque los libros están más cerca",
             "B) It goes up 4 times, to 12 rad/s, because the inertia shrank": "B) Sube 4 veces, a 12 rad/s, porque la inercia bajó",
@@ -4393,7 +4394,8 @@ y(t) = 25 · t − 5 · t²</pre>
             updateStatsPlayground();
         }
 
-        function updateStatsPlayground() {
+        // moved is true only when the student moves a slider, so presets and answers never count as solving a puzzle
+        function updateStatsPlayground(moved = false) {
             const days = tr(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['Lun', 'Mar', 'Mié', 'Jue', 'Vie']);
             const vals = [];
             for (let i = 0; i < 5; i++) {
@@ -4433,7 +4435,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 }).join('');
             }
 
-            checkStatsSliderChallenge(vals, parseFloat(mean), median, range, sum);
+            checkStatsSliderChallenge(moved, vals, parseFloat(mean), median, range, sum);
         }
 
         let apStatsActivitiesSolved = { a: false, b: false, c: false };
@@ -4467,7 +4469,7 @@ y(t) = 25 · t − 5 · t²</pre>
             solvedBadge('apStatsActivitiesScoreBadge', apStatsActivitiesSolved);
         }
 
-        function checkStatsSliderChallenge(vals, mean, median, range, sum) {
+        function checkStatsSliderChallenge(moved, vals, mean, median, range, sum) {
             const ch = STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx];
             if (!ch) return;
 
@@ -4479,7 +4481,10 @@ y(t) = 25 · t − 5 · t²</pre>
             const fb = document.getElementById('statsChallengeFeedback');
             if (!fb) return;
 
-            if (ch.check(vals, mean, median, range, sum)) {
+            const solved = ch.check(vals, mean, median, range, sum);
+            if (solved && !moved && !fb.classList.contains('fb-ok')) {
+                say(fb, 'fb', () => t('These numbers work. Move the sliders to find your own answer.'));
+            } else if (solved) {
                 if (!apStatsActivitiesSolved.a) {
                     apStatsActivitiesSolved.a = true;
                     updateApStatsActivitiesBadge();
@@ -4497,6 +4502,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const ch = STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx];
             document.getElementById('statsChallengeTitle').textContent = t(ch.title);
             document.getElementById('statsChallengePrompt').innerHTML = t(ch.prompt);
+            document.getElementById('statsChallengeFeedback').className = 'fb';
             updateStatsPlayground();
         }
 
@@ -4635,7 +4641,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 ${grass}${forest}${panels}</svg>`;
         }
 
-        function updateApesSimulation() {
+        function updateApesSimulation(moved = false) {
             const treeSlider = document.getElementById('apesTreeSlider');
             const solarSlider = document.getElementById('apesSolarSlider');
             const bufferSlider = document.getElementById('apesBufferSlider');
@@ -4675,7 +4681,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 summaryMsg.textContent = t('Habitats are breaking up and soil is washing away.');
             }
 
-            checkApesSliderCrisis(trees, solar, buffer, health, carbonKg, species);
+            checkApesSliderCrisis(moved, trees, solar, buffer, health, carbonKg, species);
         }
 
         let apesCrisesSolved = { a: false, b: false, c: false };
@@ -4686,7 +4692,7 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 title: 'The monsoon mudslide',
                 prompt: 'Heavy rain is washing soil into the river. Get the <b>buffer to 18 m or more</b>, <b>28 trees or more</b> and <b>eco-health to 80% or more</b>.',
-                preset: { trees: 32, solar: 75, buffer: 20 },
+                preset: { trees: 40, solar: 80, buffer: 22 },
                 check: (trees, solar, buffer, health) => buffer >= 18 && trees >= 28 && health >= 80,
                 successMsg: 'Solved. The buffer and the roots hold the soil in place.'
             },
@@ -4700,7 +4706,7 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 title: 'Broken-up habitats',
                 prompt: 'Animals cannot move between patches of forest. Grow it back until there are <b>18 species or more</b> and <b>eco-health is 85% or more</b>.',
-                preset: { trees: 42, solar: 80, buffer: 22 },
+                preset: { trees: 45, solar: 85, buffer: 22 },
                 check: (trees, solar, buffer, health, carbonKg, species) => species >= 18 && health >= 85,
                 successMsg: 'Solved. The forest is connected again, so animals can move through it.'
             }
@@ -4710,7 +4716,7 @@ y(t) = 25 · t − 5 · t²</pre>
             solvedBadge('apesActivitiesScoreBadge', apesCrisesSolved);
         }
 
-        function checkApesSliderCrisis(trees, solar, buffer, health, carbonKg, species) {
+        function checkApesSliderCrisis(moved, trees, solar, buffer, health, carbonKg, species) {
             const crisis = APES_SLIDER_CRISES[currentApesCrisisIdx];
             if (!crisis) return;
 
@@ -4722,7 +4728,10 @@ y(t) = 25 · t − 5 · t²</pre>
             const fb = document.getElementById('apesCrisisFeedback');
             if (!fb) return;
 
-            if (crisis.check(trees, solar, buffer, health, carbonKg, species)) {
+            const solved = crisis.check(trees, solar, buffer, health, carbonKg, species);
+            if (solved && !moved && !fb.classList.contains('fb-ok')) {
+                say(fb, 'fb', () => t('These numbers work. Move the sliders to find your own answer.'));
+            } else if (solved) {
                 if (!apesCrisesSolved.a) {
                     apesCrisesSolved.a = true;
                     updateApesActivitiesBadge();
@@ -4740,6 +4749,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const c = APES_SLIDER_CRISES[currentApesCrisisIdx];
             document.getElementById('apesCrisisTitle').textContent = t(c.title);
             document.getElementById('apesCrisisPrompt').innerHTML = t(c.prompt);
+            document.getElementById('apesCrisisFeedback').className = 'fb';
             updateApesSimulation();
         }
 
@@ -5292,12 +5302,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 plotLabel(ctx, `t = ${p2} s, v = ${v} m/s`, X(p2) - 160, Y(v) - 10, w);
             } else if (idx === 1) {
                 // Spinning chair: I = 2mr², angular momentum held constant
-                const inertia = 2 * p1 * (p2 * p2);
-                const omega = 72 / inertia;
+                const r = p2 / 4; // the slider moves in steps of 0.25 m, up to an arm's length
+                const inertia = 2 * p1 * r * r;
+                const omega = 4.5 / inertia;
                 set('physCParam1Val', tr(`${p1} kg per hand`, `${p1} kg por mano`));
-                set('physCParam2Val', `r = ${p2}.0 m (${p2 <= 2 ? tr('pulled in', 'cerca') : tr('wide', 'abiertos')})`);
-                set('physCLiveFormulaBadge', `I = 2·m·r² = ${inertia.toFixed(1)} kg·m²  |  ω = L / I = ${omega.toFixed(1)} rad/s`);
-                set('physCMetric1Val', `${inertia.toFixed(1)} kg·m²`);
+                set('physCParam2Val', `r = ${r.toFixed(2)} m (${p2 <= 2 ? tr('pulled in', 'cerca') : tr('wide', 'abiertos')})`);
+                set('physCLiveFormulaBadge', `I = 2·m·r² = ${inertia.toFixed(2)} kg·m²  |  ω = L / I = ${omega.toFixed(1)} rad/s`);
+                set('physCMetric1Val', `${inertia.toFixed(2)} kg·m²`);
                 set('physCMetric2Val', `${omega.toFixed(1)} rad/s`);
 
                 const cx = w / 2, cy = (h - 24) / 2;
@@ -5368,19 +5379,20 @@ y(t) = 25 · t − 5 · t²</pre>
                 ctx.textAlign = 'left';
             } else {
                 // Marble track: potential energy turns into kinetic energy and back
-                const g = 9.8, m = 1;
+                const g = 9.8, m = 0.01; // a 10 g marble on a hill measured in cm, so energy comes out in mJ
                 const trackY = x => x <= 50
                     ? p1 * (1 - Math.sin(((x / 50) * Math.PI) / 2))
-                    : p1 * 0.55 * Math.sin((((x - 50) / 50) * Math.PI) / 2);
+                    : p1 * 0.55 * (1 - Math.cos(((x - 50) / 50) * Math.PI)) / 2;
                 const curY = trackY(p2);
-                const totalE = m * g * p1;
-                const pe = m * g * curY;
+                const mJ = cm => m * g * (cm / 100) * 1000;
+                const totalE = mJ(p1);
+                const pe = mJ(curY);
                 const ke = Math.max(0, totalE - pe);
-                set('physCParam1Val', `${p1} m`);
+                set('physCParam1Val', `${p1} cm`);
                 set('physCParam2Val', tr(`${p2}% along track`, `${p2}% de la pista`));
-                set('physCLiveFormulaBadge', tr(`Total ${totalE.toFixed(0)} J = height (PE ${pe.toFixed(0)} J) + speed (KE ${ke.toFixed(0)} J)`, `Total ${totalE.toFixed(0)} J = altura (PE ${pe.toFixed(0)} J) + velocidad (KE ${ke.toFixed(0)} J)`));
-                set('physCMetric1Val', `${pe.toFixed(0)} J`);
-                set('physCMetric2Val', `${ke.toFixed(0)} J`);
+                set('physCLiveFormulaBadge', tr(`10 g marble: total ${totalE.toFixed(1)} mJ = height (PE ${pe.toFixed(1)} mJ) + speed (KE ${ke.toFixed(1)} mJ)`, `Canica de 10 g: total ${totalE.toFixed(1)} mJ = altura (PE ${pe.toFixed(1)} mJ) + velocidad (KE ${ke.toFixed(1)} mJ)`));
+                set('physCMetric1Val', `${pe.toFixed(1)} mJ`);
+                set('physCMetric2Val', `${ke.toFixed(1)} mJ`);
 
                 const L = 24, base = h - 30, pw = w - L - 116, ph = h - 56;
                 const X = x => L + (x / 100) * pw, Y = y => base - (y / 52) * ph;
@@ -5393,7 +5405,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 plotCurve(ctx, pts, INK.ink, 5);
                 dot(ctx, X(p2), Y(curY) - 11, 9, INK.clay);
 
-                const full = 50 * g;
+                const full = mJ(50);
                 [['PE', pe, INK.sea], ['KE', ke, INK.leaf]].forEach(([label, value, color], i) => {
                     const x = w - 72 + i * 32;
                     ctx.fillStyle = color;
