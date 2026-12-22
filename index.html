@@ -518,14 +518,14 @@
                                 <span class="tag">
                                     Activity A
                                 </span>
-                                <button onclick="speakTextInstant('Activity A: Fix Sparkys Glitched Code. In AP CSP lists, index starts at 1, not 0. Choose the correct fix below.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Fix the list bug</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Sparky wants the <b>first</b> seed pod (<code class="text-ink">"Acorn"</code>) from his list, but line 2 crashes. Select the correct fix:
+                                Sparky wants the <b>first</b> seed pod (<code class="mono-font">"Acorn"</code>) from his list, but line 2 crashes. Select the correct fix:
                             </p>
                             <pre id="bugHunterCodeBox" class="code mono-font">1: seedList ← ["Acorn", "Coconut", "MegaPod"]
-<span id="buggyLineText" class="text-ink font-medium">2: chosenPod ← seedList[0]  // crashes here</span>
+<span id="buggyLineText" class="text-ink font-medium">2: chosenPod ← seedList[0]  // <span>crashes here</span></span>
 3: DISPLAY("Planted: " + chosenPod)</pre>
                         </div>
 
@@ -558,7 +558,7 @@
                                     <button onclick="nextCodeTracePuzzle()" class="text-btn">
                                         Next
                                     </button>
-                                    <button onclick="speakCodeTracePuzzle()" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                    <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                                 </div>
                             </div>
                             <h4 class="text-lg font-medium">Predict the output</h4>
@@ -587,11 +587,11 @@ DISPLAY(power)</pre>
                                 <span class="tag">
                                     Activity C
                                 </span>
-                                <button onclick="speakTextInstant('Activity C: Logic Gate Vault. Toggle the switches so batteryCharged AND NOT vineAhead evaluates to TRUE.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Open the solar vault with AND and NOT</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Flip the two switches so the expression comes out <b class="text-ink">TRUE</b> and the door opens.
+                                Flip the two switches so the expression comes out <b>TRUE</b> and the door opens.
                             </p>
                             <div class="code mono-font">
                                 vaultOpen ← (batteryCharged <span class="text-ink">AND</span> <span class="text-ink">NOT</span>(vineAhead))
@@ -760,14 +760,14 @@ DISPLAY(power)</pre>
                                     <button onclick="nextStatsSliderChallenge()" class="text-btn">
                                         Next goal
                                     </button>
-                                    <button onclick="speakStatsSliderChallenge()" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                    <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                                 </div>
                             </div>
                             <h4 class="text-lg font-medium">Match the target</h4>
                             <div class="space-y-1">
                                 <div id="statsChallengeTitle" class="text-sm font-medium text-ink">Goal 1: mean of 6.0, all days different</div>
                                 <p id="statsChallengePrompt" class="text-[15px] text-ink2 leading-relaxed">
-                                    Set the sliders so the <b>Mean is exactly 6.0</b>, and <b>no two days share the same number</b> (e.g., [4, 5, 6, 7, 8]).
+                                    Set the sliders so the <b>mean is exactly 6.0</b> and <b>no two days have the same number</b>.
                                 </p>
                             </div>
                         </div>
@@ -790,18 +790,18 @@ DISPLAY(power)</pre>
                                 <span class="tag">
                                     Activity B
                                 </span>
-                                <button onclick="speakTextInstant('Activity B: Outlier Detective. Sparky recorded 5 seed launch distances: 72, 75, 74, 73, and 195 meters. Click on the outlier caused by a sensor glitch to compare how much the Mean changes versus the Median.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Spot the sensor glitch</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Sparky recorded 5 launch distances. Tap the <b>Outlier</b> caused by a wind sensor glitch to see how much <b>Mean</b> vs. <b>Median</b> shifts:
+                                Sparky recorded 5 launch distances. Tap the <b>outlier</b> caused by a sensor glitch, then see how far the <b>mean</b> and the <b>median</b> move without it.
                             </p>
                             <div class="grid grid-cols-5 gap-2 pt-1">
-                                <button onclick="checkOutlierPick(72)" class="opt mono-font px-1">72m</button>
-                                <button onclick="checkOutlierPick(75)" class="opt mono-font px-1">75m</button>
-                                <button onclick="checkOutlierPick(74)" class="opt mono-font px-1">74m</button>
-                                <button onclick="checkOutlierPick(73)" class="opt mono-font px-1">73m</button>
-                                <button id="outlierBtn195" onclick="checkOutlierPick(195)" class="opt mono-font px-1">195m</button>
+                                <button onclick="checkOutlierPick(72)" class="opt mono-font px-1">72 m</button>
+                                <button onclick="checkOutlierPick(75)" class="opt mono-font px-1">75 m</button>
+                                <button onclick="checkOutlierPick(74)" class="opt mono-font px-1">74 m</button>
+                                <button onclick="checkOutlierPick(73)" class="opt mono-font px-1">73 m</button>
+                                <button id="outlierBtn195" onclick="checkOutlierPick(195)" class="opt mono-font px-1">195 m</button>
                             </div>
                         </div>
 
@@ -829,11 +829,11 @@ DISPLAY(power)</pre>
                                 <span class="tag">
                                     Activity C
                                 </span>
-                                <button onclick="speakTextInstant('Activity C: Seed Bag Probability Spinner. A seed bag holds 6 Acorns, 3 Coconuts, and 1 Golden MegaPod, giving a 10 percent theoretical chance. Draw 10 or 100 pods to watch experimental probability converge to 10 percent.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Draw from the seed bag</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                The bag holds <b>6 acorns</b>, <b>3 coconuts</b> and <b>1 golden MegaPod</b>. The chance of drawing the golden pod is <b>1/10 (10%)</b>.
+                                The bag holds <b>6 acorns</b>, <b>3 coconuts</b> and <b>1 golden MegaPod</b>. The chance of drawing the golden pod is <b>1/10 (10%)</b>. Each pod goes back in the bag after a draw.
                             </p>
                             <div class="grid grid-cols-3 gap-2 pt-1">
                                 <button onclick="runSeedBagDraws(10)" class="btn btn-primary btn-sm px-2">
@@ -993,7 +993,7 @@ DISPLAY(power)</pre>
                                     <button onclick="nextApesSliderCrisis()" class="text-btn">
                                         Next problem
                                     </button>
-                                    <button onclick="speakApesSliderCrisis()" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                    <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                                 </div>
                             </div>
                             <h4 class="text-lg font-medium">Rescue the island</h4>
@@ -1023,9 +1023,9 @@ DISPLAY(power)</pre>
                                 <span class="tag">
                                     Problem B
                                 </span>
-                                <button onclick="speakTextInstant('Crisis B: Smog Island Net-Zero Target. An old factory released 1,824 kilograms of CO2 this year. Each mature tree absorbs 48 kilograms of CO2 per year. Divide 1,824 by 48 to find the exact number of trees needed.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
-                            <h4 class="text-lg font-medium">Smog Island: reach net zero</h4>
+                            <h4 class="text-lg font-medium">Reach net zero</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
                                 An old generator released <b>836 kg of CO₂</b> this year. Each mature tree takes in about <b>22 kg of CO₂ a year</b>. How many trees cancel it out, so the island reaches <b>net zero</b>?
                             </p>
@@ -1037,13 +1037,13 @@ DISPLAY(power)</pre>
                         <div class="space-y-2">
                             <div class="grid grid-cols-3 gap-2">
                                 <button onclick="checkNetZeroMath(28)" class="opt mono-font px-1">
-                                    28 Trees
+                                    28 trees
                                 </button>
                                 <button onclick="checkNetZeroMath(38)" class="opt mono-font px-1">
-                                    38 Trees
+                                    38 trees
                                 </button>
                                 <button onclick="checkNetZeroMath(48)" class="opt mono-font px-1">
-                                    48 Trees
+                                    48 trees
                                 </button>
                             </div>
                             <div id="netZeroMathFeedback" class="fb">
@@ -1059,7 +1059,7 @@ DISPLAY(power)</pre>
                                 <span class="tag">
                                     Problem C
                                 </span>
-                                <button onclick="speakTextInstant('Crisis C: Riparian Runoff Filter Lab. Switch to Bank B with a 20-meter Riparian Tree Buffer and trigger the rainstorm simulation to filter muddy runoff.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Test the riverbank in a storm</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
@@ -1203,7 +1203,7 @@ DISPLAY(power)</pre>
                                 <span class="tag">
                                     Activity A
                                 </span>
-                                <button onclick="speakTextInstant('Activity A: Parametric Flight Calculator. Sparky launches a seed pod with horizontal position x of t equals 18 t, and vertical height y of t equals 25 t minus 5 t squared. Calculate the exact x, y coordinates at time t equals 2 seconds.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Find the pod at 2 seconds</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
@@ -1216,13 +1216,13 @@ y(t) = 25 · t − 5 · t²</pre>
                         <div class="space-y-2">
                             <div class="grid grid-cols-3 gap-2">
                                 <button onclick="checkPrecalcParametric(0)" class="opt mono-font px-1">
-                                    (18m, 20m)
+                                    (18 m, 20 m)
                                 </button>
                                 <button onclick="checkPrecalcParametric(1)" class="opt mono-font px-1">
-                                    (36m, 30m)
+                                    (36 m, 30 m)
                                 </button>
                                 <button onclick="checkPrecalcParametric(2)" class="opt mono-font px-1">
-                                    (36m, 50m)
+                                    (36 m, 50 m)
                                 </button>
                             </div>
                             <div id="precalcActAFeedback" class="fb">
@@ -1238,11 +1238,11 @@ y(t) = 25 · t − 5 · t²</pre>
                                 <span class="tag">
                                     Activity B
                                 </span>
-                                <button onclick="speakTextInstant('Activity B: Unit Circle Vector Match. Decompose initial velocity v0 equals 40 meters per second into v x equals v0 cosine theta and v y equals v0 sine theta. Which launch angle makes horizontal and vertical velocity components exactly equal?', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Split the launch vector</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                A launch speed of v<sub>0</sub> = 40 m/s splits into v<sub>x</sub> = v<sub>0</sub> cos(θ) and v<sub>y</sub> = v<sub>0</sub> sin(θ). Which angle makes <b>v<sub>x</sub> and v<sub>y</sub> exactly equal</b> (about 28.3 m/s each)?
+                                A launch speed of v<sub>0</sub> = 40 m/s splits into v<sub>x</sub> = v<sub>0</sub> cos(θ) and v<sub>y</sub> = v<sub>0</sub> sin(θ). Which angle makes <b>v<sub>x</sub> and v<sub>y</sub> exactly equal</b>?
                             </p>
                             <div id="precalcTrigReadout" class="code mono-font">
                                 Pick an angle θ below
@@ -1274,31 +1274,31 @@ y(t) = 25 · t − 5 · t²</pre>
                                 <span class="tag">
                                     Activity C
                                 </span>
-                                <button onclick="speakTextInstant('Activity C: Logistic Inflection Point. An island forest grows according to the logistic model P of t equals 400 divided by 1 plus 9 e to the negative 0.4 t, where the carrying capacity L is 400 trees. At what tree population does the forest grow the fastest?', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Find the fastest growth</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                The forest follows P(t) = 400 / (1 + 9e<sup>−0.4t</sup>), where the <b>carrying capacity is L = 400 trees</b>. At what tree count (the <b>inflection point</b>, L/2) is the forest growing fastest?
+                                The forest follows P(t) = 400 / (1 + 9e<sup>−0.4t</sup>), where the <b>carrying capacity is L = 400 trees</b>. At what tree count (the <b>inflection point</b>) is the forest growing fastest?
                             </p>
                             <div class="code mono-font">
-                                Inflection Point Population = L ÷ 2 = 400 ÷ 2
+                                A logistic curve grows fastest halfway to its limit L
                             </div>
                         </div>
 
                         <div class="space-y-2">
                             <div class="grid grid-cols-3 gap-2">
                                 <button onclick="checkPrecalcLogistic(40)" class="opt mono-font px-1">
-                                    40 Trees
+                                    40 trees
                                 </button>
                                 <button onclick="checkPrecalcLogistic(200)" class="opt mono-font px-1">
-                                    200 Trees
+                                    200 trees
                                 </button>
                                 <button onclick="checkPrecalcLogistic(400)" class="opt mono-font px-1">
-                                    400 Trees
+                                    400 trees
                                 </button>
                             </div>
                             <div id="precalcActCFeedback" class="fb">
-                                Pick the tree count where the curve changes direction
+                                Pick the tree count where the curve stops speeding up
                             </div>
                         </div>
                     </div>
@@ -1356,29 +1356,29 @@ y(t) = 25 · t − 5 · t²</pre>
             <!-- Pillar 1 & Pillar 2: Stop-Motion Calculus + The "Translation Table" -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <!-- Pillar 1: Stop-Motion & Collecting Analogies -->
-                <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="lg:col-span-5 flex flex-col gap-5" data-read>
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="tag">
                                 Two ideas from calculus
                             </span>
-                            <button onclick="speakTextInstant('Pillar 1: Translate Calculus into Stop-Motion and Collecting. A derivative is how fast things are changing right this second, like asking how fast your speed is changing at tick number 5. An integral is adding up tiny little pieces over time, like collecting raindrops in a bucket or counting grid squares under a speed graph.', true)" class="btn btn-sm shrink-0">
+                            <button onclick="speakCard(this)" class="btn btn-sm shrink-0">
                                 <svg class="icon"><use href="#i-speech"/></svg>Listen
                             </button>
                         </div>
                         <h3 class="text-2xl font-medium">Stop-motion and collecting</h3>
 
                         <div class="space-y-2 border-t border-line pt-4">
-                            <div class="text-sm font-medium text-ink">Derivatives: position → velocity → acceleration</div>
+                            <div class="text-sm font-medium text-ink" data-say>Derivatives: position → velocity → acceleration</div>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Where you are is <b>Position</b>. How fast your feet move <i>right now</i> is <b>Velocity</b>. Stepping on the gas or brakes is <b>Acceleration</b>. A derivative just asks: <i>"How fast is my speed changing at tick #5?"</i>
+                                Where you are is your <b>position</b>. How fast you are moving right now is your <b>velocity</b>. Pressing the gas or the brakes is <b>acceleration</b>. A derivative asks one question: how fast is this changing right now?
                             </p>
                         </div>
 
                         <div class="space-y-2 border-t border-line pt-4">
-                            <div class="text-sm font-medium text-ink">Integrals: acceleration → velocity → position</div>
+                            <div class="text-sm font-medium text-ink" data-say>Integrals: acceleration → velocity → position</div>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Imagine a bucket in a rainstorm where rainfall changes every minute. To find total water after an hour, you <b>add up every drop collected</b>. Counting grid squares under a Velocity graph is an integral.
+                                Picture a bucket in a rainstorm where the rain keeps changing. To find all the water after an hour, you <b>add up every drop collected</b>. Counting the squares under a velocity graph works the same way, and that is an integral.
                             </p>
                         </div>
                     </div>
@@ -1386,13 +1386,13 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div id="physAgeScaffoldBanner" class="fb fb-ok">
                         <div class="font-medium text-ink" id="physAgeScaffoldTitle">Grades 5–7</div>
                         <p id="physAgeScaffoldText" class="text-[15px] mt-0.5 leading-relaxed">
-                            Look at what happens before any formula. Feel why seatbelts save your life (inertia), why pulling your arms in on a spinning chair makes you zoom, and how counting squares under a toy car's speed graph gives distance.
+                            Look at what happens before any formula. Skateboards, spinning chairs and marble tracks show inertia and balance, and why counting squares under a speed graph gives distance.
                         </p>
                     </div>
                 </div>
 
                 <!-- Pillar 2: The "Copy-Paste" Linear vs Rotational Translation Table -->
-                <div class="lg:col-span-7 flex flex-col gap-4">
+                <div class="lg:col-span-7 flex flex-col gap-4" data-read>
                     <div class="flex items-center justify-between">
                         <div>
                             <span class="tag">
@@ -1400,7 +1400,7 @@ y(t) = 25 · t − 5 · t²</pre>
                             </span>
                             <h3 class="text-2xl font-medium mt-1">The translation table</h3>
                         </div>
-                        <button onclick="speakTextInstant('Pillar 2: The Copy-Paste Translation Table. Everything that moves in a straight line has a twin that spins in a circle. Mass m becomes Moment of Inertia I. Force F becomes Torque tau. Velocity v becomes Angular Velocity omega. And F equals m a becomes Torque equals I alpha.', true)" class="btn btn-sm shrink-0">
+                        <button onclick="speakCard(this)" class="btn btn-sm shrink-0">
                             <svg class="icon"><use href="#i-speech"/></svg>Listen
                         </button>
                     </div>
@@ -1421,22 +1421,22 @@ y(t) = 25 · t − 5 · t²</pre>
                                 <tr onclick="loadPhysicsCSandbox(1)" class="hover:bg-raised cursor-pointer transition-colors">
                                     <td class="p-3 font-medium text-ink mono-font">Mass (m)</td>
                                     <td class="p-3 font-medium text-ink mono-font">Moment of Inertia (I)</td>
-                                    <td class="p-3 text-ink2">How stubborn an object is about starting or stopping its movement (or spin).</td>
+                                    <td class="p-3 text-ink2">How hard it is to start or stop the object moving (or spinning).</td>
                                 </tr>
                                 <tr onclick="loadPhysicsCSandbox(2)" class="hover:bg-raised cursor-pointer transition-colors">
                                     <td class="p-3 font-medium text-ink mono-font">Force (F)</td>
                                     <td class="p-3 font-medium text-ink mono-font">Torque (τ)</td>
-                                    <td class="p-3 text-ink2">A straight push or pull (linear) vs. a <b>twist</b> with a wrench or door handle.</td>
+                                    <td class="p-3 text-ink2">A straight push or pull, or a <b>twist</b> like turning a wrench or a door handle.</td>
                                 </tr>
                                 <tr onclick="loadPhysicsCSandbox(0)" class="hover:bg-raised cursor-pointer transition-colors">
                                     <td class="p-3 font-medium text-ink mono-font">Velocity (v)</td>
                                     <td class="p-3 font-medium text-ink mono-font">Angular Velocity (ω)</td>
-                                    <td class="p-3 text-ink2">How fast it's going forward (m/s) vs. how fast it's spinning (rad/s or RPM).</td>
+                                    <td class="p-3 text-ink2">How fast it moves forward (m/s), or how fast it spins (rad/s or RPM).</td>
                                 </tr>
                                 <tr onclick="loadPhysicsCSandbox(2)" class="hover:bg-raised cursor-pointer transition-colors">
                                     <td class="p-3 font-medium text-ink mono-font">F = m · a</td>
                                     <td class="p-3 font-medium text-ink mono-font">τ = I · α</td>
-                                    <td class="p-3 text-ink2">Heavy things are hard to push; wide-spinning things are hard to twist.</td>
+                                    <td class="p-3 text-ink2">Heavy things are hard to push. Things with mass far from the center are hard to spin.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1532,27 +1532,27 @@ y(t) = 25 · t − 5 · t²</pre>
                                 <span class="tag">
                                     Activity A
                                 </span>
-                                <button onclick="speakTextInstant('Activity A: Translation Table Twin Matcher. In straight-line physics, Newtons Second Law is Force equals Mass times Acceleration, F equals m a. Using the Copy-Paste Translation Table, what is the exact Rotational Twin formula for spinning objects?', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Find the spinning twin</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                In straight-line motion, <b>Force = Mass × Acceleration (F = m × a)</b>. Using the translation table, replace Force (F), Mass (m), and Acceleration (a) with their <b>spinning twins</b>:
+                                In a straight line, <b>force = mass × acceleration (F = m × a)</b>. Use the translation table to swap force, mass and acceleration for their <b>spinning twins</b>.
                             </p>
                             <div class="code mono-font">
-                                Linear: <b>F = m · a</b>  →  Rotational Twin: <b>?</b>
+                                Straight line: <b>F = m · a</b> → Spinning twin: <b>?</b>
                             </div>
                         </div>
 
                         <div class="space-y-2">
                             <div class="grid grid-cols-1 gap-2">
                                 <button onclick="checkPhysicsCTwinMatch(0)" class="opt text-left mono-font">
-                                    A) τ = I · α  (Torque = Moment of Inertia × Angular Accel)
+                                    A) τ = I · α (torque = moment of inertia × angular acceleration)
                                 </button>
                                 <button onclick="checkPhysicsCTwinMatch(1)" class="opt text-left mono-font">
-                                    B) p = m · v  (Linear Momentum = Mass × Velocity)
+                                    B) p = m · v (momentum = mass × velocity)
                                 </button>
                                 <button onclick="checkPhysicsCTwinMatch(2)" class="opt text-left mono-font">
-                                    C) E = m · g · h  (Gravitational Potential Energy)
+                                    C) E = m · g · h (gravitational potential energy)
                                 </button>
                             </div>
                             <div id="physCActAFeedback" class="fb">
@@ -1568,27 +1568,27 @@ y(t) = 25 · t − 5 · t²</pre>
                                 <span class="tag">
                                     Activity B
                                 </span>
-                                <button onclick="speakTextInstant('Activity B: The Spinning Office Chair Experiment. A student spins on an office chair holding heavy books with arms stretched wide. When they pull their arms tightly inward toward their chest, where did the rotational inertia go, and what happens to their spinning speed?', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">The spinning chair</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                Sparky spins on a frictionless chair holding two heavy books at <b>arms' length (r = 2 m)</b> at speed <b>ω = 3 rad/s</b>. When Sparky <b>pulls the books inward to r = 1 m</b>, rotational inertia (I = mr²) drops to <b>1/4</b>. What happens to the spin speed (ω)?
+                                Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 2 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 1 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?
                             </p>
                             <div class="code mono-font">
-                                Angular Momentum Conserved: L = I₁·ω₁ = I₂·ω₂
+                                Angular momentum stays the same: L = I₁·ω₁ = I₂·ω₂
                             </div>
                         </div>
 
                         <div class="space-y-2">
                             <div class="grid grid-cols-1 gap-2">
                                 <button onclick="checkPhysicsCChairSpin(0)" class="opt text-left">
-                                    A) Slows down to 0 rad/s because the books got closer
+                                    A) It slows to 0 rad/s because the books are closer
                                 </button>
                                 <button onclick="checkPhysicsCChairSpin(1)" class="opt text-left">
-                                    B) Speeds up 4× faster (to 12 rad/s) because Inertia (I) shrank.
+                                    B) It goes up 4 times, to 12 rad/s, because the inertia shrank
                                 </button>
                                 <button onclick="checkPhysicsCChairSpin(2)" class="opt text-left">
-                                    C) Stays at the exact same speed (3 rad/s)
+                                    C) It stays at 3 rad/s
                                 </button>
                             </div>
                             <div id="physCActBFeedback" class="fb">
@@ -1604,27 +1604,27 @@ y(t) = 25 · t − 5 · t²</pre>
                                 <span class="tag">
                                     Activity C
                                 </span>
-                                <button onclick="speakTextInstant('Activity C: Calculus via Graphing. A toy rover drives at a steady speed of 5 meters per second for 4 seconds on graph paper. Count the grid squares underneath the velocity line to find the total distance traveled, which is the integral.', true)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
+                                <button onclick="speakCard(this)" class="icon-btn -mr-2" aria-label="Listen"><svg class="icon"><use href="#i-speech"/></svg></button>
                             </div>
                             <h4 class="text-lg font-medium">Count squares to find ∫ v dt</h4>
                             <p class="text-[15px] text-ink2 leading-relaxed">
-                                A toy car plots a flat horizontal line at <b>Velocity = 5 m/s</b> (5 squares tall) across <b>Time = 4 seconds</b> (4 squares wide) on graph paper. How many total distance squares are underneath?
+                                A toy car's velocity graph is a flat line at <b>5 m/s</b> (5 squares tall) for <b>4 seconds</b> (4 squares wide). How many squares are under the line?
                             </p>
                             <div class="code mono-font">
-                                Distance = ∫₀⁴ (5 m/s) dt = Height (5) × Width (4) Squares
+                                Distance = ∫₀⁴ (5 m/s) dt = height (5) × width (4)
                             </div>
                         </div>
 
                         <div class="space-y-2">
                             <div class="grid grid-cols-3 gap-2">
                                 <button onclick="checkPhysicsCIntegralSquares(9)" class="opt mono-font px-1">
-                                    9 Squares (9m)
+                                    9 squares (9 m)
                                 </button>
                                 <button onclick="checkPhysicsCIntegralSquares(20)" class="opt mono-font px-1">
-                                    20 Squares (20m)
+                                    20 squares (20 m)
                                 </button>
                                 <button onclick="checkPhysicsCIntegralSquares(25)" class="opt mono-font px-1">
-                                    25 Squares (25m)
+                                    25 squares (25 m)
                                 </button>
                             </div>
                             <div id="physCActCFeedback" class="fb">
@@ -1680,9 +1680,9 @@ y(t) = 25 · t − 5 · t²</pre>
                             <div>
                                 <label class="text-[15px] text-ink3 block mb-0.5">Grade</label>
                                 <select id="studentGradeInput" class="w-full bg-card border border-line rounded-lg px-3 h-11 text-[15px]">
-                                    <option value="5th Grade">5th Grade (Upper Elementary)</option>
-                                    <option value="6th Grade" selected>6th Grade (Middle School)</option>
-                                    <option value="7th Grade">7th Grade (Middle School)</option>
+                                    <option value="5th Grade">5th grade</option>
+                                    <option value="6th Grade" selected>6th grade</option>
+                                    <option value="7th Grade">7th grade</option>
                                 </select>
                             </div>
                         </div>
@@ -1930,9 +1930,11 @@ y(t) = 25 · t − 5 · t²</pre>
             return rawText
                 .replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
                 .replace(/←/g, isEs ? ' asigna ' : ' gets assigned ')
-                .replace(/→|→/g, isEs ? ' luego ' : ' then ')
+                .replace(/→/g, isEs ? ' luego ' : ' then ')
                 .replace(/×/g, isEs ? ' por ' : ' times ')
                 .replace(/÷/g, isEs ? ' dividido entre ' : ' divided by ')
+                .replace(/\s[·*]\s/g, isEs ? ' por ' : ' times ')
+                .replace(/≈/g, isEs ? ' aproximadamente ' : ' about ')
                 .replace(/CO₂/g, isEs ? ' dióxido de carbono ' : ' carbon dioxide ')
                 .replace(/\s+/g, ' ')
                 .trim();
@@ -2291,6 +2293,525 @@ y(t) = 25 · t − 5 · t²</pre>
         }
         function tr(en, es) { return currentLang === 'es' ? es : en; }
 
+        // Spanish for fixed text, keyed by the English on the page. Text with numbers in it uses tr().
+        const ES_TEXT = {
+            "Listen": "Escuchar",
+            "You will practice": "Vas a practicar",
+            "Practice": "Práctica",
+            "Next": "Siguiente",
+            "Reset": "Reiniciar",
+            "Show me": "Muéstrame",
+            "Activity A": "Actividad A",
+            "Activity B": "Actividad B",
+            "Activity C": "Actividad C",
+            "Problem A": "Problema A",
+            "Problem B": "Problema B",
+            "Problem C": "Problema C",
+            "Switch language": "Cambiar idioma",
+            "Read aloud": "Leer en voz alta",
+            "Sound effects": "Efectos de sonido",
+            "Menu": "Menú",
+            "Sections": "Secciones",
+            "Side view of the seed launcher, the river and the target soil": "Vista lateral del lanzador, el río y la tierra meta",
+            "Based on AP® Computer Science Principles topics": "Basado en temas de AP® Computer Science Principles",
+            "AP® Computer Science Principles lab": "Laboratorio de AP® Computer Science Principles",
+            "Go from Sparky's blocks to the pseudocode used in AP® Computer Science Principles. Pick one of 7 ideas, change the input and run the code.": "Pasa de los bloques de Sparky al pseudocódigo de AP® Computer Science Principles, que se escribe en inglés. Elige una de las 7 ideas, cambia la entrada y ejecuta el código.",
+            "Lists that start at 1": "Listas que empiezan en 1",
+            "The assignment arrow (←)": "La flecha de asignación (←)",
+            "Boolean logic and procedures": "Lógica booleana y procedimientos",
+            "7 building blocks of AP® CSP": "7 bases de AP® CSP",
+            "Try the code": "Prueba el código",
+            "What it does": "Qué hace",
+            "Drag to change the input": "Arrastra para cambiar la entrada",
+            "Pseudocode": "Pseudocódigo",
+            "Run the code": "Ejecutar el código",
+            "Output": "Salida",
+            "Lists start at 1": "Las listas empiezan en 1",
+            "Three coding puzzles": "Tres retos de código",
+            "Fix a list bug, predict what a loop prints and set the switches on a logic gate.": "Arregla un error en una lista, predice qué imprime un bucle y ajusta los interruptores de una puerta lógica.",
+            "Fix the list bug": "Arregla el error de la lista",
+            "Sparky wants the <b>first</b> seed pod (<code class=\"mono-font\">\"Acorn\"</code>) from his list, but line 2 crashes. Select the correct fix:": "Sparky quiere la <b>primera</b> cápsula (<code class=\"mono-font\">\"Acorn\"</code>) de su lista, pero la línea 2 falla. Elige el arreglo correcto:",
+            "crashes here": "falla aquí",
+            "Fix 1:": "Arreglo 1:",
+            "Fix 2:": "Arreglo 2:",
+            "Fix 3:": "Arreglo 3:",
+            "Pick a fix to test it": "Elige un arreglo para probarlo",
+            "Predict the output": "Predice la salida",
+            "Open the solar vault with AND and NOT": "Abre la bóveda solar con AND y NOT",
+            "Flip the two switches so the expression comes out <b>TRUE</b> and the door opens.": "Mueve los dos interruptores para que la expresión dé <b>TRUE</b> y se abra la puerta.",
+            "Vault door: locked (FALSE)": "Puerta de la bóveda: cerrada (FALSE)",
+            "<b>Vault door: open.</b> The expression is TRUE.": "<b>Puerta de la bóveda: abierta.</b> La expresión es TRUE.",
+            "1. Variables & Assignment (←)": "1. Variables y asignación (←)",
+            "Data Abstraction": "Abstracción de datos",
+            "A variable stores a value. In AP CSP, the arrow (←) puts the value on the right into the name on the left.": "Una variable guarda un valor. En AP CSP, la flecha (←) pone el valor de la derecha en el nombre de la izquierda.",
+            "Solar Power Boost (%):": "Aumento de energía solar (%):",
+            "2. Input & Output (INPUT / DISPLAY)": "2. Entrada y salida (INPUT / DISPLAY)",
+            "Input/Output": "Entrada y salida",
+            "INPUT() reads a value from a person or a sensor. DISPLAY() shows text or a result on the screen.": "INPUT() lee un valor de una persona o de un sensor. DISPLAY() muestra texto o un resultado en la pantalla.",
+            "Target Sonar Distance (m):": "Distancia al objetivo (m):",
+            "3. Arithmetic (MOD) & Logic (AND, OR, NOT)": "3. Aritmética (MOD) y lógica (AND, OR, NOT)",
+            "Boolean Expressions": "Expresiones booleanas",
+            "MOD gives the remainder after division. AND, OR and NOT combine true and false values.": "MOD da el resto de una división. AND, OR y NOT combinan valores verdaderos y falsos.",
+            "Energy Value (MOD 2):": "Valor de energía (MOD 2):",
+            "4. Selection & Branching (IF / ELSE)": "4. Selección (IF / ELSE)",
+            "Conditionals": "Condicionales",
+            "IF runs one set of steps when a condition is true. ELSE runs the other set when it is false.": "IF ejecuta unos pasos cuando una condición es verdadera. ELSE ejecuta los otros cuando es falsa.",
+            "Barrier Elevation (m):": "Altura de la pared (m):",
+            "5. Iteration / Loops (REPEAT UNTIL)": "5. Bucles (REPEAT UNTIL)",
+            "Repetition": "Repetición",
+            "A loop repeats steps. REPEAT UNTIL keeps going until its condition becomes true.": "Un bucle repite pasos. REPEAT UNTIL sigue hasta que su condición se vuelve verdadera.",
+            "Target Step Index:": "Casilla a la que llegar:",
+            "6. Lists & Arrays (1-Indexed Standard)": "6. Listas (empiezan en 1)",
+            "1-Indexed Collections": "Listas desde 1",
+            "A list keeps items in order. In AP CSP the first item is list[1], not list[0].": "Una lista guarda elementos en orden. En AP CSP el primer elemento es list[1], no list[0].",
+            "List Index to Access:": "Posición que quieres leer:",
+            "7. Procedures & Functional Abstraction": "7. Procedimientos",
+            "Modular Procedures": "Pasos reutilizables",
+            "A procedure is a named set of steps you can reuse. It takes inputs and can return an answer.": "Un procedimiento es un grupo de pasos con nombre que puedes reutilizar. Recibe entradas y puede devolver una respuesta.",
+            "Mass Argument (kg):": "Masa de entrada (kg):",
+            "<b>Fixed.</b> AP® CSP lists start at <b>1</b>, so <code class=\"mono-font\">seedList[1]</code> is \"Acorn\".": "<b>Arreglado.</b> Las listas de AP® CSP empiezan en <b>1</b>, así que <code class=\"mono-font\">seedList[1]</code> es \"Acorn\".",
+            "<b>Still broken.</b> Index <code class=\"mono-font\">-1</code> does not exist in AP CSP pseudocode.": "<b>Sigue fallando.</b> La posición <code class=\"mono-font\">-1</code> no existe en el pseudocódigo de AP CSP.",
+            "<b>It runs, but picks the wrong pod.</b> <code class=\"mono-font\">seedList[3]</code> is \"MegaPod\", the 3rd item.": "<b>Funciona, pero elige otra cápsula.</b> <code class=\"mono-font\">seedList[3]</code> es \"MegaPod\", el tercer elemento.",
+            "Trace the loop in your head. What does the program display?": "Sigue el bucle mentalmente. ¿Qué muestra el programa?",
+            "What will DISPLAY(trees) output?": "¿Qué muestra DISPLAY(trees)?",
+            "What will DISPLAY(angle) print when wall = 18?": "¿Qué muestra DISPLAY(angle) cuando wall = 18?",
+            "Starts at 10, then accumulates 5 three times: 10 + 5 + 5 + 5 = 25.": "Empieza en 10 y suma 5 tres veces: 10 + 5 + 5 + 5 = 25.",
+            "Starts at 2, adding 3 four times: 2 + 3 + 3 + 3 + 3 = 14.": "Empieza en 2 y suma 3 cuatro veces: 2 + 3 + 3 + 3 + 3 = 14.",
+            "Since 18 > 15 evaluates to TRUE, the IF path triggers and sets angle ← 65.": "18 > 15 es TRUE, así que se ejecuta la parte IF y angle ← 65.",
+            "Pick your prediction to check it": "Elige tu predicción para comprobarla",
+            "Based on AP® Statistics topics": "Basado en temas de AP® Statistics",
+            "AP® Statistics lab": "Laboratorio de AP® Statistics",
+            "Sparky plants trees for five days. Move the sliders and see how the mean, median and range react.": "Sparky planta árboles durante cinco días. Mueve los controles y mira cómo cambian la media, la mediana y el rango.",
+            "Mean and median": "Media y mediana",
+            "Range and outliers": "Rango y valores atípicos",
+            "Law of large numbers": "Ley de los grandes números",
+            "6 big ideas in statistics": "6 ideas clave de estadística",
+            "Five days of planting": "Cinco días de plantación",
+            "Sparky's 5-day tree tracker": "Registro de árboles de 5 días de Sparky",
+            "Random days": "Días al azar",
+            "Trees planted each day": "Árboles plantados cada día",
+            "Mon:": "Lun:",
+            "Tue:": "Mar:",
+            "Wed:": "Mié:",
+            "Thu:": "Jue:",
+            "Fri:": "Vie:",
+            "Mean": "Media",
+            "Fair share": "Reparto igual",
+            "Median": "Mediana",
+            "Middle value": "Valor del medio",
+            "Range": "Rango",
+            "Max − Min": "Máx − Mín",
+            "Three data puzzles": "Tres retos de datos",
+            "Hit a target with the sliders above, find a sensor glitch and test the law of large numbers.": "Alcanza una meta con los controles de arriba, encuentra un fallo de sensor y prueba la ley de los grandes números.",
+            "Next goal": "Otra meta",
+            "Match the target": "Alcanza la meta",
+            "Move the Mon to Fri sliders above": "Mueve los controles de lunes a viernes de arriba",
+            "Spot the sensor glitch": "Encuentra el fallo del sensor",
+            "Sparky recorded 5 launch distances. Tap the <b>outlier</b> caused by a sensor glitch, then see how far the <b>mean</b> and the <b>median</b> move without it.": "Sparky anotó 5 distancias de lanzamiento. Toca el <b>valor atípico</b> causado por un fallo del sensor y mira cuánto se mueven la <b>media</b> y la <b>mediana</b> sin él.",
+            "Mean (Average)": "Media (promedio)",
+            "Median (Middle)": "Mediana (centro)",
+            "Tap the distance that looks wrong": "Toca la distancia que parece incorrecta",
+            "<b>Outlier removed.</b> Without 195 m the mean moves by 24.3 m, but the median moves by only 0.5 m.": "<b>Valor atípico eliminado.</b> Sin 195 m la media se mueve 24.3 m, pero la mediana solo 0.5 m.",
+            "Draw from the seed bag": "Saca cápsulas de la bolsa",
+            "The bag holds <b>6 acorns</b>, <b>3 coconuts</b> and <b>1 golden MegaPod</b>. The chance of drawing the golden pod is <b>1/10 (10%)</b>. Each pod goes back in the bag after a draw.": "La bolsa tiene <b>6 bellotas</b>, <b>3 cocos</b> y <b>1 MegaPod dorada</b>. La probabilidad de sacar la dorada es <b>1/10 (10%)</b>. Cada cápsula vuelve a la bolsa después de sacarla.",
+            "Draw 10": "Sacar 10",
+            "Draw 100": "Sacar 100",
+            "Pods drawn": "Cápsulas sacadas",
+            "Golden MegaPods": "MegaPods doradas",
+            "Draw 100 or more pods and watch the percentage": "Saca 100 cápsulas o más y mira el porcentaje",
+            "1. Mean (Fair share)": "1. Media (reparto igual)",
+            "Mean, the fair share": "La media, un reparto igual",
+            "Add up all the trees and share them equally between the days.": "Suma todos los árboles y repártelos por igual entre los días.",
+            "2. Median & Outliers": "2. Mediana y valores atípicos",
+            "Median and outliers": "Mediana y valores atípicos",
+            "Sort the values and take the middle one. One extreme value barely changes it.": "Ordena los valores y toma el del medio. Un valor extremo casi no lo cambia.",
+            "3. Range (Variability)": "3. Rango (variabilidad)",
+            "Range and spread": "Rango y dispersión",
+            "The biggest value minus the smallest. It shows how spread out the days are.": "El valor más grande menos el más pequeño. Muestra qué tan separados están los días.",
+            "4. Probability Limits": "4. Límites de la probabilidad",
+            "Expected and measured chance": "Probabilidad esperada y medida",
+            "Chance runs from 0% (impossible) to 100% (certain).": "La probabilidad va de 0% (imposible) a 100% (seguro).",
+            "5. Visual Distributions": "5. Distribuciones",
+            "The shape of the data": "La forma de los datos",
+            "A graph shows the shape of the data: where it peaks and which way it leans.": "Una gráfica muestra la forma de los datos: dónde está el pico y hacia qué lado se inclina.",
+            "6. Matched-Pairs Analysis": "6. Datos en pares",
+            "Matched pairs": "Datos en pares",
+            "Measure the same people before and after, then compare each person with themselves.": "Mide a las mismas personas antes y después, y compara a cada una consigo misma.",
+            "Goal 1: mean of 6.0, all days different": "Meta 1: media de 6.0 y todos los días distintos",
+            "Set the sliders so the <b>mean is exactly 6.0</b> and <b>no two days have the same number</b>.": "Mueve los controles para que la <b>media sea exactamente 6.0</b> y <b>no haya dos días iguales</b>.",
+            "Solved. Every day is different and the mean is 6.0.": "Resuelto. Todos los días son distintos y la media es 6.0.",
+            "Goal 2: median of 3, mean of 5.0 or more": "Meta 2: mediana de 3 y media de 5.0 o más",
+            "Make the <b>median 3</b> but the <b>mean 5.0 or higher</b>. Hint: make one day very high.": "Haz que la <b>mediana sea 3</b> pero la <b>media sea 5.0 o más</b>. Pista: pon un día muy alto.",
+            "Solved. The outlier pulls the mean up, but the median stays at 3.": "Resuelto. El valor atípico sube la media, pero la mediana sigue en 3.",
+            "Goal 3: range of 0": "Meta 3: rango de 0",
+            "Make the <b>range 0</b> with <b>35 trees in total</b>.": "Haz que el <b>rango sea 0</b> con <b>35 árboles en total</b>.",
+            "Solved. When every day is the same, the range is 0.": "Resuelto. Cuando todos los días son iguales, el rango es 0.",
+            "Based on AP® Environmental Science topics": "Basado en temas de AP® Environmental Science",
+            "AP® Environmental Science lab": "Laboratorio de AP® Environmental Science",
+            "Plant trees, add solar panels and widen the riverbank buffer, then watch what happens to the island.": "Planta árboles, añade paneles solares y ensancha la franja de plantas del río. Luego mira qué le pasa a la isla.",
+            "Carbon storage (22 kg per tree)": "Almacenar carbono (22 kg por árbol)",
+            "Riverbank runoff filters": "Filtros naturales en la orilla",
+            "Biodiversity and clean energy": "Biodiversidad y energía limpia",
+            "6 core ideas in APES": "6 ideas clave de APES",
+            "Island ecosystem": "Ecosistema de la isla",
+            "Trees planted": "Árboles plantados",
+            "Solar power": "Energía solar",
+            "Riverbank buffer": "Franja de plantas del río",
+            "Eco-health": "Salud ecológica",
+            "CO₂ per year": "CO₂ por año",
+            "22 kg per tree": "22 kg por árbol",
+            "Biodiversity": "Biodiversidad",
+            "Habitat index": "Índice de hábitat",
+            "Three island problems": "Tres problemas de la isla",
+            "Stop a mudslide, work out how many trees cancel out a generator and test a riverbank in a storm.": "Detén un alud de lodo, calcula cuántos árboles compensan un generador y prueba la orilla del río en una tormenta.",
+            "Next problem": "Otro problema",
+            "Rescue the island": "Rescata la isla",
+            "Move the island sliders above": "Mueve los controles de la isla de arriba",
+            "Reach net zero": "Llega a cero neto",
+            "An old generator released <b>836 kg of CO₂</b> this year. Each mature tree takes in about <b>22 kg of CO₂ a year</b>. How many trees cancel it out, so the island reaches <b>net zero</b>?": "Un generador viejo soltó <b>836 kg de CO₂</b> este año. Cada árbol adulto absorbe unos <b>22 kg de CO₂ al año</b>. ¿Cuántos árboles lo compensan para que la isla llegue a <b>cero neto</b>?",
+            "Trees = 836 kg CO₂ ÷ 22 kg/tree = <b>?</b>": "Árboles = 836 kg CO₂ ÷ 22 kg/árbol = <b>?</b>",
+            "28 trees": "28 árboles",
+            "38 trees": "38 árboles",
+            "48 trees": "48 árboles",
+            "Pick the number of trees that takes in 836 kg": "Elige el número de árboles que absorbe 836 kg",
+            "Test the riverbank in a storm": "Prueba la orilla en una tormenta",
+            "Choose a riverbank and start the rain to see how much mud the roots stop before it reaches the river.": "Elige una orilla y haz que llueva para ver cuánto lodo detienen las raíces antes de llegar al río.",
+            "Bank A: bare dirt": "Orilla A: tierra sin plantas",
+            "Bank B: 20 m buffer": "Orilla B: 20 m de plantas",
+            "Start the rain": "Que llueva",
+            "Mud stopped": "Lodo detenido",
+            "Not tested yet": "Sin probar",
+            "Compare both banks": "Compara las dos orillas",
+            "1. Reforestation (Unit 5)": "1. Reforestación (unidad 5)",
+            "New trees hold the soil with their roots and store carbon.": "Los árboles nuevos sujetan el suelo con sus raíces y guardan carbono.",
+            "2. Solar Energy (Unit 6)": "2. Energía solar (unidad 6)",
+            "Solar panels make electricity without burning fossil fuels.": "Los paneles solares producen electricidad sin quemar combustibles fósiles.",
+            "3. Soil Anchoring (Unit 4)": "3. Sujetar el suelo (unidad 4)",
+            "Tree roots keep the topsoil in place during storms.": "Las raíces mantienen la capa fértil del suelo en su lugar durante las tormentas.",
+            "4. Biodiversity Corridors (Unit 2)": "4. Corredores de biodiversidad (unidad 2)",
+            "Planting many species links habitats, so animals can move between them.": "Plantar muchas especies conecta los hábitats, así los animales pueden moverse entre ellos.",
+            "5. Riparian Filtration (Unit 8)": "5. Filtros en la orilla (unidad 8)",
+            "Plants on the riverbank catch mud and farm runoff before it reaches the water.": "Las plantas de la orilla atrapan el lodo y los residuos agrícolas antes de que lleguen al agua.",
+            "6. Global Carbon Sinks (Unit 9)": "6. Sumideros de carbono (unidad 9)",
+            "Forests take CO₂ out of the air and store it for decades.": "Los bosques sacan CO₂ del aire y lo guardan durante décadas.",
+            "Thriving": "Muy sana",
+            "Balanced": "En equilibrio",
+            "At risk": "En riesgo",
+            "The island is healthy and growing back.": "La isla está sana y vuelve a crecer.",
+            "The island is stable. A wider buffer would support more species.": "La isla está estable. Una franja más ancha ayudaría a más especies.",
+            "The island is stable. More trees or solar power would help.": "La isla está estable. Más árboles o energía solar ayudarían.",
+            "Habitats are breaking up and soil is washing away.": "Los hábitats se están rompiendo y la lluvia se lleva el suelo.",
+            "The monsoon mudslide": "El alud de lodo",
+            "Heavy rain is washing soil into the river. Get the <b>buffer to 18 m or more</b>, <b>28 trees or more</b> and <b>eco-health to 80% or more</b>.": "La lluvia fuerte arrastra tierra al río. Consigue una <b>franja de 18 m o más</b>, <b>28 árboles o más</b> y una <b>salud ecológica de 80% o más</b>.",
+            "Solved. The buffer and the roots hold the soil in place.": "Resuelto. La franja y las raíces sujetan el suelo.",
+            "Switching to clean power": "Cambiar a energía limpia",
+            "Burning fossil fuels is polluting the air. Get <b>solar power to 85% or more</b> and store at least <b>770 kg of CO₂ a year</b> (35 trees).": "Quemar combustibles fósiles contamina el aire. Lleva la <b>energía solar a 85% o más</b> y guarda al menos <b>770 kg de CO₂ al año</b> (35 árboles).",
+            "Solved. Solar power cuts emissions and the trees store carbon.": "Resuelto. La energía solar reduce las emisiones y los árboles guardan carbono.",
+            "Broken-up habitats": "Hábitats separados",
+            "Animals cannot move between patches of forest. Grow it back until there are <b>18 species or more</b> and <b>eco-health is 85% or more</b>.": "Los animales no pueden moverse entre los trozos de bosque. Haz que crezca hasta tener <b>18 especies o más</b> y una <b>salud ecológica de 85% o más</b>.",
+            "Solved. The forest is connected again, so animals can move through it.": "Resuelto. El bosque está conectado otra vez y los animales pueden cruzarlo.",
+            "<b>Net zero.</b> 38 trees × 22 kg = <b>836 kg of CO₂ a year</b>.": "<b>Cero neto.</b> 38 árboles × 22 kg = <b>836 kg de CO₂ al año</b>.",
+            "95%, clear water": "95%, agua limpia",
+            "10%, muddy river": "10%, río con lodo",
+            "<b>Clear water.</b> Plants on the riverbank stopped 95% of the mud in this model.": "<b>Agua limpia.</b> Las plantas de la orilla detuvieron 95% del lodo en este modelo.",
+            "<b>Muddy river.</b> Bare soil let most of the mud wash into the water. Try Bank B.": "<b>Río con lodo.</b> Sin plantas, casi todo el lodo llegó al agua. Prueba la orilla B.",
+            "Based on AP® Precalculus topics": "Basado en temas de AP® Precalculus",
+            "AP® Precalculus lab": "Laboratorio de AP® Precalculus",
+            "The seed launcher and the growing forest are both functions. Pick one of 4 models and change its values on the graph.": "El lanzador de semillas y el bosque que crece son funciones. Elige uno de los 4 modelos y cambia sus valores en la gráfica.",
+            "Quadratic and logistic functions": "Funciones cuadráticas y logísticas",
+            "Splitting vectors with trig": "Separar vectores con trigonometría",
+            "Parametric motion (x(t), y(t))": "Movimiento paramétrico (x(t), y(t))",
+            "4 models to graph": "4 modelos para graficar",
+            "Graph": "Gráfica",
+            "What it means": "Qué significa",
+            "Graph of the current function": "Gráfica de la función actual",
+            "Three modeling problems": "Tres problemas de modelos",
+            "Find a pod in mid-flight, split a launch vector and find when a forest grows fastest.": "Encuentra una cápsula en el aire, separa un vector de lanzamiento y halla cuándo crece más rápido un bosque.",
+            "Find the pod at 2 seconds": "Encuentra la cápsula a los 2 segundos",
+            "Sparky's seed pod follows the parametric equations below. What is the pod's exact position <b>(x(t), y(t))</b> at <b>t = 2 seconds</b>?": "La cápsula de Sparky sigue estas ecuaciones paramétricas. ¿Cuál es su posición exacta <b>(x(t), y(t))</b> en <b>t = 2 segundos</b>?",
+            "Put t = 2 into both x(t) and y(t)": "Pon t = 2 en x(t) y en y(t)",
+            "Split the launch vector": "Separa el vector de lanzamiento",
+            "A launch speed of v<sub>0</sub> = 40 m/s splits into v<sub>x</sub> = v<sub>0</sub> cos(θ) and v<sub>y</sub> = v<sub>0</sub> sin(θ). Which angle makes <b>v<sub>x</sub> and v<sub>y</sub> exactly equal</b>?": "Una velocidad de lanzamiento de v<sub>0</sub> = 40 m/s se separa en v<sub>x</sub> = v<sub>0</sub> cos(θ) y v<sub>y</sub> = v<sub>0</sub> sin(θ). ¿Qué ángulo hace que <b>v<sub>x</sub> y v<sub>y</sub> sean iguales</b>?",
+            "Pick an angle θ below": "Elige un ángulo θ abajo",
+            "Hint: where on the unit circle is cos(θ) = sin(θ)?": "Pista: ¿en qué punto del círculo unitario cos(θ) = sin(θ)?",
+            "Find the fastest growth": "Halla el crecimiento más rápido",
+            "The forest follows P(t) = 400 / (1 + 9e<sup>−0.4t</sup>), where the <b>carrying capacity is L = 400 trees</b>. At what tree count (the <b>inflection point</b>) is the forest growing fastest?": "El bosque sigue P(t) = 400 / (1 + 9e<sup>−0.4t</sup>), donde la <b>capacidad de carga es L = 400 árboles</b>. ¿Con cuántos árboles (el <b>punto de inflexión</b>) crece más rápido?",
+            "A logistic curve grows fastest halfway to its limit L": "Una curva logística crece más rápido a mitad de camino de su límite L",
+            "40 trees": "40 árboles",
+            "200 trees": "200 árboles",
+            "400 trees": "400 árboles",
+            "Pick the tree count where the curve stops speeding up": "Elige el número de árboles donde la curva deja de acelerar",
+            "1. Parabolic Vertex Form": "1. Parábola en forma de vértice",
+            "A seed pod's arch is a parabola: y = a(x − h)² + k. The vertex (h, k) is its highest point.": "El arco de una cápsula es una parábola: y = a(x − h)² + k. El vértice (h, k) es su punto más alto.",
+            "Horizontal Peak Distance (h):": "Distancia hasta el pico (h):",
+            "Maximum Vertex Height (k):": "Altura del pico (k):",
+            "Vertex (h, k)": "Vértice (h, k)",
+            "Landing point (x-intercept)": "Punto de caída (corte con x)",
+            "2. Logistic Carrying Capacity": "2. Crecimiento logístico",
+            "A forest grows fast at first, then levels off at the most trees the island can hold, L. The logistic function is P(t) = L / (1 + 9e^(−kt)).": "Un bosque crece rápido al principio y luego se nivela en el máximo de árboles que cabe en la isla, L. La función logística es P(t) = L / (1 + 9e^(−kt)).",
+            "Carrying Capacity (L):": "Capacidad de carga (L):",
+            "Growth Rate Constant (k%):": "Ritmo de crecimiento (k%):",
+            "Inflection Point (L/2)": "Punto de inflexión (L/2)",
+            "Horizontal Asymptote": "Asíntota horizontal",
+            "3. Unit Circle Velocity Vectors": "3. Vectores y círculo unitario",
+            "The launch speed v0 splits into a horizontal part, vx = v0·cos(θ), and a vertical part, vy = v0·sin(θ).": "La velocidad de lanzamiento v0 se separa en una parte horizontal, vx = v0·cos(θ), y una vertical, vy = v0·sin(θ).",
+            "Launch Speed (v0):": "Velocidad de lanzamiento (v0):",
+            "Launch Angle (θ):": "Ángulo de lanzamiento (θ):",
+            "Horizontal vx = v0·cos(θ)": "Horizontal vx = v0·cos(θ)",
+            "Vertical vy = v0·sin(θ)": "Vertical vy = v0·sin(θ)",
+            "4. Parametric Flight (x(t), y(t))": "4. Vuelo paramétrico (x(t), y(t))",
+            "Parametric equations give the horizontal position x(t) and the height y(t) separately, both at the same time t. This launch is at 45°.": "Las ecuaciones paramétricas dan por separado la posición horizontal x(t) y la altura y(t), las dos en el mismo tiempo t. Este lanzamiento es a 45°.",
+            "Initial Speed (v0):": "Velocidad inicial (v0):",
+            "Time (t):": "Tiempo (t):",
+            "Horizontal x(t)": "Horizontal x(t)",
+            "Vertical y(t)": "Vertical y(t)",
+            "<b>Correct.</b> At t = 2 s, x(2) = 18(2) = <b>36 m</b> and y(2) = 25(2) − 5(2²) = 50 − 20 = <b>30 m</b>.": "<b>Correcto.</b> En t = 2 s, x(2) = 18(2) = <b>36 m</b> y y(2) = 25(2) − 5(2²) = 50 − 20 = <b>30 m</b>.",
+            "Close. x(2) = 36 m is right, but the height still needs gravity: subtract 5(2²) = 20 m.": "Casi. x(2) = 36 m está bien, pero a la altura le falta la gravedad: resta 5(2²) = 20 m.",
+            "Check x first: multiply 18 m/s by 2 seconds.": "Revisa x primero: multiplica 18 m/s por 2 segundos.",
+            "<b>Correct.</b> At 45° (π/4), cos and sin are both √2/2 ≈ 0.707, so both parts are <b>28.3 m/s</b>.": "<b>Correcto.</b> A 45° (π/4), cos y sin valen √2/2 ≈ 0.707, así que las dos partes son <b>28.3 m/s</b>.",
+            "<b>Correct.</b> A logistic curve grows fastest at half its carrying capacity: 400 ÷ 2 = <b>200 trees</b>.": "<b>Correcto.</b> Una curva logística crece más rápido en la mitad de su capacidad de carga: 400 ÷ 2 = <b>200 árboles</b>.",
+            "Based on AP® Physics C: Mechanics topics": "Basado en temas de AP® Physics C: Mechanics",
+            "AP® Physics C lab": "Laboratorio de AP® Physics C",
+            "See <b>derivatives as stop-motion</b> and <b>integrals as counting graph squares</b>, and match every straight-line rule (F = m × a) to its spinning twin (τ = I × α).": "Mira las <b>derivadas como fotogramas</b> y las <b>integrales como contar cuadros de una gráfica</b>, y une cada regla en línea recta (F = m × a) con su gemela de giro (τ = I × α).",
+            "Derivatives and integrals": "Derivadas e integrales",
+            "Straight-line and spinning twins": "Gemelos: línea recta y giro",
+            "Explanations for grades 5–12": "Explicaciones para grados 5–12",
+            "Explain it for": "Explícalo para",
+            "The same physics, explained at three levels": "La misma física, explicada en tres niveles",
+            "Grades 5–7": "Grados 5–7",
+            "Grades 8–9": "Grados 8–9",
+            "Grades 10–12": "Grados 10–12",
+            "Explained for grades 5–7": "Explicado para grados 5–7",
+            "Explained for grades 8–9": "Explicado para grados 8–9",
+            "Explained for grades 10–12": "Explicado para grados 10–12",
+            "Two ideas from calculus": "Dos ideas del cálculo",
+            "Stop-motion and collecting": "Fotogramas y acumular",
+            "Derivatives: position → velocity → acceleration": "Derivadas: posición → velocidad → aceleración",
+            "Integrals: acceleration → velocity → position": "Integrales: aceleración → velocidad → posición",
+            "Where you are is your <b>position</b>. How fast you are moving right now is your <b>velocity</b>. Pressing the gas or the brakes is <b>acceleration</b>. A derivative asks one question: how fast is this changing right now?": "Dónde estás es tu <b>posición</b>. Qué tan rápido te mueves ahora es tu <b>velocidad</b>. Pisar el acelerador o el freno es <b>aceleración</b>. Una derivada hace una sola pregunta: ¿qué tan rápido cambia esto ahora mismo?",
+            "Picture a bucket in a rainstorm where the rain keeps changing. To find all the water after an hour, you <b>add up every drop collected</b>. Counting the squares under a velocity graph works the same way, and that is an integral.": "Imagina un cubo en una tormenta donde la lluvia cambia todo el tiempo. Para saber cuánta agua hay después de una hora, <b>sumas cada gota</b>. Contar los cuadros bajo una gráfica de velocidad funciona igual, y eso es una integral.",
+            "Same rule, two kinds of motion": "Una regla, dos tipos de movimiento",
+            "The translation table": "La tabla de traducción",
+            "Everything that moves in a straight line has a <b>twin that spins in a circle</b>. Tap a row to try it below.": "Todo lo que se mueve en línea recta tiene un <b>gemelo que gira en círculo</b>. Toca una fila para probarlo abajo.",
+            "Straight line": "Línea recta",
+            "Spinning twin": "Gemelo de giro",
+            "In plain words": "En palabras simples",
+            "Mass (m)": "Masa (m)",
+            "Moment of Inertia (I)": "Momento de inercia (I)",
+            "How hard it is to start or stop the object moving (or spinning).": "Qué tan difícil es poner en marcha o detener el objeto (o su giro).",
+            "Force (F)": "Fuerza (F)",
+            "Torque (τ)": "Torque (τ)",
+            "A straight push or pull, or a <b>twist</b> like turning a wrench or a door handle.": "Un empujón o tirón recto, o un <b>giro</b> como con una llave o una manija.",
+            "Velocity (v)": "Velocidad (v)",
+            "Angular Velocity (ω)": "Velocidad angular (ω)",
+            "How fast it moves forward (m/s), or how fast it spins (rad/s or RPM).": "Qué tan rápido avanza (m/s) o qué tan rápido gira (rad/s o RPM).",
+            "Heavy things are hard to push. Things with mass far from the center are hard to spin.": "Las cosas pesadas cuestan más de empujar. Las cosas con la masa lejos del centro cuestan más de girar.",
+            "4 experiments": "4 experimentos",
+            "Experiment": "Experimento",
+            "Drawing of the current experiment": "Dibujo del experimento actual",
+            "Three mechanics problems": "Tres problemas de mecánica",
+            "Find a spinning twin, spin a chair with heavy books and count squares under a graph.": "Encuentra un gemelo de giro, gira en una silla con libros pesados y cuenta cuadros bajo una gráfica.",
+            "Find the spinning twin": "Encuentra el gemelo de giro",
+            "In a straight line, <b>force = mass × acceleration (F = m × a)</b>. Use the translation table to swap force, mass and acceleration for their <b>spinning twins</b>.": "En línea recta, <b>fuerza = masa × aceleración (F = m × a)</b>. Usa la tabla para cambiar fuerza, masa y aceleración por sus <b>gemelos de giro</b>.",
+            "Straight line: <b>F = m · a</b> → Spinning twin: <b>?</b>": "Línea recta: <b>F = m · a</b> → Gemelo de giro: <b>?</b>",
+            "A) τ = I · α (torque = moment of inertia × angular acceleration)": "A) τ = I · α (torque = momento de inercia × aceleración angular)",
+            "B) p = m · v (momentum = mass × velocity)": "B) p = m · v (momento lineal = masa × velocidad)",
+            "C) E = m · g · h (gravitational potential energy)": "C) E = m · g · h (energía potencial gravitatoria)",
+            "Hint: force → torque (τ), mass → inertia (I), acceleration → α": "Pista: fuerza → torque (τ), masa → inercia (I), aceleración → α",
+            "The spinning chair": "La silla giratoria",
+            "Sparky spins on a frictionless chair with a heavy book in each hand, <b>arms out at r = 2 m</b>, at <b>ω = 3 rad/s</b>. Then Sparky <b>pulls the books in to r = 1 m</b>, so the rotational inertia (I = mr² for each book) drops to <b>1/4</b>. What happens to the spin speed (ω)?": "Sparky gira en una silla sin fricción con un libro pesado en cada mano, <b>brazos abiertos en r = 2 m</b>, a <b>ω = 3 rad/s</b>. Luego <b>acerca los libros a r = 1 m</b>, y la inercia rotacional (I = mr² por cada libro) baja a <b>1/4</b>. ¿Qué pasa con la velocidad de giro (ω)?",
+            "Angular momentum stays the same: L = I₁·ω₁ = I₂·ω₂": "El momento angular no cambia: L = I₁·ω₁ = I₂·ω₂",
+            "A) It slows to 0 rad/s because the books are closer": "A) Baja a 0 rad/s porque los libros están más cerca",
+            "B) It goes up 4 times, to 12 rad/s, because the inertia shrank": "B) Sube 4 veces, a 12 rad/s, porque la inercia bajó",
+            "C) It stays at 3 rad/s": "C) Sigue en 3 rad/s",
+            "Think of an ice skater pulling their arms in during a spin": "Piensa en alguien que patina sobre hielo y cierra los brazos al girar",
+            "Count squares to find ∫ v dt": "Cuenta cuadros para hallar ∫ v dt",
+            "A toy car's velocity graph is a flat line at <b>5 m/s</b> (5 squares tall) for <b>4 seconds</b> (4 squares wide). How many squares are under the line?": "La gráfica de velocidad de un carrito es una línea plana en <b>5 m/s</b> (5 cuadros de alto) durante <b>4 segundos</b> (4 cuadros de ancho). ¿Cuántos cuadros hay debajo de la línea?",
+            "Distance = ∫₀⁴ (5 m/s) dt = height (5) × width (4)": "Distancia = ∫₀⁴ (5 m/s) dt = alto (5) × ancho (4)",
+            "9 squares (9 m)": "9 cuadros (9 m)",
+            "20 squares (20 m)": "20 cuadros (20 m)",
+            "25 squares (25 m)": "25 cuadros (25 m)",
+            "Count a rectangle 5 squares high and 4 squares wide": "Cuenta un rectángulo de 5 cuadros de alto y 4 de ancho",
+            "Look at what happens before any formula. Skateboards, spinning chairs and marble tracks show inertia and balance, and why counting squares under a speed graph gives distance.": "Mira qué pasa antes de usar fórmulas. Las patinetas, las sillas giratorias y las pistas de canicas muestran la inercia y el equilibrio, y por qué contar cuadros bajo una gráfica de velocidad da la distancia.",
+            "Read position and velocity graphs as stories. Ask what the steepness of the line tells you. Use proportions to link force (F = ma) and torque (τ = Iα).": "Lee las gráficas de posición y velocidad como historias. Pregunta qué te dice la inclinación de la línea. Usa proporciones para unir la fuerza (F = ma) y el torque (τ = Iα).",
+            "Connect calculus to motion. A derivative (v = dx/dt, a = dv/dt) is the slope at one instant, and an integral (Δx = ∫v dt) is the area under the curve.": "Conecta el cálculo con el movimiento. Una derivada (v = dx/dt, a = dv/dt) es la pendiente en un instante, y una integral (Δx = ∫v dt) es el área bajo la curva.",
+            "1. Calculus via Graphing (Grid Squares)": "1. Cálculo con gráficas (cuadros)",
+            "Plot the rover's speed on graph paper. The steeper the line, the harder it is speeding up (acceleration). Count the squares under the line to find how far it went.": "Dibuja la velocidad del robot en papel cuadriculado. Cuanto más inclinada la línea, más rápido acelera. Cuenta los cuadros debajo de la línea para saber cuánto avanzó.",
+            "Look at the velocity vs. time graph. The slope (rise ÷ run) is the acceleration. The area of the shaded triangle (½ × base × height) is how far the rover went.": "Mira la gráfica de velocidad y tiempo. La pendiente (subida ÷ avance) es la aceleración. El área del triángulo (½ × base × altura) es cuánto avanzó el robot.",
+            "The acceleration at an instant is the derivative a(t) = dv/dt, the slope of the tangent. The displacement Δx = ∫₀ᵗ v(t) dt is a definite integral, the area under v(t).": "La aceleración en un instante es la derivada a(t) = dv/dt, la pendiente de la tangente. El desplazamiento Δx = ∫₀ᵗ v(t) dt es una integral definida, el área bajo v(t).",
+            "Acceleration (a):": "Aceleración (a):",
+            "Speed at time t (v)": "Velocidad en el tiempo t (v)",
+            "Distance (∫v dt)": "Distancia (∫v dt)",
+            "2. Inertia & Rotational Mass (I)": "2. Inercia rotacional (I)",
+            "Spin on an office chair with a heavy book in each hand. Pull your arms in and you spin faster. Mass closer to the center is easier to spin.": "Gira en una silla de oficina con un libro pesado en cada mano. Acerca los brazos y giras más rápido. La masa cerca del centro es más fácil de girar.",
+            "Rotational inertia (I) depends on mass and on how far out it sits (r²). Pulling the books in to half the radius makes I 4 times smaller, so the spin speed (ω) goes up 4 times.": "La inercia rotacional (I) depende de la masa y de qué tan lejos está (r²). Acercar los libros a la mitad del radio hace I 4 veces menor, así que la velocidad de giro (ω) sube 4 veces.",
+            "Angular momentum is conserved (L = Iω is constant) and I = Σm·r². A smaller r shrinks I with the square of r, so ω rises even though there is no external torque.": "El momento angular se conserva (L = Iω es constante) e I = Σm·r². Un r menor reduce I con el cuadrado de r, así que ω sube aunque no haya un torque externo.",
+            "Book Mass in Hands (m):": "Masa de cada libro (m):",
+            "Arm Reach Radius (r):": "Alcance de los brazos (r):",
+            "Rotational Inertia (I)": "Inercia rotacional (I)",
+            "Spin Speed (ω)": "Velocidad de giro (ω)",
+            "3. Linear F = ma ↔ Rotational τ = Iα": "3. Lineal F = ma ↔ Rotación τ = Iα",
+            "Pushing a heavy cart in a straight line (force) has a spinning twin: twisting a heavy bicycle wheel (torque). A wider wheel is harder to twist.": "Empujar un carrito pesado en línea recta (fuerza) tiene un gemelo de giro: girar una rueda pesada de bicicleta (torque). Una rueda más ancha cuesta más de girar.",
+            "Compare the twins. In a straight line a = F / m, and in a spin α = τ / I. Twice the torque (τ) makes the spin speed up twice as fast.": "Compara los gemelos. En línea recta a = F / m, y en un giro α = τ / I. El doble de torque (τ) hace que el giro acelere el doble.",
+            "Newton's second law for rotation, τ_net = I·α = I·(dω/dt), mirrors F_net = m·a = m·(dv/dt). For a solid disk I = ½MR², so doubling the radius makes it 4 times harder to spin up.": "La segunda ley de Newton para el giro, τ_net = I·α = I·(dω/dt), refleja F_net = m·a = m·(dv/dt). Para un disco sólido I = ½MR², así que el doble de radio lo hace 4 veces más difícil de girar.",
+            "Force F and torque τ:": "Fuerza F y torque τ:",
+            "Mass m and inertia I:": "Masa m e inercia I:",
+            "Linear Accel (a = F/m)": "Aceleración lineal (a = F/m)",
+            "Angular Accel (α = τ/I)": "Aceleración angular (α = τ/I)",
+            "4. Conservation of Energy (Foam Pipe)": "4. Conservación de la energía (pista)",
+            "Drop a marble down a foam pipe track. Starting high up gives it stored energy (potential). On the way down, that turns into motion energy (kinetic).": "Suelta una canica por una pista de espuma. Empezar arriba le da energía guardada (potencial). Al bajar, se convierte en energía de movimiento (cinética).",
+            "The total mechanical energy stays the same. At the top, potential energy (PE = mgh) is high. At the bottom it has become kinetic energy (KE), so the marble is fastest there.": "La energía mecánica total no cambia. Arriba, la energía potencial (PE = mgh) es alta. Abajo se ha convertido en energía cinética (KE), así que la canica va más rápido ahí.",
+            "Mechanical energy is conserved (Ui + Ki = Uf + Kf). For a rolling marble, mgh = ½mv² + ½Iω² with I = ⅖mr², so potential energy becomes both straight-line and spinning kinetic energy.": "La energía mecánica se conserva (Ui + Ki = Uf + Kf). Para una canica que rueda, mgh = ½mv² + ½Iω² con I = ⅖mr², así que la energía potencial se convierte en energía cinética de avance y de giro.",
+            "Drop Hill Height (h):": "Altura de la colina (h):",
+            "Marble Track Position (x):": "Posición en la pista (x):",
+            "Potential Energy (PE)": "Energía potencial (PE)",
+            "Kinetic Energy (KE)": "Energía cinética (KE)",
+            "<b>Correct.</b> Force (F) becomes torque (τ), mass (m) becomes moment of inertia (I) and acceleration (a) becomes angular acceleration (α): <b>τ = I · α</b>.": "<b>Correcto.</b> La fuerza (F) pasa a ser torque (τ), la masa (m) momento de inercia (I) y la aceleración (a) aceleración angular (α): <b>τ = I · α</b>.",
+            "Not that one. Check the translation table: force becomes torque (τ) and mass becomes rotational inertia (I).": "Esa no. Mira la tabla de traducción: la fuerza pasa a ser torque (τ) y la masa, inercia rotacional (I).",
+            "<b>Correct.</b> Pulling the books in cuts rotational inertia (I) to 1/4, so the spin speed (ω) goes up <b>4 times, to 12 rad/s</b>. Angular momentum stays the same.": "<b>Correcto.</b> Acercar los libros baja la inercia rotacional (I) a 1/4, así que la velocidad de giro (ω) sube <b>4 veces, a 12 rad/s</b>. El momento angular no cambia.",
+            "Not quite. Try experiment 2 above. With the arms in, rotational inertia (I) drops and the spin speed (ω) goes up.": "No exactamente. Prueba el experimento 2 de arriba. Con los brazos cerca, la inercia rotacional (I) baja y la velocidad de giro (ω) sube.",
+            "<b>Correct.</b> 5 squares tall × 4 squares wide = <b>20 squares, or 20 meters</b>. Counting squares under a velocity graph is a definite integral.": "<b>Correcto.</b> 5 cuadros de alto × 4 de ancho = <b>20 cuadros, o 20 metros</b>. Contar cuadros bajo una gráfica de velocidad es una integral definida.",
+            "Research tool": "Herramienta de investigación",
+            "Before and after quiz": "Prueba de antes y después",
+            "Give students the same 10 questions before and after they play. The scores show how much they learned.": "Da a los estudiantes las mismas 10 preguntas antes y después de jugar. Las notas muestran cuánto aprendieron.",
+            "Load example data": "Cargar datos de ejemplo",
+            "Copy as CSV": "Copiar como CSV",
+            "10-question quiz": "Prueba de 10 preguntas",
+            "When is this quiz taken": "Cuándo se hace esta prueba",
+            "Before playing": "Antes de jugar",
+            "After playing": "Después de jugar",
+            "Student name or number": "Nombre o número del estudiante",
+            "e.g., Student #1 (Jordan)": "p. ej., Estudiante 1",
+            "Grade": "Grado",
+            "5th grade": "5.º grado",
+            "6th grade": "6.º grado",
+            "7th grade": "7.º grado",
+            "Save this quiz": "Guardar esta prueba",
+            "These are made-up example students. Press Reset to clear them before you save real quizzes.": "Estos estudiantes son ejemplos inventados. Pulsa Reiniciar para borrarlos antes de guardar pruebas reales.",
+            "Average before": "Promedio antes",
+            "Average after": "Promedio después",
+            "Relative growth": "Mejora relativa",
+            "Average score": "Nota promedio",
+            "Before": "Antes",
+            "After": "Después",
+            "Saved quizzes": "Pruebas guardadas",
+            "Student": "Estudiante",
+            "Taken": "Momento",
+            "Score": "Nota",
+            "No quizzes saved yet": "Aún no hay pruebas guardadas",
+            "Data copied": "Datos copiados",
+            "Paste it into a spreadsheet to make your own charts.": "Pégalos en una hoja de cálculo para hacer tus propias gráficas.",
+            "Real data from before and after a lesson is stronger evidence than an opinion.": "Los datos reales de antes y después de una lección son mejor evidencia que una opinión.",
+            "Quiz saved": "Prueba guardada",
+            "The averages and the list of saved quizzes are up to date.": "Los promedios y la lista de pruebas están al día.",
+            "Q1 • Loops & Optimization": "P1 • Bucles",
+            "Sparky needs to traverse 5 tiles forward under a 3-block limit. What represents optimal algorithm design?": "Sparky debe avanzar 5 casillas con un límite de 3 bloques. ¿Cuál es el mejor algoritmo?",
+            "A) Stack 5 consecutive Move Forward blocks": "A) Poner 5 bloques Avanzar seguidos",
+            "B) Enclose 1 Move Forward inside Repeat 5 Times (2 blocks total)": "B) Poner 1 Avanzar dentro de Repetir 5 veces (2 bloques en total)",
+            "C) Use Turn Left repeatedly": "C) Usar Girar izquierda varias veces",
+            "Q2 • Conditional Selection": "P2 • Condicionales",
+            "What computational role does \"IF Vine Ahead → Jump, ELSE Move\" perform?": "¿Qué función cumple \"SI hay liana → Saltar, SI NO Avanzar\"?",
+            "A) Evaluates sensor inputs to dynamically choose navigation paths": "A) Lee los sensores para elegir el camino en cada momento",
+            "B) Deletes obstacles from memory": "B) Borra los obstáculos de la memoria",
+            "C) Halts robot battery consumption": "C) Detiene el gasto de batería del robot",
+            "Q3 • Newton's 2nd Law (F = m × a)": "P3 • Segunda ley de Newton (F = m × a)",
+            "A 1 kg pod requires 40 N of Force to hit 75m. What launch Force is required for a 2 kg pod to hit the exact same target?": "Una cápsula de 1 kg necesita 40 N de fuerza para llegar a 75 m. ¿Qué fuerza necesita una de 2 kg para llegar al mismo lugar?",
+            "A) 20 N (Half the force)": "A) 20 N (la mitad de la fuerza)",
+            "B) 80 N (Double force to maintain acceleration)": "B) 80 N (el doble de fuerza para mantener la aceleración)",
+            "C) 40 N (Mass does not affect acceleration)": "C) 40 N (la masa no afecta la aceleración)",
+            "Q4 • Ballistic Trajectories": "P4 • Trayectorias",
+            "A 22m cliff obstructs your target. How should the launch angle be adjusted relative to 45°?": "Un acantilado de 22 m tapa la meta. ¿Cómo debes cambiar el ángulo de lanzamiento respecto a 45°?",
+            "A) Reduce angle to 15° to fly underneath": "A) Bajarlo a 15° para pasar por debajo",
+            "B) Increase angle to 65°–70° to generate a high parabolic crest": "B) Subirlo a 65°–70° para hacer un arco alto",
+            "C) Angle has no influence on maximum projectile height": "C) El ángulo no afecta la altura máxima",
+            "Q5 • Variables & Assignment (←)": "P5 • Variables y asignación (←)",
+            "In AP CSP pseudocode: if score ← 40 and then score ← score + 20, what is stored in score?": "En el pseudocódigo de AP CSP: si score ← 40 y luego score ← score + 20, ¿qué guarda score?",
+            "Q6 • 1-Indexed AP Lists": "P6 • Listas de AP desde 1",
+            "In AP CSP pseudocode (1-indexed), if items ← [\"Acorn\", \"Coconut\", \"MegaPod\"], what is items[2]?": "En el pseudocódigo de AP CSP (desde 1), si items ← [\"Acorn\", \"Coconut\", \"MegaPod\"], ¿qué es items[2]?",
+            "Q7 • Mean (Fair Share)": "P7 • Media (reparto igual)",
+            "Daily tree planting counts over 5 days are [2, 3, 4, 5, 6]. What is the Mean?": "En 5 días se plantaron [2, 3, 4, 5, 6] árboles. ¿Cuál es la media?",
+            "A) 4.0 trees/day (20 total ÷ 5 days)": "A) 4.0 árboles/día (20 en total ÷ 5 días)",
+            "B) 20.0 trees/day": "B) 20.0 árboles/día",
+            "C) 2.0 trees/day": "C) 2.0 árboles/día",
+            "Q8 • Median vs Outliers": "P8 • Mediana y valores atípicos",
+            "Why is the Median (4) advantageous when analyzing [2, 3, 4, 5, 120]?": "¿Por qué conviene usar la mediana (4) con los datos [2, 3, 4, 5, 120]?",
+            "A) It resists distortion from the 120 outlier": "A) El valor atípico 120 casi no la cambia",
+            "B) It always equals the largest value": "B) Siempre es igual al valor más grande",
+            "C) It calculates the sum automatically": "C) Calcula la suma automáticamente",
+            "Q9 • Riparian Buffers": "P9 • Plantas en la orilla",
+            "How do riparian vegetative buffers protect aquatic ecosystems from runoff?": "¿Cómo protegen las plantas de la orilla al río del agua que arrastra tierra?",
+            "A) Plant root systems stabilize topsoil and filter sediment": "A) Las raíces sujetan el suelo y filtran el lodo",
+            "B) Trees accelerate storm water velocity": "B) Los árboles aceleran el agua de la tormenta",
+            "C) Buffers evaporate the river water": "C) Las plantas evaporan el agua del río",
+            "Q10 • Carbon Sequestration": "P10 • Guardar carbono",
+            "How do renewable solar power and reforested trees mutually reinforce climate balance?": "¿Cómo ayudan juntos la energía solar y los árboles nuevos al clima?",
+            "A) Solar reduces emissions; trees sequester existing atmospheric CO₂": "A) La energía solar reduce emisiones y los árboles guardan CO₂ del aire",
+            "B) Solar panels produce carbon dioxide": "B) Los paneles solares producen dióxido de carbono",
+            "C) Trees consume solar panels": "C) Los árboles consumen paneles solares",
+            "CSTA standards, Level 2 (ages 11–14)": "Estándares CSTA, nivel 2 (11–14 años)",
+            "NGSS standards, middle school": "Estándares NGSS, escuela intermedia",
+            "Algorithms and programming": "Algoritmos y programación",
+            "Forces, motion and energy": "Fuerzas, movimiento y energía",
+            "Write algorithms for real problems. Students plan each route with <b>sequences, loops and conditions</b>, then read the same ideas as pseudocode in the AP CSP lab.": "Escribir algoritmos para problemas reales. Los estudiantes planean cada ruta con <b>secuencias, bucles y condiciones</b>, y luego leen las mismas ideas en pseudocódigo en el laboratorio de AP CSP.",
+            "Use clearly named <b>variables</b> and do operations on them. The AP CSP lab covers assignment, lists and Boolean values.": "Usar <b>variables</b> con nombres claros y hacer operaciones con ellas. El laboratorio de AP CSP cubre la asignación, las listas y los valores booleanos.",
+            "<b>Break a problem into parts.</b> Block limits push students to split a route into short loops.": "<b>Dividir un problema en partes.</b> El límite de bloques lleva a dividir la ruta en bucles cortos.",
+            "Investigate how a change in motion depends on the <b>sum of the forces</b> and the <b>mass</b>. Students change one at a time and compare landings.": "Investigar cómo el cambio de movimiento depende de la <b>suma de las fuerzas</b> y de la <b>masa</b>. Los estudiantes cambian una cosa a la vez y comparan dónde cae.",
+            "Describe how <b>kinetic energy</b> depends on <b>mass and speed</b>. The launcher shows E<sub>k</sub> = ½mv² through the flight.": "Describir cómo la <b>energía cinética</b> depende de la <b>masa y la velocidad</b>. El lanzador muestra E<sub>k</sub> = ½mv² durante el vuelo.",
+            "Use evidence that <b>gravity depends on mass</b>. The same launch flies farther on Mars and the Moon, which have less mass than Earth.": "Usar evidencia de que <b>la gravedad depende de la masa</b>. El mismo lanzamiento llega más lejos en Marte y en la Luna, que tienen menos masa que la Tierra."
+        };
+
+        function t(en) { return currentLang === 'es' ? (ES_TEXT[en] || en) : en; }
+
+        // Finds the fixed text in the page once, so the language button can swap it
+        const fixedText = [];
+        function collectFixedText() {
+            const clean = str => str.replace(/\s+/g, ' ').trim();
+            const known = str => Object.prototype.hasOwnProperty.call(ES_TEXT, str);
+            const visit = el => {
+                ['aria-label', 'placeholder'].forEach(attr => {
+                    const en = el.getAttribute(attr);
+                    if (en && known(en)) fixedText.push(() => el.setAttribute(attr, t(en)));
+                });
+                const html = clean(el.innerHTML);
+                if (known(html)) {
+                    fixedText.push(() => { el.innerHTML = t(html); });
+                    return;
+                }
+                el.childNodes.forEach(node => {
+                    if (node.nodeType === Node.ELEMENT_NODE) visit(node);
+                    else if (node.nodeType === Node.TEXT_NODE && known(clean(node.data))) {
+                        const en = clean(node.data);
+                        const [, before, after] = node.data.match(/^(\s*)[\s\S]*?(\s*)$/);
+                        fixedText.push(() => { node.data = before + t(en) + after; });
+                    }
+                });
+            };
+            document.querySelectorAll('header, main, #customModalOverlay').forEach(visit);
+        }
+
+        // Feedback that changes as you play. Each line is kept as a function, so it can switch language too
+        const feedback = new Map();
+        function say(el, cls, text, aloud = false) {
+            const show = () => { el.className = cls; el.innerHTML = text(); };
+            feedback.set(el, show);
+            show();
+            if (aloud) speakTextInstant(el.textContent);
+        }
+
+        function solvedBadge(id, solved) {
+            const el = document.getElementById(id);
+            const count = Object.values(solved).filter(Boolean).length;
+            if (el) say(el, el.className, () => tr(`${count} of 3 solved`, `${count} de 3 resueltos`));
+        }
+
+        // Reads the heading, question, code and answer choices of the card a Listen button sits in
+        function speakCard(btn) {
+            const card = btn.closest('.card, [data-read]');
+            const parts = Array.from(card.querySelectorAll('h3, h4, p, th, td, .code, .opt, [data-say]'))
+                .map(el => el.textContent.trim()).filter(Boolean);
+            speakTextInstant(parts.join('. '), true);
+        }
+
         // One row in a lab's concept list
         function conceptRow(handler, idx, activeIdx, meta, title, text) {
             return `
@@ -2334,6 +2855,8 @@ y(t) = 25 · t − 5 · t²</pre>
         ];
 
         function initApp() {
+            collectFixedText();
+            [updateApActivitiesBadge, updateApStatsActivitiesBadge, updateApesActivitiesBadge, updateApPrecalcActivitiesBadge, updateApPhysicsCActivitiesBadge].forEach(update => update());
             renderLevelButtons();
             renderApCspCards();
             renderStatsConceptsGrid();
@@ -2655,7 +3178,7 @@ y(t) = 25 · t − 5 · t²</pre>
         function renderProgramWorkspace() {
             const lvl = LEVELS[currentLevelIndex];
             const list = document.getElementById('programWorkspaceList');
-            if (!list) return;
+            if (!list || lvl.type !== 'CODING') return;
             setRunLabel();
             const total = countTotalBlocks(programBlocks);
 
@@ -3339,9 +3862,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 min: 5, max: 50, defaultVal: 25,
                 getCode: (v) => `batteryLevel ← 50\nboost ← ${v}\nbatteryLevel ← batteryLevel + boost\nDISPLAY("Battery: " + batteryLevel + "%")`,
                 execute: (v) => [
-                    `> Memory: batteryLevel ← 50`,
-                    `> Memory: boost ← ${v}`,
-                    `> Evaluated: batteryLevel ← ${50 + v}`,
+                    `> ${tr('Memory', 'Memoria')}: batteryLevel ← 50`,
+                    `> ${tr('Memory', 'Memoria')}: boost ← ${v}`,
+                    `> ${tr('Result', 'Resultado')}: batteryLevel ← ${50 + v}`,
                     `DISPLAY: "Battery: ${50 + v}%"`
                 ]
             },
@@ -3353,8 +3876,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 min: 10, max: 95, defaultVal: 68,
                 getCode: (v) => `targetDist ← INPUT() // ${v}m\nDISPLAY("Scanning terrain..")\nDISPLAY("Target: " + targetDist + " meters")`,
                 execute: (v) => [
-                    `> INPUT() received: ${v}`,
-                    `> Assigned: targetDist ← ${v}`,
+                    `> ${tr('INPUT() received', 'INPUT() recibió')}: ${v}`,
+                    `> ${tr('Memory', 'Memoria')}: targetDist ← ${v}`,
                     `DISPLAY: "Scanning terrain.."`,
                     `DISPLAY: "Target: ${v} meters"`
                 ]
@@ -3370,8 +3893,8 @@ y(t) = 25 · t − 5 · t²</pre>
                     const rem = v % 2;
                     const can = rem === 0;
                     return [
-                        `> ${v} MOD 2 evaluates to ${rem}`,
-                        `> (${rem} = 0) evaluates to ${can}`,
+                        `> ${v} MOD 2 = ${rem}`,
+                        `> (${rem} = 0) → ${can}`,
                         `DISPLAY: "Remainder: ${rem} | canJump: ${can}"`
                     ];
                 }
@@ -3386,7 +3909,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 execute: (v) => {
                     const high = v > 10;
                     return [
-                        `> (${v} > 10) evaluates to ${high}`,
+                        `> (${v} > 10) → ${high}`,
                         high ? `DISPLAY: "High wall. Use 68° arc"` : `DISPLAY: "Clear. Use 45° distance shot"`
                     ];
                 }
@@ -3399,8 +3922,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 min: 1, max: 6, defaultVal: 4,
                 getCode: (v) => `sparkyX ← 0\nREPEAT UNTIL (sparkyX = ${v}) {\n  sparkyX ← sparkyX + 1\n}\nDISPLAY("Sparky reached coordinate X = " + sparkyX)`,
                 execute: (v) => [
-                    `> Initial: sparkyX ← 0`,
-                    `> Loop executed ${v} cycles until condition sparkyX = ${v}`,
+                    `> ${tr('Start', 'Inicio')}: sparkyX ← 0`,
+                    `> ${tr(`The loop ran ${v} times, until sparkyX = ${v}`, `El bucle se repitió ${v} veces, hasta que sparkyX = ${v}`)}`,
                     `DISPLAY: "Sparky reached coordinate X = ${v}"`
                 ]
             },
@@ -3414,8 +3937,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 execute: (v) => {
                     const arr = ['Acorn', 'Coconut', 'Pinecone', 'MegaPod'];
                     return [
-                        `> 1-Indexed: [1]="Acorn", [2]="Coconut", [3]="Pinecone", [4]="MegaPod"`,
-                        `> Accessed index ${v} → "${arr[v - 1]}"`,
+                        `> ${tr('Positions', 'Posiciones')}: [1]="Acorn", [2]="Coconut", [3]="Pinecone", [4]="MegaPod"`,
+                        `> seedList[${v}] → "${arr[v - 1]}"`,
                         `DISPLAY: "Element at index ${v}: ${arr[v - 1]}"`
                     ];
                 }
@@ -3428,8 +3951,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 min: 1, max: 5, defaultVal: 3,
                 getCode: (v) => `PROCEDURE calcForce(mass, accel) {\n  RETURN(mass * accel)\n}\nforce ← calcForce(${v}, 36)\nDISPLAY("Calculated Force: " + force + " N")`,
                 execute: (v) => [
-                    `> PROCEDURE calcForce(mass=${v}, accel=36) called`,
-                    `> RETURN(${v * 36}) returned to program`,
+                    `> ${tr('Called', 'Se llamó a')} calcForce(${v}, 36)`,
+                    `> ${tr('It returned', 'Devolvió')} ${v * 36}`,
                     `DISPLAY: "Calculated Force: ${v * 36} N"`
                 ]
             }
@@ -3438,7 +3961,7 @@ y(t) = 25 · t − 5 · t²</pre>
         function renderApCspCards() {
             const grid = document.getElementById('apCspCardsGrid');
             if (!grid) return;
-            grid.innerHTML = AP_CSP_CONCEPTS.map((item, idx) => conceptRow('loadApSandboxDemo', idx, currentApConceptIndex, item.badge, item.title, item.explanation)).join('');
+            grid.innerHTML = AP_CSP_CONCEPTS.map((item, idx) => conceptRow('loadApSandboxDemo', idx, currentApConceptIndex, t(item.badge), t(item.title), t(item.explanation))).join('');
         }
 
         function loadApSandboxDemo(idx) {
@@ -3446,17 +3969,17 @@ y(t) = 25 · t − 5 · t²</pre>
             currentApConceptIndex = idx;
             const item = AP_CSP_CONCEPTS[idx];
             markConcept('apCspCardsGrid', idx);
-            document.getElementById('apSandboxTitle').textContent = item.title;
-            document.getElementById('apSandboxExplanation').textContent = item.explanation;
-            document.getElementById('apInputLabel').textContent = item.inputLabel;
+            document.getElementById('apSandboxTitle').textContent = t(item.title);
+            document.getElementById('apSandboxExplanation').textContent = t(item.explanation);
+            document.getElementById('apInputLabel').textContent = t(item.inputLabel);
 
             const slider = document.getElementById('apInteractiveSlider');
             slider.min = item.min;
             slider.max = item.max;
             slider.value = item.defaultVal;
 
-            document.getElementById('apSliderMinLabel').textContent = `Min: ${item.min}`;
-            document.getElementById('apSliderMaxLabel').textContent = `Max: ${item.max}`;
+            document.getElementById('apSliderMinLabel').textContent = `${tr('Min', 'Mín')}: ${item.min}`;
+            document.getElementById('apSliderMaxLabel').textContent = `${tr('Max', 'Máx')}: ${item.max}`;
 
             updateApSandboxPreview();
             executeApSandbox(true);
@@ -3487,37 +4010,26 @@ y(t) = 25 · t − 5 · t²</pre>
         let apActivitiesSolved = { a: false, b: false, c: false };
 
         function updateApActivitiesBadge() {
-            const count = (apActivitiesSolved.a ? 1 : 0) + (apActivitiesSolved.b ? 1 : 0) + (apActivitiesSolved.c ? 1 : 0);
-            const badge = document.getElementById('apActivitiesScoreBadge');
-            if (badge) {
-                badge.textContent = `${count} of 3 solved`;
-                badge.className = count === 3 ? 'text-sm font-medium text-ink' : 'text-sm font-medium text-ink';
-            }
+            solvedBadge('apActivitiesScoreBadge', apActivitiesSolved);
         }
 
         function checkBugHunterFix(choiceIdx) {
             const fb = document.getElementById('bugHunterFeedback');
             const lineEl = document.getElementById('buggyLineText');
-            const codeBox = document.getElementById('bugHunterCodeBox');
+            say(lineEl, lineEl.className, () => `2: chosenPod ← seedList[${[-1, 0, 3][choiceIdx]}]  // ${choiceIdx === 0 ? tr('still crashes', 'sigue fallando') : tr('gets the 3rd pod', 'da la tercera cápsula')}`);
 
             if (choiceIdx === 1) {
                 playSoundEffect('win');
                 apActivitiesSolved.a = true;
                 updateApActivitiesBadge();
-                lineEl.textContent = '2: chosenPod ← seedList[1]  // fixed';
-                lineEl.className = 'text-ink font-medium';
-                codeBox.className = 'code mono-font';
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Fixed.</b> AP® CSP lists start at <b>1</b>, so <code class="mono-font">seedList[1]</code> is "Acorn".';
-                speakTextInstant('Bug resolved. In AP CSP, list indices begin at 1, so seedList at index 1 references the first item.');
+                say(lineEl, lineEl.className, () => `2: chosenPod ← seedList[1]  // ${tr('fixed', 'arreglado')}`);
+                say(fb, 'fb fb-ok', () => t('<b>Fixed.</b> AP® CSP lists start at <b>1</b>, so <code class="mono-font">seedList[1]</code> is "Acorn".'), true);
             } else if (choiceIdx === 0) {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = '<b>Still broken.</b> Index <code class="mono-font">-1</code> does not exist in AP CSP pseudocode.';
+                say(fb, 'fb fb-no', () => t('<b>Still broken.</b> Index <code class="mono-font">-1</code> does not exist in AP CSP pseudocode.'));
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-warn';
-                fb.innerHTML = '<b>It runs, but picks the wrong pod.</b> <code class="mono-font">seedList[3]</code> is "MegaPod", the 3rd item.';
+                say(fb, 'fb fb-warn', () => t('<b>It runs, but picks the wrong pod.</b> <code class="mono-font">seedList[3]</code> is "MegaPod", the 3rd item.'));
             }
         }
 
@@ -3548,7 +4060,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function renderCodeTracePuzzle() {
             const p = TRACE_PUZZLES[currentTracePuzzleIdx];
-            document.getElementById('tracePuzzlePrompt').textContent = p.prompt;
+            document.getElementById('tracePuzzlePrompt').textContent = t(p.prompt);
             document.getElementById('tracePuzzleCode').textContent = p.code;
             const optsEl = document.getElementById('traceOptionsContainer');
             optsEl.innerHTML = p.options.map(val => `
@@ -3557,19 +4069,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 </button>
             `).join('');
             const fb = document.getElementById('tracePuzzleFeedback');
-            fb.className = 'fb';
-            fb.textContent = `Pick your prediction to check it`;
+            say(fb, 'fb', () => t('Pick your prediction to check it'));
         }
 
         function nextCodeTracePuzzle() {
             playSoundEffect('click');
             currentTracePuzzleIdx = (currentTracePuzzleIdx + 1) % TRACE_PUZZLES.length;
             renderCodeTracePuzzle();
-        }
-
-        function speakCodeTracePuzzle() {
-            const p = TRACE_PUZZLES[currentTracePuzzleIdx];
-            speakTextInstant(`${p.prompt} Code: ${p.code}`, true);
         }
 
         function checkCodeTraceGuess(guess) {
@@ -3579,13 +4085,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apActivitiesSolved.b = true;
                 updateApActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = `<b>DISPLAY: ${p.correct}</b> is correct. ${p.explanation}`;
-                speakTextInstant(`Correct prediction. Display outputs ${p.correct}.`);
+                say(fb, 'fb fb-ok', () => `<b>DISPLAY: ${p.correct}</b>. ${tr('Correct', 'Correcto')}. ${t(p.explanation)}`, true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = `Not <code class="mono-font">${guess}</code>. Write down the value after each step and try again.`;
+                say(fb, 'fb fb-no', () => tr(`Not <code class="mono-font">${guess}</code>. Write down the value after each step and try again.`, `No es <code class="mono-font">${guess}</code>. Escribe el valor después de cada paso y prueba otra vez.`));
             }
         }
 
@@ -3624,12 +4127,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apActivitiesSolved.c = true;
                 updateApActivitiesBadge();
-                statusBox.className = 'fb fb-ok';
-                statusBox.innerHTML = '<b>Vault door: open.</b> The expression is TRUE.';
-                speakTextInstant('Solar Vault Unlocked. TRUE and NOT FALSE evaluates to TRUE.');
+                say(statusBox, 'fb fb-ok', () => t('<b>Vault door: open.</b> The expression is TRUE.'), true);
             } else {
-                statusBox.className = 'fb';
-                statusBox.innerHTML = 'Vault door: locked (FALSE)';
+                say(statusBox, 'fb', () => t('Vault door: locked (FALSE)'));
             }
         }
 
@@ -3675,19 +4175,21 @@ y(t) = 25 · t − 5 · t²</pre>
             }
         ];
 
+        let currentStatsTopic = 0;
         function renderStatsConceptsGrid() {
             const grid = document.getElementById('statsConceptsGrid');
             if (!grid) return;
-            grid.innerHTML = AP_STATS_TOPICS.map((item, idx) => conceptRow('loadStatsTopic', idx, 0, '', item.title, item.body)).join('');
+            grid.innerHTML = AP_STATS_TOPICS.map((item, idx) => conceptRow('loadStatsTopic', idx, currentStatsTopic, '', t(item.title), t(item.body))).join('');
         }
 
         function loadStatsTopic(idx) {
             playSoundEffect('click');
-            const t = AP_STATS_TOPICS[idx];
+            const topic = AP_STATS_TOPICS[idx];
+            currentStatsTopic = idx;
             markConcept('statsConceptsGrid', idx);
-            document.getElementById('statsSpotlightHeader').textContent = t.header;
-            document.getElementById('statsSpotlightBody').textContent = t.body;
-            t.preset.forEach((val, i) => {
+            document.getElementById('statsSpotlightHeader').textContent = t(topic.header);
+            document.getElementById('statsSpotlightBody').textContent = t(topic.body);
+            topic.preset.forEach((val, i) => {
                 document.getElementById(`statDay${i}`).value = val;
             });
             updateStatsPlayground();
@@ -3702,7 +4204,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function updateStatsPlayground() {
-            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+            const days = tr(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], ['Lun', 'Mar', 'Mié', 'Jue', 'Vie']);
             const vals = [];
             for (let i = 0; i < 5; i++) {
                 const sliderEl = document.getElementById(`statDay${i}`);
@@ -3724,8 +4226,8 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('liveStatMedian').textContent = median;
             document.getElementById('liveStatRange').textContent = range;
 
-            document.getElementById('statsSortedLineup').textContent = `Sorted: [${sorted[0]}, ${sorted[1]}, (${sorted[2]}), ${sorted[3]}, ${sorted[4]}]`;
-            document.getElementById('statsMathStep').textContent = `Mean: (${vals.join('+')}) ÷ 5 = ${sum} ÷ 5 = ${mean} | Range: ${sorted[4]}−${sorted[0]} = ${range}`;
+            document.getElementById('statsSortedLineup').textContent = `${tr('Sorted', 'En orden')}: [${sorted[0]}, ${sorted[1]}, (${sorted[2]}), ${sorted[3]}, ${sorted[4]}]`;
+            document.getElementById('statsMathStep').textContent = `${tr('Mean', 'Media')}: (${vals.join('+')}) ÷ 5 = ${sum} ÷ 5 = ${mean} | ${tr('Range', 'Rango')}: ${sorted[4]}−${sorted[0]} = ${range}`;
 
             const chartEl = document.getElementById('statsBarChartContainer');
             if (chartEl) {
@@ -3750,21 +4252,21 @@ y(t) = 25 · t − 5 · t²</pre>
         const STATS_SLIDER_CHALLENGES = [
             {
                 title: 'Goal 1: mean of 6.0, all days different',
-                prompt: 'Set the sliders so the <b>Mean is exactly 6.0</b>, and <b>no two days share the same number</b> (e.g., [4, 5, 6, 7, 8]).',
+                prompt: 'Set the sliders so the <b>mean is exactly 6.0</b> and <b>no two days have the same number</b>.',
                 hintPreset: [4, 5, 6, 7, 8],
                 check: (vals, mean) => Math.abs(mean - 6.0) < 0.01 && new Set(vals).size === 5,
                 successMsg: 'Solved. Every day is different and the mean is 6.0.'
             },
             {
                 title: 'Goal 2: median of 3, mean of 5.0 or more',
-                prompt: 'Set five days where <b>Median is 3</b>, but <b>Mean is 5.0 or higher</b> (hint: make Friday very high).',
+                prompt: 'Make the <b>median 3</b> but the <b>mean 5.0 or higher</b>. Hint: make one day very high.',
                 hintPreset: [2, 3, 3, 5, 12],
                 check: (vals, mean, median) => median === 3 && mean >= 5.0,
                 successMsg: 'Solved. The outlier pulls the mean up, but the median stays at 3.'
             },
             {
                 title: 'Goal 3: range of 0',
-                prompt: 'Adjust sliders so <b>Range is 0</b> and <b>Total Trees is 35</b> ([7, 7, 7, 7, 7]).',
+                prompt: 'Make the <b>range 0</b> with <b>35 trees in total</b>.',
                 hintPreset: [7, 7, 7, 7, 7],
                 check: (vals, mean, median, range, sum) => range === 0 && sum === 35,
                 successMsg: 'Solved. When every day is the same, the range is 0.'
@@ -3772,12 +4274,7 @@ y(t) = 25 · t − 5 · t²</pre>
         ];
 
         function updateApStatsActivitiesBadge() {
-            const count = (apStatsActivitiesSolved.a ? 1 : 0) + (apStatsActivitiesSolved.b ? 1 : 0) + (apStatsActivitiesSolved.c ? 1 : 0);
-            const badge = document.getElementById('apStatsActivitiesScoreBadge');
-            if (badge) {
-                badge.textContent = `${count} of 3 solved`;
-                badge.className = count === 3 ? 'text-sm font-medium text-ink' : 'text-sm font-medium text-ink';
-            }
+            solvedBadge('apStatsActivitiesScoreBadge', apStatsActivitiesSolved);
         }
 
         function checkStatsSliderChallenge(vals, mean, median, range, sum) {
@@ -3786,7 +4283,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
             const stateEl = document.getElementById('statsChallengeLiveState');
             if (stateEl) {
-                stateEl.textContent = `Now: mean ${mean.toFixed(1)}, median ${median}, range ${range}`;
+                stateEl.textContent = tr(`Now: mean ${mean.toFixed(1)}, median ${median}, range ${range}`, `Ahora: media ${mean.toFixed(1)}, mediana ${median}, rango ${range}`);
             }
 
             const fb = document.getElementById('statsChallengeFeedback');
@@ -3798,11 +4295,9 @@ y(t) = 25 · t − 5 · t²</pre>
                     updateApStatsActivitiesBadge();
                 }
                 if (!fb.classList.contains('fb-ok')) playSoundEffect('win');
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = ch.successMsg;
+                say(fb, 'fb fb-ok', () => t(ch.successMsg));
             } else {
-                fb.className = 'fb';
-                fb.innerHTML = 'Move the Mon to Fri sliders above';
+                say(fb, 'fb', () => t('Move the Mon to Fri sliders above'));
             }
         }
 
@@ -3810,8 +4305,8 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             currentStatsChallengeIdx = (currentStatsChallengeIdx + 1) % STATS_SLIDER_CHALLENGES.length;
             const ch = STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx];
-            document.getElementById('statsChallengeTitle').textContent = ch.title;
-            document.getElementById('statsChallengePrompt').innerHTML = ch.prompt;
+            document.getElementById('statsChallengeTitle').textContent = t(ch.title);
+            document.getElementById('statsChallengePrompt').innerHTML = t(ch.prompt);
             updateStatsPlayground();
         }
 
@@ -3822,11 +4317,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 document.getElementById(`statDay${i}`).value = v;
             });
             updateStatsPlayground();
-        }
-
-        function speakStatsSliderChallenge() {
-            const ch = STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx];
-            speakTextInstant(`${ch.title}. ${ch.prompt.replace(/<[^>]*>/g, '')}`, true);
         }
 
         function checkOutlierPick(val) {
@@ -3840,25 +4330,28 @@ y(t) = 25 · t − 5 · t²</pre>
                 apStatsActivitiesSolved.b = true;
                 updateApStatsActivitiesBadge();
                 if (btn195) {
-                    btn195.textContent = '195m';
+                    btn195.textContent = '195 m';
                     btn195.className = 'opt mono-font px-1 line-through text-ink3';
                 }
                 meanEl.textContent = '97.8 → 73.5 m';
                 meanEl.className = 'font-medium text-ink';
                 medEl.textContent = '74.0 → 73.5 m';
                 medEl.className = 'font-medium text-ink';
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Outlier removed.</b> Without 195 m the mean moves by 24.3 m, but the median moves by only 0.5 m.';
-                speakTextInstant('Outlier isolated. The Mean changed substantially, demonstrating that the Median is resistant to outliers.');
+                say(fb, 'fb fb-ok', () => t('<b>Outlier removed.</b> Without 195 m the mean moves by 24.3 m, but the median moves by only 0.5 m.'), true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = `<b>${val} m</b> is close to the others. Look for the one that is far away.`;
+                say(fb, 'fb fb-no', () => tr(`<b>${val} m</b> is close to the others. Look for the one that is far away.`, `<b>${val} m</b> está cerca de los demás. Busca el que está muy lejos.`));
             }
         }
 
         let seedBagTotalDraws = 0;
         let seedBagGoldenHits = 0;
+
+        function showSeedBagCounts() {
+            const pct = seedBagTotalDraws ? ((seedBagGoldenHits / seedBagTotalDraws) * 100).toFixed(1) : '0.0';
+            document.getElementById('probTotalTrials').textContent = tr(`${seedBagTotalDraws} pods`, `${seedBagTotalDraws} cápsulas`);
+            document.getElementById('probExperimentalPct').textContent = tr(`${seedBagGoldenHits} (${pct}%), expected 10%`, `${seedBagGoldenHits} (${pct}%), se espera 10%`);
+        }
 
         function runSeedBagDraws(numDraws) {
             playSoundEffect('battery');
@@ -3868,20 +4361,18 @@ y(t) = 25 · t − 5 · t²</pre>
                 if (roll === 10) seedBagGoldenHits++;
             }
 
+            const draws = seedBagTotalDraws;
             const expPct = ((seedBagGoldenHits / seedBagTotalDraws) * 100).toFixed(1);
-            document.getElementById('probTotalTrials').textContent = `${seedBagTotalDraws} pods`;
-            document.getElementById('probExperimentalPct').textContent = `${seedBagGoldenHits} (${expPct}%), expected 10%`;
+            showSeedBagCounts();
 
             const fb = document.getElementById('probSpinnerFeedback');
             if (seedBagTotalDraws >= 100) {
                 apStatsActivitiesSolved.c = true;
                 updateApStatsActivitiesBadge();
                 playSoundEffect('win');
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = `<b>${expPct}% after ${seedBagTotalDraws} draws.</b> The more pods you draw, the closer it tends to get to <b>10%</b>. That is the law of large numbers.`;
+                say(fb, 'fb fb-ok', () => tr(`<b>${expPct}% after ${draws} draws.</b> The more pods you draw, the closer it tends to get to <b>10%</b>. That is the law of large numbers.`, `<b>${expPct}% después de ${draws} cápsulas.</b> Cuantas más sacas, más se suele acercar a <b>10%</b>. Esa es la ley de los grandes números.`));
             } else {
-                fb.className = 'fb';
-                fb.innerHTML = `<b>${expPct}% after ${seedBagTotalDraws} draws.</b> Small samples jump around. Draw 100 or more.`;
+                say(fb, 'fb', () => tr(`<b>${expPct}% after ${draws} draws.</b> Small samples jump around. Draw 100 or more.`, `<b>${expPct}% después de ${draws} cápsulas.</b> Con pocas, el porcentaje salta mucho. Saca 100 o más.`));
             }
         }
 
@@ -3889,11 +4380,9 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             seedBagTotalDraws = 0;
             seedBagGoldenHits = 0;
-            document.getElementById('probTotalTrials').textContent = '0 pods';
-            document.getElementById('probExperimentalPct').textContent = '0 (0.0%), expected 10%';
+            showSeedBagCounts();
             const fb = document.getElementById('probSpinnerFeedback');
-            fb.className = 'fb';
-            fb.textContent = 'Draw 100 or more pods and watch the percentage';
+            say(fb, 'fb', () => t('Draw 100 or more pods and watch the percentage'));
         }
 
         /* ==========================================================
@@ -3909,21 +4398,23 @@ y(t) = 25 · t − 5 · t²</pre>
             { title: '6. Global Carbon Sinks (Unit 9)', text: 'Forests take CO₂ out of the air and store it for decades.', trees: 48, solar: 90, buffer: 20 }
         ];
 
+        let currentApesTopic = 0;
         function renderApesConceptsGrid() {
             const grid = document.getElementById('apesConceptsGrid');
             if (!grid) return;
-            grid.innerHTML = APES_TOPICS.map((item, idx) => conceptRow('loadApesTopic', idx, 0, '', item.title, item.text)).join('');
+            grid.innerHTML = APES_TOPICS.map((item, idx) => conceptRow('loadApesTopic', idx, currentApesTopic, '', t(item.title), t(item.text))).join('');
         }
 
         function loadApesTopic(idx) {
             playSoundEffect('click');
-            const t = APES_TOPICS[idx];
+            const topic = APES_TOPICS[idx];
+            currentApesTopic = idx;
             markConcept('apesConceptsGrid', idx);
-            document.getElementById('apesSpotlightTitle').textContent = `${t.title}`;
-            document.getElementById('apesSpotlightText').textContent = t.text;
-            document.getElementById('apesTreeSlider').value = t.trees;
-            document.getElementById('apesSolarSlider').value = t.solar;
-            document.getElementById('apesBufferSlider').value = t.buffer;
+            document.getElementById('apesSpotlightTitle').textContent = t(topic.title);
+            document.getElementById('apesSpotlightText').textContent = t(topic.text);
+            document.getElementById('apesTreeSlider').value = topic.trees;
+            document.getElementById('apesSolarSlider').value = topic.solar;
+            document.getElementById('apesBufferSlider').value = topic.buffer;
             updateApesSimulation();
         }
 
@@ -3945,7 +4436,7 @@ y(t) = 25 · t − 5 · t²</pre>
             }
             for (let x = bank + 4; x < bank + reeds; x += 7) grass += `<path d="M${x} 114q-1-12-4-17M${x} 114q1-10 4-14" stroke="#2c7a4b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
             const river = buffer >= 18 ? '#6fb0c2' : buffer >= 8 ? '#8fb0a6' : '#ab9a74';
-            el.innerHTML = `<svg viewBox="0 0 720 160" width="100%" role="img" aria-label="${trees} trees, ${solar}% solar, ${buffer} m riverbank buffer">
+            el.innerHTML = `<svg viewBox="0 0 720 160" width="100%" role="img" aria-label="${tr(`${trees} trees, ${solar}% solar, ${buffer} m riverbank buffer`, `${trees} árboles, ${solar}% solar, franja de ${buffer} m en la orilla`)}">
                 <rect width="720" height="160" fill="#dcecef"/>
                 <path d="M0 112V88c90-40 170-6 270-20s150-46 260-22 130 10 190 2v64z" fill="#c9e0dc"/>
                 <path d="M0 124h${bank - 18}l14 36H0z" fill="${river}"/>
@@ -3974,24 +4465,24 @@ y(t) = 25 · t − 5 · t²</pre>
 
             document.getElementById('apesHealthScore').textContent = `${health}%`;
             document.getElementById('apesCarbonAbsorbed').textContent = `${carbonKg} kg`;
-            document.getElementById('apesSpeciesCount').textContent = `${species} species`;
+            document.getElementById('apesSpeciesCount').textContent = tr(`${species} species`, `${species} especies`);
 
             drawHabitat(trees, solar, buffer);
 
             const statusEl = document.getElementById('apesHealthStatus');
             const summaryMsg = document.getElementById('apesSummaryMessage');
             if (health >= 80) {
-                statusEl.textContent = 'Thriving';
+                statusEl.textContent = t('Thriving');
                 statusEl.className = 'text-[13px] text-ink font-medium';
-                summaryMsg.textContent = 'The island is healthy and growing back.';
+                summaryMsg.textContent = t('The island is healthy and growing back.');
             } else if (health >= 50) {
-                statusEl.textContent = 'Balanced';
+                statusEl.textContent = t('Balanced');
                 statusEl.className = 'text-[13px] text-ink font-medium';
-                summaryMsg.textContent = buffer < 18 ? 'The island is stable. A wider buffer would support more species.' : 'The island is stable. More trees or solar power would help.';
+                summaryMsg.textContent = t(buffer < 18 ? 'The island is stable. A wider buffer would support more species.' : 'The island is stable. More trees or solar power would help.');
             } else {
-                statusEl.textContent = 'At risk';
+                statusEl.textContent = t('At risk');
                 statusEl.className = 'text-[13px] text-ink font-medium';
-                summaryMsg.textContent = 'Habitats are breaking up and soil is washing away.';
+                summaryMsg.textContent = t('Habitats are breaking up and soil is washing away.');
             }
 
             checkApesSliderCrisis(trees, solar, buffer, health, carbonKg, species);
@@ -4026,12 +4517,7 @@ y(t) = 25 · t − 5 · t²</pre>
         ];
 
         function updateApesActivitiesBadge() {
-            const count = (apesCrisesSolved.a ? 1 : 0) + (apesCrisesSolved.b ? 1 : 0) + (apesCrisesSolved.c ? 1 : 0);
-            const badge = document.getElementById('apesActivitiesScoreBadge');
-            if (badge) {
-                badge.textContent = `${count} of 3 solved`;
-                badge.className = count === 3 ? 'text-sm font-medium text-ink' : 'text-sm font-medium text-ink';
-            }
+            solvedBadge('apesActivitiesScoreBadge', apesCrisesSolved);
         }
 
         function checkApesSliderCrisis(trees, solar, buffer, health, carbonKg, species) {
@@ -4040,7 +4526,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
             const stateEl = document.getElementById('apesCrisisLiveState');
             if (stateEl) {
-                stateEl.textContent = `Now: health ${health}%, buffer ${buffer} m, ${species} species`;
+                stateEl.textContent = tr(`Now: health ${health}%, buffer ${buffer} m, ${species} species`, `Ahora: salud ${health}%, franja ${buffer} m, ${species} especies`);
             }
 
             const fb = document.getElementById('apesCrisisFeedback');
@@ -4052,11 +4538,9 @@ y(t) = 25 · t − 5 · t²</pre>
                     updateApesActivitiesBadge();
                 }
                 if (!fb.classList.contains('fb-ok')) playSoundEffect('win');
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = crisis.successMsg;
+                say(fb, 'fb fb-ok', () => t(crisis.successMsg));
             } else {
-                fb.className = 'fb';
-                fb.innerHTML = 'Move the island sliders above';
+                say(fb, 'fb', () => t('Move the island sliders above'));
             }
         }
 
@@ -4064,8 +4548,8 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             currentApesCrisisIdx = (currentApesCrisisIdx + 1) % APES_SLIDER_CRISES.length;
             const c = APES_SLIDER_CRISES[currentApesCrisisIdx];
-            document.getElementById('apesCrisisTitle').textContent = c.title;
-            document.getElementById('apesCrisisPrompt').innerHTML = c.prompt;
+            document.getElementById('apesCrisisTitle').textContent = t(c.title);
+            document.getElementById('apesCrisisPrompt').innerHTML = t(c.prompt);
             updateApesSimulation();
         }
 
@@ -4078,11 +4562,6 @@ y(t) = 25 · t − 5 · t²</pre>
             updateApesSimulation();
         }
 
-        function speakApesSliderCrisis() {
-            const c = APES_SLIDER_CRISES[currentApesCrisisIdx];
-            speakTextInstant(`${c.title}. ${c.prompt.replace(/<[^>]*>/g, '')}`, true);
-        }
-
         function checkNetZeroMath(treesPicked) {
             const fb = document.getElementById('netZeroMathFeedback');
             if (treesPicked === 38) {
@@ -4091,14 +4570,11 @@ y(t) = 25 · t − 5 · t²</pre>
                 updateApesActivitiesBadge();
                 document.getElementById('apesTreeSlider').value = 38;
                 updateApesSimulation();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Net zero.</b> 38 trees × 22 kg = <b>836 kg of CO₂ a year</b>.';
-                speakTextInstant('Net-Zero achieved. 38 trees times 22 kilograms is 836 kilograms of CO2.');
+                say(fb, 'fb fb-ok', () => t('<b>Net zero.</b> 38 trees × 22 kg = <b>836 kg of CO₂ a year</b>.'), true);
             } else {
                 playSoundEffect('fail');
                 const absorbed = treesPicked * TREE_KG;
-                fb.className = 'fb fb-no';
-                fb.innerHTML = `<b>${treesPicked} trees</b> × 22 kg = <b>${absorbed} kg of CO₂</b>. Work out 836 ÷ 22.`;
+                say(fb, 'fb fb-no', () => tr(`<b>${treesPicked} trees</b> × 22 kg = <b>${absorbed} kg of CO₂</b>. Work out 836 ÷ 22.`, `<b>${treesPicked} árboles</b> × 22 kg = <b>${absorbed} kg de CO₂</b>. Calcula 836 ÷ 22.`));
             }
         }
 
@@ -4119,17 +4595,12 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apesCrisesSolved.c = true;
                 updateApesActivitiesBadge();
-                pctEl.textContent = '95%, clear water';
-                pctEl.className = 'font-medium text-ink';
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Clear water.</b> Plants on the riverbank stopped 95% of the mud in this model.';
-                speakTextInstant('Riparian buffer filtered 95 percent of storm sediment, preserving river clarity.');
+                say(pctEl, 'font-medium text-ink', () => t('95%, clear water'));
+                say(fb, 'fb fb-ok', () => t('<b>Clear water.</b> Plants on the riverbank stopped 95% of the mud in this model.'), true);
             } else {
                 playSoundEffect('fail');
-                pctEl.textContent = '10%, muddy river';
-                pctEl.className = 'font-medium text-ink';
-                fb.className = 'fb fb-no';
-                fb.innerHTML = '<b>Muddy river.</b> Bare soil let most of the mud wash into the water. Try Bank B.';
+                say(pctEl, 'font-medium text-ink', () => t('10%, muddy river'));
+                say(fb, 'fb fb-no', () => t('<b>Muddy river.</b> Bare soil let most of the mud wash into the water. Try Bank B.'));
             }
         }
 
@@ -4147,12 +4618,12 @@ y(t) = 25 · t − 5 · t²</pre>
                 p2Label: 'Maximum Vertex Height (k):',
                 p2Min: 12, p2Max: 48, p2Val: 32, p2Unit: 'm',
                 m1Title: 'Vertex (h, k)',
-                m2Title: 'Landing Root (x-int)'
+                m2Title: 'Landing point (x-intercept)'
             },
             {
                 unitBadge: 'Unit 2 • Exponential & Logistic',
                 title: '2. Logistic Carrying Capacity',
-                text: 'Reforestation follows a logistic growth function P(t) = L / (1 + 9e^(−kt)), leveling off at the island\'s carrying capacity L.',
+                text: 'A forest grows fast at first, then levels off at the most trees the island can hold, L. The logistic function is P(t) = L / (1 + 9e^(−kt)).',
                 p1Label: 'Carrying Capacity (L):',
                 p1Min: 100, p1Max: 500, p1Val: 300, p1Unit: ' trees',
                 p2Label: 'Growth Rate Constant (k%):',
@@ -4163,7 +4634,7 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 unitBadge: 'Unit 3 • Trigonometric Vectors',
                 title: '3. Unit Circle Velocity Vectors',
-                text: 'Initial launch velocity v0 decomposes into horizontal vx = v0·cos(θ) and vertical vy = v0·sin(θ) via the Unit Circle.',
+                text: 'The launch speed v0 splits into a horizontal part, vx = v0·cos(θ), and a vertical part, vy = v0·sin(θ).',
                 p1Label: 'Launch Speed (v0):',
                 p1Min: 20, p1Max: 80, p1Val: 50, p1Unit: ' m/s',
                 p2Label: 'Launch Angle (θ):',
@@ -4174,10 +4645,10 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 unitBadge: 'Unit 4 • Parametric Functions',
                 title: '4. Parametric Flight (x(t), y(t))',
-                text: 'Parametric equations track horizontal x(t) and vertical y(t) position independently at any flight time t.',
+                text: 'Parametric equations give the horizontal position x(t) and the height y(t) separately, both at the same time t. This launch is at 45°.',
                 p1Label: 'Initial Speed (v0):',
                 p1Min: 25, p1Max: 65, p1Val: 45, p1Unit: ' m/s',
-                p2Label: 'Time Snapshot (t):',
+                p2Label: 'Time (t):',
                 p2Min: 5, p2Max: 40, p2Val: 20, p2Unit: ' ds',
                 m1Title: 'Horizontal x(t)',
                 m2Title: 'Vertical y(t)'
@@ -4187,32 +4658,37 @@ y(t) = 25 · t − 5 · t²</pre>
         function renderPrecalcConceptsGrid() {
             const grid = document.getElementById('precalcConceptsGrid');
             if (!grid) return;
-            grid.innerHTML = AP_PRECALC_TOPICS.map((item, idx) => conceptRow('loadPrecalcTopic', idx, currentPrecalcUnitIdx, '', item.title, item.text)).join('');
+            grid.innerHTML = AP_PRECALC_TOPICS.map((item, idx) => conceptRow('loadPrecalcTopic', idx, currentPrecalcUnitIdx, '', t(item.title), t(item.text))).join('');
+        }
+
+        function showPrecalcText() {
+            const topic = AP_PRECALC_TOPICS[currentPrecalcUnitIdx];
+            document.getElementById('precalcSandboxTitle').textContent = t(topic.title);
+            document.getElementById('precalcSpotlightText').textContent = t(topic.text);
+            document.getElementById('precalcParam1Label').textContent = t(topic.p1Label);
+            document.getElementById('precalcParam2Label').textContent = t(topic.p2Label);
+            document.getElementById('precalcMetric1Title').textContent = t(topic.m1Title);
+            document.getElementById('precalcMetric2Title').textContent = t(topic.m2Title);
         }
 
         function loadPrecalcTopic(idx) {
             playSoundEffect('click');
             currentPrecalcUnitIdx = idx;
-            const t = AP_PRECALC_TOPICS[idx];
+            const topic = AP_PRECALC_TOPICS[idx];
             markConcept('precalcConceptsGrid', idx);
-            document.getElementById('precalcSandboxTitle').textContent = t.title;
-            document.getElementById('precalcSpotlightText').textContent = t.text;
+            showPrecalcText();
 
             const s1 = document.getElementById('precalcParam1Slider');
             const s2 = document.getElementById('precalcParam2Slider');
 
-            document.getElementById('precalcParam1Label').textContent = t.p1Label;
-            s1.min = t.p1Min;
-            s1.max = t.p1Max;
-            s1.value = t.p1Val;
+            s1.min = topic.p1Min;
+            s1.max = topic.p1Max;
+            s1.value = topic.p1Val;
 
-            document.getElementById('precalcParam2Label').textContent = t.p2Label;
-            s2.min = t.p2Min;
-            s2.max = t.p2Max;
-            s2.value = t.p2Val;
+            s2.min = topic.p2Min;
+            s2.max = topic.p2Max;
+            s2.value = topic.p2Val;
 
-            document.getElementById('precalcMetric1Title').textContent = t.m1Title;
-            document.getElementById('precalcMetric2Title').textContent = t.m2Title;
 
             updatePrecalcSimulation();
         }
@@ -4303,14 +4779,14 @@ y(t) = 25 · t − 5 · t²</pre>
                 plotDots(ctx, pts, INK.leaf);
                 dot(ctx, X(p1), Y(p2), 5, INK.clay);
                 dot(ctx, X(root2), Y(0), 5, INK.leaf);
-                plotLabel(ctx, `Vertex (${p1}, ${p2})`, X(p1) - 52, Y(p2) + (p2 > 42 ? 22 : -12), w);
+                plotLabel(ctx, `${tr('Vertex', 'Vértice')} (${p1}, ${p2})`, X(p1) - 52, Y(p2) + (p2 > 42 ? 22 : -12), w);
             } else if (idx === 1) {
                 // Unit 2: P(t) = L / (1 + 9e^(-kt))
                 const k = p2 / 100;
-                set('precalcParam1Val', `${p1} trees`);
+                set('precalcParam1Val', tr(`${p1} trees`, `${p1} árboles`));
                 set('precalcParam2Val', `k = ${k.toFixed(2)}`);
                 set('precalcLiveFormulaBadge', `P(t) = ${p1} / (1 + 9·e^(−${k.toFixed(2)}t))`);
-                set('precalcMetric1Val', `P = ${Math.round(p1 / 2)} trees`);
+                set('precalcMetric1Val', tr(`P = ${Math.round(p1 / 2)} trees`, `P = ${Math.round(p1 / 2)} árboles`));
                 set('precalcMetric2Val', `y = ${p1}`);
 
                 const { X, Y } = plotFrame(ctx, w, h, { xMax: 20, xStep: 5, yMax: 550, yStep: 100 });
@@ -4323,7 +4799,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 const tInf = Math.log(9) / k;
                 if (tInf <= 20) {
                     dot(ctx, X(tInf), Y(p1 / 2), 5, INK.clay);
-                    plotLabel(ctx, `Fastest growth: year ${tInf.toFixed(1)}, ${Math.round(p1 / 2)} trees`, X(tInf) + 12, Y(p1 / 2) + 5, w);
+                    plotLabel(ctx, tr(`Fastest growth: year ${tInf.toFixed(1)}, ${Math.round(p1 / 2)} trees`, `Crece más: año ${tInf.toFixed(1)}, ${Math.round(p1 / 2)} árboles`), X(tInf) + 12, Y(p1 / 2) + 5, w);
                 }
             } else if (idx === 2) {
                 // Unit 3: velocity components from the unit circle
@@ -4381,20 +4857,15 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function speakCurrentPrecalcSpotlight() {
-            const t = AP_PRECALC_TOPICS[currentPrecalcUnitIdx];
+            const topic = AP_PRECALC_TOPICS[currentPrecalcUnitIdx];
             const formula = document.getElementById('precalcLiveFormulaBadge').textContent;
-            speakTextInstant(`${t.title}. ${t.text}. Current function: ${formula}`, true);
+            speakTextInstant(`${t(topic.title)}. ${t(topic.text)}. ${formula}`, true);
         }
 
         let apPrecalcActivitiesSolved = { a: false, b: false, c: false };
 
         function updateApPrecalcActivitiesBadge() {
-            const count = (apPrecalcActivitiesSolved.a ? 1 : 0) + (apPrecalcActivitiesSolved.b ? 1 : 0) + (apPrecalcActivitiesSolved.c ? 1 : 0);
-            const badge = document.getElementById('apPrecalcActivitiesScoreBadge');
-            if (badge) {
-                badge.textContent = `${count} of 3 solved`;
-                badge.className = count === 3 ? 'text-sm font-medium text-ink' : 'text-sm font-medium text-ink';
-            }
+            solvedBadge('apPrecalcActivitiesScoreBadge', apPrecalcActivitiesSolved);
         }
 
         function checkPrecalcParametric(choiceIdx) {
@@ -4403,17 +4874,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apPrecalcActivitiesSolved.a = true;
                 updateApPrecalcActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Correct.</b> At t = 2s: x(2) = 18(2) = <b>36 m</b>, and y(2) = 25(2) − 5(2²) = 50 − 20 = <b>30 m</b>.';
-                speakTextInstant('Correct. At t equals 2 seconds, x is 36 meters and y is 30 meters.');
+                say(fb, 'fb fb-ok', () => t('<b>Correct.</b> At t = 2 s, x(2) = 18(2) = <b>36 m</b> and y(2) = 25(2) − 5(2²) = 50 − 20 = <b>30 m</b>.'), true);
             } else if (choiceIdx === 2) {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-warn';
-                fb.innerHTML = 'Close. x(2) = 36 m is right, but don\'t forget to subtract gravity: − 5·(2²) = − 20 m from vertical height.';
+                say(fb, 'fb fb-warn', () => t('Close. x(2) = 36 m is right, but the height still needs gravity: subtract 5(2²) = 20 m.'));
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = 'Remember to multiply horizontal velocity 18 m/s by t = 2 seconds.';
+                say(fb, 'fb fb-no', () => t('Check x first: multiply 18 m/s by 2 seconds.'));
             }
         }
 
@@ -4424,19 +4891,16 @@ y(t) = 25 · t − 5 · t²</pre>
             const vx = (40 * Math.cos(rad)).toFixed(1);
             const vy = (40 * Math.sin(rad)).toFixed(1);
 
-            readout.innerHTML = `At <b>θ = ${angleDeg}°</b>: v<sub>x</sub> = <b>${vx} m/s</b> | v<sub>y</sub> = <b>${vy} m/s</b>`;
+            say(readout, readout.className, () => `<b>θ = ${angleDeg}°</b>: v<sub>x</sub> = <b>${vx} m/s</b> | v<sub>y</sub> = <b>${vy} m/s</b>`);
 
             if (angleDeg === 45) {
                 playSoundEffect('win');
                 apPrecalcActivitiesSolved.b = true;
                 updateApPrecalcActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Correct.</b> At θ = 45° (π/4), cos(45°) = sin(45°) = √2/2 ≈ 0.707, so both components equal <b>28.3 m/s</b>.';
-                speakTextInstant('Spot on. At 45 degrees, cosine and sine are both square root of 2 over 2, making horizontal and vertical speeds equal at 28.3 meters per second.');
+                say(fb, 'fb fb-ok', () => t('<b>Correct.</b> At 45° (π/4), cos and sin are both √2/2 ≈ 0.707, so both parts are <b>28.3 m/s</b>.'), true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = `At ${angleDeg}°, v<sub>x</sub> (${vx}) ≠ v<sub>y</sub> (${vy}). Try the angle where cos(θ) = sin(θ).`;
+                say(fb, 'fb fb-no', () => tr(`At ${angleDeg}°, v<sub>x</sub> (${vx}) ≠ v<sub>y</sub> (${vy}). Try the angle where cos(θ) = sin(θ).`, `A ${angleDeg}°, v<sub>x</sub> (${vx}) ≠ v<sub>y</sub> (${vy}). Prueba el ángulo donde cos(θ) = sin(θ).`));
             }
         }
 
@@ -4446,13 +4910,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apPrecalcActivitiesSolved.c = true;
                 updateApPrecalcActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Correct.</b> In any logistic curve, the maximum growth rate occurs at exactly half the carrying capacity: <b>L / 2 = 400 / 2 = 200 trees</b>.';
-                speakTextInstant('Correct. The logistic inflection point occurs at half the carrying capacity: 200 trees.');
+                say(fb, 'fb fb-ok', () => t('<b>Correct.</b> A logistic curve grows fastest at half its carrying capacity: 400 ÷ 2 = <b>200 trees</b>.'), true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = `Not ${popPicked} trees. Hint: Divide the carrying capacity L = 400 by 2 to find the inflection point.`;
+                say(fb, 'fb fb-no', () => tr(`Not ${popPicked} trees. The inflection point is half of the carrying capacity, L = 400.`, `No son ${popPicked} árboles. El punto de inflexión es la mitad de la capacidad de carga, L = 400.`));
             }
         }
 
@@ -4466,17 +4927,17 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 title: 'Grades 5–7',
                 tag: 'Explained for grades 5–7',
-                banner: 'Look at what happens before any formula. Use skateboards, spinning chairs, and foam marble tracks to feel inertia, balance, and why counting squares under a speed graph gives distance.'
+                banner: 'Look at what happens before any formula. Skateboards, spinning chairs and marble tracks show inertia and balance, and why counting squares under a speed graph gives distance.'
             },
             {
                 title: 'Grades 8–9',
                 tag: 'Explained for grades 8–9',
-                banner: 'Connect Position vs. Time and Velocity vs. Time graphs as visual stories. Ask what the steepness of the line tells you. Use simple proportions to link Force (F=ma) and Torque (τ=Iα).'
+                banner: 'Read position and velocity graphs as stories. Ask what the steepness of the line tells you. Use proportions to link force (F = ma) and torque (τ = Iα).'
             },
             {
                 title: 'Grades 10–12',
                 tag: 'Explained for grades 10–12',
-                banner: 'Bridge classroom calculus directly to physical motion. Derivatives (v = dx/dt, a = dv/dt) are instantaneous tangent slopes, and Integrals (Δx = ∫v dt) accumulate area under the curve.'
+                banner: 'Connect calculus to motion. A derivative (v = dx/dt, a = dv/dt) is the slope at one instant, and an integral (Δx = ∫v dt) is the area under the curve.'
             }
         ];
 
@@ -4485,24 +4946,24 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Sandbox 1 • Stop-Motion & Collecting',
                 title: '1. Calculus via Graphing (Grid Squares)',
                 explanations: [
-                    'Plot the rover\'s speed on graph paper. How steep the line climbs is stepping on the gas (Acceleration). Count the little grid squares underneath the line to find total distance traveled.',
-                    'Look at the Velocity vs. Time graph. The steepness (slope = Rise/Run) is Acceleration. The shaded triangle area (½ × base × height) tells the story of how far the rover traveled.',
-                    'Instantaneous acceleration is the derivative a(t) = dv/dt (tangent slope), while total displacement Δx = ∫₀ᵗ v(t) dt is the definite integral (Riemann sum of grid squares under v(t)).'
+                    "Plot the rover's speed on graph paper. The steeper the line, the harder it is speeding up (acceleration). Count the squares under the line to find how far it went.",
+                    "Look at the velocity vs. time graph. The slope (rise ÷ run) is the acceleration. The area of the shaded triangle (½ × base × height) is how far the rover went.",
+                    "The acceleration at an instant is the derivative a(t) = dv/dt, the slope of the tangent. The displacement Δx = ∫₀ᵗ v(t) dt is a definite integral, the area under v(t)."
                 ],
-                p1Label: 'Stepping on Gas (Accel a):',
+                p1Label: 'Acceleration (a):',
                 p1Min: 1, p1Max: 5, p1Val: 2,
-                p2Label: 'Stop-Motion Tick (Time t):',
+                p2Label: 'Time (t):',
                 p2Min: 1, p2Max: 6, p2Val: 4,
-                m1Title: 'Speed at Tick t (v)',
-                m2Title: 'Collected Squares (∫v dt)'
+                m1Title: 'Speed at time t (v)',
+                m2Title: 'Distance (∫v dt)'
             },
             {
                 badge: 'Sandbox 2 • Spinning Chair & Books',
                 title: '2. Inertia & Rotational Mass (I)',
                 explanations: [
-                    'Spin on an office chair holding a heavy book in each hand. When you pull your arms inward, you zoom faster. Why? Mass closer to the center is way easier to spin.',
-                    'Rotational Inertia (I) depends on mass AND how far out it sits (r²). Pulling the books to half the radius shrinks I by 4×, so spin speed (ω) multiplies to keep momentum balanced.',
-                    'By Conservation of Angular Momentum (L = Iω = constant) where I = Σm·r²: decreasing radius r reduces Moment of Inertia I quadratically, causing angular velocity ω to spike without any external torque.'
+                    "Spin on an office chair with a heavy book in each hand. Pull your arms in and you spin faster. Mass closer to the center is easier to spin.",
+                    "Rotational inertia (I) depends on mass and on how far out it sits (r²). Pulling the books in to half the radius makes I 4 times smaller, so the spin speed (ω) goes up 4 times.",
+                    "Angular momentum is conserved (L = Iω is constant) and I = Σm·r². A smaller r shrinks I with the square of r, so ω rises even though there is no external torque."
                 ],
                 p1Label: 'Book Mass in Hands (m):',
                 p1Min: 1, p1Max: 6, p1Val: 3,
@@ -4515,13 +4976,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Sandbox 3 • Translation Table Twin',
                 title: '3. Linear F = ma ↔ Rotational τ = Iα',
                 explanations: [
-                    'The universe uses copy-paste rules. Pushing a heavy cart in a straight line (Force) has a spinning twin: twisting a heavy bicycle wheel (Torque). Wider wheels are more stubborn to twist.',
-                    'Compare the twins side-by-side: Linear acceleration is a = F / m, while Angular acceleration is α = τ / I. Doubling the twist (Torque τ) doubles how fast the spin speeds up.',
-                    'Newton\'s 2nd Law for Rotation τ_net = I·α = I·(dω/dt) mirrors F_net = m·a = m·(dv/dt). A solid disk with I = ½MR² resists angular acceleration proportionally to its radius squared.'
+                    "Pushing a heavy cart in a straight line (force) has a spinning twin: twisting a heavy bicycle wheel (torque). A wider wheel is harder to twist.",
+                    "Compare the twins. In a straight line a = F / m, and in a spin α = τ / I. Twice the torque (τ) makes the spin speed up twice as fast.",
+                    "Newton's second law for rotation, τ_net = I·α = I·(dω/dt), mirrors F_net = m·a = m·(dv/dt). For a solid disk I = ½MR², so doubling the radius makes it 4 times harder to spin up."
                 ],
-                p1Label: 'Applied Push F / Twist τ:',
+                p1Label: 'Force F and torque τ:',
                 p1Min: 10, p1Max: 60, p1Val: 30,
-                p2Label: 'Stubbornness (Mass m / Inertia I):',
+                p2Label: 'Mass m and inertia I:',
                 p2Min: 2, p2Max: 10, p2Val: 5,
                 m1Title: 'Linear Accel (a = F/m)',
                 m2Title: 'Angular Accel (α = τ/I)'
@@ -4530,9 +4991,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 badge: 'Sandbox 4 • Roller Coaster Track',
                 title: '4. Conservation of Energy (Foam Pipe)',
                 explanations: [
-                    'Drop a marble down a foam pipe roller coaster. Starting high up gives it stored Height Energy (Potential). As it swoops down into the valley, height turns into pure Speed Energy (Kinetic).',
-                    'Total Mechanical Energy stays constant. At the top of the hill, Potential Energy (PE = mgh) is high. At the bottom of the dip, PE turns into Kinetic Energy (KE) so the marble hits max speed.',
-                    'By Conservation of Mechanical Energy (U_i + K_i = U_f + K_f): mgh = ½mv² + ½Iω² (for a rolling marble where I = ⅖mr²), converting gravitational potential directly into translational and rotational kinetic energy.'
+                    "Drop a marble down a foam pipe track. Starting high up gives it stored energy (potential). On the way down, that turns into motion energy (kinetic).",
+                    "The total mechanical energy stays the same. At the top, potential energy (PE = mgh) is high. At the bottom it has become kinetic energy (KE), so the marble is fastest there.",
+                    "Mechanical energy is conserved (Ui + Ki = Uf + Kf). For a rolling marble, mgh = ½mv² + ½Iω² with I = ⅖mr², so potential energy becomes both straight-line and spinning kinetic energy."
                 ],
                 p1Label: 'Drop Hill Height (h):',
                 p1Min: 10, p1Max: 50, p1Val: 35,
@@ -4546,7 +5007,7 @@ y(t) = 25 · t − 5 · t²</pre>
         function renderPhysicsCSandboxCards() {
             const grid = document.getElementById('physicsCSandboxCardsGrid');
             if (!grid) return;
-            grid.innerHTML = AP_PHYSICS_C_MODES.map((item, idx) => conceptRow('loadPhysicsCSandbox', idx, currentPhysicsCMode, '', item.title, item.explanations[currentPhysicsCAgeGroup])).join('');
+            grid.innerHTML = AP_PHYSICS_C_MODES.map((item, idx) => conceptRow('loadPhysicsCSandbox', idx, currentPhysicsCMode, '', t(item.title), t(item.explanations[currentPhysicsCAgeGroup]))).join('');
         }
 
         function setPhysicsCAgeGroup(ageIdx) {
@@ -4559,14 +5020,23 @@ y(t) = 25 · t − 5 · t²</pre>
                 }
             });
 
-            const lens = PHYSICS_C_AGE_LENSES[ageIdx];
-            document.getElementById('physAgeScaffoldTitle').textContent = lens.title;
-            document.getElementById('physAgeScaffoldText').textContent = lens.banner;
-            document.getElementById('physCLensTag').textContent = lens.tag;
-
-            const mode = AP_PHYSICS_C_MODES[currentPhysicsCMode];
-            document.getElementById('physCSandboxExplanation').textContent = mode.explanations[ageIdx];
+            showPhysicsCText();
             renderPhysicsCSandboxCards();
+        }
+
+        function showPhysicsCText() {
+            const lens = PHYSICS_C_AGE_LENSES[currentPhysicsCAgeGroup];
+            const mode = AP_PHYSICS_C_MODES[currentPhysicsCMode];
+            const set = (id, en) => { document.getElementById(id).textContent = t(en); };
+            set('physAgeScaffoldTitle', lens.title);
+            set('physAgeScaffoldText', lens.banner);
+            set('physCLensTag', lens.tag);
+            set('physCSandboxTitle', mode.title);
+            set('physCSandboxExplanation', mode.explanations[currentPhysicsCAgeGroup]);
+            set('physCParam1Label', mode.p1Label);
+            set('physCParam2Label', mode.p2Label);
+            set('physCMetric1Title', mode.m1Title);
+            set('physCMetric2Title', mode.m2Title);
         }
 
         function loadPhysicsCSandbox(idx) {
@@ -4574,26 +5044,20 @@ y(t) = 25 · t − 5 · t²</pre>
             currentPhysicsCMode = idx;
             const m = AP_PHYSICS_C_MODES[idx];
             markConcept('physicsCSandboxCardsGrid', idx);
+            showPhysicsCText();
 
-            document.getElementById('physCSandboxTitle').textContent = m.title;
-            document.getElementById('physCLensTag').textContent = PHYSICS_C_AGE_LENSES[currentPhysicsCAgeGroup].tag;
-            document.getElementById('physCSandboxExplanation').textContent = m.explanations[currentPhysicsCAgeGroup];
 
             const s1 = document.getElementById('physCParam1Slider');
             const s2 = document.getElementById('physCParam2Slider');
 
-            document.getElementById('physCParam1Label').textContent = m.p1Label;
             s1.min = m.p1Min;
             s1.max = m.p1Max;
             s1.value = m.p1Val;
 
-            document.getElementById('physCParam2Label').textContent = m.p2Label;
             s2.min = m.p2Min;
             s2.max = m.p2Max;
             s2.value = m.p2Val;
 
-            document.getElementById('physCMetric1Title').textContent = m.m1Title;
-            document.getElementById('physCMetric2Title').textContent = m.m2Title;
 
             updatePhysicsCSimulation();
         }
@@ -4613,9 +5077,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 const area = 0.5 * p1 * p2 * p2;
                 set('physCParam1Val', `${p1.toFixed(1)} m/s²`);
                 set('physCParam2Val', `t = ${p2} s`);
-                set('physCLiveFormulaBadge', `Slope (dv/dt) = ${p1} m/s²  |  Area (∫v dt) = ${area.toFixed(1)} squares = ${area.toFixed(1)} m`);
+                set('physCLiveFormulaBadge', tr(`Slope (dv/dt) = ${p1} m/s²  |  Area (∫v dt) = ${area.toFixed(1)} squares = ${area.toFixed(1)} m`, `Pendiente (dv/dt) = ${p1} m/s²  |  Área (∫v dt) = ${area.toFixed(1)} cuadros = ${area.toFixed(1)} m`));
                 set('physCMetric1Val', `v(${p2}) = ${v.toFixed(1)} m/s`);
-                set('physCMetric2Val', `${area.toFixed(1)} squares (m)`);
+                set('physCMetric2Val', `${area.toFixed(1)} m`);
 
                 const { X, Y } = plotFrame(ctx, w, h, { xMax: 6, xStep: 1, yMax: 30, yStep: 5 });
                 // One graph square is 1 s wide and 1 m/s tall, so each square is 1 m of distance
@@ -4640,8 +5104,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 // Spinning chair: I = 2mr², angular momentum held constant
                 const inertia = 2 * p1 * (p2 * p2);
                 const omega = 72 / inertia;
-                set('physCParam1Val', `${p1} kg per hand`);
-                set('physCParam2Val', `r = ${p2}.0 m (${p2 <= 2 ? 'pulled in' : 'wide'})`);
+                set('physCParam1Val', tr(`${p1} kg per hand`, `${p1} kg por mano`));
+                set('physCParam2Val', `r = ${p2}.0 m (${p2 <= 2 ? tr('pulled in', 'cerca') : tr('wide', 'abiertos')})`);
                 set('physCLiveFormulaBadge', `I = 2·m·r² = ${inertia.toFixed(1)} kg·m²  |  ω = L / I = ${omega.toFixed(1)} rad/s`);
                 set('physCMetric1Val', `${inertia.toFixed(1)} kg·m²`);
                 set('physCMetric2Val', `${omega.toFixed(1)} rad/s`);
@@ -4662,7 +5126,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 dot(ctx, cx, cy, 17, '#ffffff');
                 dot(ctx, cx - 6, cy, 3, INK.ink);
                 dot(ctx, cx + 6, cy, 3, INK.ink);
-                plotLabel(ctx, p2 === 1 ? 'Arms pulled in: fastest spin' : 'Pull the books in to spin faster', 48, h - 10, w);
+                plotLabel(ctx, p2 === 1 ? tr('Arms pulled in: fastest spin', 'Brazos cerca: giro más rápido') : tr('Pull the books in to spin faster', 'Acerca los libros para girar más rápido'), 48, h - 10, w);
             } else if (idx === 2) {
                 // Linear F = ma beside its rotational twin
                 const accel = p1 / p2;
@@ -4677,8 +5141,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 ctx.textAlign = 'center';
                 ctx.font = MONO;
                 ctx.fillStyle = INK.text;
-                ctx.fillText('Straight line', half / 2, 28);
-                ctx.fillText('Spinning', half * 1.5, 28);
+                ctx.fillText(t('Straight line'), half / 2, 28);
+                ctx.fillText(tr('Spinning', 'Giro'), half * 1.5, 28);
 
                 // Cart
                 const cw = 56 + p2 * 3, push = 12 + p1 * 0.5;
@@ -4723,8 +5187,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 const pe = m * g * curY;
                 const ke = Math.max(0, totalE - pe);
                 set('physCParam1Val', `${p1} m`);
-                set('physCParam2Val', `${p2}% along track`);
-                set('physCLiveFormulaBadge', `Total ${totalE.toFixed(0)} J = height (PE ${pe.toFixed(0)} J) + speed (KE ${ke.toFixed(0)} J)`);
+                set('physCParam2Val', tr(`${p2}% along track`, `${p2}% de la pista`));
+                set('physCLiveFormulaBadge', tr(`Total ${totalE.toFixed(0)} J = height (PE ${pe.toFixed(0)} J) + speed (KE ${ke.toFixed(0)} J)`, `Total ${totalE.toFixed(0)} J = altura (PE ${pe.toFixed(0)} J) + velocidad (KE ${ke.toFixed(0)} J)`));
                 set('physCMetric1Val', `${pe.toFixed(0)} J`);
                 set('physCMetric2Val', `${ke.toFixed(0)} J`);
 
@@ -4755,20 +5219,15 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function speakCurrentPhysicsCSandbox() {
             const m = AP_PHYSICS_C_MODES[currentPhysicsCMode];
-            const exp = m.explanations[currentPhysicsCAgeGroup];
+            const exp = t(m.explanations[currentPhysicsCAgeGroup]);
             const formula = document.getElementById('physCLiveFormulaBadge').textContent;
-            speakTextInstant(`${m.title}. ${exp}. ${formula}`, true);
+            speakTextInstant(`${t(m.title)}. ${exp}. ${formula}`, true);
         }
 
         let apPhysicsCActivitiesSolved = { a: false, b: false, c: false };
 
         function updateApPhysicsCActivitiesBadge() {
-            const count = (apPhysicsCActivitiesSolved.a ? 1 : 0) + (apPhysicsCActivitiesSolved.b ? 1 : 0) + (apPhysicsCActivitiesSolved.c ? 1 : 0);
-            const badge = document.getElementById('apPhysicsCActivitiesScoreBadge');
-            if (badge) {
-                badge.textContent = `${count} of 3 solved`;
-                badge.className = count === 3 ? 'text-sm font-medium text-ink' : 'text-sm font-medium text-ink';
-            }
+            solvedBadge('apPhysicsCActivitiesScoreBadge', apPhysicsCActivitiesSolved);
         }
 
         function checkPhysicsCTwinMatch(choiceIdx) {
@@ -4777,13 +5236,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apPhysicsCActivitiesSolved.a = true;
                 updateApPhysicsCActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Correct.</b> Force (F) becomes torque (τ), mass (m) becomes moment of inertia (I) and acceleration (a) becomes angular acceleration (α): <b>τ = I · α</b>.';
-                speakTextInstant('Correct. The rotational twin of F equals m a is Torque equals Moment of Inertia times Angular Acceleration.');
+                say(fb, 'fb fb-ok', () => t('<b>Correct.</b> Force (F) becomes torque (τ), mass (m) becomes moment of inertia (I) and acceleration (a) becomes angular acceleration (α): <b>τ = I · α</b>.'), true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = 'Not that one. Check the translation table: force becomes torque (τ) and mass becomes rotational inertia (I).';
+                say(fb, 'fb fb-no', () => t('Not that one. Check the translation table: force becomes torque (τ) and mass becomes rotational inertia (I).'));
             }
         }
 
@@ -4793,13 +5249,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apPhysicsCActivitiesSolved.b = true;
                 updateApPhysicsCActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Correct.</b> Pulling the books in cuts rotational inertia (I) to 1/4, so the spin speed (ω) goes up <b>4 times, to 12 rad/s</b>. Angular momentum stays the same.';
-                speakTextInstant('Spot on. Pulling the books inward reduces rotational inertia to one fourth, making Sparky spin 4 times faster.');
+                say(fb, 'fb fb-ok', () => t('<b>Correct.</b> Pulling the books in cuts rotational inertia (I) to 1/4, so the spin speed (ω) goes up <b>4 times, to 12 rad/s</b>. Angular momentum stays the same.'), true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = 'Not quite. Try experiment 2 above. With the arms in, rotational inertia (I) drops and the spin speed (ω) goes up.';
+                say(fb, 'fb fb-no', () => t('Not quite. Try experiment 2 above. With the arms in, rotational inertia (I) drops and the spin speed (ω) goes up.'));
             }
         }
 
@@ -4809,13 +5262,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apPhysicsCActivitiesSolved.c = true;
                 updateApPhysicsCActivitiesBadge();
-                fb.className = 'fb fb-ok';
-                fb.innerHTML = '<b>Correct.</b> 5 squares tall × 4 squares wide = <b>20 squares, or 20 meters</b>. Counting squares under a velocity graph is a definite integral.';
-                speakTextInstant('Awesome job. 5 squares high times 4 squares wide equals 20 grid squares, or 20 meters of distance.');
+                say(fb, 'fb fb-ok', () => t('<b>Correct.</b> 5 squares tall × 4 squares wide = <b>20 squares, or 20 meters</b>. Counting squares under a velocity graph is a definite integral.'), true);
             } else {
                 playSoundEffect('fail');
-                fb.className = 'fb fb-no';
-                fb.innerHTML = `Not ${squaresPicked} squares. Multiply the rectangle's height (5 m/s) by its width (4 seconds) to count all grid squares underneath.`;
+                say(fb, 'fb fb-no', () => tr(`Not ${squaresPicked} squares. Multiply the height (5) by the width (4).`, `No son ${squaresPicked} cuadros. Multiplica el alto (5) por el ancho (4).`));
             }
         }
 
@@ -4918,28 +5368,30 @@ y(t) = 25 · t − 5 · t²</pre>
         function renderQuizQuestions() {
             const container = document.getElementById('quizQuestionsContainer');
             if (!container) return;
+            const picked = Array.from(container.querySelectorAll('input:checked')).map(el => `input[name="${el.name}"][data-opt-idx="${el.dataset.optIdx}"]`);
             container.innerHTML = QUIZ_DATA.map((item, idx) => {
                 const qNum = idx + 1;
                 const optionsHtml = item.opts.map((opt, oIdx) => `
                     <label class="flex items-start gap-3 py-1.5 cursor-pointer">
                         <input type="radio" name="q${qNum}" data-opt-idx="${oIdx}" value="${opt.val}" class="w-4 h-4 mt-1 shrink-0 accent-leaf">
-                        <span>${opt.text}</span>
+                        <span>${t(opt.text)}</span>
                     </label>
                 `).join('');
 
                 return `
                     <div class="quiz-item border-t border-line pt-4 space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="metric-label">${item.badge}</span>
+                            <span class="metric-label">${t(item.badge)}</span>
                             <button onclick="speakQuizQuestion(this)" class="btn btn-sm shrink-0">
-                                Listen
+                                ${t('Listen')}
                             </button>
                         </div>
-                        <p class="text-base font-medium">${item.q}</p>
+                        <p class="text-base font-medium">${t(item.q)}</p>
                         <div class="space-y-1 text-[15px] text-ink2">${optionsHtml}</div>
                     </div>
                 `;
             }).join('');
+            picked.forEach(sel => { container.querySelector(sel).checked = true; }); // keep answers when the language changes
         }
 
         function escapeHtml(str) {
@@ -4973,7 +5425,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function submitQuizAttempt() {
-            const name = document.getElementById('studentNameInput').value.trim() || `Student #${researchLog.length + 1}`;
+            const name = document.getElementById('studentNameInput').value.trim() || tr(`Student ${researchLog.length + 1}`, `Estudiante ${researchLog.length + 1}`);
             const grade = document.getElementById('studentGradeInput').value;
             const stage = document.getElementById('quizTypeSelect').value;
 
@@ -4989,9 +5441,9 @@ y(t) = 25 · t − 5 · t²</pre>
 
             document.querySelectorAll('#quizQuestionsContainer input[type="radio"]').forEach(r => r.checked = false);
             showModal(
-                'Quiz saved',
-                `${name}, ${stage === 'PRE' ? 'before' : 'after'} playing: ${score} / ${QUIZ_MAX_SCORE} (${Math.round((score / QUIZ_MAX_SCORE) * 100)}%).`,
-                'The averages and the list of saved quizzes are up to date.',
+                t('Quiz saved'),
+                `${name}, ${t(stage === 'PRE' ? 'Before playing' : 'After playing').toLowerCase()}: ${score} / ${QUIZ_MAX_SCORE} (${Math.round((score / QUIZ_MAX_SCORE) * 100)}%).`,
+                t('The averages and the list of saved quizzes are up to date.'),
                 false
             );
         }
@@ -5022,19 +5474,19 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('barPostFill').style.width = `${postPct}%`;
 
             if (researchLog.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="p-3 text-center text-ink3">No quizzes saved yet</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="p-3 text-center text-ink3">${t('No quizzes saved yet')}</td></tr>`;
                 return;
             }
 
             researchLog.slice().reverse().forEach(row => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
+                const line = document.createElement('tr');
+                line.innerHTML = `
                     <td class="p-2 font-medium">${escapeHtml(row.name)}</td>
-                    <td class="p-2 text-ink3">${escapeHtml(row.grade)}</td>
-                    <td class="p-2"><span>${row.stage === 'PRE' ? 'Before' : 'After'}</span></td>
+                    <td class="p-2 text-ink3">${escapeHtml(t(row.grade.toLowerCase()))}</td>
+                    <td class="p-2"><span>${t(row.stage === 'PRE' ? 'Before' : 'After')}</span></td>
                     <td class="p-2 text-right font-medium mono-font">${row.score} / ${QUIZ_MAX_SCORE}</td>
                 `;
-                tbody.appendChild(tr);
+                tbody.appendChild(line);
             });
         }
 
@@ -5052,9 +5504,9 @@ y(t) = 25 · t − 5 · t²</pre>
             document.body.removeChild(ta);
 
             showModal(
-                'Data copied',
-                'Paste it into a spreadsheet to make your own charts.',
-                'Real data from before and after a lesson is stronger evidence than an opinion.',
+                t('Data copied'),
+                t('Paste it into a spreadsheet to make your own charts.'),
+                t('Real data from before and after a lesson is stronger evidence than an opinion.'),
                 false
             );
         }
@@ -5069,7 +5521,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function speakCurrentApCspConcept() {
             const item = AP_CSP_CONCEPTS[currentApConceptIndex];
-            speakTextInstant(`${item.title}. ${item.explanation}`, true);
+            speakTextInstant(`${t(item.title)}. ${t(item.explanation)}`, true);
         }
 
         function speakCurrentStatsSpotlight() {
@@ -5088,7 +5540,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const t = document.getElementById('modalTitle').textContent;
             const m = document.getElementById('modalMessage').textContent;
             const s = document.getElementById('modalScienceTakeaway').textContent;
-            speakTextInstant(`${t}. ${m}. STEM Takeaway: ${s}`, true);
+            speakTextInstant(`${t}. ${m}. ${s}`, true);
         }
 
         function speakQuizQuestion(btn) {
@@ -5096,7 +5548,7 @@ y(t) = 25 · t − 5 · t²</pre>
             if (!card) return;
             const q = card.querySelector('p')?.textContent || '';
             const opts = Array.from(card.querySelectorAll('label')).map(l => l.textContent.trim()).join('. ');
-            speakTextInstant(`${q}. Options: ${opts}`, true);
+            speakTextInstant(`${q}. ${opts}`, true);
         }
 
         function openHintModal() {
@@ -5139,6 +5591,45 @@ y(t) = 25 · t − 5 · t²</pre>
             if (currentLevelIndex < LEVELS.length - 1) {
                 loadLevel(currentLevelIndex + 1);
             }
+        }
+
+        // Redraws everything in the labs that is built from data
+        function renderLabs() {
+            renderApCspCards();
+            renderStatsConceptsGrid();
+            renderApesConceptsGrid();
+            renderPrecalcConceptsGrid();
+            renderPhysicsCSandboxCards();
+            renderQuizQuestions();
+            renderResearchAnalytics();
+
+            const csp = AP_CSP_CONCEPTS[currentApConceptIndex];
+            const set = (id, text) => { document.getElementById(id).textContent = text; };
+            set('apSandboxTitle', t(csp.title));
+            set('apSandboxExplanation', t(csp.explanation));
+            set('apInputLabel', t(csp.inputLabel));
+            set('apSliderMinLabel', `${tr('Min', 'Mín')}: ${csp.min}`);
+            set('apSliderMaxLabel', `${tr('Max', 'Máx')}: ${csp.max}`);
+            executeApSandbox(true);
+            set('tracePuzzlePrompt', t(TRACE_PUZZLES[currentTracePuzzleIdx].prompt));
+
+            set('statsSpotlightHeader', t(AP_STATS_TOPICS[currentStatsTopic].header));
+            set('statsSpotlightBody', t(AP_STATS_TOPICS[currentStatsTopic].body));
+            set('statsChallengeTitle', t(STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx].title));
+            document.getElementById('statsChallengePrompt').innerHTML = t(STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx].prompt);
+            showSeedBagCounts();
+
+            set('apesSpotlightTitle', t(APES_TOPICS[currentApesTopic].title));
+            set('apesSpotlightText', t(APES_TOPICS[currentApesTopic].text));
+            set('apesCrisisTitle', t(APES_SLIDER_CRISES[currentApesCrisisIdx].title));
+            document.getElementById('apesCrisisPrompt').innerHTML = t(APES_SLIDER_CRISES[currentApesCrisisIdx].prompt);
+
+            showPrecalcText();
+            showPhysicsCText();
+            updateStatsPlayground();
+            updateApesSimulation();
+            updatePrecalcSimulation();
+            updatePhysicsCSimulation();
         }
 
         function toggleLanguage() {
@@ -5216,10 +5707,16 @@ y(t) = 25 · t − 5 · t²</pre>
                 });
             });
 
+            fixedText.forEach(apply => apply());
+            renderLabs();
+            feedback.forEach(show => show());
+
             updateCodingBadges();
             renderLevelButtons();
             renderProgramWorkspace();
             renderMissionText();
+            setRunLabel();
+            setShotResult(shotResult);
             updatePhysicsStatusBadges();
             speakTextInstant(isEs ? 'Idioma Español activado' : 'English language enabled', true);
         }
