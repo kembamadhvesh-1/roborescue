@@ -139,12 +139,14 @@
 
         /* Mission islands: every finished mission grows a tree on its plot */
         .shore { background: linear-gradient(var(--sky) calc(100% - 30px), var(--sea) calc(100% - 30px)); }
-        .islands { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .sky-btn { border-color: transparent; }
+        .islands { display: grid; grid-template-columns: 7fr 7fr 5.4fr; gap: 28px; }
+        .island-tabs { display: none; }
         .island { position: relative; padding: 0 5% 30px; }
         .island-land { position: absolute; left: 0; right: 0; bottom: 14px; width: 100%; height: 68px; }
         .plots { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); }
         .plot { position: relative; height: 104px; border-radius: 12px; }
-        .plot svg { position: absolute; left: 50%; bottom: 34px; width: 64px; height: 76px; margin-left: -32px; overflow: visible; }
+        .plot svg { position: absolute; left: 50%; bottom: 34px; width: 60px; height: 71px; margin-left: -30px; overflow: visible; }
         .plot-num {
             position: absolute; left: 50%; bottom: 4px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%;
             font: 600 17px/28px 'Gabarito', sans-serif; text-align: center; transition: background-color 150ms var(--ease);
@@ -153,12 +155,17 @@
         .plot[aria-current] .plot-num { background: var(--deep); color: #fff; }
         .grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 700ms var(--ease) both; }
         @keyframes grow { from { transform: scale(0); } }
-        @media (max-width: 760px) {
+        /* Three islands need a wide screen. Below that, one shows at a time and the names above it are buttons */
+        @media (max-width: 1099px) {
             .islands { grid-template-columns: 1fr; gap: 0; }
-            .shore { background: var(--sky); }
-            .island { background: linear-gradient(transparent calc(100% - 30px), var(--sea) calc(100% - 30px)); margin: 0 -16px; padding: 0 28px 30px; }
-            .island + .island { background: var(--sea); padding-top: 8px; }
-            .island-land { left: 8px; right: 8px; width: calc(100% - 16px); }
+            .island:not(.is-shown), .island-name { display: none; }
+            .island { width: 100%; max-width: 760px; margin: 0 auto; }
+            .island-tabs { display: flex; gap: 4px; justify-content: center; }
+            .island-tabs button { min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 16px; font-weight: 500; }
+            .island-tabs button:hover { background: rgba(255, 255, 255, 0.5); }
+            .island-tabs [aria-pressed="true"] { background: #fff; font-weight: 600; }
+        }
+        @media (max-width: 760px) {
             .plot { height: 100px; }
             .plot svg { transform: scale(0.82); transform-origin: 50% 100%; }
         }
@@ -196,22 +203,46 @@
         button.block-item:active { transform: scale(0.98); }
         .toolbox .block-item { padding: 8px 6px 8px 10px; }
         .toolbox { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
-        @media (min-width: 480px) { .toolbox { grid-auto-flow: column; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; } }
+        @media (min-width: 480px) {
+            .toolbox { grid-auto-flow: row dense; grid-template-columns: repeat(3, 1fr); }
+            .toolbox .blk-drive, .toolbox .blk-own { grid-column: 1; }
+            .toolbox .blk-turn { grid-column: 2; }
+            .toolbox .blk-logic { grid-column: 3; }
+        }
         .blk-drive { background: #74c5ee; } button.blk-drive:hover { background: #5bb7e5; }
         .blk-turn { background: #9ed97c; } button.blk-turn:hover { background: #88ca64; }
         .blk-logic { background: #ffc93c; } button.blk-logic:hover { background: #f5b91d; }
+        .blk-own { background: #f4b6c6; } button.blk-own:hover { background: #ee9db2; }
         .stack > * + * { margin-top: 3px; }
-        .stack > .block-item::after, .stack > .block-loop::after {
+        .stack > .own-block { margin-top: 20px; }
+        .stack > .block-item::after, .stack > .block-loop:not(.own-block)::after {
             content: ''; position: absolute; z-index: 1; left: var(--tab); bottom: -8px; width: 22px; height: 8px;
             background: inherit; border-radius: 0 0 5px 5px; box-shadow: 0 2px 0 rgba(15, 46, 54, 0.35);
         }
         .loop-body { background: var(--deep); border-radius: 8px; padding: 8px; margin-left: 10px; }
         .stuck-block { outline: 4px solid #ff5a4a; outline-offset: 1px; z-index: 2; }
         .active-executing-block { outline: 4px solid #ffffff; outline-offset: 1px; z-index: 2; }
+        .gap-mark { padding: 4px 12px; border-radius: 8px; border: 2px dashed var(--sun); color: #fff; font-size: 15px; line-height: 20px; }
+        .program-code { padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); font-size: 15px; line-height: 24px; overflow-x: auto; }
+        .program-code span { display: block; width: max-content; min-width: 100%; padding: 0 6px; border-radius: 6px; }
+        .program-code .is-active { background: #ffffff; color: #0f2e36; }
+        .program-code .is-stuck { background: #ff5a4a; color: #0f2e36; }
+        .deck .lab-tab { height: 36px; font-size: 15px; }
+        .text-btn:disabled { opacity: 0.55; text-decoration: none; cursor: default; }
+        .run-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .run-controls .btn { flex: 1 0 auto; }
+        .run-controls .btn-primary { flex-grow: 4; }
+        /* On small screens the map is above the program, so the buttons follow along while Sparky moves */
+        @media (max-width: 1023px) {
+            body.running .run-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 12px 16px; background: var(--deep); }
+        }
 
         /* Island map */
         #codingGridBoard { aspect-ratio: 700 / 560; }
         #codingGridBoard svg { width: 100%; height: 100%; display: block; }
+        .build-tile { fill: #0f2e36; fill-opacity: 0; cursor: pointer; }
+        .build-tile:hover { fill-opacity: 0.12; }
+        .build-tile:focus-visible { outline: none; stroke: #0f2e36; stroke-width: 5; }
         .rover, .rover-turn { transition: transform 300ms var(--ease); }
         .rover-turn { transform-box: fill-box; transform-origin: center; }
         .map-axis { font: 600 15px 'Gabarito', sans-serif; fill: #6b531c; text-anchor: middle; dominant-baseline: central; }
@@ -280,7 +311,7 @@
         }
     </style>
     <!-- Built from the classes in this file. After adding a new class, run: npm --prefix tools run css -->
-    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-3{margin-left: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[360px\]{max-height: 360px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.grow{flex-grow: 1}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
+    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-y-1{row-gap: 0.25rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
 </head>
 <body class="flex flex-col min-h-screen" data-tab="game">
     <a href="#main" class="skip">Skip to content</a>
@@ -299,6 +330,7 @@
         <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol>
         <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5" /><path d="M8 3H3v5" /><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3" /><path d="m15 9 6-6" /></symbol>
         <symbol id="i-chevrons-up" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5" /><path d="m17 18-5-5-5 5" /></symbol>
+        <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="M3.300 7 12 12l8.700-5" /><path d="m7.500 4.270 9 5.150" /></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
         <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
@@ -347,6 +379,9 @@
         <symbol id="s-tree-light" overflow="visible">
             <path d="M0 0v-26" stroke="#c08a55" stroke-width="6" stroke-linecap="round"/>
             <circle cx="-11" cy="-31" r="14" fill="#6fbf6b"/><circle cx="12" cy="-32" r="13" fill="#7fca70"/><circle cy="-46" r="16" fill="#9ed97c"/><circle cx="-5" cy="-51" r="6" fill="#c5eca9"/>
+        </symbol>
+        <symbol id="s-fruit" overflow="visible">
+            <g fill="#ffc93c" stroke="#0f2e36" stroke-width="1.200"><circle cx="-14" cy="-28" r="4"/><circle cx="13" cy="-30" r="4"/><circle cx="1" cy="-38" r="4"/><circle cx="8" cy="-51" r="4"/></g>
         </symbol>
         <symbol id="s-plot" overflow="visible">
             <path d="M-17 0C-14-9-7-11 0-11S14-9 17 0z" fill="#8a5a38"/><path d="M-8-5h5M3-7h5M4-3h5" stroke="#b98558" stroke-width="2" stroke-linecap="round"/>
@@ -412,12 +447,16 @@
             <!-- The two mission islands, coding and physics -->
             <div class="shore">
                 <div class="wrap">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-3 pb-2">
-                        <p id="introLine" class="text-lg leading-6">Help Sparky the robot replant the island. Every mission you finish grows a tree.</p>
+                    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-2 pb-2">
                         <div>
+                            <p id="introLine" class="text-lg leading-6">Help Sparky the robot replant the islands. Every mission you finish grows a tree.</p>
                             <span id="uiStarsEarnedLabel" class="sr-only">Missions completed</span>
-                            <span id="starsEarnedText" class="text-lg font-semibold tabular-nums">0 of 14 trees planted</span>
-                            <button id="startOverBtn" onclick="startOver()" class="text-btn ml-3 hidden" style="color: inherit">Start over</button>
+                            <span id="starsEarnedText" class="text-base font-semibold tabular-nums">0 of 19 trees planted</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="dailyBtn" onclick="openDailyMap()" class="btn btn-sm sky-btn">Today's map</button>
+                            <button id="buildBtn" onclick="openBuilder()" class="btn btn-sm sky-btn">Build a map</button>
+                            <button id="progressBtn" onclick="openProgress()" class="btn btn-sm sky-btn">My progress</button>
                         </div>
                     </div>
                     <div class="islands" id="levelSelectorContainer"></div>
@@ -433,10 +472,11 @@
                 <h2 id="currentLevelHeader" class="text-[34px] font-medium leading-[38px]">Coding 1: Wake Up, Sparky</h2>
                 <p id="missionDescription" class="text-lg leading-7 mt-2 max-w-2xl"></p>
                 <div class="flex flex-wrap items-center gap-2 mt-4">
-                    <button onclick="openHintModal()" class="btn"><svg class="icon"><use href="#i-lightbulb"/></svg><span id="uiStemHintBtn">Hint</span></button>
+                    <button id="hintBtn" onclick="openHintModal()" class="btn"><svg class="icon"><use href="#i-lightbulb"/></svg><span id="uiStemHintBtn">Hint</span></button>
                     <button onclick="readCurrentMissionBriefing()" class="btn"><svg class="icon"><use href="#i-speech"/></svg><span id="uiReadMissionBtn">Listen</span></button>
                     <span id="missionConcept" class="sm:ml-2 text-base font-medium"></span>
                 </div>
+                <div id="mapActions" class="flex flex-wrap gap-2 mt-2 hidden"></div>
             </div>
 
             <!-- MODULE A: 6x6 CODING GRID INTERFACE (LEVELS 1–7) -->
@@ -457,19 +497,23 @@
                 </div>
 
                 <!-- Right: blocks and program -->
-                <div class="panel card">
+                <div id="buildPanel" class="panel card p-5 space-y-4 hidden"></div>
+                <div id="programPanel" class="panel card">
                     <div class="p-5">
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <h3 id="uiToolboxTitle" class="text-xl font-medium">Command blocks</h3>
                             <span id="targetInsertionBadge" class="tag">Adding to: main program</span>
                         </div>
                         <div class="toolbox">
-                            <button onclick="addCodeBlock('MOVE')" class="block-item blk-drive"><svg class="icon"><use href="#i-arrow-up"/></svg><span id="btnLblMove">Move forward</span></button>
-                            <button onclick="addCodeBlock('JUMP')" class="block-item blk-drive"><svg class="icon"><use href="#i-chevrons-up"/></svg><span id="btnLblJump">Jump 2 tiles</span></button>
-                            <button onclick="addCodeBlock('LEFT')" class="block-item blk-turn"><svg class="icon"><use href="#i-corner-up-left"/></svg><span id="btnLblLeft">Turn left</span></button>
-                            <button onclick="addCodeBlock('RIGHT')" class="block-item blk-turn"><svg class="icon"><use href="#i-corner-up-right"/></svg><span id="btnLblRight">Turn right</span></button>
-                            <button onclick="addCodeBlock('REPEAT')" class="block-item blk-logic"><svg class="icon"><use href="#i-repeat"/></svg><span id="btnLblRepeat">Repeat loop</span></button>
-                            <button onclick="addCodeBlock('IF_VINE')" class="block-item blk-logic"><svg class="icon"><use href="#i-split"/></svg><span id="btnLblIfVine">If vine, jump</span></button>
+                            <button data-tool="MOVE" onclick="addCodeBlock('MOVE')" class="block-item blk-drive"><svg class="icon"><use href="#i-arrow-up"/></svg><span id="btnLblMove">Move forward</span></button>
+                            <button data-tool="JUMP" onclick="addCodeBlock('JUMP')" class="block-item blk-drive"><svg class="icon"><use href="#i-chevrons-up"/></svg><span id="btnLblJump">Jump 2 tiles</span></button>
+                            <button data-tool="LEFT" onclick="addCodeBlock('LEFT')" class="block-item blk-turn"><svg class="icon"><use href="#i-corner-up-left"/></svg><span id="btnLblLeft">Turn left</span></button>
+                            <button data-tool="RIGHT" onclick="addCodeBlock('RIGHT')" class="block-item blk-turn"><svg class="icon"><use href="#i-corner-up-right"/></svg><span id="btnLblRight">Turn right</span></button>
+                            <button data-tool="REPEAT" onclick="addCodeBlock('REPEAT')" class="block-item blk-logic"><svg class="icon"><use href="#i-repeat"/></svg><span id="btnLblRepeat">Repeat loop</span></button>
+                            <button data-tool="IF_VINE" onclick="addCodeBlock('IF_VINE')" class="block-item blk-logic"><svg class="icon"><use href="#i-split"/></svg><span id="btnLblIfVine">If vine, jump</span></button>
+                            <button data-tool="UNTIL" onclick="addCodeBlock('UNTIL')" class="block-item blk-logic"><svg class="icon"><use href="#i-repeat"/></svg><span id="btnLblUntil">Repeat until soil</span></button>
+                            <button data-tool="BLOCKED" onclick="addCodeBlock('BLOCKED')" class="block-item blk-logic"><svg class="icon"><use href="#i-split"/></svg><span id="btnLblBlocked">If blocked</span></button>
+                            <button data-tool="CALL" onclick="addCodeBlock('CALL')" class="block-item blk-own"><svg class="icon"><use href="#i-package"/></svg><span id="btnLblCall">My block</span></button>
                         </div>
                     </div>
 
@@ -481,14 +525,24 @@
                             </div>
                             <div class="flex items-center gap-4">
                                 <span id="blockLimitCounter" class="text-sm tabular-nums text-ink2">0 / 7 blocks</span>
+                                <button id="undoBtn" onclick="undoProgram()" class="text-btn" disabled>Undo</button>
                                 <button id="uiClearBlocksBtn" onclick="clearAllBlocks()" class="text-btn">Clear</button>
                             </div>
                         </div>
-                        <div id="programWorkspaceList" class="stack min-h-[96px] max-h-[360px] overflow-y-auto -mx-2 px-2 pt-2 pb-3"></div>
-                        <div class="flex items-center gap-2 mt-4">
-                            <button id="runCodeBtn" onclick="runSparkyCode()" class="btn btn-primary btn-lg flex-1"></button>
+                        <div id="programViews" role="group" aria-label="Show the program as" class="flex flex-wrap gap-x-5 mb-2">
+                            <button data-view="blocks" onclick="setProgramView('blocks')" class="lab-tab">Blocks</button>
+                            <button data-view="python" onclick="setProgramView('python')" class="lab-tab">Python</button>
+                            <button data-view="js" onclick="setProgramView('js')" class="lab-tab">JavaScript</button>
+                            <button data-view="ap" onclick="setProgramView('ap')" class="lab-tab">AP® code</button>
+                        </div>
+                        <div id="programWorkspaceList" class="stack min-h-[96px] max-h-[420px] overflow-y-auto -mx-2 px-2 pt-2 pb-3"></div>
+                        <p id="programCodeNote" class="tag mt-2 hidden"></p>
+                        <div id="runControls" class="run-controls">
+                            <button id="runCodeBtn" onclick="pressRun()" class="btn btn-primary btn-lg"></button>
+                            <button id="stepCodeBtn" onclick="pressStep()" class="btn btn-lg">Step</button>
                             <button id="resetMapBtn" onclick="resetCodingStage()" class="btn btn-lg">Reset</button>
                         </div>
+                        <button id="speedBtn" onclick="cycleSpeed()" class="text-btn mt-2"></button>
                     </div>
                 </div>
             </div>
@@ -2184,7 +2238,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 }
             });
 
-            if (tab === 'game' && LEVELS[currentLevelIndex].type === 'PHYSICS') {
+            if (tab === 'game' && currentLevel().type === 'PHYSICS') {
                 setTimeout(() => {
                     drawPhysicsScene();
                 }, 40);
@@ -2214,6 +2268,21 @@ y(t) = 25 · t − 5 · t²</pre>
         /* ==========================================================
          * 4. 14 STEM LEVEL DEFINITIONS (7 CODING + 7 PHYSICS)
          * ========================================================== */
+        // The blocks a coding mission offers, unless it lists its own
+        const BASIC_TOOLS = ['MOVE', 'JUMP', 'LEFT', 'RIGHT', 'REPEAT', 'IF_VINE'];
+
+        // A map drawn as 6 rows: # vine, S start, B battery, G goal soil
+        function readMap(rows, dir) {
+            const cells = rows.replace(/ /g, '');
+            const spot = i => ({ x: i % 6, y: Math.floor(i / 6) });
+            return {
+                start: { ...spot(cells.indexOf('S')), dir },
+                battery: spot(cells.indexOf('B')),
+                goal: spot(cells.indexOf('G')),
+                obstacles: [...cells].flatMap((c, i) => (c === '#' ? [spot(i)] : []))
+            };
+        }
+
         const LEVELS = [
             {
                 id: 1, moduleNum: 1, type: 'CODING',
@@ -2224,7 +2293,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'Sparky already faces east. Count the tiles to the battery. Then think about which way Sparky must turn to face south.',
                 hint: 'Use 3 Move forward blocks, 1 Turn right, then 2 more Move forward blocks.',
                 takeaway: 'Robots follow instructions in exact order, one at a time. That is a sequence.',
-                maxBlocks: 7,
+                maxBlocks: 7, par: 4,
                 start: { x: 1, y: 1, dir: 0 },
                 battery: { x: 4, y: 1 },
                 goal: { x: 4, y: 3 },
@@ -2239,7 +2308,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'You only have 2 blocks for 5 tiles, and a loop is one of them. Which one block would you repeat, and how many times?',
                 hint: 'Add a Repeat loop, set its number to 5 and put 1 Move forward block inside.',
                 takeaway: 'A loop repeats steps without writing them again, so the program stays short.',
-                maxBlocks: 2,
+                maxBlocks: 2, par: 2,
                 start: { x: 0, y: 2, dir: 0 },
                 battery: { x: 3, y: 2 },
                 goal: { x: 5, y: 2 },
@@ -2257,7 +2326,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'Look at the tile right in front of Sparky. Can Sparky drive there, or only jump over it?',
                 hint: 'Try Jump 2 tiles, Jump 2 tiles, then Move forward.',
                 takeaway: 'Special commands help robots get past ground they cannot drive over.',
-                maxBlocks: 4,
+                maxBlocks: 4, par: 2,
                 start: { x: 0, y: 4, dir: 0 },
                 battery: { x: 2, y: 4 },
                 goal: { x: 5, y: 4 },
@@ -2275,7 +2344,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'You do not need to plan each step here. One smart block can check for vines. How many times must it run?',
                 hint: 'Add a Repeat loop set to 3 and put the If vine, jump block inside.',
                 takeaway: 'A conditional lets a robot decide what to do from what its sensors see right now.',
-                maxBlocks: 2,
+                maxBlocks: 2, par: 2,
                 start: { x: 0, y: 3, dir: 0 },
                 battery: { x: 2, y: 3 },
                 goal: { x: 5, y: 3 },
@@ -2294,7 +2363,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'Trace one stair with your finger: along, then up. Sparky must face east again before the next stair.',
                 hint: 'In a Repeat loop set to 3: Move forward, Turn left, Move forward, Turn right.',
                 takeaway: 'Spotting a pattern turned a 12-step trip into 5 blocks.',
-                maxBlocks: 6,
+                maxBlocks: 6, par: 4,
                 start: { x: 0, y: 5, dir: 0 },
                 battery: { x: 2, y: 3 },
                 goal: { x: 3, y: 2 },
@@ -2309,7 +2378,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'Split the trip in two: along the top edge, then down the side. What must Sparky do at the corner?',
                 hint: 'Repeat 5 with Move forward inside, then Turn right, then Repeat 5 with Move forward inside.',
                 takeaway: 'Big problems get easier when you split them into small parts. Programmers call this decomposition.',
-                maxBlocks: 6,
+                maxBlocks: 6, par: 5,
                 start: { x: 0, y: 0, dir: 0 },
                 battery: { x: 5, y: 0 },
                 goal: { x: 5, y: 5 },
@@ -2327,7 +2396,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 nudge: 'First go east to the end of the path, checking for a vine at each step. Then deal with the vine to the south.',
                 hint: 'Repeat 4 with If vine, jump inside. Then Turn right and Jump 2 tiles.',
                 takeaway: 'You combined a sequence, a loop, a condition and directions in one program.',
-                maxBlocks: 4,
+                maxBlocks: 4, par: 4,
                 start: { x: 0, y: 1, dir: 0 },
                 battery: { x: 3, y: 1 },
                 goal: { x: 5, y: 3 },
@@ -2412,6 +2481,67 @@ y(t) = 25 · t − 5 · t²</pre>
                 hint: 'Set the angle to about 50°. Launch 2 kg with about 92 N, then 3 kg with about 138 N.',
                 takeaway: 'You used force, mass, angle and wind together. That is how engineers plan a real launch.',
                 targetX: 70, targetWidth: 15, wall: { x: 38, height: 22 }, wind: -3.5, requiredMasses: [2, 3]
+            },
+            // Expert missions: the block limits leave no room for a program without the new idea
+            {
+                id: 15, moduleNum: 1, type: 'CODING', island: 'EXPERT',
+                title: 'Expert 1: Loops in Loops',
+                badge: 'Expert mission 1 of 5',
+                concept: 'Nested loops',
+                description: 'Drive around three sides of the island. Each side is a loop, and the three sides are a loop too. Put one Repeat inside another.',
+                nudge: 'What does Sparky do on one side, including the corner? Build that first. Then ask how many sides there are.',
+                hint: 'Repeat 3. Inside it, put Repeat 5 with Move forward inside, then Turn right after the inner loop.',
+                takeaway: 'The inner loop runs all the way through on every turn of the outer loop: 3 × 5 = 15 moves from 4 blocks.',
+                maxBlocks: 5, par: 4, nest: true,
+                ...readMap('B..... .####. .####. .####. .####. S####G', 3)
+            },
+            {
+                id: 16, moduleNum: 2, type: 'CODING', island: 'EXPERT',
+                title: 'Expert 2: No Counting',
+                badge: 'Expert mission 2 of 5',
+                concept: 'Loops with a condition',
+                description: 'The Repeat loop is switched off here. Repeat until soil runs its blocks again and again, and checks after each round whether Sparky is on the soil.',
+                nudge: 'The path goes east, north, east, north. Some steps have a vine in the way and some do not. Which block handles both?',
+                hint: 'In Repeat until soil: If vine, jump, then Turn left, then If vine, jump, then Turn right.',
+                takeaway: 'You never told Sparky how many times to repeat. A loop with a condition works even when nobody knows the number.',
+                maxBlocks: 6, par: 5, nest: true, tools: ['MOVE', 'JUMP', 'LEFT', 'RIGHT', 'IF_VINE', 'UNTIL'],
+                ...readMap('##.#.G #.##.. ..#B.# #.##.# ##..## S#.#.#', 0)
+            },
+            {
+                id: 17, moduleNum: 3, type: 'CODING', island: 'EXPERT',
+                title: 'Expert 3: The Spiral',
+                badge: 'Expert mission 3 of 5',
+                concept: 'Conditions inside a loop',
+                description: 'The path winds inward, and every side is shorter than the last. If blocked runs its blocks only when a vine or the sea is right in front of Sparky.',
+                nudge: 'On most tiles Sparky just drives on. What is different on a corner tile, and what should happen there?',
+                hint: 'In Repeat until soil: put If blocked with Turn right inside it. After the condition, add Move forward.',
+                takeaway: 'Four blocks solve a spiral of any size. An algorithm that reacts to what it senses beats a list of moves.',
+                maxBlocks: 5, par: 4, nest: true, tools: [...BASIC_TOOLS, 'UNTIL', 'BLOCKED'],
+                ...readMap('S..... #####. ...G#. .####. .####. ...B..', 0)
+            },
+            {
+                id: 18, moduleNum: 4, type: 'CODING', island: 'EXPERT',
+                title: 'Expert 4: Make Your Own Block',
+                badge: 'Expert mission 4 of 5',
+                concept: 'Functions',
+                description: 'The same 3 steps come up 3 times on this path, with a different step after each one, so a loop does not fit. Put the 3 steps in My block and use it whenever you need it.',
+                nudge: 'Write the whole path down first. Which 3 steps in a row show up 3 times?',
+                hint: 'My block: Turn right, Move forward, Jump 2 tiles. Main program: My block, Jump 2 tiles, My block, Move forward, My block.',
+                takeaway: 'A block you define yourself is a function. You write the steps once, give them a name and call them by that name.',
+                maxBlocks: 9, par: 8, tools: ['MOVE', 'JUMP', 'LEFT', 'RIGHT', 'CALL'],
+                ...readMap('..###S ....#. .G.### #####. ..#.## #.B#..', 0)
+            },
+            {
+                id: 19, moduleNum: 5, type: 'CODING', island: 'EXPERT',
+                title: 'Expert 5: The Great Maze',
+                badge: 'Expert mission 5 of 5',
+                concept: 'A maze-solving algorithm',
+                description: 'Write one program that finds its own way. Keep a hand on the right wall: turn right if you can, go straight if you cannot, and turn left if both are blocked.',
+                nudge: 'Begin every round with Turn right. If that way is blocked, turn back to the left and check again.',
+                hint: 'In Repeat until soil: Turn right. Then If blocked, with Turn left and another If blocked inside it, which holds one more Turn left. After both conditions, Move forward.',
+                takeaway: 'This is the right-hand rule. It gets you out of any maze whose walls are all joined together, even one you have never seen.',
+                maxBlocks: 8, par: 7, nest: true, tools: [...BASIC_TOOLS, 'UNTIL', 'BLOCKED'],
+                ...readMap('#...## ..#..# .#G#.# .#.#.. .#..#B .S#...', 2)
             }
         ];
 
@@ -2486,11 +2616,37 @@ y(t) = 25 · t − 5 · t²</pre>
                  description: 'Última misión de física. Pasa una cresta de 22 m contra un viento en contra de 3.5 N y planta una cápsula de 2 kg y otra de 3 kg a 70 m.',
                  nudge: 'Primero pasa la cresta subiendo un poco el ángulo. El viento frena la cápsula, así que añade más fuerza. Las cápsulas pesadas necesitan más.',
                  hint: 'Pon el ángulo en unos 50°. Lanza 2 kg con unos 92 N y luego 3 kg con unos 138 N.',
-                 takeaway: 'Usaste fuerza, masa, ángulo y viento a la vez. Así planean los ingenieros un lanzamiento real.' }
+                 takeaway: 'Usaste fuerza, masa, ángulo y viento a la vez. Así planean los ingenieros un lanzamiento real.' },
+            15: { title: 'Experto 1: Bucles en Bucles', badge: 'Misión experta 1 de 5', concept: 'Bucles anidados',
+                 description: 'Recorre tres lados de la isla. Cada lado es un bucle, y los tres lados también son un bucle. Pon un Repetir dentro de otro.',
+                 nudge: '¿Qué hace Sparky en un lado, incluida la esquina? Construye eso primero. Luego pregúntate cuántos lados hay.',
+                 hint: 'Repetir 3. Dentro, pon Repetir 5 con Avanzar dentro y, después del bucle interior, Girar derecha.',
+                 takeaway: 'El bucle interior se ejecuta completo en cada vuelta del exterior: 3 × 5 = 15 movimientos con 4 bloques.' },
+            16: { title: 'Experto 2: Sin Contar', badge: 'Misión experta 2 de 5', concept: 'Bucles con condición',
+                 description: 'Aquí el Bucle repetir está apagado. Repetir hasta la tierra ejecuta sus bloques una y otra vez, y después de cada vuelta comprueba si Sparky está en la tierra.',
+                 nudge: 'El camino va al este, al norte, al este, al norte. En algunos pasos hay una liana y en otros no. ¿Qué bloque sirve para los dos casos?',
+                 hint: 'En Repetir hasta la tierra: Si hay liana, saltar; Girar izquierda; Si hay liana, saltar; Girar derecha.',
+                 takeaway: 'Nunca le dijiste a Sparky cuántas veces repetir. Un bucle con condición funciona aunque nadie sepa el número.' },
+            17: { title: 'Experto 3: La Espiral', badge: 'Misión experta 3 de 5', concept: 'Condiciones dentro de un bucle',
+                 description: 'El camino gira hacia adentro y los lados se van acortando. Si hay bloqueo ejecuta sus bloques solo cuando hay una liana o el mar justo delante de Sparky.',
+                 nudge: 'En la mayoría de las casillas Sparky solo avanza. ¿Qué tiene de distinto una esquina y qué debe pasar ahí?',
+                 hint: 'En Repetir hasta la tierra: pon Si hay bloqueo con Girar derecha dentro. Después de la condición, añade Avanzar.',
+                 takeaway: 'Cuatro bloques resuelven una espiral de cualquier tamaño. Un algoritmo que reacciona a lo que detecta es mejor que una lista de movimientos.' },
+            18: { title: 'Experto 4: Crea Tu Propio Bloque', badge: 'Misión experta 4 de 5', concept: 'Funciones',
+                 description: 'Los mismos 3 pasos aparecen 3 veces en este camino, con un paso distinto después de cada vez, así que un bucle no sirve. Pon los 3 pasos en Mi bloque y úsalo cuando lo necesites.',
+                 nudge: 'Primero escribe todo el camino. ¿Qué 3 pasos seguidos aparecen 3 veces?',
+                 hint: 'Mi bloque: Girar derecha, Avanzar, Saltar 2 casillas. Programa principal: Mi bloque, Saltar 2 casillas, Mi bloque, Avanzar, Mi bloque.',
+                 takeaway: 'Un bloque que defines tú es una función. Escribes los pasos una vez, les das un nombre y los llamas por ese nombre.' },
+            19: { title: 'Experto 5: El Gran Laberinto', badge: 'Misión experta 5 de 5', concept: 'Un algoritmo para salir de laberintos',
+                 description: 'Escribe un programa que encuentre el camino solo. Mantén una mano en la pared derecha: gira a la derecha si puedes, sigue recto si no puedes y gira a la izquierda si los dos lados están bloqueados.',
+                 nudge: 'Empieza cada vuelta con Girar derecha. Si ese lado está bloqueado, vuelve a girar a la izquierda y comprueba otra vez.',
+                 hint: 'En Repetir hasta la tierra: Girar derecha. Luego Si hay bloqueo, con Girar izquierda y otro Si hay bloqueo dentro, que contiene un Girar izquierda más. Después de las dos condiciones, Avanzar.',
+                 takeaway: 'Es la regla de la mano derecha. Te saca de cualquier laberinto cuyas paredes estén todas unidas, aunque nunca lo hayas visto.' }
         };
 
         // Returns a level field in the current language
         function lvlText(lvl, key) {
+            if (typeof lvl[key] === 'function') return lvl[key]();
             if (currentLang === 'es' && LEVELS_ES[lvl.id] && LEVELS_ES[lvl.id][key]) return LEVELS_ES[lvl.id][key];
             return lvl[key];
         }
@@ -2498,8 +2654,11 @@ y(t) = 25 · t − 5 · t²</pre>
 
         // Spanish for fixed text, keyed by the English on the page. Text with numbers in it uses tr().
         const ES_TEXT = {
+            "Show the program as": "Mostrar el programa como",
+            "Blocks": "Bloques",
+            "AP® code": "Código AP®",
             "Listen": "Escuchar",
-            "Help Sparky the robot replant the island. Every mission you finish grows a tree.": "Ayuda al robot Sparky a replantar la isla. Cada misión que terminas hace crecer un árbol.",
+            "Help Sparky the robot replant the islands. Every mission you finish grows a tree.": "Ayuda al robot Sparky a replantar las islas. Cada misión que terminas hace crecer un árbol.",
             "These numbers work. Move the sliders to find your own answer.": "Estos números sirven. Mueve los controles para encontrar tu propia respuesta.",
             "You will practice": "Vas a practicar",
             "Labs": "Laboratorios",
@@ -3069,19 +3228,26 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         let currentLevelIndex = 0;
+        let customLevel = null; // a map that is not one of the missions: today's map, or one somebody built
         let completedLevels = new Set();
+        let fruitLevels = new Set(); // finished with the shortest program, or with every pod on the bullseye
+
+        function currentLevel() { return customLevel || LEVELS[currentLevelIndex]; }
 
         /* ==========================================================
          * 5. MODULE A: CODING LOGIC WORKSPACE & GRID ENGINE
          * ========================================================== */
         let programBlocks = [];
-        let selectedContainerId = null;
-        let gap = null;          // where a block was just removed: { loopId, index }
+        const myBlock = { id: 'my-block', children: [] };
+        let selectedContainerId = null; // the loop, condition or My block that new blocks go into
+        let gap = null;          // an open spot in the middle of the program: { parentId, index }
         let stuckBlockId = null; // the block Sparky got stuck on, marked until the program changes
         let sparkyState = { x: 0, y: 0, dir: 0, hasBattery: false };
         let isRunningCode = false;
         let runId = 0; // goes up whenever a run starts or is cancelled
-        let activeBlockHighlightId = null;
+        let activeBlockIds = new Set(); // the blocks running right now
+        let runningCallId = null;
+        const loopTurns = new Map();    // which turn each running loop is on
 
         const DIR_NAMES = ['East', 'South', 'West', 'North'];
         const DIR_NAMES_ES = ['Este', 'Sur', 'Oeste', 'Norte'];
@@ -3098,6 +3264,7 @@ y(t) = 25 · t − 5 · t²</pre>
         function saveProgress() {
             const data = {
                 lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
+                fruit: [...fruitLevels], daily: dailyDone, speed: speedIndex, view: programView,
                 labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
             };
             const text = JSON.stringify(data);
@@ -3131,6 +3298,13 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function restoreProgress(saved) {
             if (Array.isArray(saved.done)) completedLevels = new Set(saved.done.filter(id => LEVELS.some(l => l.id === id)));
+            if (Array.isArray(saved.fruit)) fruitLevels = new Set(saved.fruit.filter(id => completedLevels.has(id)));
+            dailyDone = {};
+            Object.entries(Object(saved.daily)).forEach(([date, blocks]) => {
+                if (/^\d{4}-\d\d-\d\d$/.test(date) && Number.isInteger(blocks)) dailyDone[date] = blocks;
+            });
+            if (SPEEDS[saved.speed]) speedIndex = saved.speed;
+            if (['python', 'js', 'ap'].includes(saved.view)) programView = saved.view;
             if (Array.isArray(saved.labs)) {
                 [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
                     .forEach((solved, i) => ['a', 'b', 'c'].forEach(k => { solved[k] = Boolean(saved.labs[i] && saved.labs[i][k]); }));
@@ -3146,6 +3320,9 @@ y(t) = 25 · t − 5 · t²</pre>
         function startOver() {
             if (!confirm(tr('Clear your finished missions and lab puzzles? Saved quizzes stay.', '¿Borrar las misiones y los retos completados? Las pruebas guardadas se quedan.'))) return;
             completedLevels = new Set();
+            fruitLevels = new Set();
+            dailyDone = {};
+            writePrograms({});
             [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
                 .forEach(solved => ['a', 'b', 'c'].forEach(k => { solved[k] = false; }));
             updateAllBadges();
@@ -3201,6 +3378,8 @@ y(t) = 25 · t − 5 · t²</pre>
             window.addEventListener('resize', redraw);
             if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', redraw);
             startTourOnFirstVisit();
+            openMapFromLink();
+            window.addEventListener('hashchange', openMapFromLink);
         }
 
         /* ==========================================================
@@ -3259,7 +3438,7 @@ y(t) = 25 · t − 5 · t²</pre>
             // Someone who already finished missions before the tutorial existed knows how to play
             if (completedLevels.size > 0) { markTourDone(); return; }
 
-            if (LEVELS[currentLevelIndex].type !== 'CODING') loadLevel(0); // the tutorial points at the coding blocks
+            if (currentLevel().type !== 'CODING') loadLevel(0); // the tutorial points at the coding blocks
             setPageInert(true);
             document.getElementById('tour').classList.remove('hidden');
             window.addEventListener('scroll', placeTour);
@@ -3368,7 +3547,9 @@ y(t) = 25 · t − 5 · t²</pre>
             window.removeEventListener('resize', showTourTarget);
             document.removeEventListener('keydown', skipTourOnEscape);
             setPageInert(false);
-            openCourses();
+            // Someone who came for a friend's map goes straight to it
+            if (customLevel) document.getElementById('main').focus({ preventScroll: true });
+            else openCourses();
         }
 
         /* ==========================================================
@@ -3475,13 +3656,25 @@ y(t) = 25 · t − 5 · t²</pre>
             keepFocus(document.getElementById('levelSelectorContainer'), drawLevelButtons);
         }
 
+        const islandOf = lvl => lvl.island || lvl.type;
+        let shownIsland = 'CODING'; // narrow screens show one island at a time
+
+        function showIsland(name) {
+            playSoundEffect('click');
+            shownIsland = name;
+            renderLevelButtons();
+        }
+
         function drawLevelButtons() {
             const container = document.getElementById('levelSelectorContainer');
             if (!container) return;
-            container.innerHTML = '';
-            [['CODING', tr('Coding', 'Código')], ['PHYSICS', tr('Physics', 'Física')]].forEach(([type, label]) => {
+            const islands = [['CODING', tr('Coding', 'Código')], ['PHYSICS', tr('Physics', 'Física')], ['EXPERT', tr('Expert coding', 'Código experto')]];
+            container.innerHTML = `<div class="island-tabs" role="group" aria-label="${tr('Islands', 'Islas')}">${islands.map(([name, label]) =>
+                `<button data-key="island-${name}" onclick="showIsland('${name}')" aria-pressed="${name === shownIsland}">${label}</button>`).join('')}</div>`;
+            islands.forEach(([type, label]) => {
                 const group = document.createElement('div');
-                group.className = 'island';
+                const missions = LEVELS.filter(lvl => islandOf(lvl) === type);
+                group.className = `island ${type === shownIsland ? 'is-shown' : ''}`;
                 group.setAttribute('role', 'group');
                 group.setAttribute('aria-label', label);
                 group.innerHTML = `
@@ -3490,35 +3683,37 @@ y(t) = 25 · t − 5 · t²</pre>
                         <path d="M22 44C60 16 140 2 300 2s240 14 278 42c-50 10-150 13-278 13S72 54 22 44z" fill="#8fd06c"/>
                     </svg>
                     <div class="plots"></div>
-                    <div class="display absolute bottom-0 left-0 right-0 text-center text-base font-semibold leading-5" aria-hidden="true">${label}</div>`;
+                    <div class="display island-name absolute bottom-0 left-0 right-0 text-center text-base font-semibold leading-5" aria-hidden="true">${label}</div>`;
                 const plots = group.querySelector('.plots');
-                LEVELS.forEach((lvl, idx) => {
-                    if (lvl.type !== type) return;
-                    const isCurrent = idx === currentLevelIndex;
+                plots.style.gridTemplateColumns = `repeat(${missions.length}, 1fr)`;
+                missions.forEach(lvl => {
+                    const idx = LEVELS.indexOf(lvl);
+                    const isCurrent = !customLevel && idx === currentLevelIndex;
                     const isDone = completedLevels.has(lvl.id);
                     const btn = document.createElement('button');
                     btn.onclick = () => {
-                        if (!isRunningCode && !physicsState.isAnimating) {
+                        if ((!isRunningCode || stepMode) && !physicsState.isAnimating) {
                             playSoundEffect('click');
                             loadLevel(idx);
                         }
                     };
                     btn.dataset.key = `level-${lvl.id}`;
                     btn.title = lvlText(lvl, 'title');
-                    btn.setAttribute('aria-label', lvlText(lvl, 'title') + (isDone ? tr(', completed', ', completada') : ''));
+                    btn.setAttribute('aria-label', lvlText(lvl, 'title') + (isDone ? tr(', completed', ', completada') : '') + (fruitLevels.has(lvl.id) ? tr(', with fruit', ', con fruta') : ''));
                     if (isCurrent) btn.setAttribute('aria-current', 'step');
                     btn.className = 'plot';
-                    btn.style.transform = `translateY(${[8, 3, 1, 0, 1, 3, 8][lvl.moduleNum - 1]}px)`;
+                    // The land curves, so plots near its ends sit lower
+                    const fromMiddle = Math.abs((lvl.moduleNum - 0.5) / missions.length - 0.5) * 2;
+                    btn.style.transform = `translateY(${Math.round(fromMiddle ** 3 * 12)}px)`;
                     // A finished plot has a tree, an open one has bare soil, and Sparky waits at the current one
-                    const tree = `<g transform="translate(${isCurrent ? 14 : 0} 0) scale(${0.95 + (idx * 5 % 3) * 0.12})"><use href="#s-tree" class="${lvl.id === newTreeId ? 'grow' : ''}"/></g>`;
+                    const tree = `<g transform="translate(${isCurrent ? 14 : 0} 0) scale(${0.95 + (idx * 5 % 3) * 0.12})"><g class="${lvl.id === newTreeId ? 'grow' : ''}"><use href="#s-tree"/>${fruitLevels.has(lvl.id) ? '<use href="#s-fruit"/>' : ''}</g></g>`;
                     btn.innerHTML = `<svg viewBox="-32 -76 64 76" aria-hidden="true">${isDone ? tree : isCurrent ? '' : '<use href="#s-plot"/>'}${isCurrent ? `<use href="#s-sparky" transform="translate(${isDone ? -12 : 0} 0) scale(0.95)"/>` : ''}</svg><span class="plot-num">${lvl.moduleNum}</span>`;
                     plots.appendChild(btn);
                 });
                 container.appendChild(group);
             });
 
-            document.getElementById('startOverBtn').classList.toggle('hidden', completedLevels.size === 0);
-            document.getElementById('introLine').classList.toggle('hidden', completedLevels.size > 0);
+            document.getElementById('dailyBtn').innerHTML = `${dailyDone[todayKey()] ? icon('check') : ''}${tr('Today\'s map', 'Mapa de hoy')}`;
             document.getElementById('starsEarnedText').textContent = tr(
                 `${completedLevels.size} of ${LEVELS.length} trees planted`,
                 `${completedLevels.size} de ${LEVELS.length} árboles plantados`
@@ -3527,9 +3722,23 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function loadLevel(idx) {
             currentLevelIndex = idx;
+            customLevel = null;
+            shownIsland = islandOf(LEVELS[idx]);
+            showLevel();
+        }
+
+        // Opens a map that is not a mission. The mission left open stays the one to come back to
+        function loadCustomLevel(lvl) {
+            customLevel = lvl;
+            showLevel();
+        }
+
+        function showLevel() {
             hintsSeen = 0;
+            cancelRun();
             cancelFlight();
-            const lvl = LEVELS[idx];
+            closeBuilder();
+            const lvl = currentLevel();
 
             renderMissionText();
 
@@ -3539,11 +3748,9 @@ y(t) = 25 · t − 5 · t²</pre>
             if (lvl.type === 'CODING') {
                 codingEl.classList.remove('hidden');
                 physicsEl.classList.add('hidden');
-                programBlocks = [];
-                selectedContainerId = null;
-                gap = null;
+                showToolbox(lvl);
+                restoreProgram(lvl);
                 resetCodingStage();
-                renderProgramWorkspace();
             } else {
                 codingEl.classList.add('hidden');
                 physicsEl.classList.remove('hidden');
@@ -3553,39 +3760,44 @@ y(t) = 25 · t − 5 · t²</pre>
             renderLevelButtons();
         }
 
+        // Expert missions add blocks to the toolbox, and some take one away
+        function showToolbox(lvl) {
+            const tools = levelTools(lvl);
+            document.querySelectorAll('.toolbox [data-tool]').forEach(btn => btn.classList.toggle('hidden', !tools.includes(btn.dataset.tool)));
+        }
+
         function renderMissionText() {
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             document.getElementById('currentLevelHeader').textContent = lvlText(lvl, 'title');
             document.getElementById('missionBadge').textContent = lvlText(lvl, 'badge');
             document.getElementById('missionConcept').textContent = lvlText(lvl, 'concept');
             document.getElementById('missionDescription').textContent = lvlText(lvl, 'description');
+            showMapActions();
         }
 
         function resetCodingStage() {
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             if (lvl.type !== 'CODING') return;
-            runId++;
-            isRunningCode = false;
-            setRunLabel();
-            document.getElementById('runCodeBtn').disabled = false;
-            activeBlockHighlightId = null;
+            cancelRun();
             stuckBlockId = null;
-            sparkyState = {
-                x: lvl.start.x,
-                y: lvl.start.y,
-                dir: lvl.start.dir,
-                hasBattery: false
-            };
-            sparkyTrail = [];
+            putSparkyAtStart(lvl);
             updateCodingBadges();
             renderCodingGrid();
             renderProgramWorkspace();
         }
 
+        function putSparkyAtStart(lvl) {
+            sparkyState = { ...lvl.start, hasBattery: lvl.start.x === lvl.battery.x && lvl.start.y === lvl.battery.y };
+            sparkyTrail = [];
+        }
+
         function updateCodingBadges() {
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             if (lvl.type !== 'CODING') return;
-            document.getElementById('codingGridBoard').setAttribute('aria-label', describeMap(lvl));
+            // A picture for screen readers while playing, but a set of buttons in the map builder
+            const board = document.getElementById('codingGridBoard');
+            board.setAttribute('role', isBuilding() ? 'group' : 'img');
+            board.setAttribute('aria-label', describeMap(lvl));
             document.getElementById('batteryStatusBadge').textContent = sparkyState.hasBattery
                 ? tr('Battery: collected', 'Batería: recogida')
                 : tr('Battery: needed', 'Batería: falta');
@@ -3622,7 +3834,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const b = tileCenter(lvl.battery.x, lvl.battery.y);
 
             return `
-                <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${tr('Map of the island, 6 by 6 tiles', 'Mapa de la isla, 6 por 6 casillas')}">
+                <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="${isBuilding() ? 'group' : 'img'}" aria-label="${tr('Map of the island, 6 by 6 tiles', 'Mapa de la isla, 6 por 6 casillas')}">
                     <rect width="700" height="560" fill="#7ccacf"/>
                     <path d="M58 300C40 190 62 70 150 26S330 8 420 14s178 8 214 78 26 150 22 220-6 160-76 204-190 34-270 34-170 4-214-60S68 372 58 300z" fill="#a5dedd"/>
                     <path d="M86 296C74 200 84 88 156 48s176-24 262-20 154 14 186 72 24 146 20 212-8 144-66 184-172 30-248 30-160 2-196-52S94 360 86 296z" fill="#f6e0a4"/>
@@ -3643,13 +3855,14 @@ y(t) = 25 · t − 5 · t²</pre>
                     <path id="mapTrail" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 12"/>
                     <g id="mapBattery" transform="translate(${b.x} ${b.y})"><use href="#m-battery"/></g>
                     <g id="mapRover" class="rover"><g id="mapRoverTurn" class="rover-turn"><use href="#m-rover"/></g></g>
+                    ${isBuilding() ? builderTiles() : ''}
                 </svg>`;
         }
 
         // The map in words for screen readers: column first, then row, as the numbers on the map
         function describeMap(lvl) {
             const at = o => `(${o.x}, ${o.y})`;
-            const vines = lvl.obstacles.map(at).join(', ');
+            const vines = lvl.obstacles.map(at).join(', ') || tr('no tile', 'ninguna casilla');
             return tr(
                 `Map, 6 columns by 6 rows, positions are (column, row). Sparky is at ${at(sparkyState)} facing ${DIR_NAMES[sparkyState.dir].toLowerCase()}. ${sparkyState.hasBattery ? 'Battery collected' : `Battery at ${at(lvl.battery)}`}. Goal soil at ${at(lvl.goal)}. Vines at ${vines}.`,
                 `Mapa de 6 columnas por 6 filas, posiciones (columna, fila). Sparky está en ${at(sparkyState)} mirando al ${DIR_NAMES_ES[sparkyState.dir].toLowerCase()}. ${sparkyState.hasBattery ? 'Batería recogida' : `Batería en ${at(lvl.battery)}`}. Tierra de siembra en ${at(lvl.goal)}. Lianas en ${vines}.`
@@ -3658,7 +3871,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function renderCodingGrid() {
 
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             const board = document.getElementById('codingGridBoard');
             if (!board || lvl.type !== 'CODING') return;
 
@@ -3698,26 +3911,66 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('mapRoverTurn').style.transform = `rotate(${roverAngle}deg)`;
         }
 
-        function countTotalBlocks(blocks) {
-            let total = 0;
-            blocks.forEach(b => {
-                total += 1;
-                if (b.children && b.children.length > 0) {
-                    total += b.children.length;
-                }
-            });
-            return total;
+        /* The program is a tree: loops and conditions hold other blocks in `children`.
+         * "My block" is a second list of blocks that the CALL block runs. */
+        const CONTAINERS = ['REPEAT', 'UNTIL', 'BLOCKED'];
+        const MAX_NESTING = 3;
+        const MAX_MOVES = 200; // a program still going after this many steps is going in circles
+        const isContainer = type => CONTAINERS.includes(type);
+        const levelTools = lvl => lvl.tools || BASIC_TOOLS;
+
+        function countBlocks(blocks = programBlocks.concat(myBlock.children)) {
+            return blocks.reduce((total, b) => total + 1 + countBlocks(b.children), 0);
         }
+
+        // Where a block sits: the list it is in, its position, the block around it and how many loops are around it
+        function findBlock(id, list = null, parentId = null, depth = 0) {
+            if (!list) return findBlock(id, programBlocks) || findBlock(id, myBlock.children, myBlock.id);
+            for (let index = 0; index < list.length; index++) {
+                if (list[index].id === id) return { block: list[index], list, index, parentId, depth };
+                const inside = findBlock(id, list[index].children, list[index].id, depth + 1);
+                if (inside) return inside;
+            }
+            return null;
+        }
+
+        function blockList(containerId) {
+            if (!containerId) return programBlocks;
+            if (containerId === myBlock.id) return myBlock.children;
+            const found = findBlock(containerId);
+            return found ? found.block.children : programBlocks;
+        }
+
+        function isInMyBlock(containerId) {
+            while (containerId && containerId !== myBlock.id) {
+                const found = findBlock(containerId);
+                containerId = found && found.parentId;
+            }
+            return containerId === myBlock.id;
+        }
+
+        // Missions 1 to 7 keep loops in the main program. The expert ones allow a loop inside a loop.
+        function canHold(containerId, type) {
+            if (!containerId) return true;
+            if (type === 'CALL') return !isInMyBlock(containerId);
+            if (!isContainer(type) || containerId === myBlock.id) return true;
+            const found = findBlock(containerId);
+            return Boolean(currentLevel().nest && found && found.depth + 1 < MAX_NESTING);
+        }
+
+        let blockSerial = 0;
+        const newBlockId = () => `blk_${++blockSerial}`;
 
         function addCodeBlock(type) {
             if (isRunningCode) return;
-            const lvl = LEVELS[currentLevelIndex];
-            const currentCount = countTotalBlocks(programBlocks);
-            if (currentCount >= lvl.maxBlocks) {
+            const lvl = currentLevel();
+            if (countBlocks() >= lvl.maxBlocks) {
                 playSoundEffect('fail');
                 showModal(
                     tr('No room for more blocks', 'No caben más bloques'),
-                    tr(`This mission allows up to ${lvl.maxBlocks} blocks. A repeat loop does the same work with fewer.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Un bucle repetir hace lo mismo con menos.`),
+                    levelTools(lvl).includes('REPEAT')
+                        ? tr(`This mission allows up to ${lvl.maxBlocks} blocks. A repeat loop does the same work with fewer.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Un bucle repetir hace lo mismo con menos.`)
+                        : tr(`This mission allows up to ${lvl.maxBlocks} blocks. Look for steps that a loop could repeat.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Busca pasos que un bucle pueda repetir.`),
                     tr('Space probes have very little memory, so engineers write short programs.', 'Las sondas espaciales tienen muy poca memoria, por eso los ingenieros escriben programas cortos.'),
                     false
                 );
@@ -3725,57 +3978,143 @@ y(t) = 25 · t − 5 · t²</pre>
             }
 
             playSoundEffect('click');
-            const newBlock = {
-                id: 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                type: type,
-                count: type === 'REPEAT' ? 3 : 1,
-                children: []
-            };
+            rememberProgram();
+            const newBlock = { id: newBlockId(), type, count: type === 'REPEAT' ? 3 : 1, children: [] };
 
-            // A new block fills the gap left by a removed one. Loops only go in the main program.
-            const loopId = gap ? gap.loopId : selectedContainerId;
-            const loop = type !== 'REPEAT' && programBlocks.find(b => b.id === loopId);
-            const target = loop ? loop.children : programBlocks;
-            const fits = gap && (loop || !gap.loopId);
-            target.splice(fits ? gap.index : target.length, 0, newBlock);
-            gap = null;
-            stuckBlockId = null;
-            if (type === 'REPEAT') selectedContainerId = newBlock.id;
-
-            renderProgramWorkspace();
+            // A new block goes in the chosen spot, or at the end of the open loop. If it is not allowed there, it goes in the main program
+            const wanted = gap ? gap.parentId : selectedContainerId;
+            const parentId = canHold(wanted, type) ? wanted : null;
+            const list = blockList(parentId);
+            const inGap = gap && parentId === gap.parentId;
+            list.splice(inGap ? gap.index : list.length, 0, newBlock);
+            // Blocks added in the middle keep going in the middle, one after another
+            gap = inGap && !isContainer(type) && gap.index + 1 < list.length ? { parentId, index: gap.index + 1 } : null;
+            if (isContainer(type)) selectedContainerId = newBlock.id;
+            programChanged();
         }
 
         function clearAllBlocks() {
-            if (isRunningCode) return;
+            if (isRunningCode && !stepMode) return;
             playSoundEffect('click');
+            if (countBlocks()) rememberProgram();
             programBlocks = [];
+            myBlock.children = [];
             selectedContainerId = null;
             gap = null;
+            programChanged();
             resetCodingStage();
         }
 
         function removeBlockById(blockId) {
             if (isRunningCode) return;
+            const found = findBlock(blockId);
+            if (!found) return;
             playSoundEffect('click');
-            const loop = programBlocks.find(b => b.children.some(c => c.id === blockId));
-            const blocks = loop ? loop.children : programBlocks;
-            const index = blocks.findIndex(b => b.id === blockId);
-            blocks.splice(index, 1);
-            gap = index < blocks.length ? { loopId: loop ? loop.id : null, index } : null;
-            stuckBlockId = null;
-            if (selectedContainerId === blockId) selectedContainerId = null;
+            rememberProgram();
+            found.list.splice(found.index, 1);
+            gap = found.index < found.list.length ? { parentId: found.parentId, index: found.index } : null;
+            if (selectedContainerId && selectedContainerId !== myBlock.id && !findBlock(selectedContainerId)) selectedContainerId = null;
+            programChanged();
+        }
+
+        // Tapping a block opens the spot right after it for the next block
+        function insertAfter(blockId) {
+            if (isRunningCode) return;
+            const found = findBlock(blockId);
+            if (!found) return;
+            playSoundEffect('click');
+            const atEnd = found.index + 1 === found.list.length;
+            const same = gap && gap.parentId === found.parentId && gap.index === found.index + 1;
+            gap = atEnd || same ? null : { parentId: found.parentId, index: found.index + 1 };
+            selectedContainerId = found.parentId;
             renderProgramWorkspace();
         }
 
         function changeRepeatCount(blockId, delta) {
             if (isRunningCode) return;
+            const found = findBlock(blockId);
+            if (!found) return;
             playSoundEffect('click');
-            const blk = programBlocks.find(b => b.id === blockId);
-            if (blk) {
-                blk.count = Math.max(2, Math.min(6, blk.count + delta));
-                stuckBlockId = null;
-                renderProgramWorkspace();
+            const count = Math.max(2, Math.min(6, found.block.count + delta));
+            if (count === found.block.count) return;
+            rememberProgram();
+            found.block.count = count;
+            programChanged();
+        }
+
+        /* Undo and saved programs */
+        const PROGRAMS_KEY = 'stemsphere-programs-v1';
+        let undoSteps = [];
+
+        function rememberProgram() {
+            undoSteps.push(JSON.stringify([programBlocks, myBlock.children]));
+            if (undoSteps.length > 50) undoSteps.shift();
+        }
+
+        function undoProgram() {
+            if (isRunningCode || !undoSteps.length) return;
+            playSoundEffect('click');
+            [programBlocks, myBlock.children] = JSON.parse(undoSteps.pop());
+            gap = null;
+            if (selectedContainerId !== myBlock.id && !findBlock(selectedContainerId)) selectedContainerId = null;
+            programChanged();
+            // The Undo button disables itself after the last step, which would drop the keyboard focus
+            if (!undoSteps.length) document.getElementById('runCodeBtn').focus({ preventScroll: true });
+        }
+
+        function programChanged() {
+            stuckBlockId = null;
+            saveProgram();
+            renderProgramWorkspace();
+        }
+
+        function readPrograms() {
+            try { return Object(JSON.parse(localStorage.getItem(PROGRAMS_KEY))); } catch (e) { return {}; }
+        }
+
+        function writePrograms(programs) {
+            try { localStorage.setItem(PROGRAMS_KEY, JSON.stringify(programs)); } catch (e) { /* private browsing: play without saving */ }
+        }
+
+        // Stored as [type, count, children], so a saved program stays small
+        const packBlocks = list => list.map(b => [b.type, b.count, packBlocks(b.children)]);
+
+        // Anything that is not a block this mission offers is dropped, so a damaged save cannot break the page
+        function unpackBlocks(list, lvl, depth = 0) {
+            if (!Array.isArray(list)) return [];
+            const deepest = lvl.nest ? MAX_NESTING : 1;
+            return list.filter(b => Array.isArray(b) && levelTools(lvl).includes(b[0]) && !(isContainer(b[0]) && depth >= deepest)).map(b => ({
+                id: newBlockId(),
+                type: b[0],
+                count: b[0] === 'REPEAT' ? Math.max(2, Math.min(6, Math.round(Number(b[1])) || 3)) : 1,
+                children: isContainer(b[0]) ? unpackBlocks(b[2], lvl, depth + 1) : []
+            }));
+        }
+
+        function saveProgram() {
+            const lvl = currentLevel();
+            const programs = readPrograms();
+            if (countBlocks()) programs[lvl.id] = [packBlocks(programBlocks), packBlocks(myBlock.children)];
+            else delete programs[lvl.id];
+            // Of the maps that are not missions, keep only the one open now
+            Object.keys(programs).forEach(id => {
+                if (id !== String(lvl.id) && !LEVELS.some(l => String(l.id) === id)) delete programs[id];
+            });
+            writePrograms(programs);
+        }
+
+        function restoreProgram(lvl) {
+            const saved = readPrograms()[lvl.id];
+            const [main, own] = Array.isArray(saved) ? saved : [];
+            programBlocks = unpackBlocks(main, lvl);
+            myBlock.children = levelTools(lvl).includes('CALL') ? unpackBlocks(own, lvl).filter(b => b.type !== 'CALL') : [];
+            if (countBlocks() > lvl.maxBlocks) {
+                programBlocks = [];
+                myBlock.children = [];
             }
+            selectedContainerId = null;
+            gap = null;
+            undoSteps = [];
         }
 
         function getBlockMeta(type) {
@@ -3785,101 +4124,288 @@ y(t) = 25 · t − 5 · t²</pre>
                 case 'LEFT': return { icon: 'corner-up-left', label: tr('Turn left', 'Girar izquierda'), color: 'blk-turn' };
                 case 'RIGHT': return { icon: 'corner-up-right', label: tr('Turn right', 'Girar derecha'), color: 'blk-turn' };
                 case 'IF_VINE': return { icon: 'split', label: tr('If vine, jump', 'Si hay liana, saltar'), color: 'blk-logic' };
-                default: return { icon: 'arrow-up', label: type, color: 'blk-turn' };
+                case 'REPEAT': return { icon: 'repeat', label: tr('Repeat', 'Repetir'), color: 'blk-logic' };
+                case 'UNTIL': return { icon: 'repeat', label: tr('Repeat until soil', 'Repetir hasta la tierra'), color: 'blk-logic' };
+                case 'BLOCKED': return { icon: 'split', label: tr('If blocked', 'Si hay bloqueo'), color: 'blk-logic' };
+                default: return { icon: 'package', label: tr('My block', 'Mi bloque'), color: 'blk-own' };
             }
         }
 
+        /* Running: normal, or one step at a time */
+        const SPEEDS = [380, 190, 80];
+        let speedIndex = 0;
+        let stepMode = false;
+        let stepGate = null; // resolves when Step is pressed
+
+        function cycleSpeed() {
+            playSoundEffect('click');
+            speedIndex = (speedIndex + 1) % SPEEDS.length;
+            setRunLabel();
+            saveProgress();
+        }
+
+        function openStepGate() {
+            if (!stepGate) return;
+            const go = stepGate;
+            stepGate = null;
+            go();
+        }
+
+        function pressRun() {
+            if (!isRunningCode) { runSparkyCode(false); return; }
+            if (!stepMode) return;
+            stepMode = false; // finish the rest without stopping
+            setRunLabel();
+            openStepGate();
+        }
+
+        function pressStep() {
+            if (!isRunningCode) { runSparkyCode(true); return; }
+            if (!stepMode) { stepMode = true; setRunLabel(); return; } // pause
+            openStepGate();
+        }
+
         function setRunLabel() {
-            document.getElementById('runCodeBtn').innerHTML = isRunningCode
-                ? tr('Running', 'Ejecutando')
-                : icon('play') + tr('Run program', 'Ejecutar programa');
+            document.body.classList.toggle('running', isRunningCode);
+            const moving = isRunningCode && !stepMode;
+            const run = document.getElementById('runCodeBtn');
+            run.innerHTML = moving ? tr('Running', 'Ejecutando')
+                : icon('play') + (isRunningCode ? tr('Run the rest', 'Ejecutar el resto') : tr('Run program', 'Ejecutar programa'));
+            run.disabled = moving;
+            document.getElementById('stepCodeBtn').textContent = moving ? tr('Pause', 'Pausa') : tr('Step', 'Un paso');
+            document.getElementById('speedBtn').textContent = `${tr('Speed', 'Velocidad')} ${[1, 2, 4][speedIndex]}×`;
+            document.getElementById('undoBtn').disabled = isRunningCode || !undoSteps.length;
         }
 
         function renderProgramWorkspace() {
             keepFocus(document.getElementById('programWorkspaceList'), drawProgramWorkspace);
         }
 
+        let programView = 'blocks'; // blocks, python, js or ap
+
+        function setProgramView(view) {
+            playSoundEffect('click');
+            programView = view;
+            renderProgramWorkspace();
+            saveProgress();
+        }
+
+        // Says where the next block goes, with a button to go back to the end of the main program
+        function showInsertionPoint() {
+            const badgeEl = document.getElementById('targetInsertionBadge');
+            const openId = gap ? gap.parentId : selectedContainerId;
+            if (!gap && !openId) {
+                badgeEl.textContent = tr('Adding to: main program', 'Añadiendo a: programa principal');
+                return;
+            }
+            const inside = openId === myBlock.id ? tr('My block', 'Mi bloque') : openId ? tr('the loop', 'el bucle') : '';
+            let label;
+            if (gap) {
+                label = tr(`Next block goes in step ${gap.index + 1}${inside ? ` of ${inside}` : ''} (go to the end)`, `El próximo bloque va en el paso ${gap.index + 1}${inside ? ` de ${inside}` : ''} (ir al final)`);
+            } else if (openId === myBlock.id) {
+                label = tr('Adding to: My block (leave it)', 'Añadiendo a: Mi bloque (salir)');
+            } else {
+                label = findBlock(openId).block.type === 'BLOCKED'
+                    ? tr('Adding to: If blocked (leave it)', 'Añadiendo a: Si hay bloqueo (salir)')
+                    : tr('Adding to: loop (leave loop)', 'Añadiendo a: bucle (salir)');
+            }
+            badgeEl.innerHTML = `<button class="text-btn text-right">${label}</button>`;
+            badgeEl.firstElementChild.onclick = () => {
+                if (gap) gap = null;
+                else selectedContainerId = findBlock(openId) ? findBlock(openId).parentId : null;
+                renderProgramWorkspace();
+            };
+        }
+
         function drawProgramWorkspace() {
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             const list = document.getElementById('programWorkspaceList');
             if (!list || lvl.type !== 'CODING') return;
             setRunLabel();
-            const total = countTotalBlocks(programBlocks);
+            const total = countBlocks();
 
             const counterEl = document.getElementById('blockLimitCounter');
             counterEl.textContent = `${total} / ${lvl.maxBlocks} ${tr('blocks', 'bloques')}`;
             counterEl.className = `text-base tabular-nums ${total >= lvl.maxBlocks ? 'text-[#ffc93c] font-semibold' : 'text-ink2'}`;
+            showInsertionPoint();
 
-            const badgeEl = document.getElementById('targetInsertionBadge');
-            if (gap || selectedContainerId) {
-                const label = gap
-                    ? tr(`Next block goes in step ${gap.index + 1}${gap.loopId ? ' of the loop' : ''} (go to the end)`, `El próximo bloque va en el paso ${gap.index + 1}${gap.loopId ? ' del bucle' : ''} (ir al final)`)
-                    : tr('Adding to: loop (leave loop)', 'Añadiendo a: bucle (salir)');
-                badgeEl.innerHTML = `<button class="text-btn text-right">${label}</button>`;
-                badgeEl.firstElementChild.onclick = () => {
-                    if (gap) gap = null;
-                    else selectedContainerId = null;
-                    renderProgramWorkspace();
-                };
-            } else {
-                badgeEl.textContent = tr('Adding to: main program', 'Añadiendo a: programa principal');
+            document.querySelectorAll('#programViews button').forEach(btn => {
+                const on = btn.dataset.view === programView;
+                btn.classList.toggle('is-on', on);
+                btn.setAttribute('aria-pressed', String(on));
+            });
+            const codeNote = document.getElementById('programCodeNote');
+            codeNote.classList.toggle('hidden', programView === 'blocks' || total === 0);
+
+            const hasOwnBlock = levelTools(lvl).includes('CALL');
+            if (total === 0 && (programView !== 'blocks' || !hasOwnBlock)) {
+                list.innerHTML = emptyProgram();
+                return;
             }
-
-            if (programBlocks.length === 0) {
-                list.innerHTML = `
-                    <div class="border-2 border-dashed border-line rounded-xl px-4 py-5 text-center">
-                        <p class="text-base">${tr('No blocks yet', 'Aún no hay bloques')}</p>
-                        <p class="text-sm text-ink2 mt-1">${tr('Tap the command blocks above to build your program', 'Toca los comandos de arriba para crear tu programa')}</p>
-                    </div>`;
+            if (programView !== 'blocks') {
+                codeNote.textContent = programView === 'ap'
+                    ? tr('MOVE_FORWARD, ROTATE_LEFT, ROTATE_RIGHT and CAN_MOVE are the robot commands on the AP® CSP exam. JUMP, VINE_AHEAD and ON_SOIL are extra ones for Sparky.', 'MOVE_FORWARD, ROTATE_LEFT, ROTATE_RIGHT y CAN_MOVE son los comandos de robot del examen AP® CSP. JUMP, VINE_AHEAD y ON_SOIL son extras para Sparky.')
+                    : tr('This is your program as real code. Commands such as move and jump are functions written for Sparky.', 'Este es tu programa en código real. Los comandos como avanzar y saltar son funciones escritas para Sparky.');
+                list.innerHTML = `<pre class="program-code mono-font" tabindex="0" aria-label="${tr('Your program as code', 'Tu programa en código')}">${programAsCode(programView).map(line =>
+                    `<span class="${activeBlockIds.has(line.id) ? 'is-active' : ''} ${line.id && line.id === stuckBlockId ? 'is-stuck' : ''}">${'    '.repeat(line.depth)}${escapeHtml(line.text) || ' '}</span>`).join('')}</pre>`;
+                keepActiveInView(list);
                 return;
             }
 
-            const removeBtn = id => `<button onclick="removeBlockById('${id}')" class="w-8 h-8 -mr-1 ml-auto rounded-md inline-flex items-center justify-center hover:bg-black/10" aria-label="${tr('Remove block', 'Quitar bloque')}">${icon('x')}</button>`;
-            const blockRow = (blk, num) => {
+            const removeBtn = id => `<button onclick="removeBlockById('${id}')" class="w-8 h-8 -mr-1 ml-auto shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10" aria-label="${tr('Remove block', 'Quitar bloque')}">${icon('x')}</button>`;
+            const outline = id => `${activeBlockIds.has(id) ? 'active-executing-block' : ''} ${stuckBlockId === id ? 'stuck-block' : ''}`;
+            const label = (blk, text) => `<button onclick="insertAfter('${blk.id}')" data-key="after-${blk.id}" class="text-left flex-1 self-stretch" title="${tr('Add the next block after this one', 'Añadir el próximo bloque después de este')}">${text}${stuckBlockId === blk.id ? `<span class="block text-xs font-medium">${tr('Stopped here', 'Se detuvo aquí')}</span>` : ''}</button>`;
+            const step = 'w-8 h-8 shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10';
+
+            const addButton = (id, text) => {
+                const isSelected = !gap && selectedContainerId === id;
+                const add = document.createElement('button');
+                add.dataset.key = `loop-${id}`;
+                add.onclick = () => selectLoopContainer(id);
+                add.setAttribute('aria-pressed', String(isSelected));
+                add.className = 'w-full min-h-[44px] rounded-lg border-2 border-dashed text-[15px] font-medium text-white ' + (isSelected ? 'border-[#ffc93c]' : 'border-white/40 hover:border-white');
+                add.textContent = isSelected ? tr('New blocks go in here', 'Los bloques nuevos van aquí') : text;
+                return add;
+            };
+
+            // Shows the open spot in the middle of a list
+            const gapMark = () => {
+                const mark = document.createElement('div');
+                mark.className = 'gap-mark';
+                mark.textContent = tr('Next block goes here', 'El próximo bloque va aquí');
+                return mark;
+            };
+            const fill = (parent, blocks, parentId, numbered) => {
+                blocks.forEach((blk, i) => {
+                    if (gap && gap.parentId === parentId && gap.index === i) parent.appendChild(gapMark());
+                    parent.appendChild(blockEl(blk, numbered ? i + 1 : 0));
+                });
+            };
+
+            const blockEl = (blk, num) => {
                 const meta = getBlockMeta(blk.type);
+                const number = num ? `<span class="w-5 shrink-0 text-sm tabular-nums">${num}</span>` : '';
                 const el = document.createElement('div');
-                el.className = `block-item ${meta.color} ${activeBlockHighlightId === blk.id ? 'active-executing-block' : ''} ${stuckBlockId === blk.id ? 'stuck-block' : ''}`;
-                el.innerHTML = `${num ? `<span class="w-5 text-sm tabular-nums">${num}</span>` : ''}${icon(meta.icon)}<span>${meta.label}${stuckBlockId === blk.id ? `<span class="block text-xs font-medium">${tr('Stopped here', 'Se detuvo aquí')}</span>` : ''}</span>${removeBtn(blk.id)}`;
+                if (!isContainer(blk.type)) {
+                    el.className = `block-item ${meta.color} ${outline(blk.id)}`;
+                    el.innerHTML = `${number}${icon(meta.icon)}${label(blk, meta.label)}${removeBtn(blk.id)}`;
+                    return el;
+                }
+                const turn = loopTurns.get(blk.id);
+                const counter = blk.type === 'REPEAT' && !turn ? `
+                    <button onclick="changeRepeatCount('${blk.id}', -1)" class="${step}" data-key="less-${blk.id}" aria-label="${tr('Fewer times', 'Menos veces')}">${icon('minus')}</button>
+                    <span class="tabular-nums">${blk.count}</span>
+                    <button onclick="changeRepeatCount('${blk.id}', 1)" class="${step}" data-key="more-${blk.id}" aria-label="${tr('More times', 'Más veces')}">${icon('plus')}</button>` : '';
+                const progress = turn ? `<span class="tabular-nums whitespace-nowrap">${blk.type === 'REPEAT' ? tr(`${turn} of ${blk.count}`, `${turn} de ${blk.count}`) : tr(`time ${turn}`, `vez ${turn}`)}</span>` : '';
+                el.className = `block-loop blk-logic p-1 ${outline(blk.id)}`;
+                el.innerHTML = `
+                    <div class="flex items-center gap-2 pl-2 pr-1 min-h-[44px] text-base font-semibold">
+                        ${number}${icon(meta.icon)}${label(blk, meta.label)}${counter}${progress}${removeBtn(blk.id)}
+                    </div>
+                    <div class="loop-body stack"></div>`;
+                const inner = el.lastElementChild;
+                fill(inner, blk.children, blk.id, false);
+                inner.appendChild(addButton(blk.id, blk.type === 'BLOCKED'
+                    ? tr('Add blocks to this condition', 'Añadir bloques a esta condición')
+                    : tr('Add blocks to this loop', 'Añadir bloques a este bucle')));
                 return el;
             };
 
             list.innerHTML = '';
-            programBlocks.forEach((blk, idx) => {
-                if (blk.type !== 'REPEAT') {
-                    list.appendChild(blockRow(blk, idx + 1));
-                    return;
+            if (programBlocks.length) fill(list, programBlocks, null, true);
+            else list.innerHTML = emptyProgram();
+
+            if (hasOwnBlock) {
+                const own = document.createElement('div');
+                own.className = 'block-loop blk-own own-block p-1';
+                own.innerHTML = `
+                    <div class="flex items-center gap-2 pl-2 pr-1 min-h-[44px] text-base font-semibold">${icon('package')}<span>${tr('What My block does', 'Lo que hace Mi bloque')}</span></div>
+                    <div class="loop-body stack"></div>`;
+                fill(own.lastElementChild, myBlock.children, myBlock.id, false);
+                own.lastElementChild.appendChild(addButton(myBlock.id, tr('Add blocks to My block', 'Añadir bloques a Mi bloque')));
+                list.appendChild(own);
+            }
+            keepActiveInView(list);
+        }
+
+        function emptyProgram() {
+            return `
+                <div class="border-2 border-dashed border-line rounded-xl px-4 py-5 text-center">
+                    <p class="text-base">${tr('No blocks yet', 'Aún no hay bloques')}</p>
+                    <p class="text-sm text-ink2 mt-1">${tr('Tap the command blocks above to build your program', 'Toca los comandos de arriba para crear tu programa')}</p>
+                </div>`;
+        }
+
+        // Long programs scroll inside their box, so the block that is running stays visible
+        function keepActiveInView(list) {
+            const active = [...list.querySelectorAll('.active-executing-block, .is-active, .stuck-block, .is-stuck')].pop();
+            if (!active) return;
+            const box = list.getBoundingClientRect(), row = active.getBoundingClientRect();
+            if (row.top < box.top + 8) list.scrollTop -= box.top + 8 - row.top;
+            else if (row.bottom > box.bottom - 8) list.scrollTop += Math.min(row.bottom - box.bottom + 8, row.top - box.top - 8);
+        }
+
+        /* The same program in Python, JavaScript or AP CSP pseudocode, one line at a time.
+         * Each line keeps the id of its block, so the line that is running can be marked. */
+        const CODE_WORDS = {
+            python: { MOVE: 'move_forward()', JUMP: 'jump()', LEFT: 'turn_left()', RIGHT: 'turn_right()', CALL: 'my_block()' },
+            js: { MOVE: 'moveForward();', JUMP: 'jump();', LEFT: 'turnLeft();', RIGHT: 'turnRight();', CALL: 'myBlock();' },
+            ap: { MOVE: 'MOVE_FORWARD()', JUMP: 'JUMP()', LEFT: 'ROTATE_LEFT()', RIGHT: 'ROTATE_RIGHT()', CALL: 'myBlock()' }
+        };
+        const CODE_HEADS = {
+            python: {
+                REPEAT: (n, v) => `for ${v} in range(${n}):`, UNTIL: () => 'while not on_soil():', BLOCKED: () => 'if path_blocked():',
+                IF_VINE: 'if vine_ahead():', ELSE: 'else:', DEF: 'def my_block():', EMPTY: 'pass', END: null
+            },
+            js: {
+                REPEAT: (n, v) => `for (let ${v} = 0; ${v} < ${n}; ${v}++) {`, UNTIL: () => 'while (!onSoil()) {', BLOCKED: () => 'if (pathBlocked()) {',
+                IF_VINE: 'if (vineAhead()) {', ELSE: '} else {', DEF: 'function myBlock() {', EMPTY: null, END: '}'
+            },
+            ap: {
+                REPEAT: n => `REPEAT ${n} TIMES {`, UNTIL: () => 'REPEAT UNTIL (ON_SOIL()) {', BLOCKED: () => 'IF (NOT (CAN_MOVE(forward))) {',
+                IF_VINE: 'IF (VINE_AHEAD()) {', ELSE: '} ELSE {', DEF: 'PROCEDURE myBlock() {', EMPTY: null, END: '}'
+            }
+        };
+
+        function programAsCode(lang) {
+            const words = CODE_WORDS[lang], heads = CODE_HEADS[lang];
+            const lines = [];
+            const put = (id, depth, text) => { if (text !== null) lines.push({ id, depth, text }); };
+            const body = (id, blocks, depth, loops) => {
+                if (blocks.length) write(blocks, depth, loops);
+                else put(id, depth, heads.EMPTY);
+            };
+            const write = (blocks, depth, loops) => blocks.forEach(b => {
+                if (isContainer(b.type)) {
+                    put(b.id, depth, heads[b.type](b.count, 'ijk'[loops]));
+                    body(b.id, b.children, depth + 1, loops + (b.type === 'REPEAT' ? 1 : 0));
+                    put(null, depth, heads.END);
+                } else if (b.type === 'IF_VINE') {
+                    put(b.id, depth, heads.IF_VINE);
+                    put(b.id, depth + 1, words.JUMP);
+                    put(b.id, depth, heads.ELSE);
+                    put(b.id, depth + 1, words.MOVE);
+                    put(null, depth, heads.END);
+                } else {
+                    put(b.id, depth, words[b.type]);
                 }
-                const isSelected = selectedContainerId === blk.id;
-                const step = 'w-8 h-8 rounded-md inline-flex items-center justify-center hover:bg-black/10';
-                const wrap = document.createElement('div');
-                wrap.className = 'block-loop blk-logic p-1';
-                wrap.innerHTML = `
-                    <div class="flex items-center gap-2 pl-2 pr-1 min-h-[44px] text-base font-semibold">
-                        <span class="w-5 text-sm tabular-nums">${idx + 1}</span>${icon('repeat')}
-                        <span>${tr('Repeat', 'Repetir')}</span>
-                        <button onclick="changeRepeatCount('${blk.id}', -1)" class="${step}" data-key="less-${blk.id}" aria-label="${tr('Fewer times', 'Menos veces')}">${icon('minus')}</button>
-                        <span class="tabular-nums">${blk.count}</span>
-                        <button onclick="changeRepeatCount('${blk.id}', 1)" class="${step}" data-key="more-${blk.id}" aria-label="${tr('More times', 'Más veces')}">${icon('plus')}</button>
-                        ${removeBtn(blk.id)}
-                    </div>
-                    <div class="loop-body stack" id="loopChildren_${blk.id}"></div>`;
-                const inner = wrap.lastElementChild;
-                blk.children.forEach(ch => inner.appendChild(blockRow(ch)));
-                const add = document.createElement('button');
-                add.dataset.key = `loop-${blk.id}`;
-                add.onclick = () => selectLoopContainer(blk.id);
-                add.setAttribute('aria-pressed', String(isSelected));
-                add.className = 'w-full min-h-[44px] rounded-lg border-2 border-dashed text-[15px] font-medium text-white ' + (isSelected ? 'border-[#ffc93c]' : 'border-white/40 hover:border-white');
-                add.textContent = isSelected ? tr('New blocks go in here', 'Los bloques nuevos van aquí') : tr('Add blocks to this loop', 'Añadir bloques a este bucle');
-                inner.appendChild(add);
-                list.appendChild(wrap);
             });
+            if (levelTools(currentLevel()).includes('CALL')) {
+                put(null, 0, heads.DEF);
+                body(null, myBlock.children, 1, 0);
+                put(null, 0, heads.END);
+                put(null, 0, '');
+            }
+            write(programBlocks, 0, 0);
+            return lines;
         }
 
         function selectLoopContainer(loopId) {
             if (isRunningCode) return;
             playSoundEffect('click');
-            selectedContainerId = (selectedContainerId === loopId) ? null : loopId;
+            const isOpen = !gap && selectedContainerId === loopId;
+            const found = findBlock(loopId);
+            selectedContainerId = isOpen ? (found ? found.parentId : null) : loopId;
             gap = null;
             renderProgramWorkspace();
         }
@@ -3888,157 +4414,177 @@ y(t) = 25 · t − 5 · t²</pre>
             return new Promise(resolve => setTimeout(resolve, ms));
         }
 
-        async function runSparkyCode() {
-            if (isRunningCode) return;
-            const emptyLoop = programBlocks.some(b => b.type === 'REPEAT' && !b.children.length);
-            if (programBlocks.length === 0 || emptyLoop) {
-                playSoundEffect('fail');
-                showModal(
-                    emptyLoop ? tr('This loop is empty', 'Este bucle está vacío') : tr('Sparky has no program yet', 'Sparky aún no tiene programa'),
-                    emptyLoop
-                        ? tr('A Repeat loop needs at least one block inside it.', 'Un Bucle repetir necesita al menos un bloque dentro.')
+        const onTile = spot => sparkyState.x === spot.x && sparkyState.y === spot.y;
+        const isVine = (lvl, x, y) => lvl.obstacles.some(o => o.x === x && o.y === y);
+        const offMap = (x, y) => x < 0 || x >= 6 || y < 0 || y >= 6;
+
+        function isPathBlocked(lvl) {
+            const vec = DIR_VECTORS[sparkyState.dir];
+            const x = sparkyState.x + vec.dx, y = sparkyState.y + vec.dy;
+            return offMap(x, y) || isVine(lvl, x, y);
+        }
+
+        // Walks through the program one step at a time. Conditions are checked when Sparky gets to them.
+        function* programSteps(blocks, lvl) {
+            for (const blk of blocks) {
+                if (blk.type === 'REPEAT') {
+                    for (let i = 1; i <= blk.count; i++) {
+                        loopTurns.set(blk.id, i);
+                        yield* programSteps(blk.children, lvl);
+                    }
+                    loopTurns.delete(blk.id);
+                } else if (blk.type === 'UNTIL') {
+                    for (let i = 1; !onTile(lvl.goal); i++) {
+                        loopTurns.set(blk.id, i);
+                        yield* programSteps(blk.children, lvl);
+                    }
+                    loopTurns.delete(blk.id);
+                } else if (blk.type === 'BLOCKED') {
+                    yield blk;
+                    if (isPathBlocked(lvl)) yield* programSteps(blk.children, lvl);
+                } else if (blk.type === 'CALL') {
+                    runningCallId = blk.id;
+                    yield* programSteps(myBlock.children, lvl);
+                    runningCallId = null;
+                } else {
+                    yield blk;
+                }
+            }
+        }
+
+        // Something that would stop the program from making sense, or null
+        function programProblem() {
+            const hasEmpty = blocks => blocks.some(b => isContainer(b.type) && (!b.children.length || hasEmpty(b.children)));
+            const calls = blocks => blocks.some(b => b.type === 'CALL' || calls(b.children));
+            if (!programBlocks.length) {
+                return [
+                    tr('Sparky has no program yet', 'Sparky aún no tiene programa'),
+                    myBlock.children.length
+                        ? tr('My block is ready, but the main program never uses it. Add the My block command to the main program.', 'Mi bloque está listo, pero el programa principal no lo usa. Añade el comando Mi bloque al programa principal.')
                         : tr('Tap a command block, such as Move forward, to add it. Then press Run program.', 'Toca un comando, como Avanzar, para añadirlo. Luego pulsa Ejecutar programa.'),
-                    emptyLoop
-                        ? tr('Press Add blocks to this loop, then choose a command.', 'Pulsa Añadir bloques a este bucle y elige un comando.')
-                        : tr('Robots do nothing until someone writes them a program.', 'Los robots no hacen nada hasta que alguien les escribe un programa.'),
-                    false
-                );
+                    tr('Robots do nothing until someone writes them a program.', 'Los robots no hacen nada hasta que alguien les escribe un programa.')
+                ];
+            }
+            if (hasEmpty(programBlocks) || hasEmpty(myBlock.children)) {
+                return [
+                    tr('One of your blocks is empty', 'Uno de tus bloques está vacío'),
+                    tr('A loop or a condition needs at least one block inside it.', 'Un bucle o una condición necesita al menos un bloque dentro.'),
+                    tr('Press the dashed button inside it, then choose a command.', 'Pulsa el botón punteado que tiene dentro y elige un comando.')
+                ];
+            }
+            if (calls(programBlocks) && !myBlock.children.length) {
+                return [
+                    tr('My block does nothing yet', 'Mi bloque aún no hace nada'),
+                    tr('Your program uses My block, but there are no steps in it.', 'Tu programa usa Mi bloque, pero no tiene pasos.'),
+                    tr('Press Add blocks to My block, then choose the steps it should do.', 'Pulsa Añadir bloques a Mi bloque y elige los pasos que debe hacer.')
+                ];
+            }
+            return null;
+        }
+
+        async function runSparkyCode(stepwise = false) {
+            if (isRunningCode) return;
+            const problem = programProblem();
+            if (problem) {
+                playSoundEffect('fail');
+                showModal(...problem, false);
                 return;
             }
 
-            const lvl = LEVELS[currentLevelIndex];
-            sparkyState = {
-                x: lvl.start.x,
-                y: lvl.start.y,
-                dir: lvl.start.dir,
-                hasBattery: false
-            };
-            sparkyTrail = [];
+            const lvl = currentLevel();
+            putSparkyAtStart(lvl);
             updateCodingBadges();
             renderCodingGrid();
 
             isRunningCode = true;
+            stepMode = stepwise;
+            gap = null;
             const thisRun = ++runId;
             bringIntoView('codingGridBoard');
-            const runBtn = document.getElementById('runCodeBtn');
-            setRunLabel();
-            runBtn.disabled = true;
-
-            const executionQueue = [];
-            programBlocks.forEach(blk => {
-                if (blk.type === 'REPEAT') {
-                    for (let i = 0; i < blk.count; i++) {
-                        blk.children.forEach(ch => {
-                            executionQueue.push({ id: ch.id, type: ch.type });
-                        });
-                    }
-                } else {
-                    executionQueue.push({ id: blk.id, type: blk.type });
-                }
-            });
 
             stuckBlockId = null;
             let crashedReason = null;
             let crashedWhy = null;
             let passedGoal = false;
+            let steps = 0;
+            let moves = 0;
 
-            for (let i = 0; i < executionQueue.length; i++) {
-                const step = executionQueue[i];
-                activeBlockHighlightId = step.id;
+            for (const blk of programSteps(programBlocks, lvl)) {
+                steps += 1;
+                if (steps > MAX_MOVES) {
+                    crashedReason = tr(`Sparky did ${MAX_MOVES} steps and still was not finished, so the program was stopped.`, `Sparky hizo ${MAX_MOVES} pasos y todavía no terminaba, así que el programa se detuvo.`);
+                    crashedWhy = tr('This is an infinite loop. Something inside the loop has to bring Sparky to the soil.', 'Esto es un bucle infinito. Algo dentro del bucle tiene que llevar a Sparky a la tierra.');
+                    break;
+                }
+                activeBlockIds = new Set([blk.id, runningCallId]);
                 renderProgramWorkspace();
 
-                await sleep(380);
+                // The first press of Step moves right away. After that, each press makes one move
+                if (!stepMode) await sleep(SPEEDS[speedIndex]);
+                else if (steps > 1) await new Promise(resolve => { stepGate = resolve; });
                 if (thisRun !== runId) return;
 
+                if (blk.type === 'BLOCKED') { playSoundEffect('click'); continue; }
+                moves += 1;
                 const vec = DIR_VECTORS[sparkyState.dir];
 
-                if (step.type === 'MOVE') {
-                    sparkyState.x += vec.dx;
-                    sparkyState.y += vec.dy;
+                if (blk.type === 'LEFT' || blk.type === 'RIGHT') {
+                    sparkyState.dir = (sparkyState.dir + (blk.type === 'LEFT' ? 3 : 1)) % 4;
                     playSoundEffect('step');
-                } else if (step.type === 'LEFT') {
-                    sparkyState.dir = (sparkyState.dir + 3) % 4;
-                    playSoundEffect('step');
-                } else if (step.type === 'RIGHT') {
-                    sparkyState.dir = (sparkyState.dir + 1) % 4;
-                    playSoundEffect('step');
-                } else if (step.type === 'JUMP') {
-                    sparkyState.x += vec.dx * 2;
-                    sparkyState.y += vec.dy * 2;
-                    playSoundEffect('launch');
-                } else if (step.type === 'IF_VINE') {
-                    const aheadX = sparkyState.x + vec.dx;
-                    const aheadY = sparkyState.y + vec.dy;
-                    const vineAhead = lvl.obstacles.some(o => o.x === aheadX && o.y === aheadY);
-                    if (vineAhead) {
-                        sparkyState.x += vec.dx * 2;
-                        sparkyState.y += vec.dy * 2;
-                        playSoundEffect('launch');
-                    } else {
-                        sparkyState.x += vec.dx;
-                        sparkyState.y += vec.dy;
-                        playSoundEffect('step');
-                    }
+                } else {
+                    const vineAhead = isVine(lvl, sparkyState.x + vec.dx, sparkyState.y + vec.dy);
+                    const jumps = blk.type === 'JUMP' || (blk.type === 'IF_VINE' && vineAhead);
+                    sparkyState.x += vec.dx * (jumps ? 2 : 1);
+                    sparkyState.y += vec.dy * (jumps ? 2 : 1);
+                    playSoundEffect(jumps ? 'launch' : 'step');
                 }
 
-                // Boundary verification
-                if (sparkyState.x < 0 || sparkyState.x >= 6 || sparkyState.y < 0 || sparkyState.y >= 6) {
-                    crashedReason = tr(`Move ${i + 1}, ${getBlockMeta(step.type).label}, took Sparky off the island.`, `El movimiento ${i + 1}, ${getBlockMeta(step.type).label}, sacó a Sparky de la isla.`);
+                const label = getBlockMeta(blk.type).label;
+                if (offMap(sparkyState.x, sparkyState.y)) {
+                    crashedReason = tr(`Move ${moves}, ${label}, took Sparky off the island.`, `El movimiento ${moves}, ${label}, sacó a Sparky de la isla.`);
                     crashedWhy = tr('Sparky was too close to the edge for that move. Turn sooner, or use fewer moves before it.', 'Sparky estaba demasiado cerca del borde para ese movimiento. Gira antes o usa menos movimientos.');
-                    stuckBlockId = step.id;
+                    stuckBlockId = blk.id;
                     break;
                 }
-
-                // Obstacle collision verification
-                if (lvl.obstacles.some(o => o.x === sparkyState.x && o.y === sparkyState.y)) {
-                    crashedReason = tr(`Move ${i + 1}, ${getBlockMeta(step.type).label}, ran Sparky into a thorny vine.`, `El movimiento ${i + 1}, ${getBlockMeta(step.type).label}, hizo chocar a Sparky con una liana espinosa.`);
-                    crashedWhy = step.type === 'MOVE'
+                if (isVine(lvl, sparkyState.x, sparkyState.y)) {
+                    crashedReason = tr(`Move ${moves}, ${label}, ran Sparky into a thorny vine.`, `El movimiento ${moves}, ${label}, hizo chocar a Sparky con una liana espinosa.`);
+                    crashedWhy = blk.type === 'MOVE'
                         ? tr('Sparky cannot drive over a vine. Turn before it, or jump to the tile behind it.', 'Sparky no puede pasar por encima de una liana. Gira antes o salta a la casilla que está detrás.')
                         : tr('A jump always lands 2 tiles ahead, and a vine was growing on that tile.', 'Un salto siempre cae 2 casillas más adelante, y en esa casilla había una liana.');
-                    stuckBlockId = step.id;
+                    stuckBlockId = blk.id;
                     break;
                 }
 
-                if (sparkyState.x === lvl.goal.x && sparkyState.y === lvl.goal.y) passedGoal = true;
-
-                // Solar Battery collection
-                if (!sparkyState.hasBattery && sparkyState.x === lvl.battery.x && sparkyState.y === lvl.battery.y) {
+                if (onTile(lvl.goal)) passedGoal = true;
+                if (!sparkyState.hasBattery && onTile(lvl.battery)) {
                     sparkyState.hasBattery = true;
                     playSoundEffect('battery');
                 }
-
                 updateCodingBadges();
                 renderCodingGrid();
             }
 
-            activeBlockHighlightId = null;
+            stopRunning();
             renderProgramWorkspace();
-            isRunningCode = false;
-            setRunLabel();
-            runBtn.disabled = false;
 
             await sleep(150);
             if (thisRun !== runId) return;
 
             if (crashedReason) {
                 playSoundEffect('fail');
-                showModal(tr('Sparky got stuck', 'Sparky se atascó'), crashedReason, `${crashedWhy} ${tr('The red outline shows which block it was.', 'El borde rojo muestra qué bloque fue.')}`, false);
+                showModal(
+                    stuckBlockId ? tr('Sparky got stuck', 'Sparky se atascó') : tr('Sparky kept going', 'Sparky no paraba'),
+                    crashedReason,
+                    `${crashedWhy}${stuckBlockId ? ` ${tr('The red outline shows which block it was.', 'El borde rojo muestra qué bloque fue.')}` : ''}`,
+                    false
+                );
                 return;
             }
 
-            const onGoal = sparkyState.x === lvl.goal.x && sparkyState.y === lvl.goal.y;
+            const onGoal = onTile(lvl.goal);
             if (onGoal && sparkyState.hasBattery) {
-                playSoundEffect('win');
-                completedLevels.add(lvl.id);
-                saveProgress();
-                renderLevelButtons();
-                showModal(
-                    tr('Mission complete', 'Misión cumplida'),
-                    tr(`Sparky got the battery and planted a tree with ${countTotalBlocks(programBlocks)} blocks.`, `Sparky consiguió la batería y plantó un árbol con ${countTotalBlocks(programBlocks)} bloques.`),
-                    lvlText(lvl, 'takeaway'),
-                    true
-                );
-            } else if (onGoal && !sparkyState.hasBattery) {
+                finishCodingMission(lvl);
+            } else if (onGoal) {
                 playSoundEffect('fail');
                 showModal(
                     tr('Sparky needs the battery', 'Falta la batería'),
@@ -4057,12 +4603,511 @@ y(t) = 25 · t − 5 · t²</pre>
                         ? tr('Take away the extra moves at the end, or repeat a loop fewer times.', 'Quita los movimientos que sobran al final o repite el bucle menos veces.')
                         : programBlocks.some(b => b.type === 'REPEAT')
                             ? tr('Check how many times your loops repeat and which way Sparky faces.', 'Revisa cuántas veces se repiten tus bucles y hacia dónde mira Sparky.')
-                            : countTotalBlocks(programBlocks) >= lvl.maxBlocks
-                                ? tr('Every block is used. A block inside a Repeat loop can run many times.', 'Ya usaste todos los bloques. Un bloque dentro de un Bucle repetir puede ejecutarse muchas veces.')
+                            : countBlocks() >= lvl.maxBlocks
+                                ? tr('Every block is used. A block inside a loop can run many times.', 'Ya usaste todos los bloques. Un bloque dentro de un bucle puede ejecutarse muchas veces.')
                                 : tr('Add the moves that are missing, and check which way Sparky faces.', 'Añade los movimientos que faltan y revisa hacia dónde mira Sparky.'),
                     false
                 );
             }
+        }
+
+        function cancelRun() {
+            runId++;
+            stopRunning();
+            openStepGate(); // lets a paused run see that it was cancelled
+        }
+
+        function stopRunning() {
+            isRunningCode = false;
+            stepMode = false;
+            activeBlockIds = new Set();
+            runningCallId = null;
+            loopTurns.clear();
+        }
+
+        // A tree grows for finishing. It has fruit when no shorter program exists.
+        function finishCodingMission(lvl) {
+            const used = countBlocks();
+            const shortest = used <= lvl.par;
+            playSoundEffect('win');
+            if (customLevel) {
+                if (lvl.kind === 'daily') dailyDone[lvl.date] = Math.min(used, dailyDone[lvl.date] || used);
+            } else {
+                completedLevels.add(lvl.id);
+                if (shortest) fruitLevels.add(lvl.id);
+            }
+            saveProgress();
+            renderLevelButtons();
+            const blocks = tr(used === 1 ? '1 block' : `${used} blocks`, used === 1 ? '1 bloque' : `${used} bloques`);
+            showModal(
+                tr('Mission complete', 'Misión cumplida'),
+                `${tr(`Sparky got the battery and planted a tree with ${blocks}.`, `Sparky consiguió la batería y plantó un árbol con ${blocks}.`)} ${shortest
+                    ? customLevel ? tr('No program is shorter.', 'No hay un programa más corto.')
+                        : tr('No program is shorter, so your tree grew fruit.', 'No hay un programa más corto, así que tu árbol dio fruta.')
+                    : customLevel ? tr(`The shortest program has ${lvl.par}.`, `El programa más corto tiene ${lvl.par}.`)
+                        : tr(`It can be done with ${lvl.par}. Do that and the tree grows fruit.`, `Se puede hacer con ${lvl.par}. Si lo logras, el árbol dará fruta.`)}`,
+                lvlText(lvl, 'takeaway'),
+                true
+            );
+        }
+
+        /* Finds a shortest program for a map: how many blocks it needs, and which ones.
+         * Works on the six basic blocks. Parts of a program are joined with a search over
+         * where Sparky is, which way Sparky faces and whether the battery is on board. */
+        const SOLVER_MAX = 9;
+        function solveMap(lvl) {
+            const MOVES = ['MOVE', 'IF_VINE', 'JUMP', 'LEFT', 'RIGHT'];
+            const vines = new Set(lvl.obstacles.map(o => o.y * 6 + o.x));
+            const soil = lvl.goal.y * 6 + lvl.goal.x, battery = lvl.battery.y * 6 + lvl.battery.x;
+            // One number per state: tile, direction, battery
+            const pack = (tile, dir, has) => (tile * 4 + dir) * 2 + has;
+            const next = MOVES.map(() => new Int16Array(288).fill(-1));
+            for (let tile = 0; tile < 36; tile++) {
+                if (vines.has(tile)) continue;
+                for (let dir = 0; dir < 4; dir++) {
+                    for (let has = 0; has < 2; has++) {
+                        const { dx, dy } = DIR_VECTORS[dir];
+                        const go = far => {
+                            const x = tile % 6 + dx * far, y = Math.floor(tile / 6) + dy * far;
+                            const to = y * 6 + x;
+                            if (x < 0 || x > 5 || y < 0 || y > 5 || vines.has(to)) return -1;
+                            return pack(to, dir, has || to === battery ? 1 : 0);
+                        };
+                        const ax = tile % 6 + dx, ay = Math.floor(tile / 6) + dy;
+                        const vineAhead = ax >= 0 && ax < 6 && ay >= 0 && ay < 6 && vines.has(ay * 6 + ax);
+                        const s = pack(tile, dir, has);
+                        next[0][s] = go(1);
+                        next[1][s] = go(vineAhead ? 2 : 1);
+                        next[2][s] = go(2);
+                        next[3][s] = pack(tile, (dir + 3) % 4, has);
+                        next[4][s] = pack(tile, (dir + 1) % 4, has);
+                    }
+                }
+            }
+
+            const from = new Array(288).fill(null); // how each state was reached: { prev, count, body }
+            const start = pack(lvl.start.y * 6 + lvl.start.x, lvl.start.dir, lvl.start.y * 6 + lvl.start.x === battery ? 1 : 0);
+            const byCost = [[start]];
+            const seen = new Uint8Array(288);
+            seen[start] = 1;
+            const body = [];
+
+            const reach = (s, prev, count, cost) => {
+                if (s < 0 || seen[s]) return;
+                seen[s] = 1;
+                from[s] = { prev, count, body: body.slice() };
+                byCost[cost].push(s);
+            };
+            // Tries every loop body of the given length from one state
+            const tryLoops = (origin, s, left, cost) => {
+                if (left === 0) {
+                    let at = s;
+                    for (let count = 2; count <= 6; count++) {
+                        for (const m of body) {
+                            at = next[m][at];
+                            if (at < 0) return;
+                        }
+                        reach(at, origin, count, cost);
+                    }
+                    return;
+                }
+                for (let m = 0; m < 5; m++) {
+                    const to = next[m][s];
+                    if (to < 0) continue;
+                    body.push(m);
+                    tryLoops(origin, to, left - 1, cost);
+                    body.pop();
+                }
+            };
+
+            for (let cost = 1; cost <= SOLVER_MAX; cost++) {
+                byCost[cost] = [];
+                for (let m = 0; m < 5; m++) {
+                    body[0] = m;
+                    byCost[cost - 1].forEach(s => reach(next[m][s], s, 1, cost));
+                }
+                body.length = 0;
+                for (let size = 1; size < cost; size++) byCost[cost - 1 - size].forEach(s => tryLoops(s, s, size, cost));
+
+                const done = byCost[cost].find(s => s % 2 === 1 && s >> 3 === soil);
+                if (done === undefined) continue;
+                const program = [];
+                for (let s = done; from[s]; s = from[s].prev) {
+                    const steps = from[s].body.map(m => ({ type: MOVES[m], count: 1, children: [] }));
+                    program.unshift(...(from[s].count > 1 ? [{ type: 'REPEAT', count: from[s].count, children: steps }] : steps));
+                }
+                return { blocks: cost, program };
+            }
+            return null;
+        }
+
+        /* ==========================================================
+         * MAPS BEYOND THE MISSIONS: today's map, the map builder and shared links
+         * ========================================================== */
+        // A whole map fits in 10 characters: 6 for the vines, 3 for Sparky, battery and soil, 1 for the block limit
+        const CODE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+        const LIMIT_MAX = 15;
+
+        function encodeMap(map) {
+            const vines = new Set(map.obstacles.map(o => o.y * 6 + o.x));
+            let code = '';
+            for (let group = 0; group < 6; group++) {
+                let bits = 0;
+                for (let i = 0; i < 6; i++) bits = bits * 2 + (vines.has(group * 6 + i) ? 1 : 0);
+                code += CODE_CHARS[bits];
+            }
+            const tile = spot => spot.y * 6 + spot.x;
+            const places = ((tile(map.start) * 4 + map.start.dir) * 36 + tile(map.battery)) * 36 + tile(map.goal);
+            return code + CODE_CHARS[places >> 12] + CODE_CHARS[(places >> 6) & 63] + CODE_CHARS[places & 63] + CODE_CHARS[map.maxBlocks];
+        }
+
+        // Reads a code back into a map, or returns null when it is not a real map
+        function decodeMap(code) {
+            if (!/^[\w-]{10}$/.test(code)) return null;
+            const n = [...code].map(c => CODE_CHARS.indexOf(c));
+            const spot = i => ({ x: i % 6, y: Math.floor(i / 6) });
+            const places = (n[6] << 12) + (n[7] << 6) + n[8];
+            const goal = places % 36, battery = Math.floor(places / 36) % 36, start = Math.floor(places / 1296);
+            if (start >= 144) return null;
+            const used = [start >> 2, battery, goal];
+            const obstacles = [];
+            for (let i = 0; i < 36; i++) {
+                if (!((n[Math.floor(i / 6)] >> (5 - i % 6)) & 1)) continue;
+                if (used.includes(i)) return null;
+                obstacles.push(spot(i));
+            }
+            if (new Set(used).size < 3 || n[9] < 1 || n[9] > LIMIT_MAX) return null;
+            return { start: { ...spot(start >> 2), dir: start % 4 }, battery: spot(battery), goal: spot(goal), obstacles, maxBlocks: n[9] };
+        }
+
+        // A program in words, for hints: "Repeat 3 (Move forward, Turn left), Jump 2 tiles"
+        function programInWords(blocks) {
+            return blocks.map(b => b.type === 'REPEAT'
+                ? `${tr('Repeat', 'Repetir')} ${b.count} (${programInWords(b.children)})`
+                : getBlockMeta(b.type).label).join(', ');
+        }
+
+        const MAP_TEXT = {
+            daily: {
+                title: () => tr('Today\'s map', 'Mapa de hoy'),
+                description: () => tr('Everyone gets the same map today, and a new one comes at midnight. They start easy on Monday and get harder until Sunday.', 'Hoy todos tienen el mismo mapa, y a medianoche llega otro. Empiezan fáciles el lunes y se complican hasta el domingo.')
+            },
+            shared: {
+                title: () => tr('A map made for you', 'Un mapa hecho para ti'),
+                description: () => tr('Somebody built this map and sent you the link. Get the battery, then reach the soil.', 'Alguien creó este mapa y te envió el enlace. Consigue la batería y luego llega a la tierra.')
+            },
+            mine: {
+                title: () => tr('Your map', 'Tu mapa'),
+                description: () => tr('Solve it yourself first. Then copy the link and send it to a friend.', 'Resuélvelo tú primero. Luego copia el enlace y envíalo a un amigo.')
+            }
+        };
+
+        // Turns a map into something that plays like a mission. Returns null when it cannot be solved
+        function customMission(kind, code) {
+            const map = decodeMap(code);
+            const answer = map && solveMap(map);
+            if (!answer) return null;
+            return {
+                ...map, ...MAP_TEXT[kind], kind, code, id: `map-${code}`, type: 'CODING', island: 'MAPS',
+                par: answer.blocks,
+                maxBlocks: Math.max(map.maxBlocks, answer.blocks),
+                badge: MAP_TEXT[kind].title,
+                concept: () => tr(`Up to ${Math.max(map.maxBlocks, answer.blocks)} blocks`, `Hasta ${Math.max(map.maxBlocks, answer.blocks)} bloques`),
+                nudge: () => tr(`The shortest program has ${answer.blocks} blocks. ${answer.program.some(b => b.type === 'REPEAT') ? 'It uses a loop, so look for steps that repeat.' : 'It does not need a loop.'}`,
+                    `El programa más corto tiene ${answer.blocks} bloques. ${answer.program.some(b => b.type === 'REPEAT') ? 'Usa un bucle, así que busca pasos que se repiten.' : 'No necesita un bucle.'}`),
+                hint: () => tr(`One of the shortest programs: ${programInWords(answer.program)}.`, `Uno de los programas más cortos: ${programInWords(answer.program)}.`),
+                takeaway: () => tr('Many programs can solve one map. Programmers compare them by length, speed and how easy they are to read.', 'Muchos programas pueden resolver un mapa. Los programadores los comparan por su longitud, su rapidez y lo fácil que es leerlos.')
+            };
+        }
+
+        /* Today's map. The list has 52 weeks, one code after another, Thursday first because day 0 of the calendar computers use was a Thursday */
+        const DAILY_MAPS = 'oARKhAoKHIyIMUAQV0jIfTV4-8rdAJoZvITqjFBKBmE3BJFFhGAIejCLlkPHr6Kzf7LuAHkUmHM-fexIDiECGmYIhIJHA8KIrqCJeBKEB1kXtKXQ7OnMmqCGkb0BnFVbxH_w0ZkCkdZHNeEdBchvEItfo0leBuAIjX2me0du_JnNQhM8tEPKBmAzIIgshG7zwow2l1nHBO6mlThjrHrvlwjstPCIozok9BmChIDbkOHad3hJBUBQshsCMK4iTAiPMKIGSSXR6YAG1HYMq8Bos6cHeCo0iuKYqIlw7C2Elo8I2NwwdSfl5JYSTNQBIQbKqRIgUkovFGItNAupk4jH7c46oEni3H7PRCoCXToI8zDwVIR67I-A59pqLXtJ2IpsDNO0lKp3piB0tIrG0i2miop67HqQA5uIn3BH7PAxbObBgI2k1lqEYc6IKYZ6rIgO8Js2QhIKWOZKAKFjKGZjpGQCPbJfFxkHMYQ2FsF8eH1Hn9Vgti8IJKQJgxVTCIyBbjTKE60JXPSaorJf8K7QzDf3XRjGV5XgFAcdwHSTQgUgppUHr_hvhVr4zIKDtIhYpxsI0BZbdissaJIV1roogQZK3A1vo7gBWGyDyBOXXeHHiUsSidNE3HiYJMKlDz8IxUIAJjC5AInF80kLKBCJiVczLkLSwKBebvMYB5-GXBYAoGWzQHFyARXGfJxHrO3I_ipZ_InPnfkKm-uIfYlpgFPH5JtowSJAJyBKazAqsfP9NG6-_U2-XSzHcbgo3CQmoHeFASICAnNIQGE4AHe1lIjooQkzNKFJF0HrotlqcKwCmBNBmkWGghE6UhPw1HdkwEbGW6PHpIqwvydMdIgBLoBmbs_IEsZik5J9HJojN1ZCnlEKibPVdldGKGwe8g0rPE_HUDv-hxrpNHnuZsQwksnIUWgjwCFhPIYASDXIXgwJyCByKISTDK6JRESEILSGVIRrAAPRlHgwk3kgWpNHFLeqdFI0KI2WtSlHpS4I7mSJbrfKPJRpFv5PjLuK1CAJicfyvGFadUkgUckHKGkhmkcCUHrrpA9mbr_IkNWGK5C3MICmMEgZm22Jwo8HAvYNTKXo-n_qtNGGtyz0c_OGsHooIEkhB99HhCAvsgoNjIvsRpWjhhEIN-SgxhqkwJiWGGiQeXpKS9JAZwpHKGG0qq8QKOuHAQICMtfcNH0NhCpQSf-I21JGo0RVrIjxU9zRCSmJSckAFaRdkK_wqOj_WX_G20LpZ9kjpHR1BKypXa7H9Y0U5tFXkIkDAHAQHl-IrCaEZuIDCJtEuz4OsjEKiVRIfDamuG04GJBwNzbHzqP2PdfH7HAFqQn3TxtIFPBH5yIEzIUULEWGZW6J1wwIDioVWKMQFIYVmOSGxSU4KAIISH566pNAqW1HLFa2gRKpdIwmCAwImLSIFs7NJAY7UJw-HpeWGW_KV8cpB3hiiGrC0YOgp3kHLMkxyTaEeHr2QSCQrSmIFVWIi3FHkIYAyWg9D5eJSiWp5_WoeKlgcCCJOpGGom08vOeFjHZAYJBLTcWHge1lVgfn2Iqlr7ZpkIdIcnIKcdkR0JUUKKlYtCYKKQwASlWCUG8B2WUkNyiH7QBQmFMSxHFDvaFioeaITQFQMQmc1InXxnQKe3EJdhY1_EoxlKUBZwteHUUGgLcaCpiD9HrEgEARnGbHyABUEIs-WIoMkl4JrwZIWUPBc9sPOJJkDZaGmzGKzEgv4ljlfGGuAIAif9JH469Y1RU1aHJPW22gV1AIjFwhGWb_gI856194rmPJRCNLeDFpgKQzWRNRqqkG_RoKB6MRPHJAaAKLjStHjviJwKYE9IlBNgEImXcIAIaNuLVlIJY2KWvzESyKRJFf3_Me8GAiQzGAmmlHAXWJFiPa-HSjBQRyLuwIf4uYqUM5sIUApQbeXMkJ4sSfSaHiWKEhpmA1JF4GkuAEk4O5SHgvlKBQmghHdN6aEYszeIzwsTQAWS0IPLaHTYaZSJ6BLFjQnOiKiByjqsJZlGYf0p61lKeHAFx5IGkahHBjQ2lBPgZIQ7VK4yGryImToMEYteDJngCrTWUAKK80700fLT1G64BCJpTIFHU9UWaQW34Hn6EyIgfcbIRDnjV1GIvISB6RShieQJBgIAMEelSKWIPYgCk85G3z_jyKMBZHSRRwAXVYGHEEMUJEfHDIiysWg1f45IbIGDotNzGJ-5O8EPVoIKFTik8iTsAGqopSlROVaHCpmqWUl1pHLAGKCnB9RIYQ8brBBPRI2dKYi1N2ZJIUVsQAmfNKG_xhRnUYvGIGBYMmFLgHXZDiQgRk-HRTcBAUh74IqSI7HkgWRIAIAeK1igeJIsTOYEtdaKxaZfa5leAGkyD7qqgZgH1wioKtfgvHuAeVf8PqjIwQTyEhQGcIdA7BZMkfEJaTmf-MHpXKPxglj1NJhGqgqAEAnOVHYEAqYQol1HoGnCEnY5nIIY2KhSsw3Iybv0Fcm07JPGQ9zuWtCKmA6KdKTxJGmchXQZSmJHma4kC4fx_HpjiTUikPxIQYCeD9e6ZIfISFIbJa6JIBTyhEHQCKBUBpZQcK3G18hBqGfw8HBIHUIFMIpHeKU79AI6jIG4izAAj3kIkkJQdFOT8JGFDHECNj9KiuFKFjd21G_AlM1Aj5vH3deBjRmlKHGUEFuQNuiIoWxGaoON_ILKJqkaQA3Jy5k2EsgOuKlFHEBQRLeGs5AiBATNpHYRKVB9NIxHQpI0z_I5hI-YRiH7SLEII5GzaEbzkJ3AUGh0Jy_KQUysJYG9dGRFjgSpefcHpQGxRyIdvHUSwGhoVCqIP7WkzRospIRTAHqUnEiJ006Xj0OSWKOnODbPnG_GNeHy5uBESHfgRgC_MNHHh0UMRYsgUIhq4BUVFKuIIFuRA3GtDJQVd8gsiMMK79goXpassGEMV2G5ZpcHKTlIjFXzgHCplnxQI4jIFzg990caAIIQNvZuAD0JZ6jF9fLjmK4NKRoFQ9aGxggYYNi7gHAeQRBaDiZHRQZmwSH7nIKBGxPRqlUIj0jBYJDuzJNDqwsFlNdKuIuNJlkT3GwRCTYCLh_HJuAFICc1ZHD4yB2pS3TIrgDoBvCSCIQRWg3shnRJWGPKx7DuWK2CaXRKVpkGsLUNzuPqoHv_gtyZiZ5HNxA_FxBuGIIuDpxXR4sIJlaLwuoARJHuQBQBlCHKmCIeDIIDHGgkgT8tKQ-Hb4BiW6sseHpEGjyaaSmIHhQBLFcwEIAFDJEstauJ8QZTCTPuZKQorIdXdNOGqu4_iWCP_HdEAKhSbfnHma3CiyOJ8IWsAZ7FXt4Idp2CZzSa0JyMRMQ0N8OKIgCKpzVpEGLkTBvkf6yHBoRNyUlxqHxzAqDXgY4IjBjCSAT9XIoz6K0MGUbJ66D9E1Oi0KKop0J9NzVG6c4k6OZdnHaoluEPlbvHC28piIi9HIACMIHCm4SIocSVctXdjJAByJm8V0vKoopAjbFRQGAqO5gmlDiHCuZC4WAqnHVMh0FjDlTIiyWUAJeh7IXOqxl-kP3JlwXkIvR-PKQwI_B4DM8Grel-k8drlHIVFJTGcfWHakg0gCocUIhTpjGUr-qIOEsLHMWmwJtsVEl6NA5KLVrvL6jJcGDJCCEIgfJHAwiC6LEW6H';
+        let dailyDone = {}; // date: blocks used
+
+        function todayKey() {
+            const now = new Date();
+            return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+        }
+
+        function dailyCode() {
+            const now = new Date();
+            const day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+            const at = (day % (DAILY_MAPS.length / 10)) * 10;
+            return DAILY_MAPS.slice(at, at + 10);
+        }
+
+        function openDailyMap() {
+            playSoundEffect('click');
+            const mission = customMission('daily', dailyCode());
+            mission.date = todayKey(); // stays the same if midnight passes while playing
+            loadCustomLevel(mission);
+        }
+
+        /* Links. The map is in the part after #, which browsers never send to the server */
+        const mapLink = code => `${location.href.split('#')[0]}#map=${code}`;
+
+        function openMapFromLink() {
+            const found = location.hash.match(/^#map=(.*)$/);
+            if (!found) return;
+            const mission = customMission('shared', found[1]);
+            clearMapLink();
+            if (document.body.dataset.tab !== 'game') switchAppTab('game');
+            if (mission) loadCustomLevel(mission);
+            else {
+                showModal(tr('This map link does not work', 'Este enlace de mapa no funciona'),
+                    tr('Part of the link may be missing. Ask for it again and copy all of it.', 'Puede que falte una parte del enlace. Pídelo otra vez y cópialo entero.'),
+                    tr('You can also build a map of your own.', 'También puedes crear tu propio mapa.'), false);
+            }
+        }
+
+        // Without this, a refresh would open the shared map again instead of where you left off
+        function clearMapLink() {
+            history.replaceState(null, '', location.href.split('#')[0]);
+        }
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                const copied = document.execCommand('copy');
+                ta.remove();
+                return copied;
+            }
+        }
+
+        async function copyMapLink(btn, code) {
+            playSoundEffect('click');
+            const copied = await copyText(mapLink(code));
+            btn.textContent = copied ? tr('Link copied', 'Enlace copiado') : tr('Could not copy', 'No se pudo copiar');
+            setTimeout(() => { btn.textContent = tr('Copy link', 'Copiar enlace'); }, 2500);
+        }
+
+        // My progress
+        function openProgress() {}
+
+        // The buttons under the description of a map that is not a mission
+        function showMapActions() {
+            const box = document.getElementById('mapActions');
+            const lvl = customLevel;
+            box.classList.toggle('hidden', !lvl);
+            if (!lvl) return;
+            const copy = `<button data-key="copy" onclick="copyMapLink(this, '${lvl.code}')" class="btn">${tr('Copy link', 'Copiar enlace')}</button>`;
+            const back = `<button data-key="back" onclick="leaveMap()" class="btn">${tr('Back to missions', 'Volver a las misiones')}</button>`;
+            keepFocus(box, () => {
+                box.innerHTML = lvl.kind === 'draft' ? back
+                    : lvl.kind === 'mine' ? `<button data-key="edit" onclick="openBuilder()" class="btn">${tr('Edit map', 'Editar mapa')}</button>${copy}${back}`
+                        : `${copy}${back}`;
+            });
+        }
+
+        function leaveMap() {
+            playSoundEffect('click');
+            loadLevel(currentLevelIndex);
+            document.getElementById('main').focus({ preventScroll: true });
+        }
+
+        /* The map builder */
+        const DRAFT_KEY = 'stemsphere-map-v1';
+        const BUILD_TOOLS = ['VINE', 'START', 'BATTERY', 'SOIL'];
+        let draft = null; // { obstacles, start, battery, goal, maxBlocks }
+        let draftAnswer = null;
+        let buildTool = 'VINE';
+        let draftTimer = null;
+
+        function startingDraft() {
+            return { ...readMap('...... .S..B. .##... ...... ....G. ......', 0), maxBlocks: 8 };
+        }
+
+        function openBuilder() {
+            playSoundEffect('click');
+            if (!draft) {
+                let saved = null;
+                try { saved = localStorage.getItem(DRAFT_KEY); } catch (e) { /* no saved map */ }
+                draft = decodeMap(saved || '') || startingDraft();
+            }
+            loadCustomLevel({
+                kind: 'draft', id: 'draft', type: 'CODING', island: 'MAPS', par: 0,
+                title: () => tr('Build a map', 'Crear un mapa'),
+                badge: () => tr('Map builder', 'Creador de mapas'),
+                concept: () => '',
+                description: () => tr('Choose something on the right, then tap the island to place it. Play your map, or send it to a friend as a link.', 'Elige algo del panel y toca la isla para colocarlo. Juega tu mapa o envíalo a un amigo con un enlace.'),
+                ...draft
+            });
+            document.getElementById('programPanel').classList.add('hidden');
+            document.getElementById('buildPanel').classList.remove('hidden');
+            document.getElementById('hintBtn').classList.add('hidden');
+            draftChanged();
+        }
+
+        const isBuilding = () => Boolean(customLevel && customLevel.kind === 'draft');
+
+        function closeBuilder() {
+            clearTimeout(draftTimer);
+            document.getElementById('programPanel').classList.remove('hidden');
+            document.getElementById('buildPanel').classList.add('hidden');
+            document.getElementById('hintBtn').classList.remove('hidden');
+        }
+
+        // Redraws the draft, saves it and checks a moment later whether it can be solved
+        function draftChanged() {
+            Object.assign(customLevel, draft);
+            mapLevelId = null;
+            putSparkyAtStart(customLevel);
+            keepFocus(document.getElementById('codingGridBoard'), renderCodingGrid);
+            updateCodingBadges();
+            try { localStorage.setItem(DRAFT_KEY, encodeMap(draft)); } catch (e) { /* private browsing: not saved */ }
+            draftAnswer = undefined;
+            renderBuildPanel();
+            clearTimeout(draftTimer);
+            draftTimer = setTimeout(() => {
+                if (!isBuilding()) return;
+                draftAnswer = solveMap(draft);
+                if (draftAnswer) draft.maxBlocks = Math.max(draft.maxBlocks, draftAnswer.blocks);
+                renderBuildPanel();
+            }, 200);
+        }
+
+        function placeOnMap(x, y) {
+            const here = spot => spot.x === x && spot.y === y;
+            const vine = draft.obstacles.findIndex(here);
+            const taken = { START: here(draft.start), BATTERY: here(draft.battery), SOIL: here(draft.goal) };
+            const others = Object.keys(taken).filter(name => taken[name] && name !== buildTool);
+            if (others.length) { playSoundEffect('fail'); return; } // one thing per tile
+            playSoundEffect('step');
+            if (vine >= 0) draft.obstacles.splice(vine, 1);
+            if (buildTool === 'VINE') { if (vine < 0) draft.obstacles.push({ x, y }); }
+            else if (buildTool === 'START') draft.start = { x, y, dir: taken.START ? (draft.start.dir + 1) % 4 : draft.start.dir };
+            else if (buildTool === 'BATTERY') draft.battery = { x, y };
+            else draft.goal = { x, y };
+            draftChanged();
+        }
+
+        function pressTile(e, x, y) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); placeOnMap(x, y); return; }
+            const move = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+            if (!move) return;
+            e.preventDefault();
+            const next = document.querySelector(`#codingGridBoard [data-key="tile-${x + move[0]}-${y + move[1]}"]`);
+            if (next) next.focus();
+        }
+
+        // Invisible buttons over the tiles. Tab reaches the grid once, then the arrow keys move around it
+        function builderTiles() {
+            const what = (x, y) => {
+                const here = spot => spot.x === x && spot.y === y;
+                if (here(draft.start)) return `Sparky, ${tr(DIR_NAMES, DIR_NAMES_ES)[draft.start.dir].toLowerCase()}`;
+                if (here(draft.battery)) return tr('battery', 'batería');
+                if (here(draft.goal)) return tr('goal soil', 'tierra de siembra');
+                return draft.obstacles.some(here) ? tr('vine', 'liana') : tr('empty', 'vacía');
+            };
+            let tiles = '';
+            for (let y = 0; y < 6; y++) {
+                for (let x = 0; x < 6; x++) {
+                    tiles += `<rect class="build-tile" data-key="tile-${x}-${y}" role="button" tabindex="${x + y ? -1 : 0}" aria-label="(${x}, ${y}): ${what(x, y)}" x="${MAP_X + x * TILE}" y="${MAP_Y + y * TILE}" width="${TILE}" height="${TILE}" onclick="placeOnMap(${x}, ${y})" onkeydown="pressTile(event, ${x}, ${y})"/>`;
+                }
+            }
+            return tiles;
+        }
+
+        function setBuildTool(tool) {
+            playSoundEffect('click');
+            buildTool = tool;
+            renderBuildPanel();
+        }
+
+        function changeDraftLimit(delta) {
+            const least = draftAnswer ? draftAnswer.blocks : 1;
+            draft.maxBlocks = Math.max(least, Math.min(LIMIT_MAX, draft.maxBlocks + delta));
+            playSoundEffect('click');
+            draftChanged();
+        }
+
+        function clearDraft() {
+            playSoundEffect('click');
+            draft = { ...startingDraft(), obstacles: [] };
+            draftChanged();
+        }
+
+        function randomDraft() {
+            playSoundEffect('click');
+            draft = randomMap(Math.random, 4, 6);
+            draftChanged();
+        }
+
+        // Tries random maps until one needs between `least` and `most` blocks
+        function randomMap(random, least, most) {
+            const pickTile = () => Math.floor(random() * 36);
+            const spot = i => ({ x: i % 6, y: Math.floor(i / 6) });
+            for (let tries = 0; tries < 400; tries++) {
+                const start = pickTile(), battery = pickTile(), goal = pickTile();
+                if (new Set([start, battery, goal]).size < 3) continue;
+                const obstacles = [];
+                const count = 10 + Math.floor(random() * 8);
+                for (let i = 0; i < 36; i++) if (![start, battery, goal].includes(i) && random() < count / 33) obstacles.push(spot(i));
+                const map = { start: { ...spot(start), dir: Math.floor(random() * 4) }, battery: spot(battery), goal: spot(goal), obstacles };
+                const answer = solveMap(map);
+                if (answer && answer.blocks >= least && answer.blocks <= most) return { ...map, maxBlocks: answer.blocks + 2 };
+            }
+            return startingDraft();
+        }
+
+        function playDraft() {
+            const mission = customMission('mine', encodeMap(draft));
+            if (!mission) return;
+            playSoundEffect('click');
+            loadCustomLevel(mission);
+            bringIntoView('codingGridBoard');
+        }
+
+        function renderBuildPanel() {
+            const panel = document.getElementById('buildPanel');
+            const names = {
+                VINE: tr('Vine', 'Liana'), START: 'Sparky', BATTERY: tr('Battery', 'Batería'), SOIL: tr('Goal soil', 'Tierra')
+            };
+            const art = { VINE: ['m-vine', 30], START: ['m-rover', 28], BATTERY: ['m-battery', 19], SOIL: ['m-soil', 30] };
+            const help = {
+                VINE: tr('Tap a tile to plant a vine. Tap the vine again to remove it.', 'Toca una casilla para plantar una liana. Tócala otra vez para quitarla.'),
+                START: tr('Tap a tile to move Sparky there. Tap Sparky to turn right.', 'Toca una casilla para mover a Sparky. Toca a Sparky para girarlo a la derecha.'),
+                BATTERY: tr('Tap a tile to move the battery there.', 'Toca una casilla para mover la batería.'),
+                SOIL: tr('Tap a tile to move the goal soil there.', 'Toca una casilla para mover la tierra de siembra.')
+            };
+            const checking = draftAnswer === undefined;
+            const status = checking ? ['fb', tr('Checking the map', 'Revisando el mapa')]
+                : draftAnswer ? ['fb fb-ok', tr(`This map can be solved. The shortest program has ${draftAnswer.blocks} ${draftAnswer.blocks === 1 ? 'block' : 'blocks'}.`, `Este mapa se puede resolver. El programa más corto tiene ${draftAnswer.blocks} ${draftAnswer.blocks === 1 ? 'bloque' : 'bloques'}.`)]
+                    : ['fb fb-warn', tr(`No program of ${SOLVER_MAX} blocks or fewer solves this map. Remove a vine, or move the battery or the soil.`, `Ningún programa de ${SOLVER_MAX} bloques o menos resuelve este mapa. Quita una liana, o mueve la batería o la tierra.`)];
+            keepFocus(panel, () => {
+                panel.innerHTML = `
+                    <h3 class="text-xl font-medium">${tr('Place on the island', 'Poner en la isla')}</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${BUILD_TOOLS.map(tool => `
+                        <button data-key="tool-${tool}" onclick="setBuildTool('${tool}')" aria-pressed="${tool === buildTool}" class="seg ${tool === buildTool ? 'is-on' : ''} flex items-center gap-2">
+                            <svg width="28" height="28" viewBox="${-art[tool][1]} ${-art[tool][1]} ${art[tool][1] * 2} ${art[tool][1] * 2}" aria-hidden="true"><use href="#${art[tool][0]}"/></svg>${names[tool]}
+                        </button>`).join('')}
+                    </div>
+                    <p class="text-[15px] leading-5 text-ink2">${help[buildTool]}</p>
+                    <div class="flex items-center justify-between gap-3 border-t border-line pt-4">
+                        <span class="font-medium">${tr('Block limit', 'Límite de bloques')}</span>
+                        <span class="flex items-center gap-2">
+                            <button data-key="limit-less" onclick="changeDraftLimit(-1)" class="btn btn-sm" aria-label="${tr('Lower the limit', 'Bajar el límite')}">${icon('minus')}</button>
+                            <span class="display text-xl font-semibold tabular-nums w-8 text-center">${draft.maxBlocks}</span>
+                            <button data-key="limit-more" onclick="changeDraftLimit(1)" class="btn btn-sm" aria-label="${tr('Raise the limit', 'Subir el límite')}">${icon('plus')}</button>
+                        </span>
+                    </div>
+                    <div class="${status[0]}" role="status">${status[1]}</div>
+                    <div class="flex flex-wrap gap-2">
+                        <button data-key="play" onclick="playDraft()" class="btn btn-primary flex-1 whitespace-nowrap" ${draftAnswer ? '' : 'disabled'}>${tr('Play this map', 'Jugar este mapa')}</button>
+                        <button data-key="link" onclick="copyMapLink(this, encodeMap(draft))" class="btn" ${draftAnswer ? '' : 'disabled'}>${tr('Copy link', 'Copiar enlace')}</button>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 border-t border-line pt-3">
+                        <button data-key="random" onclick="randomDraft()" class="text-btn">${tr('Surprise me', 'Sorpréndeme')}</button>
+                        <button data-key="clear" onclick="clearDraft()" class="text-btn">${tr('Start with an empty island', 'Empezar con una isla vacía')}</button>
+                    </div>`;
+            });
         }
 
         /* ==========================================================
@@ -4151,7 +5196,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function updatePhysicsStatusBadges() {
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             if (lvl.type !== 'PHYSICS') return;
 
             document.getElementById('physicsTargetStatus').textContent = lvl.requiredMasses.map(m =>
@@ -4228,7 +5273,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function drawPhysicsScene() {
             const canvas = document.getElementById('physicsCanvas');
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             if (!canvas || !lvl || lvl.type !== 'PHYSICS') return;
             const view = fitCanvas(canvas);
             const { ctx, w, h } = view;
@@ -4371,7 +5416,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function launchSeedPod() {
             if (physicsState.isAnimating) return;
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             if (lvl.type !== 'PHYSICS') return;
 
             playSoundEffect('launch');
@@ -4464,7 +5509,7 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('launchPodBtn').disabled = false;
             document.getElementById('telemetryFlight').textContent = `${tr('Range', 'Alcance')}: ${finalX.toFixed(1)} m | ${tr('Peak height', 'Altura máxima')}: ${maxH.toFixed(1)} m`;
 
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             const minTarget = lvl.targetX - lvl.targetWidth / 2;
             const maxTarget = lvl.targetX + lvl.targetWidth / 2;
 
@@ -6225,18 +7270,7 @@ y(t) = 25 · t − 5 · t²</pre>
             researchLog.forEach(r => {
                 csv += `${cell(r.name)},${cell(r.grade)},"${r.stage}",${r.score},${QUIZ_MAX_SCORE},${Math.round((r.score / QUIZ_MAX_SCORE) * 100)}%\n`;
             });
-            let copied = true;
-            try {
-                await navigator.clipboard.writeText(csv);
-            } catch (e) {
-                const ta = document.createElement('textarea');
-                ta.value = csv;
-                document.body.appendChild(ta);
-                ta.select();
-                copied = document.execCommand('copy');
-                ta.remove();
-            }
-            if (!copied) {
+            if (!await copyText(csv)) {
                 showModal(t('The data was not copied'), t('This browser blocked copying. Try again in another browser.'), t('Real data from before and after a lesson is stronger evidence than an opinion.'), false);
                 return;
             }
@@ -6253,7 +7287,7 @@ y(t) = 25 · t − 5 · t²</pre>
          * 12. TEXT-TO-SPEECH HELPERS & MULTILINGUAL UI
          * ========================================================== */
         function readCurrentMissionBriefing() {
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             speakTextInstant(`${lvlText(lvl, 'title')}. ${tr('Concept', 'Concepto')}: ${lvlText(lvl, 'concept')}. ${lvlText(lvl, 'description')}`, true);
         }
 
@@ -6292,7 +7326,7 @@ y(t) = 25 · t − 5 · t²</pre>
         let hintsSeen = 0;
         function openHintModal() {
             playSoundEffect('click');
-            const lvl = LEVELS[currentLevelIndex];
+            const lvl = currentLevel();
             // The first press gives a nudge, the next one gives the steps
             hintsSeen += 1;
             if (hintsSeen === 1) {
@@ -6323,7 +7357,7 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('modalScienceTakeaway').innerHTML = `<b>${label}</b><br>${takeaway}`;
 
             const nextBtn = document.getElementById('modalNextBtn');
-            if (showNextBtn && currentLevelIndex < LEVELS.length - 1) {
+            if (showNextBtn && !customLevel && currentLevelIndex < LEVELS.length - 1) {
                 nextBtn.classList.remove('hidden');
             } else {
                 nextBtn.classList.add('hidden');
@@ -6331,7 +7365,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
             // The tree is there only when a mission was just finished
             document.getElementById('modalTree').style.display = showNextBtn ? '' : 'none';
-            if (showNextBtn) newTreeId = LEVELS[currentLevelIndex].id;
+            if (showNextBtn) newTreeId = customLevel ? null : currentLevel().id;
 
             if (overlay.classList.contains('hidden')) focusBeforeModal = document.activeElement;
             overlay.classList.remove('hidden');
@@ -6448,6 +7482,12 @@ y(t) = 25 · t − 5 · t²</pre>
                 btnLblRight: ['Turn right', 'Girar derecha'],
                 btnLblRepeat: ['Repeat loop', 'Bucle repetir'],
                 btnLblIfVine: ['If vine, jump', 'Si hay liana, saltar'],
+                btnLblUntil: ['Repeat until soil', 'Repetir hasta la tierra'],
+                btnLblBlocked: ['If blocked', 'Si hay bloqueo'],
+                btnLblCall: ['My block', 'Mi bloque'],
+                undoBtn: ['Undo', 'Deshacer'],
+                buildBtn: ['Build a map', 'Crear un mapa'],
+                progressBtn: ['My progress', 'Mi progreso'],
                 uiCodeMemoryTitle: ["Sparky's program", 'Programa de Sparky'],
                 uiCodeMemorySub: ['Runs from top to bottom', 'Se ejecuta de arriba a abajo'],
                 uiClearBlocksBtn: ['Clear', 'Borrar'],
@@ -6499,6 +7539,7 @@ y(t) = 25 · t − 5 · t²</pre>
             renderLevelButtons();
             renderProgramWorkspace();
             renderMissionText();
+            if (isBuilding()) draftChanged();
             setRunLabel();
             setShotResult(shotResult);
             updatePhysicsStatusBadges();
