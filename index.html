@@ -184,6 +184,11 @@
             .stage { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "view brief" "view panel"; column-gap: 40px; align-items: start; }
         }
 
+        /* A long program scrolls past while the map stays in sight */
+        @media (min-width: 1024px) and (min-height: 760px) {
+            #codingModuleContainer .view { position: sticky; top: 76px; }
+        }
+
         /* Sparky's program runs on the dark half of the panel */
         .deck {
             background: var(--deep); color: #fff; border-radius: 0 0 20px 20px;
@@ -208,6 +213,7 @@
             .toolbox .blk-drive, .toolbox .blk-own { grid-column: 1; }
             .toolbox .blk-turn { grid-column: 2; }
             .toolbox .blk-logic { grid-column: 3; }
+            .toolbox.is-full [data-tool="UNTIL"] { grid-column: 2; }
         }
         .blk-drive { background: #74c5ee; } button.blk-drive:hover { background: #5bb7e5; }
         .blk-turn { background: #9ed97c; } button.blk-turn:hover { background: #88ca64; }
@@ -232,6 +238,7 @@
         .run-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
         .run-controls .btn { flex: 1 0 auto; }
         .run-controls .btn-primary { flex-grow: 4; }
+        @media (max-width: 640px) { .run-controls .btn { padding: 8px 12px; } }
         /* On small screens the map is above the program, so the buttons follow along while Sparky moves */
         @media (max-width: 1023px) {
             body.running .run-controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 12px 16px; background: var(--deep); }
@@ -247,6 +254,16 @@
         .rover-turn { transform-box: fill-box; transform-origin: center; }
         .map-axis { font: 600 15px 'Gabarito', sans-serif; fill: #6b531c; text-anchor: middle; dominant-baseline: central; }
         @media (max-width: 640px) { #codingGridBoard { aspect-ratio: 1 / 1; } }
+
+        /* Shot log */
+        .shot-plot { display: block; width: 100%; max-width: 620px; margin-top: 12px; overflow: visible; }
+        .shot-plot text { font: 500 12px 'JetBrains Mono', monospace; fill: #37545c; }
+        .shot-dot.is-hot { stroke: #0f2e36; stroke-width: 2; }
+        .shot-table th { font-weight: 500; color: var(--ink3); text-align: right; padding: 4px 8px; font-size: 14px; }
+        .shot-table td { text-align: right; padding: 6px 8px; border-top: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+        .shot-table th:first-child, .shot-table td:first-child { text-align: left; padding-left: 4px; }
+        .shot-table tr.is-hot td { background: var(--page); }
+        #shotLog .btn.is-on { background: var(--lab); color: #fff; }
 
         /* Labs: a colored band with a drawing, a workbench, then the puzzles */
         .band { background: var(--lab); color: #fff; overflow: hidden; }
@@ -521,7 +538,7 @@
                         <div class="flex items-start justify-between gap-3 mb-3">
                             <div>
                                 <h3 id="uiCodeMemoryTitle" class="text-xl font-medium">Sparky's program</h3>
-                                <p id="uiCodeMemorySub" class="tag">Runs from top to bottom</p>
+                                <p id="uiCodeMemorySub" class="tag hidden sm:block">Runs from top to bottom</p>
                             </div>
                             <div class="flex items-center gap-4">
                                 <span id="blockLimitCounter" class="text-sm tabular-nums text-ink2">0 / 7 blocks</span>
@@ -568,6 +585,11 @@
                         <div id="telemetryFlight">Range: -- m | Peak height: -- m</div>
                     </div>
                     <p id="uiPhysicsTip" class="text-base text-ink2 mt-3 max-w-2xl">Change one thing at a time. Keep the angle at 45° while you test each seed pod mass, so you know what caused the difference.</p>
+                    <details class="card p-5 mt-4">
+                        <summary id="uiMathTitle" class="display text-lg font-semibold cursor-pointer">Work out the landing with math</summary>
+                        <div id="launchMath" class="space-y-3 mt-3 text-base text-ink2"></div>
+                    </details>
+                    <div id="shotLog" class="card p-5 mt-4 hidden"></div>
                 </div>
 
                 <!-- Right: Trajectory & Force Controls -->
@@ -3713,6 +3735,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 container.appendChild(group);
             });
 
+            document.getElementById('introLine').classList.toggle('hidden', completedLevels.size > 0);
             document.getElementById('dailyBtn').innerHTML = `${dailyDone[todayKey()] ? icon('check') : ''}${tr('Today\'s map', 'Mapa de hoy')}`;
             document.getElementById('starsEarnedText').textContent = tr(
                 `${completedLevels.size} of ${LEVELS.length} trees planted`,
@@ -3763,6 +3786,7 @@ y(t) = 25 · t − 5 · t²</pre>
         // Expert missions add blocks to the toolbox, and some take one away
         function showToolbox(lvl) {
             const tools = levelTools(lvl);
+            document.querySelector('.toolbox').classList.toggle('is-full', tools.includes('REPEAT') && tools.includes('UNTIL'));
             document.querySelectorAll('.toolbox [data-tool]').forEach(btn => btn.classList.toggle('hidden', !tools.includes(btn.dataset.tool)));
         }
 
@@ -4935,7 +4959,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 title: () => tr('Build a map', 'Crear un mapa'),
                 badge: () => tr('Map builder', 'Creador de mapas'),
                 concept: () => '',
-                description: () => tr('Choose something on the right, then tap the island to place it. Play your map, or send it to a friend as a link.', 'Elige algo del panel y toca la isla para colocarlo. Juega tu mapa o envíalo a un amigo con un enlace.'),
+                description: () => tr('Choose something to place, then tap the island. Play your map, or send it to a friend as a link.', 'Elige qué colocar y toca la isla. Juega tu mapa o envíalo a un amigo con un enlace.'),
                 ...draft
             });
             document.getElementById('programPanel').classList.add('hidden');
@@ -5142,6 +5166,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     pick(btn, Math.abs(parseFloat(val) - g) < 0.05);
                 }
             });
+            renderLaunchMath();
 
             drawPhysicsScene();
         }
@@ -5152,6 +5177,9 @@ y(t) = 25 · t − 5 · t²</pre>
             physicsState.projectile = null;
             physicsState.isAnimating = false;
             physicsState.sproutedTrees = [];
+            physicsState.bullseyes = new Set();
+            shotLog = [];
+            renderShotLog();
             setShotResult(null);
             setPlanetaryGravity(9.81, 'Earth (9.8 m/s²)');
 
@@ -5192,6 +5220,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const accel = (force / physicsState.mass).toFixed(1);
             document.getElementById('telemetryFormula').textContent = `a = F / m = ${force} N / ${physicsState.mass} kg = ${accel} m/s²`;
 
+            renderLaunchMath();
             drawPhysicsScene();
         }
 
@@ -5329,6 +5358,9 @@ y(t) = 25 · t − 5 · t²</pre>
             ctx.fill();
             ctx.fillStyle = '#c0895a';
             for (let x = tL + 8; x < tR - 6; x += 12) ctx.fillRect(x, ground, 6, 3);
+            // The center of the soil, where a landing also grows fruit
+            ctx.fillStyle = '#ffc93c';
+            ctx.fillRect(at(lvl.targetX - BULLSEYE, 0).x, ground - 4, at(BULLSEYE * 2, 0).x - at(0, 0).x, 5);
 
             // Distance labels sit on the ground, below the soil
             ctx.font = small ? "500 11px 'JetBrains Mono', monospace" : MONO;
@@ -5404,6 +5436,112 @@ y(t) = 25 · t − 5 · t²</pre>
                 dot(ctx, p.x - 2, p.y - 2, 2 + physicsState.mass * 0.7, '#a9743f');
             }
             ctx.textAlign = 'left';
+        }
+
+        /* Every launch goes in a log, as in a real experiment: a table and a graph of the range */
+        const POD_MARKS = {
+            1: { color: '#1f6fa3', shape: '<circle r="5"/>' },
+            2: { color: '#e2551f', shape: '<rect x="-4.500" y="-4.500" width="9" height="9" rx="1"/>' },
+            3: { color: '#2f9e5a', shape: '<path d="M0-6 5.500 4.500h-11z"/>' }
+        };
+        const BULLSEYE = 1.5; // meters from the center of the soil
+        const TUBE = 9.25;    // meters the launcher pushes the pod
+        let shotLog = [];
+        let shotAxis = 'force';
+
+        const podMark = m => `<g fill="${POD_MARKS[m].color}" stroke="#fff" stroke-width="1.500">${POD_MARKS[m].shape}</g>`;
+        const planetName = g => tr(...(g > 9 ? ['Earth', 'Tierra'] : g > 3 ? ['Mars', 'Marte'] : ['Moon', 'Luna']));
+
+        function setShotAxis(axis) {
+            playSoundEffect('click');
+            shotAxis = axis;
+            renderShotLog();
+        }
+
+        function clearShotLog() {
+            playSoundEffect('click');
+            shotLog = [];
+            renderShotLog();
+            document.getElementById('launchPodBtn').focus({ preventScroll: true });
+        }
+
+        // Points at the same shot in the graph and in the table
+        function markShot(i, on) {
+            document.querySelectorAll(`#shotLog [data-shot="${i}"]`).forEach(el => el.classList.toggle('is-hot', on));
+        }
+
+        // With the same pod, angle and gravity and no wind, range grows in step with force. Says so once the log shows it
+        function shotPattern() {
+            if (currentLevel().wind) return '';
+            const last = shotLog[shotLog.length - 1];
+            const same = shotLog.filter(s => s.landed && s.mass === last.mass && s.angle === last.angle && s.gravity === last.gravity);
+            if (new Set(same.map(s => s.force)).size < 2 || !last.landed) return '';
+            const ratio = (last.range / last.force).toFixed(1);
+            return tr(`Look at your ${last.mass} kg shots at ${last.angle}°: range ÷ force is about ${ratio} every time. Use that to work out the force for any distance.`,
+                `Mira tus tiros de ${last.mass} kg a ${last.angle}°: alcance ÷ fuerza da unos ${ratio} cada vez. Úsalo para calcular la fuerza para cualquier distancia.`);
+        }
+
+        function renderShotLog() {
+            const box = document.getElementById('shotLog');
+            box.classList.toggle('hidden', shotLog.length === 0);
+            if (!shotLog.length) { box.innerHTML = ''; return; }
+            const lvl = currentLevel();
+            const byForce = shotAxis === 'force';
+            const [xMin, xMax, ticks] = byForce ? [20, 150, [20, 50, 75, 100, 125, 150]] : [15, 80, [15, 30, 45, 60, 80]];
+            const X = v => 40 + (v - xMin) / (xMax - xMin) * 440;
+            const Y = v => 196 - Math.max(0, Math.min(120, v)) / 120 * 180;
+            let grid = '';
+            for (let v = 0; v <= 120; v += 40) grid += `<path d="M40 ${Y(v)}H480" stroke="${v ? INK.grid : INK.axis}"/><text x="32" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+            for (const v of ticks) grid += `<text x="${X(v)}" y="214" text-anchor="middle">${v}</text>`;
+            const top = Y(lvl.targetX + lvl.targetWidth / 2), bottom = Y(lvl.targetX - lvl.targetWidth / 2);
+            const facts = s => `${s.mass} kg, ${s.force} N, ${s.angle}°, ${planetName(s.gravity)}: ${s.landed ? `${s.range.toFixed(1)} m` : tr('did not land', 'no cayó en el mapa')}`;
+            const masses = [...new Set(shotLog.map(s => s.mass))].sort();
+            const pattern = shotPattern();
+            const axisBtn = (axis, text) => `<button data-key="axis-${axis}" onclick="setShotAxis('${axis}')" aria-pressed="${axis === shotAxis}" class="btn btn-sm ${axis === shotAxis ? 'is-on' : ''}">${text}</button>`;
+            keepFocus(box, () => {
+                box.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-xl font-medium">${tr('Shot log', 'Registro de tiros')}</h3>
+                        <div class="flex items-center gap-2 text-[15px]">
+                            <span class="text-ink2">${tr('Range by', 'Alcance según')}</span>
+                            ${axisBtn('force', tr('force', 'fuerza'))}${axisBtn('angle', tr('angle', 'ángulo'))}
+                        </div>
+                    </div>
+                    <svg class="shot-plot" viewBox="0 0 490 236" role="img" aria-label="${tr('Graph of the range of each shot. The table below has the same numbers.', 'Gráfica del alcance de cada tiro. La tabla de abajo tiene los mismos números.')}">
+                        <rect x="40" y="${top}" width="440" height="${bottom - top}" fill="#ecd9c8"/>
+                        ${grid}
+                        <text x="260" y="232" text-anchor="middle">${byForce ? tr('Launch force (N)', 'Fuerza de lanzamiento (N)') : tr('Launch angle (degrees)', 'Ángulo de lanzamiento (grados)')}</text>
+                        <text x="40" y="10">${tr('Range (m)', 'Alcance (m)')}</text>
+                        ${shotLog.map((s, i) => (s.landed ? `<g class="shot-dot" data-shot="${i}" transform="translate(${X(s[shotAxis])} ${Y(s.range)})" onpointerenter="markShot(${i}, true)" onpointerleave="markShot(${i}, false)"><circle r="14" fill="transparent"/>${podMark(s.mass)}<title>${facts(s)}</title></g>` : '')).join('')}
+                    </svg>
+                    <div class="flex flex-wrap gap-x-5 mt-1 text-[15px] text-ink2"><span class="inline-flex items-center gap-1.5"><svg width="16" height="16" aria-hidden="true"><path d="M0 3h16v10H0z" fill="#ecd9c8"/></svg>${tr('goal soil', 'tierra de siembra')}</span>${masses.map(m => `<span class="inline-flex items-center gap-1.5"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true">${podMark(m)}</svg>${m} kg</span>`).join('')}</div>
+                    ${pattern ? `<p class="fb mt-3">${pattern}</p>` : ''}
+                    <div class="overflow-x-auto mt-3">
+                        <table class="shot-table w-full tabular-nums">
+                            <thead><tr>${[tr('Shot', 'Tiro'), tr('Mass', 'Masa'), tr('Force', 'Fuerza'), tr('Angle', 'Ángulo'), tr('Gravity', 'Gravedad'), tr('Range', 'Alcance'), tr('Peak', 'Altura')].map(name => `<th scope="col">${name}</th>`).join('')}</tr></thead>
+                            <tbody>${shotLog.map((s, i) => `<tr data-shot="${i}" onpointerenter="markShot(${i}, true)" onpointerleave="markShot(${i}, false)"><td>${s.number}</td><td>${s.mass} kg</td><td>${s.force} N</td><td>${s.angle}°</td><td>${planetName(s.gravity)}</td><td>${s.landed ? `${s.range.toFixed(1)} m` : '–'}</td><td>${s.peak.toFixed(1)} m</td></tr>`).reverse().join('')}</tbody>
+                        </table>
+                    </div>
+                    <button data-key="clear-log" onclick="clearShotLog()" class="text-btn mt-3">${tr('Clear the log', 'Borrar el registro')}</button>`;
+            });
+        }
+
+        // The formulas with the current settings filled in. The last step is left to the student
+        function renderLaunchMath() {
+            const lvl = currentLevel();
+            if (lvl.type !== 'PHYSICS') return;
+            const { force, mass, angle } = physicsState;
+            const v0 = Math.sqrt(2 * force * TUBE / mass);
+            const g = currentGravity;
+            const line = text => `<div class="code mono-font">${text}</div>`;
+            document.getElementById('launchMath').innerHTML = `
+                <p>${tr(`The launcher pushes the pod along ${TUBE} m. That work turns into kinetic energy, which gives the launch speed.`, `El lanzador empuja la cápsula a lo largo de ${TUBE} m. Ese trabajo se convierte en energía cinética, y de ahí sale la velocidad inicial.`)}</p>
+                ${line(`F × d = ½ m v₀²<br>v₀ = √(2 × ${force} × ${TUBE} ÷ ${mass}) = ${v0.toFixed(1)} m/s`)}
+                <p>${tr('On flat ground, the launch speed and the angle give the range.', 'En terreno plano, la velocidad inicial y el ángulo dan el alcance.')}</p>
+                ${line(`R = v₀² × sin(2θ) ÷ g<br>R = ${(v0 * v0).toFixed(0)} × ${Math.sin(2 * angle * Math.PI / 180).toFixed(3)} ÷ ${g} = ?`)}
+                <p>${lvl.wind
+                    ? tr(`Finish it with a calculator. This formula has no wind in it, and here the wind adds ${(lvl.wind / mass).toFixed(2)} m/s² sideways, so the pod will land ${lvl.wind > 0 ? 'farther' : 'closer'}.`, `Termina con una calculadora. Esta fórmula no incluye el viento, y aquí el viento añade ${(lvl.wind / mass).toFixed(2)} m/s² de lado, así que la cápsula caerá más ${lvl.wind > 0 ? 'lejos' : 'cerca'}.`)
+                    : tr('Finish it with a calculator, then launch to see how close you were.', 'Termina con una calculadora y luego lanza para ver qué tan cerca estuviste.')}${lvl.wall ? ` ${tr('It also does not know about the wall, so check the height too.', 'Tampoco sabe de la pared, así que revisa también la altura.')}` : ''}</p>`;
         }
 
         let flightId = 0;
@@ -5512,23 +5650,35 @@ y(t) = 25 · t − 5 · t²</pre>
             const lvl = currentLevel();
             const minTarget = lvl.targetX - lvl.targetWidth / 2;
             const maxTarget = lvl.targetX + lvl.targetWidth / 2;
+            const { mass, force, angle: launchAngle } = physicsState;
+            const number = shotLog.length ? shotLog[shotLog.length - 1].number + 1 : 1;
+            shotLog.push({ number, mass, force, angle: launchAngle, gravity: currentGravity, landed: outcome === 'GROUND' && finalX >= 0, range: finalX, peak: maxH });
+            if (shotLog.length > 12) shotLog.shift();
+            renderShotLog();
 
             if (outcome === 'GROUND' && finalX >= minTarget && finalX <= maxTarget) {
                 playSoundEffect('win');
                 setShotResult(() => tr(`Landed at ${finalX.toFixed(1)} m, on the soil.`, `Cayó a ${finalX.toFixed(1)} m, en la tierra.`));
                 physicsState.sproutedTrees.push(finalX);
                 physicsState.plantedMasses.add(physicsState.mass);
+                if (Math.abs(finalX - lvl.targetX) <= BULLSEYE) physicsState.bullseyes.add(physicsState.mass);
                 updatePhysicsStatusBadges();
                 drawPhysicsScene();
 
                 const allPlanted = lvl.requiredMasses.every(m => physicsState.plantedMasses.has(m));
                 if (allPlanted) {
+                    const allCentered = lvl.requiredMasses.every(m => physicsState.bullseyes.has(m));
                     completedLevels.add(lvl.id);
+                    if (allCentered) fruitLevels.add(lvl.id);
                     saveProgress();
                     renderLevelButtons();
                     showModal(
                         tr('Seed pod planted', 'Cápsula plantada'),
-                        tr(`Your ${physicsState.mass} kg pod landed at ${finalX.toFixed(1)} m and started to grow.`, `Tu cápsula de ${physicsState.mass} kg cayó a ${finalX.toFixed(1)} m y germinó.`),
+                        `${tr(`Your ${physicsState.mass} kg pod landed at ${finalX.toFixed(1)} m and started to grow.`, `Tu cápsula de ${physicsState.mass} kg cayó a ${finalX.toFixed(1)} m y germinó.`)} ${allCentered
+                            ? tr(`That is within ${BULLSEYE} m of the center, so your tree grew fruit.`, `Eso está a menos de ${BULLSEYE} m del centro, así que tu árbol dio fruta.`)
+                            : lvl.requiredMasses.length > 1
+                                ? tr(`Land every pod within ${BULLSEYE} m of the center, ${lvl.targetX} m, and the tree grows fruit.`, `Si cada cápsula cae a menos de ${BULLSEYE} m del centro, ${lvl.targetX} m, el árbol dará fruta.`)
+                                : tr(`Land within ${BULLSEYE} m of the center, ${lvl.targetX} m, and the tree grows fruit.`, `Si cae a menos de ${BULLSEYE} m del centro, ${lvl.targetX} m, el árbol dará fruta.`)}`,
                         lvlText(lvl, 'takeaway'),
                         true
                     );
@@ -7503,6 +7653,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 uiFlatLabel: ['Flat (15°)', 'Bajo (15°)'],
                 uiSteepLabel: ['Steep (80°)', 'Alto (80°)'],
                 launchPodBtn: ['Launch seed pod', 'Lanzar cápsula'],
+                uiMathTitle: ['Work out the landing with math', 'Calcula dónde caerá'],
                 uiPhysicsTip: [
                     'Change one thing at a time. Keep the angle at 45° while you test each seed pod mass, so you know what caused the difference.',
                     'Cambia una sola cosa a la vez. Deja el ángulo en 45° mientras pruebas cada masa, así sabrás qué causó la diferencia.'
@@ -7542,6 +7693,8 @@ y(t) = 25 · t − 5 · t²</pre>
             if (isBuilding()) draftChanged();
             setRunLabel();
             setShotResult(shotResult);
+            renderShotLog();
+            renderLaunchMath();
             updatePhysicsStatusBadges();
         }
 
