@@ -9073,7 +9073,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     },
                     () => { // logistic growth
                         const k = 100 * dice(2, 10), part = dice(1, 9), n = k * part / 10, r = dice(1, 8) / 10, a = r * n * (k - n) / k;
-                        return { q: [`A population of ${n} grows with r = ${r} per year and carrying capacity K = ${k}. How fast is it growing now, in individuals per year?`, `Una población de ${n} crece con r = ${r} por año y capacidad de carga K = ${k}. ¿A qué ritmo crece ahora, en individuos por año?`], d: 1, a,
+                        return { q: [`A population of ${n} grows with a maximum rate r = ${r} per year and carrying capacity K = ${k}. How fast is it growing now, in individuals per year?`, `Una población de ${n} crece con una tasa máxima r = ${r} por año y capacidad de carga K = ${k}. ¿A qué ritmo crece ahora, en individuos por año?`], d: 1, a,
                             traps: [[r * n, 'That is exponential growth. Multiply by (K − N) ÷ K.', 'Eso es crecimiento exponencial. Multiplica por (K − N) ÷ K.'], [r * (k - n), 'You left out N.', 'Te faltó N.']],
                             steps: [`rN(K − N)/K = ${r} × ${n} × ${k - n} ÷ ${k} = ${num(a, 2)}.`, `rN(K − N)/K = ${r} × ${n} × ${k - n} ÷ ${k} = ${num(a, 2)}.`] };
                     },
@@ -9128,6 +9128,12 @@ y(t) = 25 · t − 5 · t²</pre>
                         return { q: [`An alert goes off for each account with ${limit} or more wrong passwords. How many alerts are there?`, `Salta una alerta por cada cuenta con ${limit} o más contraseñas erróneas. ¿Cuántas alertas hay?`], code: names.map((who, i) => `${who}  FAIL × ${fails[i]}`).join('\n'), a,
                             traps: [[fails.filter(f => f > limit).length, `Exactly ${limit} counts too.`, `Exactamente ${limit} también cuenta.`], [sum(fails), 'Count accounts, not wrong passwords.', 'Cuenta cuentas, no contraseñas erróneas.']],
                             steps: [`${names.filter((_, i) => fails[i] >= limit).join(', ')} reached ${limit}: ${a} alerts.`, `${names.filter((_, i) => fails[i] >= limit).join(', ')} llegaron a ${limit}: ${a} alertas.`] };
+                    },
+                    () => { // signs of SQL injection
+                        const bad = shuffled([`' OR 1=1 --`, `x' OR 'a'='a`, `7 OR 1=1`, `'; DELETE FROM users --`]).slice(0, dice(1, 3)), fine = shuffled(['green beetle', 'order 1184', 'maria lopez', 'tent, 2 people', 'map of the island']).slice(0, 5 - bad.length), a = bad.length;
+                        return { q: ['A search box logged these five inputs. How many look like SQL injection?', 'Un buscador registró estas cinco entradas. ¿Cuántas parecen inyección SQL?'], code: shuffled([...bad, ...fine]).map((line, i) => `${i + 1}  ${line}`).join('\n'), a,
+                            traps: [[5 - a, 'Those are the ordinary searches.', 'Esas son las búsquedas normales.']],
+                            steps: [`Look for quotes, two dashes, SQL words or a condition that is always true: ${bad.join('   and   ')}. Checking and cleaning input stops them.`, `Busca comillas, dos guiones, palabras de SQL o una condición siempre verdadera: ${bad.join('   y   ')}. Revisar y limpiar la entrada las detiene.`] };
                     }
                 ],
                 high: [
@@ -9154,6 +9160,12 @@ y(t) = 25 · t − 5 · t²</pre>
                         return { q: [`An encryption key grows from ${from} bits to ${from + more} bits. How many times as many keys must an attacker try?`, `Una clave de cifrado pasa de ${from} a ${from + more} bits. ¿Por cuánto se multiplican las claves que debe probar un atacante?`], a: 2 ** more,
                             traps: [[2 * more, 'Each extra bit doubles the number of keys.', 'Cada bit extra duplica la cantidad de claves.'], [more, 'Each extra bit doubles the number of keys.', 'Cada bit extra duplica la cantidad de claves.']],
                             steps: [`2^${from + more} ÷ 2^${from} = 2^${more} = ${2 ** more}.`, `2^${from + more} ÷ 2^${from} = 2^${more} = ${2 ** more}.`] };
+                    },
+                    () => { // average guesses for a key
+                        const n = dice(6, 16);
+                        return { q: [`A toy cipher uses a ${n}-bit key. Guessing at random, about how many tries does an attacker need on average?`, `Un cifrado de juguete usa una clave de ${n} bits. Adivinando al azar, ¿cuántos intentos necesita un atacante de media?`], a: 2 ** (n - 1),
+                            traps: [[2 ** n, 'That is every possible key. On average the right one turns up halfway.', 'Esas son todas las claves. De media, la correcta aparece a la mitad.'], [n * 2, 'Each bit doubles the number of keys.', 'Cada bit duplica la cantidad de claves.']],
+                            steps: [`There are 2^${n} = ${2 ** n} keys, and half of that is ${2 ** (n - 1)}.`, `Hay 2^${n} = ${2 ** n} claves, y la mitad es ${2 ** (n - 1)}.`] };
                     },
                     () => { // which firewall rule decides
                         const bad = `203.0.113.${dice(2, 90)}`, good = `198.51.100.${dice(2, 90)}`, order = shuffled([{ s: `DENY  ${bad}  ANY`, hit: p => p.from === bad }, { s: 'ALLOW ANY  443', hit: p => p.port === 443 }, { s: 'ALLOW ANY  80', hit: p => p.port === 80 }]);
@@ -9362,7 +9374,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         } },
                     { name: ['Ecology', 'Ecología'], meta: '10–15%', bench: ['Rabbits on an island', 'Conejos en una isla'],
                         text: ['A small population with plenty of food grows faster and faster. As it nears the carrying capacity K, food and space run short and growth slows. That is logistic growth: dN/dt = rN(K − N)/K.', 'Una población pequeña con mucha comida crece cada vez más rápido. Al acercarse a la capacidad de carga K, faltan comida y espacio y el crecimiento frena. Es el crecimiento logístico: dN/dt = rN(K − N)/K.'],
-                        sliders: [{ label: ['Rabbits at the start (N)', 'Conejos al inicio (N)'], min: 10, max: 600, step: 10, value: 20 }, { label: ['Growth rate per rabbit (r)', 'Tasa de crecimiento por conejo (r)'], min: 1, max: 10, value: 5, show: v => num(v / 10, 1) }, { label: ['Carrying capacity (K)', 'Capacidad de carga (K)'], min: 100, max: 500, step: 50, value: 400 }],
+                        sliders: [{ label: ['Rabbits at the start (N)', 'Conejos al inicio (N)'], min: 10, max: 600, step: 10, value: 20 }, { label: ['Fastest growth rate per rabbit (r max)', 'Tasa máxima por conejo (r max)'], min: 1, max: 10, value: 5, show: v => num(v / 10, 1) }, { label: ['Carrying capacity (K)', 'Capacidad de carga (K)'], min: 100, max: 500, step: 50, value: 400 }],
                         run: ([n, r, k]) => {
                             const all = logisticHistory(n, r / 10, k, 20), rate = Math.round(r / 10 * n * (k - n) / k);
                             return {
@@ -9388,7 +9400,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 puzzlesIntro: ['Put firewall rules in order, find the account that was broken into and pick the right key.', 'Ordena las reglas del cortafuegos, halla la cuenta invadida y elige la clave correcta.'],
                 units: [
                     { name: ['Introduction to Security', 'Introducción a la seguridad'], meta: ['10 classes', '10 clases'], bench: ['How long would guessing take?', '¿Cuánto tardarían en adivinarla?'],
-                        text: ['Attackers can guess passwords with software. Every extra character multiplies the work. These times are only for random passwords: names, dates and reused passwords fall much sooner. Never type a real password into a page like this, and turn on multifactor authentication.', 'Los atacantes adivinan contraseñas con programas. Cada carácter extra multiplica el trabajo. Estos tiempos solo valen para contraseñas al azar: los nombres, las fechas y las repetidas caen mucho antes. Nunca escribas una contraseña real en una página así, y activa la autenticación multifactor.'],
+                        text: ['Attackers can guess passwords with software. Every extra character multiplies the work. Millions of guesses a second are possible only on a stolen file of password hashes, because a login page can lock the account. These times are only for random passwords: names, dates and reused passwords fall much sooner. Never type a real password into a page like this, and turn on multifactor authentication.', 'Los atacantes adivinan contraseñas con programas. Cada carácter extra multiplica el trabajo. Solo se pueden hacer millones de intentos por segundo con un archivo robado de hashes de contraseñas, porque una página de acceso puede bloquear la cuenta. Estos tiempos solo valen para contraseñas al azar: los nombres, las fechas y las repetidas caen mucho antes. Nunca escribas una contraseña real en una página así, y activa la autenticación multifactor.'],
                         sliders: [{ label: ['Length', 'Longitud'], min: 4, max: 20, value: 8, show: v => tr(`${v} characters`, `${v} caracteres`) }, { label: ['Made from', 'Hecha con'], min: 0, max: 3, value: 1, show: v => tr(...PASSWORD_SETS[v].slice(1)) }, { label: ['Guesses per second', 'Intentos por segundo'], min: 1, max: 12, value: 9, show: v => (10 ** v).toLocaleString('en-US') }],
                         run: ([length, set, speed]) => {
                             const size = PASSWORD_SETS[set][0], digits = length * Math.log10(size), seconds = 10 ** (digits - speed) / 2;
@@ -9401,13 +9413,13 @@ y(t) = 25 · t − 5 · t²</pre>
                             };
                         } },
                     { name: ['Securing Spaces', 'Proteger espacios'], meta: ['21 classes', '21 clases'], bench: ['Layers of defense', 'Capas de defensa'],
-                        text: ['A locked door helps, but someone can follow a worker through it. Defense in depth uses several layers, such as a fence, a guard, a card reader and a camera, so one failure is not enough to get in.', 'Una puerta cerrada ayuda, pero alguien puede colarse detrás de un trabajador. La defensa en profundidad usa varias capas, como valla, guardia, lector de tarjetas y cámara, para que un solo fallo no baste.'],
+                        text: ['A locked door helps, but someone can follow a worker through it. Defense in depth uses several layers, such as a fence, a guard, a card reader and a camera, so one failure is not enough to get in. Fewer break-ins lower the risk, which also depends on how much damage one would do.', 'Una puerta cerrada ayuda, pero alguien puede colarse detrás de un trabajador. La defensa en profundidad usa varias capas, como valla, guardia, lector de tarjetas y cámara, para que un solo fallo no baste. Menos intrusiones bajan el riesgo, que también depende del daño que haría una.'],
                         sliders: [{ label: ['Layers', 'Capas'], min: 1, max: 5, value: 2 }, { label: ['Intruders each layer stops', 'Intrusos que detiene cada capa'], min: 10, max: 90, step: 10, value: 50, show: v => `${v}%` }],
                         run: ([layers, stop]) => {
-                            const past = 1000 * (1 - stop / 100) ** layers, risk = past > 300 ? ['High', 'Alto'] : past > 50 ? ['Moderate', 'Moderado'] : ['Low', 'Bajo'];
+                            const past = 1000 * (1 - stop / 100) ** layers, risk = past > 300 ? ['High', 'Alta'] : past > 50 ? ['Moderate', 'Moderada'] : ['Low', 'Baja'];
                             const w = i => Math.max(3, 110 * (1 - stop / 100) ** i), x = i => 40 + i * 66;
                             return {
-                                metrics: [[['Out of 1,000 tries', 'De cada 1,000 intentos'], tr(`${num(past)} get in`, `entran ${num(past)}`)], [['Stopped', 'Detenidos'], `${num(100 - past / 10, 2)}%`], [['Risk in this model', 'Riesgo en el modelo'], inLang(risk)]],
+                                metrics: [[['Out of 1,000 tries', 'De cada 1,000 intentos'], tr(`${num(past)} get in`, `entran ${num(past)}`)], [['Stopped', 'Detenidos'], `${num(100 - past / 10, 2)}%`], [['Likelihood of a break-in', 'Probabilidad de intrusión'], inLang(risk)]],
                                 art: `${range(layers + 1).map(i => `<rect x="${i ? x(i) : 10}" y="${100 - w(i) / 2}" width="${i === layers ? 420 - x(i) : i ? 66 : x(1) - 10}" height="${w(i)}" fill="#ff7d48"/>`).join('')}${range(layers).map(i => `<rect x="${x(i + 1) - 6}" y="30" width="12" height="140" rx="5" fill="var(--lab)"/>${svgText(x(i + 1), 194, i + 1, 'text-anchor="middle"')}`).join('')}<path d="M416 170v-84h54v84z" fill="#e3edf9" stroke="#0f2e36" stroke-width="2"/><path d="M408 86l35-30 35 30z" fill="#ffc93c" stroke="#0f2e36" stroke-width="2"/>${svgText(10, 20, tr('Intruders left after each layer', 'Intrusos que quedan tras cada capa'))}`,
                                 note: layers === 1 ? ['With one layer, everything depends on it. Add a second.', 'Con una sola capa, todo depende de ella. Añade otra.'] : [`Each layer stops ${stop}% of those who are left. This assumes the layers fail independently: one stolen badge that opens every door would break that.`, `Cada capa detiene al ${stop}% de los que quedan. Esto supone que las capas fallan por separado: una tarjeta robada que abre todas las puertas lo rompería.`]
                             };
@@ -9620,7 +9632,7 @@ y(t) = 25 · t − 5 · t²</pre>
         function firewallCard() {
             const cell = value => inLang(value);
             return puzzleCard('apcyber', 'a', ['Order the firewall rules', 'Ordena las reglas del cortafuegos'], `
-                <p class="text-[15px] text-ink2 leading-relaxed">${tr('This firewall reads from the top and obeys the <b>first rule that matches</b>. Visitors need the website (port 443), only 192.0.2.10 may sign in to manage it (port 22), and 203.0.113.9 is a known attacker. Put the rules in order.', 'Este cortafuegos lee desde arriba y obedece la <b>primera regla que coincide</b>. Los visitantes necesitan el sitio (puerto 443), solo 192.0.2.10 puede entrar a administrarlo (puerto 22) y 203.0.113.9 es un atacante conocido. Ordena las reglas.')}</p>
+                <p class="text-[15px] text-ink2 leading-relaxed">${tr('This firewall checks inbound traffic. It reads from the top and obeys the <b>first rule that matches</b>. Visitors need the website (port 443), only 192.0.2.10 may sign in to manage it (port 22), and 203.0.113.9 is a known attacker. Put the rules in order.', 'Este cortafuegos revisa el tráfico de entrada. Lee desde arriba y obedece la <b>primera regla que coincide</b>. Los visitantes necesitan el sitio (puerto 443), solo 192.0.2.10 puede entrar a administrarlo (puerto 22) y 203.0.113.9 es un atacante conocido. Ordena las reglas.')}</p>
                 <ol class="space-y-2">${ruleOrder.map((r, i) => { const rule = FIREWALL_RULES[r], name = `${rule.action} ${cell(rule.from)}, ${tr('port', 'puerto')} ${cell(rule.port)}`; return `
                     <li class="flex items-center gap-1 code !py-1 !pr-1 mono-font"><span class="flex-1 min-w-0">${i + 1}. <b>${rule.action}</b> ${cell(rule.from)}<br>${tr('port', 'puerto')} ${cell(rule.port)}</span>
                         <button data-key="up-${r}" onclick="moveRule(${i}, -1)" aria-disabled="${i === 0}" class="icon-btn text-xl ${i === 0 ? 'opacity-30' : ''}" aria-label="${tr('Move up', 'Subir')}: ${name}"><span aria-hidden="true">↑</span></button><button data-key="down-${r}" onclick="moveRule(${i}, 1)" aria-disabled="${i === 3}" class="icon-btn text-xl ${i === 3 ? 'opacity-30' : ''}" aria-label="${tr('Move down', 'Bajar')}: ${name}"><span aria-hidden="true">↓</span></button></li>`; }).join('')}
