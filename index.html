@@ -10208,7 +10208,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         text: ['Two metal plates with a gap store charge and energy. Capacitance is the charge held per volt, and it depends only on how the capacitor is built: C = κε₀A ÷ d. The material in the gap, a dielectric, raises it. A 9 V battery stays connected here.', 'Dos placas de metal separadas guardan carga y energía. La capacitancia es la carga guardada por voltio, y solo depende de cómo está hecho el condensador: C = κε₀A ÷ d. El material entre las placas, un dieléctrico, la aumenta. Aquí hay una batería de 9 V siempre conectada.'],
                         sliders: [{ label: ['Plate area (A)', 'Área de la placa (A)'], min: 10, max: 100, step: 10, value: 50, show: v => `${v} cm²` }, { label: ['Gap (d)', 'Separación (d)'], min: 1, max: 10, value: 4, show: v => `${v} mm` }, { label: ['Material in the gap', 'Material entre las placas'], min: 0, max: 2, value: 0, show: v => `${tr(...DIELECTRICS[v][0])}, κ = ${DIELECTRICS[v][1]}` }],
                         run: ([area, gap, pick]) => {
-                            const [, kappa, color] = DIELECTRICS[pick], pF = kappa * 8.854 * area / gap / 10, half = 40 + area * 1.4, high = 10 + gap * 9, top = 110 - high / 2, bottom = 110 + high / 2, marks = Math.max(1, Math.min(18, Math.round(pF / 443 * 18)));
+                            const [, kappa, color] = DIELECTRICS[pick], pF = kappa * 8.854 * area / gap / 10, half = 40 + area * 1.4, high = 10 + gap * 9, top = 110 - high / 2, bottom = 110 + high / 2, marks = Math.max(1, Math.round(pF / 443 * 36));
                             return {
                                 metrics: [[['Capacitance', 'Capacitancia'], `${num(pF)} pF`], [['Charge on each plate', 'Carga en cada placa'], `${num(pF * 9 / 1000, 2)} nC`], [['Energy stored', 'Energía guardada'], `${num(pF * 81 / 2000, 2)} nJ`]],
                                 art: `<rect x="${240 - half}" y="${top}" width="${2 * half}" height="${high}" fill="${color}"/>${range(5).map(i => { const x = 240 - half + 2 * half * (i + 0.5) / 5; return high > 24 ? arrowPath(x, top + 4, high - 8, 90, '#9aaeb4') : ''; }).join('')}
@@ -10681,6 +10681,12 @@ y(t) = 25 · t − 5 · t²</pre>
             return Math.abs(value - problem.a) <= slack;
         }
 
+        // The explanation of a common mistake, if that is what gave this answer
+        function findMistake({ traps = [], a }, readings) {
+            const trap = traps.find(([value]) => Math.abs(value - a) > 0.06 && readings.some(typed => Math.abs(typed - value) <= Math.max(0.051, Math.abs(value) * 0.003)));
+            return trap ? trap.slice(1) : null;
+        }
+
         const questionText = ({ q, d }) => `${inLang(q)}${d ? ` ${tr('Round to one decimal place.', 'Redondea a un decimal.')}` : ''}`;
         const workedAnswer = ({ a, d, unit, steps }) => `<b>${num(a, d || 3)}${unit ? `${unit === '%' ? '' : ' '}${inLang(unit)}` : ''}</b>. ${inLang(steps)}`;
 
@@ -10689,6 +10695,7 @@ y(t) = 25 · t − 5 · t²</pre>
             if (!box) return;
             const mixed = lab === 'mixed';
             const p = practice[lab];
+            if (p.test) return renderTest(lab, box, focusOn);
             if (!p.problem) makeProblem(lab);
             const { q, code, unit, d, signed } = p.problem;
             const done = practiceDone[p.from];
@@ -10727,7 +10734,98 @@ y(t) = 25 · t − 5 · t²</pre>
                     }[p.state]}</div>
                     ${mixed && !open ? `<p class="text-[15px] text-ink2">${tr('This one came from', 'Este venía de')} <button type="button" data-key="from" onclick="leaveCourses('${p.from}')" class="text-btn">${tr(...COURSES.find(c => c.tab === p.from).name)}</button></p>` : ''}
                 </form>
+                ${p.level === 'missed' ? '' : `<p class="mt-4"><button data-key="take-test" onclick="startTest('${lab}')" class="btn">${tr('Take a 10-problem test', 'Hacer un examen de 10 problemas')}</button></p>`}
                 ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all ten labs', 'Mezclar los diez laboratorios')}</button>${missedHere ? `<button data-key="missed" onclick="openMixedReview('missed')" class="text-btn ml-3">${tr('Practice what you missed', 'Practicar lo que fallaste')}</button>` : ''}</p>`}`;
+            if (focusOn) box.querySelector(`[data-key="${focusOn}"]`)?.focus({ preventScroll: true });
+        }
+
+        /* A practice test: ten problems, one try each, and no feedback until the end. It is not kept after the page closes */
+        const TEST_LENGTH = 10;
+
+        function startTest(lab) {
+            playSoundEffect('click');
+            const p = practice[lab];
+            p.test = { problems: sheetProblems(lab, p.level, TEST_LENGTH), answers: [], typed: '', unread: false };
+            renderPractice(lab, 'answer');
+            document.querySelector(`[data-practice="${lab}"]`).scrollIntoView();
+        }
+
+        function answerTest(lab, blank) {
+            const test = practice[lab].test, problem = test.problems[test.answers.length], readings = readNumber(test.typed);
+            test.unread = !blank && !readings.length;
+            if (!test.unread) {
+                const right = !blank && readings.some(value => isRight(problem, value));
+                test.answers.push({ typed: blank ? '' : test.typed.trim(), right, mistake: blank || right ? null : findMistake(problem, readings) });
+                test.typed = '';
+            }
+            const over = test.answers.length === test.problems.length;
+            if (over) countTest(test);
+            playSoundEffect(over ? 'win' : 'click');
+            if (over && lab === 'mixed') { renderAllPractice(); renderProgress(); }
+            renderPractice(lab, over ? 'score' : 'answer');
+            if (over) document.querySelector(`[data-practice="${lab}"]`).scrollIntoView();
+            const says = document.querySelector(`[data-practice="${lab}"] ${over ? '[data-key="score"]' : test.unread ? '[role="status"]' : 'form p'}`);
+            speakTextInstant(says.textContent);
+        }
+
+        // Right answers count like any others, and the rest go on the list of missed kinds
+        function countTest({ problems, answers }) {
+            problems.forEach(({ key }, i) => {
+                const [lab, level] = key.split('.');
+                if (answers[i].right) practiceDone[lab][level]++;
+                if (answers[i].right) missedKinds.delete(key);
+            });
+            problems.forEach(({ key }, i) => { if (!answers[i].right) missedKinds.add(key); });
+            saveProgress();
+        }
+
+        function endTest(lab, again) {
+            practice[lab].test = null;
+            if (again) return startTest(lab);
+            playSoundEffect('click');
+            renderPractice(lab, 'take-test');
+        }
+
+        function renderTest(lab, box, focusOn) {
+            const { test, level } = practice[lab], { problems, answers } = test, at = answers.length, name = `${labName(lab)}, ${levelName(level).toLowerCase()}`;
+            const code = problem => (problem.code ? `<pre class="code mono-font">${problem.code}</pre>` : '');
+            if (at < problems.length) {
+                const problem = problems[at];
+                box.innerHTML = `
+                    <h3 class="text-[28px] leading-8 font-medium">${tr('Practice test', 'Examen de práctica')}</h3>
+                    <p class="text-base text-ink2 mt-1">${name}. ${tr('One try each. You see your score at the end.', 'Un intento por problema. Ves tu resultado al final.')}</p>
+                    <form class="card p-5 mt-4 max-w-3xl space-y-4" onsubmit="answerTest('${lab}'); return false" autocomplete="off">
+                        <div class="flex items-start justify-between gap-3">
+                            <p id="practiceQ-${lab}" class="text-lg leading-7 text-ink"><span class="block text-[15px] leading-6 text-ink2">${tr(`Problem ${at + 1} of ${problems.length}`, `Problema ${at + 1} de ${problems.length}`)}</span> ${questionText(problem)}</p>
+                            <button type="button" onclick="speakCard(this)" class="icon-btn -mr-2 -mt-1" aria-label="${tr('Listen', 'Escuchar')}">${icon('speech')}</button>
+                        </div>
+                        ${code(problem)}
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input data-key="answer" type="text" inputmode="${problem.signed ? 'text' : 'decimal'}" maxlength="14" aria-label="${tr('Your answer', 'Tu respuesta')}" aria-describedby="practiceQ-${lab}" placeholder="${tr('Your answer', 'Tu respuesta')}" value="${escapeHtml(test.typed)}" oninput="practice['${lab}'].test.typed = this.value" class="practice-input">
+                            ${problem.unit ? `<span class="text-base text-ink2 mr-2">${inLang(problem.unit)}</span>` : ''}
+                            <button data-key="check" class="btn btn-primary">${at + 1 < problems.length ? tr('Next problem', 'Siguiente problema') : tr('See my score', 'Ver mi resultado')}</button>
+                            <button type="button" data-key="skip" onclick="answerTest('${lab}', true)" class="text-btn ml-1">${tr('Leave it blank', 'Dejar en blanco')}</button>
+                        </div>
+                        <div role="status" class="${test.unread ? 'fb' : ''}">${test.unread ? tr('That is not a number yet. Use digits only, without units.', 'Eso todavía no es un número. Usa solo dígitos, sin unidades.') : ''}</div>
+                    </form>
+                    <p class="mt-3"><button data-key="stop" onclick="endTest('${lab}')" class="text-btn">${tr('Stop the test', 'Dejar el examen')}</button></p>`;
+            } else {
+                const right = answers.filter(a => a.right).length, all = right === problems.length;
+                box.innerHTML = `
+                    <h3 data-key="score" tabindex="-1" class="text-[28px] leading-8 font-medium">${tr(`You got ${right} of ${problems.length}`, `Acertaste ${right} de ${problems.length}`)}</h3>
+                    <p class="text-base text-ink2 mt-1">${name}. ${all ? level === 'middle' ? tr('Every answer was right. Try the high school level next.', 'Todo correcto. Prueba ahora el nivel de secundaria.') : tr('Every answer was right.', 'Todo correcto.')
+                        : tr('The kinds of problem you missed are now on your Missed list.', 'Los tipos de problema que fallaste ya están en tu lista de Fallados.')}</p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        ${all ? '' : `<button data-key="missed" onclick="openMixedReview('missed')" class="btn btn-primary">${tr('Practice what you missed', 'Practicar lo que fallaste')}</button>`}
+                        <button data-key="again" onclick="endTest('${lab}', true)" class="btn">${tr('Take a new test', 'Hacer otro examen')}</button>
+                        <button data-key="stop" onclick="endTest('${lab}')" class="btn">${tr('Back to practice', 'Volver a practicar')}</button>
+                    </div>
+                    <ol class="card p-5 mt-4 max-w-3xl">${problems.map((problem, i) => { const { typed, right, mistake } = answers[i]; return `
+                        <li class="${i ? 'border-t border-line mt-4 pt-4' : ''} space-y-2">
+                            <p>${i + 1}. ${questionText(problem)}</p>${code(problem)}
+                            <p class="fb ${right ? 'fb-ok' : 'fb-no'}">${right ? `${tr('Correct', 'Correcto')}: ` : `${typed ? `${tr('You wrote', 'Escribiste')} ${escapeHtml(typed)}.` : tr('Left blank.', 'En blanco.')} ${mistake ? inLang(mistake) : ''} ${tr('The answer is', 'La respuesta es')} `}${workedAnswer(problem)}</p>
+                        </li>`; }).join('')}</ol>`;
+            }
             if (focusOn) box.querySelector(`[data-key="${focusOn}"]`)?.focus({ preventScroll: true });
         }
 
@@ -10758,8 +10856,7 @@ y(t) = 25 · t − 5 · t²</pre>
             } else {
                 p.state = 'wrong';
                 p.failed = true;
-                const trap = (p.problem.traps || []).find(([value]) => Math.abs(value - p.problem.a) > 0.06 && readings.some(typed => Math.abs(typed - value) <= Math.max(0.051, Math.abs(value) * 0.003)));
-                p.mistake = trap ? trap.slice(1) : null;
+                p.mistake = findMistake(p.problem, readings);
             }
             playSoundEffect({ right: 'win', wrong: 'fail', unread: 'click' }[p.state]);
             renderPractice(lab, p.state === 'right' ? 'next' : 'answer');
@@ -10789,10 +10886,13 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function openMixedReview(level) {
             openProgress();
-            if (level) setPracticeLevel('mixed', level);
+            if (level) {
+                practice.mixed.test = null;
+                setPracticeLevel('mixed', level);
+            }
             const box = document.querySelector('[data-practice="mixed"]');
             box.scrollIntoView();
-            box.querySelector('[data-key="answer"]').focus({ preventScroll: true });
+            box.querySelector('[data-key="answer"], [data-key="score"]').focus({ preventScroll: true });
         }
 
         const renderAllPractice = () => Object.keys(PRACTICE).forEach(lab => renderPractice(lab));
@@ -10819,7 +10919,7 @@ y(t) = 25 · t − 5 · t²</pre>
             let bag = [];
             for (let tries = 0; problems.length < count && tries < 200; tries++) {
                 if (!bag.length) bag = shuffled(makersOf(lab, level));
-                const made = bag.pop().make();
+                const { key, make } = bag.pop(), made = { key, ...make() };
                 if (!problems.some(p => p.q[0] === made.q[0] && p.code === made.code)) problems.push(made);
             }
             return problems;

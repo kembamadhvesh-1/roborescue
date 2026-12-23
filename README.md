@@ -14,7 +14,7 @@ Live at https://roborescue.onrender.com
 - Trees grow fruit for the shortest program or a landing in the middle of the soil
 - Today's map: a new puzzle every day, the same for everyone, easier on Monday and harder by Sunday
 - A map builder. A map travels inside its link, so nothing is uploaded
-- Labs for ten AP subjects, grouped by STEM: Biology, Chemistry and Environmental Science (science), Computer Science Principles and Cybersecurity (technology), Physics C: Mechanics and Physics C: Electricity and Magnetism (engineering), Precalculus, Calculus AB and Statistics (math). Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all ten, and brings back the kinds of problem a student missed until they get one right on the first try
+- Labs for ten AP subjects, grouped by STEM: Biology, Chemistry and Environmental Science (science), Computer Science Principles and Cybersecurity (technology), Physics C: Mechanics and Physics C: Electricity and Magnetism (engineering), Precalculus, Calculus AB and Statistics (math). Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all ten, and brings back the kinds of problem a student missed until they get one right on the first try. A ten-problem practice test gives one try each and explains every answer at the end
 - A progress page, with a code that moves your progress to another device
 - Worksheets to print from the guide: ten practice problems, with the answers on their own page
 - An address for every lab, such as `/#statistics`, so a class can open it directly
