@@ -40,6 +40,8 @@
         body[data-tab="apes"] { --lab: #1f7145; --lab-soft: #e2f2e4; }
         body[data-tab="apprecalc"] { --lab: #0b6b74; --lab-soft: #dff1f1; }
         body[data-tab="apphysicsc"] { --lab: #a63d1e; --lab-soft: #fbece4; }
+        body[data-tab="apbio"] { --lab: #7a3a80; --lab-soft: #f5e9f6; }
+        body[data-tab="apcyber"] { --lab: #45507a; --lab-soft: #e9ebf5; }
         body[data-tab="research"], body[data-tab="standards"], body[data-tab="progress"] { --lab: #0f5566; --lab-soft: #e3f0f0; }
 
         body {
@@ -360,6 +362,12 @@
         .practice { --raised: var(--lab-soft); background: var(--lab-soft); padding: 56px 0 72px; }
         @media (max-width: 640px) { .bench { padding: 16px; } .practice { padding: 40px 0 48px; } }
 
+        .unit-art { display: block; width: 100%; max-width: 620px; margin: 0 auto; }
+        .unit-art text { font: 500 14px 'JetBrains Mono', monospace; fill: #0f2e36; }
+        .unit-art text.big { font-size: 20px; font-weight: 600; }
+        .unit-metric { font-size: 20px; line-height: 26px; overflow-wrap: anywhere; }
+        @media (max-width: 640px) { .unit-metric { font-size: 17px; line-height: 22px; } .unit-art text { font-size: 18px; } .unit-art text.big { font-size: 22px; } }
+
         /* Quiz answers */
         .answer { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
         .answer:hover { border-color: var(--lab); }
@@ -383,7 +391,7 @@
         }
     </style>
     <!-- Built from the classes in this file. After adding a new class, run: npm --prefix tools run css -->
-    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.\!mt-10{margin-top: 2.5rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-1{margin-left: 0.25rem}.ml-3{margin-left: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-14{margin-top: 3.5rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.mt-5{margin-top: 1.25rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.rotate-180{--tw-rotate: 180deg;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-3{column-gap: 0.75rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}.disabled\:opacity-40:disabled{opacity: 0.4}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
+    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.\!mt-10{margin-top: 2.5rem !important}.\!mt-14{margin-top: 3.5rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-1{margin-left: 0.25rem}.ml-3{margin-left: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-14{margin-top: 3.5rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.mt-5{margin-top: 1.25rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.min-w-0{min-width: 0px}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.rotate-180{--tw-rotate: 180deg;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1{gap: 0.25rem}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-3{column-gap: 0.75rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.\!py-1{padding-top: 0.25rem !important;padding-bottom: 0.25rem !important}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.\!pr-1{padding-right: 0.25rem !important}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.\!text-\[13px\]{font-size: 13px !important}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.lowercase{text-transform: lowercase}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.opacity-30{opacity: 0.3}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}.disabled\:opacity-40:disabled{opacity: 0.4}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}.lg\:pr-6{padding-right: 1.5rem}}</style>
 </head>
 <body class="flex flex-col min-h-screen" data-tab="game">
     <a href="#main" class="skip" onclick="skipToContent(event)">Skip to content</a>
@@ -509,6 +517,8 @@
                 <button id="tabBtnApes" onclick="switchAppTab('apes')" class="lab-tab">Environment</button>
                 <button id="tabBtnApPrecalc" onclick="switchAppTab('apprecalc')" class="lab-tab">Precalculus</button>
                 <button id="tabBtnApPhysicsC" onclick="switchAppTab('apphysicsc')" class="lab-tab">Physics</button>
+                <button id="tabBtnApBio" onclick="switchAppTab('apbio')" class="lab-tab">Biology</button>
+                <button id="tabBtnApCyber" onclick="switchAppTab('apcyber')" class="lab-tab">Cybersecurity</button>
             </div>
         </nav>
 
@@ -1889,6 +1899,10 @@ y(t) = 25 · t − 5 · t²</pre>
             </div>
         </section>
 
+        <!-- BIOLOGY AND CYBERSECURITY LABS: renderUnitLab() fills them in from UNIT_LABS -->
+        <section id="viewApBio" class="hidden"></section>
+        <section id="viewApCyber" class="hidden"></section>
+
         <!-- ======================================================== -->
         <!-- TAB 5: RESEARCH & SI EVALUATION LAB                      -->
         <!-- ======================================================== -->
@@ -2380,7 +2394,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         // The address of each page, so Back works and a class can be sent straight to a lab. Missions keep the plain address
         const PAGE_ADDRESS = {
-            apcsp: 'computer-science', apstats: 'statistics', apes: 'environment', apprecalc: 'precalculus', apphysicsc: 'physics',
+            apcsp: 'computer-science', apstats: 'statistics', apes: 'environment', apprecalc: 'precalculus', apphysicsc: 'physics', apbio: 'biology', apcyber: 'cybersecurity',
             research: 'quiz', standards: 'guide', progress: 'progress'
         };
 
@@ -2424,6 +2438,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 apes:       { viewId: 'viewApes',       btnId: 'tabBtnApes' },
                 apprecalc:  { viewId: 'viewApPrecalc',  btnId: 'tabBtnApPrecalc' },
                 apphysicsc: { viewId: 'viewApPhysicsC', btnId: 'tabBtnApPhysicsC' },
+                apbio:      { viewId: 'viewApBio',      btnId: 'tabBtnApBio' },
+                apcyber:    { viewId: 'viewApCyber',    btnId: 'tabBtnApCyber' },
                 research:   { viewId: 'viewResearch',   btnId: 'tabBtnResearch' },
                 standards:  { viewId: 'viewStandards',  btnId: 'tabBtnStandards' },
                 courses:    { viewId: 'viewCourses' }, // no menu button: it opens after the tutorial
@@ -3604,7 +3620,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const data = {
                 lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
                 fruit: [...fruitLevels], daily: dailyDone, speed: speedIndex, view: programView,
-                labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved], practice: practiceDone
+                labs: LAB_SOLVED(), practice: practiceDone
             };
             const text = JSON.stringify(data);
             if (text === lastSave) return; // nothing new here, so do not overwrite what another tab saved
@@ -3645,7 +3661,7 @@ y(t) = 25 · t − 5 · t²</pre>
             if (SPEEDS[saved.speed]) speedIndex = saved.speed;
             if (['python', 'js', 'ap'].includes(saved.view)) programView = saved.view;
             if (Array.isArray(saved.labs)) {
-                [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
+                LAB_SOLVED()
                     .forEach((solved, i) => ['a', 'b', 'c'].forEach(k => { solved[k] = Boolean(saved.labs[i] && saved.labs[i][k]); }));
             }
             Object.entries(practiceDone).forEach(([lab, done]) => ['middle', 'high'].forEach(level => {
@@ -3682,7 +3698,7 @@ y(t) = 25 · t − 5 · t²</pre>
             fruitLevels = new Set();
             dailyDone = {};
             writePrograms({});
-            [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
+            LAB_SOLVED()
                 .forEach(solved => ['a', 'b', 'c'].forEach(k => { solved[k] = false; }));
             Object.values(practiceDone).forEach(done => { done.middle = done.high = 0; });
             updateAllBadges();
@@ -3693,7 +3709,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function updateAllBadges() {
-            [updateApActivitiesBadge, updateApStatsActivitiesBadge, updateApesActivitiesBadge, updateApPrecalcActivitiesBadge, updateApPhysicsCActivitiesBadge].forEach(update => update());
+            [updateApActivitiesBadge, updateApStatsActivitiesBadge, updateApesActivitiesBadge, updateApPrecalcActivitiesBadge, updateApPhysicsCActivitiesBadge, updateUnitBadges].forEach(update => update());
         }
 
         function initApp() {
@@ -3705,6 +3721,7 @@ y(t) = 25 · t − 5 · t²</pre>
             renderApesConceptsGrid();
             renderPrecalcConceptsGrid();
             renderPhysicsCSandboxCards();
+            renderUnitLabs();
             renderCodeTracePuzzle();
             renderQuizQuestions();
 
@@ -3943,7 +3960,13 @@ y(t) = 25 · t − 5 · t²</pre>
                 lab: ['Change a function and watch its graph move.', 'Cambia una función y mira cómo se mueve su gráfica.'] },
             { tab: 'apphysicsc', name: ['Physics', 'Física'], ap: 'AP® Physics',
                 other: ['or any physics class', 'o cualquier clase de física'],
-                lab: ['Explore motion, forces and spin.', 'Explora el movimiento, las fuerzas y el giro.'] }
+                lab: ['Explore motion, forces and spin.', 'Explora el movimiento, las fuerzas y el giro.'] },
+            { tab: 'apbio', name: ['Biology', 'Biología'], ap: 'AP® Biology',
+                other: ['or any biology or life science class', 'o cualquier clase de biología o ciencias de la vida'],
+                lab: ['Cross flowers, change a gene and watch beetles evolve.', 'Cruza flores, cambia un gen y mira evolucionar a unos escarabajos.'] },
+            { tab: 'apcyber', name: ['Cybersecurity', 'Ciberseguridad'], ap: 'AP® Cybersecurity',
+                other: ['or a class about online safety', 'o una clase sobre seguridad en internet'],
+                lab: ['Order firewall rules, read a log and protect a file.', 'Ordena reglas de un cortafuegos, lee un registro y protege un archivo.'] }
         ];
         const takenCourses = new Set();
         let showingSuggestions = false;
@@ -5655,7 +5678,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* My progress */
-        const LAB_SOLVED = () => [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved];
+        const LAB_SOLVED = () => [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved, UNIT_LABS.apbio.solved, UNIT_LABS.apcyber.solved];
         let moveNote = null; // the result of the last copy or paste, kept as a function so it can switch language
 
         function openProgress() {
@@ -8989,8 +9012,671 @@ y(t) = 25 · t − 5 · t²</pre>
                             steps: [`It stops at the top after ${v} ÷ 9.8 = ${num(up, 2)} s, and coming down takes just as long: ${num(2 * up)} s.`, `Se detiene arriba después de ${v} ÷ 9.8 = ${num(up, 2)} s, y bajar tarda lo mismo: ${num(2 * up)} s.`] };
                     }
                 ]
+            },
+            apbio: {
+                middle: [
+                    () => { // Punnett square
+                        const [one, two, white] = oneOf([['Aa', 'Aa', 1], ['Aa', 'aa', 2], ['AA', 'Aa', 0], ['aa', 'aa', 4], ['AA', 'aa', 0]]), n = 4 * dice(5, 30);
+                        return { q: [`Purple flowers (A) are dominant over white (a). You cross ${one} with ${two} and plant ${n} seeds. How many white flowers do you expect?`, `El morado (A) domina sobre el blanco (a). Cruzas ${one} con ${two} y siembras ${n} semillas. ¿Cuántas flores blancas esperas?`], a: n * white / 4,
+                            traps: [[n - n * white / 4, 'That is the number of purple flowers.', 'Esa es la cantidad de flores moradas.']],
+                            steps: [`A white flower needs aa, which fills ${white} of the 4 boxes: ${n} × ${white}/4 = ${n * white / 4}.`, `Una flor blanca necesita aa, que ocupa ${white} de las 4 casillas: ${n} × ${white}/4 = ${n * white / 4}.`] };
+                    },
+                    () => { // energy in a food chain
+                        const kJ = dice(2, 90) * 1000, up = dice(1, 3), names = [['grasshoppers', 'saltamontes'], ['frogs', 'ranas'], ['hawks', 'halcones']][up - 1];
+                        return { q: [`Grass → grasshoppers → frogs → hawks. The grass stores ${kJ.toLocaleString('en-US')} kJ. If 10% passes on at each step, how much reaches the ${names[0]}?`, `Hierba → saltamontes → ranas → halcones. La hierba guarda ${kJ.toLocaleString('en-US')} kJ. Si en cada paso pasa el 10%, ¿cuánto llega a los ${names[1]}?`.replace('los ranas', 'las ranas')], unit: 'kJ', a: kJ / 10 ** up,
+                            traps: [[kJ / 10 ** (up + 1), 'That is one step too many.', 'Es un paso de más.'], [kJ / 10 ** (up - 1), 'That is one step too few.', 'Es un paso de menos.'], [kJ * 0.9 ** up, '10% passes on. The other 90% is used or lost as heat.', 'Pasa el 10%. El otro 90% se usa o se pierde como calor.']],
+                            steps: [`Divide by 10 once for each arrow, ${up} in all: ${kJ / 10 ** up} kJ.`, `Divide entre 10 una vez por cada flecha, ${up} en total: ${kJ / 10 ** up} kJ.`] };
+                    },
+                    () => { // cell division
+                        const start = dice(1, 6), times = dice(2, 6), minutes = oneOf([20, 30, 40]);
+                        return { q: [`${start} bacteria split in two every ${minutes} minutes. How many are there after ${times * minutes} minutes?`, `${start} ${start === 1 ? 'bacteria se divide' : 'bacterias se dividen'} en dos cada ${minutes} minutos. ¿Cuántas hay después de ${times * minutes} minutos?`].map((s, i) => (i === 0 && start === 1 ? s.replace('1 bacteria split', '1 bacterium splits') : s)), a: start * 2 ** times,
+                            traps: [[start * 2 * times, 'It doubles each time, so multiply by 2 again and again.', 'Se duplica cada vez, así que multiplica por 2 una y otra vez.'], [start * 2 ** (times - 1), 'That is one doubling too few.', 'Falta una duplicación.']],
+                            steps: [`${times * minutes} ÷ ${minutes} = ${times} divisions, and ${start} × 2^${times} = ${start * 2 ** times}.`, `${times * minutes} ÷ ${minutes} = ${times} divisiones, y ${start} × 2^${times} = ${start * 2 ** times}.`] };
+                    },
+                    () => { // codons
+                        const n = dice(8, 60);
+                        return { q: [`The coding part of an mRNA has ${3 * (n + 1)} bases, counting the stop codon. How many amino acids does the protein have?`, `La parte codificante de un ARNm tiene ${3 * (n + 1)} bases, contando el codón de parada. ¿Cuántos aminoácidos tiene la proteína?`], a: n,
+                            traps: [[n + 1, 'The stop codon does not add an amino acid.', 'El codón de parada no añade aminoácido.'], [3 * (n + 1), 'It takes three bases to code for one amino acid.', 'Hacen falta tres bases para cada aminoácido.']],
+                            steps: [`${3 * (n + 1)} ÷ 3 = ${n + 1} codons. One is the stop, so ${n} amino acids.`, `${3 * (n + 1)} ÷ 3 = ${n + 1} codones. Uno es la parada, así que ${n} aminoácidos.`] };
+                    },
+                    () => { // population change
+                        const n = dice(20, 90) * 10, born = dice(30, 90), died = dice(10, 80), came = dice(5, 25);
+                        return { q: [`An island has ${n} lizards. This year ${born} hatch, ${died} die and ${came} arrive on driftwood. How many are there now?`, `Una isla tiene ${n} lagartijas. Este año nacen ${born}, mueren ${died} y llegan ${came} flotando en troncos. ¿Cuántas hay ahora?`], a: n + born - died + came,
+                            traps: [[n + born - died, 'Count the ones that arrived too.', 'Cuenta también las que llegaron.'], [born - died + came, 'That is the change. Add it to the starting number.', 'Ese es el cambio. Súmalo a la cantidad inicial.']],
+                            steps: [`${n} + ${born} − ${died} + ${came} = ${n + born - died + came}.`, `${n} + ${born} − ${died} + ${came} = ${n + born - died + came}.`] };
+                    },
+                    () => { // cell size
+                        const s = oneOf([1, 2, 3, 4, 5, 6, 10, 12]);
+                        return { q: [`A cube-shaped cell is ${s} μm on each side. What is its surface area divided by its volume?`, `Una célula en forma de cubo mide ${s} μm de lado. ¿Cuánto es su superficie dividida entre su volumen?`], d: 1, a: 6 / s,
+                            traps: [[6 * s * s, 'That is the surface area. Now divide by the volume.', 'Esa es la superficie. Ahora divide entre el volumen.'], [1 / s, 'A cube has six faces.', 'Un cubo tiene seis caras.'], [s / 6, 'That is volume divided by surface area.', 'Eso es volumen entre superficie.']],
+                            steps: [`Surface: 6 × ${s}² = ${6 * s * s}. Volume: ${s}³ = ${s ** 3}. The ratio is ${num(6 / s, 2)}. Smaller cells have more surface for each bit of volume.`, `Superficie: 6 × ${s}² = ${6 * s * s}. Volumen: ${s}³ = ${s ** 3}. La razón es ${num(6 / s, 2)}. Las células pequeñas tienen más superficie por volumen.`] };
+                    }
+                ],
+                high: [
+                    () => { // Hardy-Weinberg
+                        const q = dice(1, 9) / 10, white = Math.round(q * q * 100), a = 2 * q * (1 - q) * 100;
+                        return { q: [`A population is in Hardy-Weinberg equilibrium, and ${white}% of its beetles are light (aa). What percent are carriers (Aa)?`, `Una población está en equilibrio de Hardy-Weinberg y el ${white}% de sus escarabajos son claros (aa). ¿Qué porcentaje son portadores (Aa)?`], unit: '%', a: Math.round(a),
+                            traps: [[100 - white, 'That is all the dark beetles, AA and Aa together.', 'Esos son todos los oscuros, AA y Aa juntos.'], [Math.round(q * 100), 'That is q, the share of the allele.', 'Eso es q, la proporción del alelo.'], [Math.round(q * (1 - q) * 100), 'Carriers are 2pq. Do not forget the 2.', 'Los portadores son 2pq. No olvides el 2.']],
+                            steps: [`q² = ${num(white / 100, 2)}, so q = ${num(q)} and p = ${num(1 - q)}. Then 2pq = 2 × ${num(1 - q)} × ${num(q)} = ${num(a / 100, 2)}.`, `q² = ${num(white / 100, 2)}, así que q = ${num(q)} y p = ${num(1 - q)}. Entonces 2pq = 2 × ${num(1 - q)} × ${num(q)} = ${num(a / 100, 2)}.`] };
+                    },
+                    () => { // solute potential
+                        const c = dice(1, 9) / 10, temp = dice(10, 35), a = solutePotential(c, temp);
+                        return { q: [`What is the solute potential of a ${c} M sucrose solution at ${temp} °C? Use Ψs = −iCRT with i = 1 and R = 0.0831 L·bar/(mol·K).`, `¿Cuál es el potencial de soluto de una solución de sacarosa ${c} M a ${temp} °C? Usa Ψs = −iCRT con i = 1 y R = 0.0831 L·bar/(mol·K).`], unit: 'bar', d: 1, signed: true, a,
+                            traps: [[-a, 'Solute lowers water potential, so the answer is negative.', 'El soluto baja el potencial hídrico: la respuesta es negativa.'], [-c * 0.0831 * temp, 'Change the temperature to kelvin first: add 273.', 'Primero pasa la temperatura a kelvin: suma 273.']],
+                            steps: [`T = ${temp} + 273 = ${temp + 273} K. Ψs = −1 × ${c} × 0.0831 × ${temp + 273} = ${num(a, 2)} bar.`, `T = ${temp} + 273 = ${temp + 273} K. Ψs = −1 × ${c} × 0.0831 × ${temp + 273} = ${num(a, 2)} bar.`] };
+                    },
+                    () => { // chi-square
+                        const n = 20 * dice(3, 10), off = dice(3, 12), big = n * 3 / 4, small = n / 4, a = off * off / big + off * off / small;
+                        return { q: [`You expect a 3 to 1 ratio in ${n} plants and count ${big + off} tall and ${small - off} short. What is χ²?`, `Esperas una proporción 3 a 1 en ${n} plantas y cuentas ${big + off} altas y ${small - off} bajas. ¿Cuánto vale χ²?`], d: 1, a,
+                            traps: [[off * off / big, 'That is only the tall plants. Add the term for the short ones.', 'Eso es solo de las altas. Suma el término de las bajas.'], [off / big + off / small, 'Square each difference first.', 'Primero eleva al cuadrado cada diferencia.']],
+                            steps: [`Expected: ${big} and ${small}. ${off}² ÷ ${big} + ${off}² ÷ ${small} = ${num(off * off / big, 2)} + ${num(off * off / small, 2)} = ${num(a, 2)}. With 1 degree of freedom the critical value is 3.84.`, `Esperado: ${big} y ${small}. ${off}² ÷ ${big} + ${off}² ÷ ${small} = ${num(off * off / big, 2)} + ${num(off * off / small, 2)} = ${num(a, 2)}. Con 1 grado de libertad el valor crítico es 3.84.`] };
+                    },
+                    () => { // logistic growth
+                        const k = 100 * dice(2, 10), part = dice(1, 9), n = k * part / 10, r = dice(1, 8) / 10, a = r * n * (k - n) / k;
+                        return { q: [`A population of ${n} grows with r = ${r} per year and carrying capacity K = ${k}. How fast is it growing now, in individuals per year?`, `Una población de ${n} crece con r = ${r} por año y capacidad de carga K = ${k}. ¿A qué ritmo crece ahora, en individuos por año?`], d: 1, a,
+                            traps: [[r * n, 'That is exponential growth. Multiply by (K − N) ÷ K.', 'Eso es crecimiento exponencial. Multiplica por (K − N) ÷ K.'], [r * (k - n), 'You left out N.', 'Te faltó N.']],
+                            steps: [`rN(K − N)/K = ${r} × ${n} × ${k - n} ÷ ${k} = ${num(a, 2)}.`, `rN(K − N)/K = ${r} × ${n} × ${k - n} ÷ ${k} = ${num(a, 2)}.`] };
+                    },
+                    () => { // two genes
+                        const [ask, preg, share] = oneOf([['tall with white flowers', 'altas con flores blancas', 3], ['short with purple flowers', 'bajas con flores moradas', 3], ['tall with purple flowers', 'altas con flores moradas', 9], ['short with white flowers', 'bajas con flores blancas', 1]]), n = 16 * dice(5, 40);
+                        return { q: [`Tall (T) and purple (A) are dominant, and the genes are on different chromosomes. You cross TtAa × TtAa and get ${n} plants. How many do you expect to be ${ask}?`, `Alta (T) y morada (A) son dominantes, y los genes están en cromosomas distintos. Cruzas TtAa × TtAa y obtienes ${n} plantas. ¿Cuántas esperas que sean ${preg}?`], a: n * share / 16,
+                            traps: [9, 3, 1].filter(s => s !== share).map(s => [n * s / 16, 'Find the chance for each trait on its own, then multiply.', 'Halla la probabilidad de cada rasgo por separado y multiplica.']),
+                            steps: [`A dominant trait has a 3/4 chance and a recessive one 1/4. Multiplied, that is ${share}/16, and ${n} × ${share}/16 = ${n * share / 16}.`, `Un rasgo dominante tiene probabilidad 3/4 y uno recesivo 1/4. Multiplicando queda ${share}/16, y ${n} × ${share}/16 = ${n * share / 16}.`] };
+                    },
+                    () => { // base pairs
+                        const has = dice(12, 38);
+                        return { q: [`In a double-stranded DNA sample, ${has}% of the bases are adenine. What percent are cytosine?`, `En una muestra de ADN de doble cadena, el ${has}% de las bases son adenina. ¿Qué porcentaje son citosina?`], unit: '%', a: 50 - has,
+                            traps: [[has, 'That is thymine, which pairs with adenine.', 'Esa es la timina, que se empareja con la adenina.'], [100 - 2 * has, 'That is cytosine and guanine together.', 'Eso es citosina y guanina juntas.'], [100 - has, 'Three other bases share that.', 'Eso se reparte entre las otras tres bases.']],
+                            steps: [`Thymine is also ${has}%. That leaves ${100 - 2 * has}% split evenly between C and G: ${50 - has}% each.`, `La timina también es ${has}%. Queda ${100 - 2 * has}% repartido por igual entre C y G: ${50 - has}% cada una.`] };
+                    }
+                ]
+            },
+            apcyber: {
+                middle: [
+                    () => { // how many PINs
+                        const n = dice(3, 7);
+                        return { q: [`How many different PINs have exactly ${n} digits, from 0 to 9?`, `¿Cuántos PIN distintos tienen exactamente ${n} dígitos, del 0 al 9?`], a: 10 ** n,
+                            traps: [[10 * n, 'Multiply 10 by itself, once for each digit.', 'Multiplica 10 por sí mismo, una vez por cada dígito.'], [10 ** n - 1, 'All zeros counts too.', 'Todo ceros también cuenta.'], [9 ** n, 'There are 10 digits, counting 0.', 'Hay 10 dígitos, contando el 0.']],
+                            steps: [`Each digit has 10 choices: 10^${n} = ${(10 ** n).toLocaleString('en-US')}.`, `Cada dígito tiene 10 opciones: 10^${n} = ${(10 ** n).toLocaleString('en-US')}.`] };
+                    },
+                    () => { // time to try them all
+                        const n = dice(3, 5), rate = oneOf([2, 4, 5, 10, 20]);
+                        return { q: [`A program tries ${rate} PINs every second. How many seconds does it need to try every ${n}-digit PIN?`, `Un programa prueba ${rate} PIN por segundo. ¿Cuántos segundos necesita para probar todos los PIN de ${n} dígitos?`], unit: 's', a: 10 ** n / rate,
+                            traps: [[10 ** n * rate, 'Divide by the speed instead of multiplying.', 'Divide entre la velocidad en vez de multiplicar.'], [10 * n / rate, `There are 10^${n} PINs, not 10 × ${n}.`, `Hay 10^${n} PIN, no 10 × ${n}.`]],
+                            steps: [`${10 ** n} PINs ÷ ${rate} per second = ${10 ** n / rate} s. Locking the account after a few wrong tries stops this.`, `${10 ** n} PIN ÷ ${rate} por segundo = ${10 ** n / rate} s. Bloquear la cuenta tras unos fallos lo impide.`] };
+                    },
+                    () => { // segments
+                        const parts = dice(2, 6), each = dice(5, 20);
+                        return { q: [`A school splits its ${parts * each} computers into ${parts} equal network segments. One computer is infected. How many others share its segment?`, `Una escuela divide sus ${parts * each} computadoras en ${parts} segmentos de red iguales. Una está infectada. ¿Cuántas otras comparten su segmento?`], a: each - 1,
+                            traps: [[each, 'Do not count the infected one.', 'No cuentes la infectada.'], [parts * each - 1, 'That is the whole school. Segments keep the others apart.', 'Esa es toda la escuela. Los segmentos aíslan a las demás.']],
+                            steps: [`${parts * each} ÷ ${parts} = ${each} in each segment, and ${each} − 1 = ${each - 1} others.`, `${parts * each} ÷ ${parts} = ${each} en cada segmento, y ${each} − 1 = ${each - 1} otras.`] };
+                    },
+                    () => { // phishing test
+                        const people = 20 * dice(3, 15), before = 5 * dice(4, 9), after = 5 * dice(1, 3);
+                        return { q: [`In a practice phishing test, ${before}% of ${people} workers clicked the link. After training, ${after}% did. How many fewer people clicked?`, `En una prueba de phishing, el ${before}% de ${people} trabajadores hizo clic en el enlace. Tras la formación, lo hizo el ${after}%. ¿Cuántas personas menos hicieron clic?`], a: people * (before - after) / 100,
+                            traps: [[before - after, 'That is the drop in percent. The question asks for people.', 'Esa es la bajada en porcentaje. Se piden personas.'], [people * after / 100, 'That is how many still clicked.', 'Esas son las que aún hicieron clic.']],
+                            steps: [`${before}% − ${after}% = ${before - after}%, and ${before - after}% of ${people} is ${people * (before - after) / 100}.`, `${before}% − ${after}% = ${before - after}%, y el ${before - after}% de ${people} es ${people * (before - after) / 100}.`] };
+                    },
+                    () => { // one permission digit
+                        const n = dice(1, 7);
+                        return { q: [`In Linux, read is 4, write is 2 and execute is 1. What number is the permission ${RWX(n)}?`, `En Linux, leer es 4, escribir es 2 y ejecutar es 1. ¿Qué número es el permiso ${RWX(n)}?`], a: n,
+                            traps: [[[...RWX(n)].filter(c => c !== '-').length, 'Add the values of the letters, not how many there are.', 'Suma los valores de las letras, no cuántas hay.'], [7 - n, 'Those are the permissions that are missing.', 'Esos son los permisos que faltan.']],
+                            steps: [`${[4, 2, 1].filter(b => n & b).join(' + ')} = ${n}.`, `${[4, 2, 1].filter(b => n & b).join(' + ')} = ${n}.`] };
+                    },
+                    () => { // reading a log
+                        const limit = dice(3, 5), fails = shuffled([limit - 1, limit, limit + dice(1, 9), dice(0, limit - 1), dice(limit, limit + 6)]), names = ['ana', 'ben', 'eli', 'kim', 'raj'], a = fails.filter(f => f >= limit).length;
+                        return { q: [`An alert goes off for each account with ${limit} or more wrong passwords. How many alerts are there?`, `Salta una alerta por cada cuenta con ${limit} o más contraseñas erróneas. ¿Cuántas alertas hay?`], code: names.map((who, i) => `${who}  FAIL × ${fails[i]}`).join('\n'), a,
+                            traps: [[fails.filter(f => f > limit).length, `Exactly ${limit} counts too.`, `Exactamente ${limit} también cuenta.`], [sum(fails), 'Count accounts, not wrong passwords.', 'Cuenta cuentas, no contraseñas erróneas.']],
+                            steps: [`${names.filter((_, i) => fails[i] >= limit).join(', ')} reached ${limit}: ${a} alerts.`, `${names.filter((_, i) => fails[i] >= limit).join(', ')} llegaron a ${limit}: ${a} alertas.`] };
+                    }
+                ],
+                high: [
+                    () => { // longer passwords
+                        const [size, en, es] = oneOf([[10, 'digits', 'dígitos'], [26, 'lowercase letters', 'letras minúsculas'], [52, 'upper and lowercase letters', 'letras mayúsculas y minúsculas']]), from = dice(6, 10), more = dice(1, 3);
+                        return { q: [`A random password uses only ${en} (${size} choices each). It grows from ${from} to ${from + more} characters. How many times as many passwords are possible?`, `Una contraseña al azar usa solo ${es} (${size} opciones cada una). Pasa de ${from} a ${from + more} caracteres. ¿Por cuánto se multiplican las contraseñas posibles?`], a: size ** more,
+                            traps: [[size * more, 'Each new character multiplies again.', 'Cada carácter nuevo vuelve a multiplicar.'], [more, 'Each new character multiplies by the number of choices.', 'Cada carácter nuevo multiplica por la cantidad de opciones.']],
+                            steps: [`${size}^${from + more} ÷ ${size}^${from} = ${size}^${more} = ${(size ** more).toLocaleString('en-US')}.`, `${size}^${from + more} ÷ ${size}^${from} = ${size}^${more} = ${(size ** more).toLocaleString('en-US')}.`] };
+                    },
+                    () => { // full permissions
+                        const d = [oneOf([6, 7]), oneOf([0, 4, 5, 6]), oneOf([0, 4, 5])], a = Number(d.join(''));
+                        return { q: ['A file list shows this. Which three-digit number would you give chmod to set the same permissions?', 'Una lista de archivos muestra esto. ¿Qué número de tres dígitos le darías a chmod para poner los mismos permisos?'], code: `-${d.map(RWX).join('')} sparky crew map.txt`, a,
+                            traps: [[Number([...d].reverse().join('')), 'The order is owner, group, everyone else.', 'El orden es dueño, grupo, los demás.']],
+                            steps: [`The first dash means it is a file. Then ${d.map(n => `${RWX(n)} = ${n}`).join(', ')}, so ${a}.`, `El primer guion indica que es un archivo. Luego ${d.map(n => `${RWX(n)} = ${n}`).join(', ')}, así que ${a}.`] };
+                    },
+                    () => { // defense in depth
+                        const x = dice(5, 9) * 10, y = dice(5, 9) * 10, a = (100 - x) * (100 - y) / 100;
+                        return { q: [`A gate stops ${x}% of intruders, and a guard stops ${y}% of those who get past it. What percent get past both?`, `Una puerta detiene al ${x}% de los intrusos y un guardia al ${y}% de los que la pasan. ¿Qué porcentaje pasa ambas?`], unit: '%', a,
+                            traps: [[x * y / 100, 'Multiply the shares that get past, not the shares that are stopped.', 'Multiplica los que pasan, no los detenidos.'], [100 - a, 'That is the percent stopped.', 'Ese es el porcentaje detenido.']],
+                            steps: [`${100 - x}% get past the gate, and ${100 - y}% of those get past the guard: ${num((100 - x) / 100)} × ${num((100 - y) / 100)} = ${num(a / 100, 2)}, or ${a}%.`, `El ${100 - x}% pasa la puerta y el ${100 - y}% de esos pasa al guardia: ${num((100 - x) / 100)} × ${num((100 - y) / 100)} = ${num(a / 100, 2)}, o sea ${a}%.`] };
+                    },
+                    () => { // key length
+                        const from = oneOf([40, 56, 64, 128]), more = dice(3, 12);
+                        return { q: [`An encryption key grows from ${from} bits to ${from + more} bits. How many times as many keys must an attacker try?`, `Una clave de cifrado pasa de ${from} a ${from + more} bits. ¿Por cuánto se multiplican las claves que debe probar un atacante?`], a: 2 ** more,
+                            traps: [[2 * more, 'Each extra bit doubles the number of keys.', 'Cada bit extra duplica la cantidad de claves.'], [more, 'Each extra bit doubles the number of keys.', 'Cada bit extra duplica la cantidad de claves.']],
+                            steps: [`2^${from + more} ÷ 2^${from} = 2^${more} = ${2 ** more}.`, `2^${from + more} ÷ 2^${from} = 2^${more} = ${2 ** more}.`] };
+                    },
+                    () => { // which firewall rule decides
+                        const bad = `203.0.113.${dice(2, 90)}`, good = `198.51.100.${dice(2, 90)}`, order = shuffled([{ s: `DENY  ${bad}  ANY`, hit: p => p.from === bad }, { s: 'ALLOW ANY  443', hit: p => p.port === 443 }, { s: 'ALLOW ANY  80', hit: p => p.port === 80 }]);
+                        order.push({ s: 'DENY  ANY  ANY', hit: () => true });
+                        const p = { from: oneOf([bad, good]), port: oneOf([443, 80, 22]) }, a = order.findIndex(r => r.hit(p)) + 1, others = order.map((r, i) => i + 1).filter(i => i !== a && order[i - 1].hit(p));
+                        return { q: [`Each rule lists an action, a source and a port. The firewall uses the first one that matches. Which rule number decides for traffic from ${p.from} to port ${p.port}?`, `Cada regla da una acción, un origen y un puerto. El cortafuegos usa la primera que coincide. ¿Qué número de regla decide el tráfico de ${p.from} al puerto ${p.port}?`], code: order.map((r, i) => `${i + 1}  ${r.s}`).join('\n'), a,
+                            traps: others.map(i => [i, 'That rule matches too, but an earlier one already decided.', 'Esa regla también coincide, pero una anterior ya decidió.']),
+                            steps: [`Read from the top. Rule ${a} is the first that fits both the source and the port.`, `Lee desde arriba. La regla ${a} es la primera que encaja con el origen y el puerto.`] };
+                    },
+                    () => { // how many alerts are real
+                        const total = 20 * dice(3, 20), real = total * dice(1, 9) / 20;
+                        return { q: [`A detection tool raises ${total} alerts in a week. ${total - real} turn out to be false alarms. What percent of the alerts were real attacks?`, `Una herramienta lanza ${total} alertas en una semana. ${total - real} son falsas alarmas. ¿Qué porcentaje de las alertas eran ataques reales?`], unit: '%', a: 100 * real / total,
+                            traps: [[100 - 100 * real / total, 'That is the percent of false alarms.', 'Ese es el porcentaje de falsas alarmas.'], [real, 'That is how many were real. Divide by all the alerts.', 'Esas son las reales. Divide entre todas las alertas.']],
+                            steps: [`${total} − ${total - real} = ${real} real, and ${real} ÷ ${total} = ${100 * real / total}%.`, `${total} − ${total - real} = ${real} reales, y ${real} ÷ ${total} = ${100 * real / total}%.`] };
+                    }
+                ]
             }
         };
+
+        /* ==========================================================
+         * BIOLOGY AND CYBERSECURITY LABS
+         * ========================================================== */
+        // Unit names and numbers follow the AP Biology (fall 2025) and AP Cybersecurity (fall 2026) course descriptions.
+        // The explanations, drawings, puzzles and problems are our own. Text is [English, Spanish]
+        const CODONS = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'; // first, second, third base in the order U C A G
+        const AMINO = { F: 'Phe', L: 'Leu', S: 'Ser', Y: 'Tyr', '*': 'STOP', C: 'Cys', W: 'Trp', P: 'Pro', H: 'His', Q: 'Gln', R: 'Arg', I: 'Ile', M: 'Met', T: 'Thr', N: 'Asn', K: 'Lys', V: 'Val', A: 'Ala', D: 'Asp', E: 'Glu', G: 'Gly' };
+        const aminoOf = codon => CODONS[16 * 'UCAG'.indexOf(codon[0]) + 4 * 'UCAG'.indexOf(codon[1]) + 'UCAG'.indexOf(codon[2])];
+        const MRNA = 'AUGGCUUAUGGAUAA';
+        const GENOTYPES = ['AA', 'Aa', 'aa'];
+        const PURPLE = '#8a4b94', WHITE = '#ffffff';
+
+        const range = n => Array.from({ length: n }, (_, i) => i);
+        const svgText = (x, y, text, extra = '') => `<text x="${x}" y="${y}" ${extra}>${text}</text>`;
+
+        // A line graph with its end values written on the axes. mark is one point to point out
+        function unitGraph(points, xMax, yMax, xName, yName, { mark = null, line = null } = {}) {
+            const X = v => 62 + v / xMax * 400, Y = v => 172 - Math.max(0, Math.min(yMax, v)) / yMax * 134;
+            const path = list => list.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('');
+            return `<path d="M62 38V172H462" fill="none" stroke="#4a656e" stroke-width="1.5"/>
+                ${svgText(54, 43, num(yMax), 'text-anchor="end"')}${svgText(54, 177, 0, 'text-anchor="end"')}${svgText(462, 194, num(xMax), 'text-anchor="end"')}
+                ${svgText(4, 20, inLang(yName))}${svgText(262, 212, inLang(xName), 'text-anchor="middle"')}
+                ${line === null ? '' : `<path d="M62 ${Y(line)}H462" stroke="#4a656e" stroke-width="1.5" stroke-dasharray="6 5"/>`}
+                <path d="${path(points)}" fill="none" stroke="var(--lab)" stroke-width="3.5" stroke-linejoin="round"/>
+                ${mark ? `<circle cx="${X(mark[0])}" cy="${Y(mark[1])}" r="8" fill="#ff7d48" stroke="#0f2e36" stroke-width="2"/>` : ''}`;
+        }
+
+        // Water moves toward the lower water potential. Sucrose, so i = 1
+        const solutePotential = (molar, celsius) => -molar * 0.0831 * (celsius + 273);
+
+        // How fast a made-up enzyme works, from 0 to 100, with its best temperature at 37 °C and best pH at 7
+        const enzymeRate = (temp, ph, food) => 100 * food / (food + 20) * (temp <= 37 ? 2 ** ((temp - 37) / 10) : Math.exp(-(((temp - 37) / 9) ** 2))) * Math.exp(-(((ph - 7) / 2) ** 2));
+
+        // Share of the light allele in each generation, when only some light beetles live to reproduce
+        function alleleHistory(q, survive, generations) {
+            const list = [q];
+            for (let i = 0; i < generations; i++) list.push(q = (q * q * survive + q * (1 - q)) / (1 - q * q * (1 - survive)));
+            return list;
+        }
+
+        function logisticHistory(start, r, k, years) {
+            const list = [start], steps = 50;
+            for (let i = 0; i < years; i++) {
+                let n = list[i];
+                for (let s = 0; s < steps; s++) n += r * n * (k - n) / k / steps;
+                list.push(n);
+            }
+            return list;
+        }
+
+        function timeInWords(seconds) {
+            if (seconds < 1) return tr('under a second', 'menos de un segundo');
+            const units = [[31557600, 'years', 'años', 'year', 'año'], [86400, 'days', 'días', 'day', 'día'], [3600, 'hours', 'horas', 'hour', 'hora'], [60, 'minutes', 'minutos', 'minute', 'minuto'], [1, 'seconds', 'segundos', 'second', 'segundo']];
+            const [size, en, es, one, uno] = units.find(([u]) => seconds >= u);
+            const n = seconds / size;
+            if (size === 31557600 && n >= 1e6) return tr('over a million years', 'más de un millón de años');
+            const shown = n < 10 ? num(n) : Math.round(n).toLocaleString('en-US');
+            return `${shown} ${shown === '1' ? tr(one, uno) : tr(en, es)}`;
+        }
+
+        const PASSWORD_SETS = [[10, 'Digits', 'Dígitos'], [26, 'Lowercase', 'Minúsculas'], [52, 'All letters', 'Todas las letras'], [94, 'Letters, digits, symbols', 'Letras, dígitos, símbolos']];
+        const SEGMENTS = [1, 2, 3, 4, 6];
+        // Wrong passwords per account in one hour. true = someone is guessing passwords there
+        const LOGIN_FAILS = [[0], [1], [3], [22, true], [0], [2], [6], [1], [14, true], [4], [1], [5, true]];
+        const RWX = n => (n & 4 ? 'r' : '-') + (n & 2 ? 'w' : '-') + (n & 1 ? 'x' : '-');
+
+        const UNIT_LABS = {
+            apbio: {
+                view: 'viewApBio', key: 'bio', solved: { a: false, b: false, c: false },
+                title: ['AP® Biology lab', 'Laboratorio de AP® Biology'],
+                intro: ['Eight units, from water to ecosystems. Pick one, move the sliders and see how living things respond.', 'Ocho unidades, del agua a los ecosistemas. Elige una, mueve los controles y mira cómo responden los seres vivos.'],
+                goals: [['Cells, enzymes and feedback', 'Células, enzimas y retroalimentación'], ['Heredity and mutations', 'Herencia y mutaciones'], ['Natural selection and populations', 'Selección natural y poblaciones']],
+                art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(160 177) scale(1.7)"/><use href="#s-tree-light" transform="translate(410 177) scale(1.4)"/>
+                    ${[[226, '#f4b6c6'], [262, '#ffffff'], [298, '#f4b6c6'], [334, '#f4b6c6']].map(([x, c], i) => `<g transform="translate(${x} ${176 - i % 2 * 0})"><path d="M0 0v-${34 + i % 2 * 14}M0-8q10-2 12-12-12 0-12 12" fill="#8fd06c" stroke="#8fd06c" stroke-width="3"/><g transform="translate(0 -${40 + i % 2 * 14})" fill="${c}"><circle cx="-7" r="7"/><circle cx="7" r="7"/><circle cy="-7" r="7"/><circle cy="7" r="7"/></g><circle cy="-${40 + i % 2 * 14}" r="5" fill="#ffc93c"/></g>`).join('')}`,
+                listTitle: ['8 units of AP® Biology', '8 unidades de AP® Biology'],
+                listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad.'],
+                source: ['Units follow the College Board\'s AP® Biology course description, effective fall 2025.', 'Las unidades siguen la descripción del curso AP® Biology de College Board, vigente desde otoño de 2025.'],
+                puzzles: ['Three biology puzzles', 'Tres retos de biología'],
+                puzzlesIntro: ['Test a prediction about flowers, read a family tree and find a mutation that changes nothing.', 'Pon a prueba una predicción sobre flores, lee un árbol evolutivo y halla una mutación que no cambia nada.'],
+                units: [
+                    { name: ['Chemistry of Life', 'Química de la vida'], meta: '8–11%', bench: ['Build a chain', 'Arma una cadena'],
+                        text: ['Cells join small units, called monomers, into long chains such as starch and proteins. Each new bond releases one water molecule. Breaking a bond uses one water molecule up.', 'Las células unen piezas pequeñas, llamadas monómeros, en cadenas largas como el almidón y las proteínas. Cada enlace nuevo libera una molécula de agua. Romper un enlace gasta una molécula de agua.'],
+                        sliders: [{ label: ['Monomers in the chain', 'Monómeros en la cadena'], min: 2, max: 12, value: 6 }],
+                        run: ([n]) => ({
+                            metrics: [[['Bonds', 'Enlaces'], n - 1], [['Water released', 'Agua liberada'], n - 1], [['Water to break it all', 'Agua para romperla'], n - 1]],
+                            art: range(n).map(i => { const x = 240 + (i - (n - 1) / 2) * 38; return `${i ? `<path d="M${x - 38} 84H${x}" stroke="#0f2e36" stroke-width="5"/><path d="M${x - 19} 122c9 13 12 18 12 24a12 12 0 0 1-24 0c0-6 3-11 12-24z" fill="#74c5ee" stroke="#0f2e36" stroke-width="1.5"/>` : ''}`; }).join('')
+                                + range(n).map(i => `<circle cx="${240 + (i - (n - 1) / 2) * 38}" cy="84" r="14" fill="#ffc93c" stroke="#0f2e36" stroke-width="2"/>`).join('')
+                                + svgText(240, 36, tr('Monomers joined in a chain', 'Monómeros unidos en cadena'), 'text-anchor="middle"') + svgText(240, 188, tr('One water per bond', 'Un agua por enlace'), 'text-anchor="middle"'),
+                            note: [`${n} monomers need ${n - 1} ${n === 2 ? 'bond' : 'bonds'}: one fewer than the number of pieces.`, `${n} monómeros necesitan ${n - 1} ${n === 2 ? 'enlace' : 'enlaces'}: uno menos que el número de piezas.`]
+                        }) },
+                    { name: ['Cells', 'Células'], meta: '10–13%', bench: ['Water in and out of a cell', 'Agua que entra y sale de una célula'],
+                        text: ['Water moves from higher to lower water potential (Ψ). Dissolved solute lowers Ψ, so water moves toward the side with more solute. Here both sides start with no extra pressure.', 'El agua va de mayor a menor potencial hídrico (Ψ). El soluto disuelto baja Ψ, así que el agua va hacia el lado con más soluto. Aquí los dos lados empiezan sin presión extra.'],
+                        sliders: [{ label: ['Solute inside the cell', 'Soluto dentro de la célula'], min: 0, max: 100, step: 5, value: 30, show: v => `${num(v / 100, 2)} M` },
+                            { label: ['Solute outside', 'Soluto fuera'], min: 0, max: 100, step: 5, value: 10, show: v => `${num(v / 100, 2)} M` },
+                            { label: ['Temperature', 'Temperatura'], min: 0, max: 40, value: 22, show: v => `${v} °C` }],
+                        run: ([inside, outside, temp]) => {
+                            const a = solutePotential(inside / 100, temp), b = solutePotential(outside / 100, temp), way = Math.sign(inside - outside);
+                            const r = 58 + (inside - outside) / 100 * 22;
+                            const dots = (count, place) => range(count).map(i => { const [x, y] = place(i); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#8b2a17"/>`; }).join('');
+                            const arrow = (x, turn) => `<path transform="translate(${x} 110) rotate(${turn})" d="M-26-5H6v-11L28 0 6 16V5h-32z" fill="#1f5fa8"/>`;
+                            return {
+                                metrics: [[['Ψ inside', 'Ψ dentro'], `${num(a, 1)} bar`], [['Ψ outside', 'Ψ fuera'], `${num(b, 1)} bar`], [['Water moves', 'El agua'], way > 0 ? tr('In', 'Entra') : way < 0 ? tr('Out', 'Sale') : tr('Both ways', 'Va y viene')]],
+                                art: `<rect x="8" y="8" width="464" height="204" rx="16" fill="#bfe3f3"/><circle cx="240" cy="110" r="${r}" fill="#fbe8ee" stroke="var(--lab)" stroke-width="5"/>
+                                    ${dots(inside / 5, i => { const d = Math.sqrt((i + 0.5) / 20) * (r - 12), turn = i * 2.4; return [240 + d * Math.cos(turn), 110 + d * Math.sin(turn)]; })}
+                                    ${dots(outside / 5 * 2, i => [(i % 2 ? 360 : 28) + (i >> 1) % 4 * 26, 30 + ((i >> 1) >> 2) * 36 + (i >> 1) % 2 * 10])}
+                                    ${way ? arrow(way > 0 ? 156 : 142, way > 0 ? 0 : 180) + arrow(way > 0 ? 324 : 338, way > 0 ? 180 : 0) : ''}`,
+                                note: way > 0 ? ['The outside is hypotonic: it has less solute, so water enters and the cell swells.', 'El exterior es hipotónico: tiene menos soluto, así que el agua entra y la célula se hincha.']
+                                    : way < 0 ? ['The outside is hypertonic: it has more solute, so water leaves and the cell shrinks.', 'El exterior es hipertónico: tiene más soluto, así que el agua sale y la célula se encoge.']
+                                        : ['Isotonic: water still crosses, but as much enters as leaves.', 'Isotónico: el agua sigue cruzando, pero entra tanta como sale.']
+                            };
+                        } },
+                    { name: ['Cellular Energetics', 'Energética celular'], meta: '12–16%', bench: ['Speed of an enzyme', 'Velocidad de una enzima'],
+                        text: ['Enzymes speed up reactions by lowering the energy needed to start them. Warmth helps until the enzyme loses its shape, or denatures. This model enzyme works best at 37 °C and pH 7.', 'Las enzimas aceleran las reacciones porque bajan la energía necesaria para empezar. El calor ayuda hasta que la enzima pierde su forma, o se desnaturaliza. Esta enzima modelo trabaja mejor a 37 °C y pH 7.'],
+                        sliders: [{ label: ['Temperature', 'Temperatura'], min: 0, max: 80, value: 25, show: v => `${v} °C` }, { label: ['pH', 'pH'], min: 2, max: 12, step: 0.5, value: 7 },
+                            { label: ['Substrate', 'Sustrato'], min: 0, max: 200, step: 10, value: 80, show: v => `${v} mM` }],
+                        run: ([temp, ph, food]) => {
+                            const rate = enzymeRate(temp, ph, food);
+                            return {
+                                metrics: [[['Reaction speed', 'Velocidad'], `${Math.round(rate)}%`], [['Best temperature', 'Mejor temperatura'], '37 °C'], [['Best pH', 'Mejor pH'], '7']],
+                                art: unitGraph(range(81).map(x => [x, enzymeRate(x, ph, food)]), 80, 100, ['Temperature (°C)', 'Temperatura (°C)'], ['Speed (% of the fastest)', 'Velocidad (% de la máxima)'], { mark: [temp, rate] }),
+                                note: food === 0 ? ['Without substrate there is nothing to react.', 'Sin sustrato no hay nada que reaccione.']
+                                    : temp > 50 ? ['Too hot. The enzyme is denaturing, so its active site no longer fits the substrate.', 'Demasiado calor. La enzima se desnaturaliza y su sitio activo ya no encaja con el sustrato.']
+                                        : Math.abs(ph - 7) > 2 ? ['This pH is far from 7. It disturbs the hydrogen bonds that hold the enzyme in shape.', 'Este pH está lejos de 7. Altera los puentes de hidrógeno que mantienen la forma de la enzima.']
+                                            : food >= 150 ? ['Nearly every enzyme is busy, so more substrate barely helps.', 'Casi todas las enzimas están ocupadas, así que más sustrato apenas ayuda.']
+                                                : temp < 25 ? ['In the cold, molecules move slowly and meet less often.', 'Con frío, las moléculas se mueven despacio y se encuentran menos.'] : ['Good conditions. Try more substrate, then more heat.', 'Buenas condiciones. Prueba con más sustrato y luego con más calor.']
+                            };
+                        } },
+                    { name: ['Cell Communication and Cell Cycle', 'Comunicación celular y ciclo celular'], meta: '10–15%', bench: ['Blood sugar after a snack', 'Azúcar en sangre tras merendar'],
+                        text: ['Cells signal each other to keep the body steady. In negative feedback the response pushes back against the change: when blood sugar rises, insulin tells cells to take sugar in, and the level falls again.', 'Las células se envían señales para mantener el cuerpo estable. En la retroalimentación negativa la respuesta se opone al cambio: cuando sube el azúcar, la insulina pide a las células que lo absorban y el nivel baja.'],
+                        sliders: [{ label: ['Rise from the snack', 'Subida por la merienda'], min: 10, max: 100, step: 5, value: 60, show: v => `${v} mg/dL` }, { label: ['Strength of the insulin response', 'Fuerza de la respuesta de insulina'], min: 0, max: 80, step: 5, value: 35, show: v => `${v}%` }],
+                        run: ([rise, strength]) => {
+                            const at = step => 90 + rise * (1 - strength / 100) ** step;
+                            const back = range(13).find(step => at(step) - 90 < 5);
+                            return {
+                                metrics: [[['Highest', 'Máximo'], `${90 + rise} mg/dL`], [['After 2 hours', 'Tras 2 horas'], `${Math.round(at(8))} mg/dL`], [['Back near 90', 'De vuelta cerca de 90'], back === undefined ? tr('Not in 3 h', 'No en 3 h') : `${back * 15} min`]],
+                                art: unitGraph(range(13).map(step => [step * 15, at(step)]), 180, 200, ['Minutes after the snack', 'Minutos después de merendar'], ['Blood sugar (mg/dL)', 'Azúcar en sangre (mg/dL)'], { line: 90 }),
+                                note: strength === 0 ? ['Without a response there is no feedback, and the level stays high.', 'Sin respuesta no hay retroalimentación y el nivel sigue alto.'] : [`Every 15 minutes the response removes ${strength}% of what is still above 90, so it slows down as the level returns to normal.`, `Cada 15 minutos la respuesta quita el ${strength}% de lo que aún pasa de 90, así que frena a medida que el nivel vuelve a lo normal.`]
+                            };
+                        } },
+                    { name: ['Heredity', 'Herencia'], meta: '8–11%', bench: ['Cross two flowers', 'Cruza dos flores'],
+                        text: ['Meiosis gives each egg or pollen grain one of a parent\'s two alleles. A Punnett square lists every combination. Purple (A) is dominant here, so one A is enough to make a purple flower.', 'La meiosis da a cada óvulo o grano de polen uno de los dos alelos del progenitor. El cuadro de Punnett muestra todas las combinaciones. Aquí el morado (A) es dominante: basta una A para que la flor sea morada.'],
+                        sliders: [{ label: ['First parent', 'Primer progenitor'], min: 0, max: 2, value: 1, show: v => GENOTYPES[v] }, { label: ['Second parent', 'Segundo progenitor'], min: 0, max: 2, value: 1, show: v => GENOTYPES[v] }],
+                        run: ([one, two]) => {
+                            const top = [...GENOTYPES[one]], side = [...GENOTYPES[two]];
+                            const kids = side.flatMap(s => top.map(p => [p, s].sort().join('')));
+                            const count = g => kids.filter(k => k === g).length, purple = 4 - count('aa');
+                            const flower = (x, y, g) => `<g transform="translate(${x} ${y})" fill="${g === 'aa' ? WHITE : PURPLE}" stroke="#0f2e36" stroke-width="1.5"><circle cx="-9" r="9"/><circle cx="9" r="9"/><circle cy="-9" r="9"/><circle cy="9" r="9"/><circle r="6" fill="#ffc93c"/></g>`;
+                            return {
+                                metrics: [[['Purple', 'Moradas'], `${purple * 25}%`], [['White', 'Blancas'], `${100 - purple * 25}%`], ['AA : Aa : aa', GENOTYPES.map(count).join(' : ')]],
+                                art: top.map((p, i) => svgText(188 + i * 144, 30, p, 'class="big" text-anchor="middle"')).join('') + side.map((s, i) => svgText(92, 90 + i * 84, s, 'class="big" text-anchor="middle"')).join('')
+                                    + kids.map((g, i) => { const x = 118 + i % 2 * 144, y = 42 + (i >> 1) * 84; return `<rect x="${x}" y="${y}" width="140" height="80" rx="10" fill="#fff" stroke="var(--lab)" stroke-width="2"/>${flower(x + 42, y + 40, g)}${svgText(x + 94, y + 48, g, 'class="big" text-anchor="middle"')}`; }).join(''),
+                                note: purple === 4 ? ['Every flower is purple. Any Aa flowers still carry the white allele.', 'Todas las flores son moradas. Las que son Aa aún llevan el alelo blanco.'] : purple === 0 ? ['Neither parent has an A to pass on, so every flower is white.', 'Ningún progenitor tiene una A que pasar, así que todas las flores son blancas.']
+                                    : [`Each seed has a ${purple} in 4 chance of a purple flower. Real batches vary around that.`, `Cada semilla tiene ${purple} de 4 probabilidades de dar flor morada. Los grupos reales varían alrededor de eso.`]
+                            };
+                        } },
+                    { name: ['Gene Expression and Regulation', 'Expresión y regulación génica'], meta: '12–16%', bench: ['Change one letter', 'Cambia una letra'],
+                        text: ['DNA is copied into mRNA, and a ribosome reads the mRNA three bases at a time. Each group of three, a codon, adds one amino acid or stops the chain. Change one base and see what happens to the protein.', 'El ADN se copia en ARNm y un ribosoma lo lee de tres en tres bases. Cada grupo de tres, un codón, añade un aminoácido o detiene la cadena. Cambia una base y mira qué le pasa a la proteína.'],
+                        sliders: [{ label: ['Position of the change', 'Posición del cambio'], min: 1, max: 15, value: 6 }, { label: ['New base', 'Base nueva'], min: 0, max: 3, value: 1, show: v => 'UCAG'[v] }],
+                        run: ([place, base]) => {
+                            const now = MRNA.slice(0, place - 1) + 'UCAG'[base] + MRNA.slice(place), split = s => s.match(/.../g), hit = (place - 1) / 3 | 0;
+                            const was = aminoOf(split(MRNA)[hit]), is = aminoOf(split(now)[hit]);
+                            const chain = codons => { if (aminoOf(codons[0]) !== 'M') return 0; const stop = codons.findIndex(c => aminoOf(c) === '*'); return stop < 0 ? codons.length : stop; };
+                            const length = chain(split(now)), same = now === MRNA;
+                            const kind = same ? ['No change', 'Sin cambio'] : was === is ? ['Silent', 'Silenciosa'] : hit === 0 ? ['Start lost', 'Sin inicio'] : was === '*' ? ['Stop lost', 'Sin parada'] : is === '*' ? ['Nonsense', 'Sin sentido'] : ['Missense', 'De cambio de sentido'];
+                            const row = (codons, y, readTo) => codons.map((c, i) => `<rect x="${12 + i * 93}" y="${y}" width="84" height="64" rx="10" fill="${i > readTo ? '#e8f1f1' : '#fff'}" stroke="var(--lab)" stroke-width="2"/>`
+                                + [...c].map((b, j) => svgText(30 + i * 93 + j * 24, y + 28, b, `class="big" text-anchor="middle" ${!same && y > 100 && i * 3 + j === place - 1 ? 'style="fill:#a63d1e"' : ''}`)).join('')
+                                + svgText(54 + i * 93, y + 54, i > readTo ? '–' : AMINO[aminoOf(c)], 'text-anchor="middle"')).join('');
+                            return {
+                                metrics: [[['Mutation', 'Mutación'], inLang(kind)], [['Codon', 'Codón'], `${split(MRNA)[hit]} → ${split(now)[hit]}`], [['Amino acids', 'Aminoácidos'], length === 5 ? tr('5 or more', '5 o más') : length]],
+                                art: svgText(12, 20, tr('Original mRNA', 'ARNm original')) + row(split(MRNA), 30, 4) + svgText(12, 122, tr('After the change', 'Después del cambio')) + row(split(now), 132, length === 0 ? -1 : length),
+                                note: same ? ['That base was already there. Pick a different one.', 'Esa base ya estaba ahí. Elige otra.'] : was === is ? [`Both codons mean ${AMINO[was]}, so the protein stays the same.`, `Los dos codones significan ${AMINO[was]}, así que la proteína no cambia.`]
+                                    : hit === 0 ? ['Without AUG at the start, the ribosome does not begin here.', 'Sin AUG al principio, el ribosoma no empieza aquí.'] : was === '*' ? ['The stop signal is gone, so the ribosome keeps reading.', 'La señal de parada desapareció, así que el ribosoma sigue leyendo.']
+                                        : is === '*' ? ['A stop codon appears early, so the protein is cut short.', 'Aparece un codón de parada antes de tiempo y la proteína queda corta.'] : [`${AMINO[was]} is swapped for ${AMINO[is]}. That can change the shape of the protein a little or a lot.`, `${AMINO[was]} se cambia por ${AMINO[is]}. Eso puede cambiar poco o mucho la forma de la proteína.`]
+                            };
+                        } },
+                    { name: ['Natural Selection', 'Selección natural'], meta: '13–20%', bench: ['Beetles over generations', 'Escarabajos por generaciones'],
+                        text: ['Birds spot light beetles (aa) on dark bark. When fewer light beetles live to reproduce, the light allele gets rarer. If every beetle does equally well, the shares stay the same, which is Hardy-Weinberg equilibrium: p² + 2pq + q² = 1.', 'Los pájaros ven a los escarabajos claros (aa) en la corteza oscura. Si menos claros llegan a reproducirse, el alelo claro se vuelve raro. Si a todos les va igual, las proporciones no cambian: es el equilibrio de Hardy-Weinberg, p² + 2pq + q² = 1.'],
+                        sliders: [{ label: ['Light allele at the start (q)', 'Alelo claro al inicio (q)'], min: 5, max: 95, step: 5, value: 60, show: v => num(v / 100, 2) }, { label: ['Light beetles that survive', 'Escarabajos claros que sobreviven'], min: 0, max: 100, step: 5, value: 70, show: v => `${v}%` }, { label: ['Generations', 'Generaciones'], min: 0, max: 50, value: 10 }],
+                        run: ([start, survive, time]) => {
+                            const all = alleleHistory(start / 100, survive / 100, 50), q = all[time];
+                            return {
+                                metrics: [[['Light allele (q)', 'Alelo claro (q)'], num(q, 2)], [['Light beetles (q²)', 'Claros (q²)'], `${Math.round(q * q * 100)}%`], [['Carriers (2pq)', 'Portadores (2pq)'], `${Math.round(2 * q * (1 - q) * 100)}%`]],
+                                art: unitGraph(all.map((v, i) => [i, v]), 50, 1, ['Generations', 'Generaciones'], ['Share of the light allele (q)', 'Proporción del alelo claro (q)'], { mark: [time, q] }),
+                                note: survive === 100 ? ['A flat line. Without selection, mutation, migration, chance or choosy mating, allele shares do not change.', 'Línea plana. Sin selección, mutación, migración, azar ni preferencia de pareja, las proporciones no cambian.']
+                                    : ['The curve flattens because the light allele hides in dark carriers (Aa), where birds cannot spot it.', 'La curva se aplana porque el alelo claro se esconde en portadores oscuros (Aa), donde los pájaros no lo ven.']
+                            };
+                        } },
+                    { name: ['Ecology', 'Ecología'], meta: '10–15%', bench: ['Rabbits on an island', 'Conejos en una isla'],
+                        text: ['A small population with plenty of food grows faster and faster. As it nears the carrying capacity K, food and space run short and growth slows. That is logistic growth: dN/dt = rN(K − N)/K.', 'Una población pequeña con mucha comida crece cada vez más rápido. Al acercarse a la capacidad de carga K, faltan comida y espacio y el crecimiento frena. Es el crecimiento logístico: dN/dt = rN(K − N)/K.'],
+                        sliders: [{ label: ['Rabbits at the start (N)', 'Conejos al inicio (N)'], min: 10, max: 600, step: 10, value: 20 }, { label: ['Growth rate per rabbit (r)', 'Tasa de crecimiento por conejo (r)'], min: 1, max: 10, value: 5, show: v => num(v / 10, 1) }, { label: ['Carrying capacity (K)', 'Capacidad de carga (K)'], min: 100, max: 500, step: 50, value: 400 }],
+                        run: ([n, r, k]) => {
+                            const all = logisticHistory(n, r / 10, k, 20), rate = Math.round(r / 10 * n * (k - n) / k);
+                            return {
+                                metrics: [[['Growth at the start', 'Crecimiento inicial'], tr(`${rate} a year`, `${rate} al año`)], [['After 10 years', 'Tras 10 años'], Math.round(all[10])], [['Fastest growth at', 'Crece más rápido en'], k / 2]],
+                                art: unitGraph(all.map((v, i) => [i, v]), 20, 600, ['Years', 'Años'], ['Rabbits', 'Conejos'], { line: k }),
+                                note: n > k ? ['There are more rabbits than the island can feed, so the population falls toward K.', 'Hay más conejos de los que la isla puede alimentar, así que la población baja hacia K.'] : n === k ? ['The population is at K, so births and deaths balance.', 'La población está en K: nacimientos y muertes se equilibran.']
+                                    : [`Growth is fastest at half of K, ${k / 2} rabbits. The dashed line is K.`, `El crecimiento es máximo en la mitad de K, ${k / 2} conejos. La línea discontinua es K.`]
+                            };
+                        } }
+                ]
+            },
+            apcyber: {
+                view: 'viewApCyber', key: 'cyber', solved: { a: false, b: false, c: false },
+                title: ['AP® Cybersecurity lab', 'Laboratorio de AP® Cybersecurity'],
+                intro: ['Protect Sparky\'s base. Five units on people, places, networks, devices and data, all with made-up systems.', 'Protege la base de Sparky. Cinco unidades sobre personas, lugares, redes, dispositivos y datos, siempre con sistemas inventados.'],
+                goals: [['Weigh risks and choose defenses', 'Medir riesgos y elegir defensas'], ['Firewalls and file permissions', 'Cortafuegos y permisos de archivos'], ['Find an attack in a log', 'Hallar un ataque en un registro']],
+                art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.5)"/>
+                    <path d="M214 176v-88h170v88z" fill="#e3edf9" stroke="#0f2e36" stroke-width="3"/><path d="M204 88 299 44l95 44z" fill="#ff7d48" stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"/><rect x="272" y="124" width="54" height="42" rx="7" fill="#ffc93c" stroke="#0f2e36" stroke-width="3"/><path d="M284 124v-10a15 15 0 0 1 30 0v10" fill="none" stroke="#0f2e36" stroke-width="5"/><circle cx="299" cy="142" r="5" fill="#0f2e36"/><path d="M299 142v12" stroke="#0f2e36" stroke-width="4"/>`,
+                listTitle: ['5 units of AP® Cybersecurity', '5 unidades de AP® Cybersecurity'],
+                listNote: ['Class periods are the time the course plan gives each unit.', 'Las clases son el tiempo que el plan del curso da a cada unidad.'],
+                source: ['Units follow the College Board\'s AP® Cybersecurity course description, effective fall 2026.', 'Las unidades siguen la descripción del curso AP® Cybersecurity de College Board, vigente desde otoño de 2026.'],
+                puzzles: ['Three security puzzles', 'Tres retos de seguridad'],
+                puzzlesIntro: ['Put firewall rules in order, find the account that was broken into and pick the right key.', 'Ordena las reglas del cortafuegos, halla la cuenta invadida y elige la clave correcta.'],
+                units: [
+                    { name: ['Introduction to Security', 'Introducción a la seguridad'], meta: ['10 classes', '10 clases'], bench: ['How long would guessing take?', '¿Cuánto tardarían en adivinarla?'],
+                        text: ['Attackers can guess passwords with software. Every extra character multiplies the work. These times are only for random passwords: names, dates and reused passwords fall much sooner. Never type a real password into a page like this, and turn on multifactor authentication.', 'Los atacantes adivinan contraseñas con programas. Cada carácter extra multiplica el trabajo. Estos tiempos solo valen para contraseñas al azar: los nombres, las fechas y las repetidas caen mucho antes. Nunca escribas una contraseña real en una página así, y activa la autenticación multifactor.'],
+                        sliders: [{ label: ['Length', 'Longitud'], min: 4, max: 20, value: 8, show: v => tr(`${v} characters`, `${v} caracteres`) }, { label: ['Made from', 'Hecha con'], min: 0, max: 3, value: 1, show: v => tr(...PASSWORD_SETS[v].slice(1)) }, { label: ['Guesses per second', 'Intentos por segundo'], min: 1, max: 12, value: 9, show: v => (10 ** v).toLocaleString('en-US') }],
+                        run: ([length, set, speed]) => {
+                            const size = PASSWORD_SETS[set][0], digits = length * Math.log10(size), seconds = 10 ** (digits - speed) / 2;
+                            const X = v => 20 + Math.max(0, Math.min(24, v + 2)) / 24 * 440, end = X(Math.log10(seconds));
+                            const marks = [[0, 'second', 'segundo'], [4.94, 'day', 'día'], [9.5, 'century', 'siglo'], [17.64, 'age of the universe', 'edad del universo']];
+                            return {
+                                metrics: [[['Possible passwords', 'Contraseñas posibles'], digits < 7 ? Math.round(10 ** digits).toLocaleString('en-US') : `${tr('about', 'unas')} 10<sup>${Math.round(digits)}</sup>`], [['Average time to guess', 'Tiempo medio'], timeInWords(seconds)], [['One more character', 'Un carácter más'], `× ${size}`]],
+                                art: `<rect x="20" y="70" width="440" height="36" rx="10" fill="#fff"/><rect x="20" y="70" width="${Math.max(8, end - 20)}" height="36" rx="10" fill="var(--lab)"/>${marks.map(([v, en, es], i) => `<path d="M${X(v)} 60v${i % 2 ? 84 : 58}" stroke="#0f2e36" stroke-width="2"/>${svgText(i === 3 ? 460 : X(v), i % 2 ? 164 : 138, tr(en, es), `text-anchor="${i === 3 ? 'end' : 'middle'}"`)}`).join('')}${svgText(20, 40, tr('Average time to guess it', 'Tiempo medio para adivinarla'))}${svgText(20, 204, tr('Each step right is many times longer', 'Cada paso a la derecha es muchas veces más'))}`,
+                                note: seconds < 86400 ? ['That falls within a day. Make it longer.', 'Cae en menos de un día. Hazla más larga.'] : seconds < 3.156e9 ? ['Better, but faster computers would catch up. Add a few characters.', 'Mejor, pero computadoras más rápidas la alcanzarían. Añade unos caracteres.'] : ['Guessing at random is hopeless here. An attacker would try to trick the owner into sharing it instead.', 'Adivinar al azar ya no sirve. Un atacante intentaría engañar a la persona para que la comparta.']
+                            };
+                        } },
+                    { name: ['Securing Spaces', 'Proteger espacios'], meta: ['21 classes', '21 clases'], bench: ['Layers of defense', 'Capas de defensa'],
+                        text: ['A locked door helps, but someone can follow a worker through it. Defense in depth uses several layers, such as a fence, a guard, a card reader and a camera, so one failure is not enough to get in.', 'Una puerta cerrada ayuda, pero alguien puede colarse detrás de un trabajador. La defensa en profundidad usa varias capas, como valla, guardia, lector de tarjetas y cámara, para que un solo fallo no baste.'],
+                        sliders: [{ label: ['Layers', 'Capas'], min: 1, max: 5, value: 2 }, { label: ['Intruders each layer stops', 'Intrusos que detiene cada capa'], min: 10, max: 90, step: 10, value: 50, show: v => `${v}%` }],
+                        run: ([layers, stop]) => {
+                            const past = 1000 * (1 - stop / 100) ** layers, risk = past > 300 ? ['High', 'Alto'] : past > 50 ? ['Moderate', 'Moderado'] : ['Low', 'Bajo'];
+                            const w = i => Math.max(3, 110 * (1 - stop / 100) ** i), x = i => 40 + i * 66;
+                            return {
+                                metrics: [[['Out of 1,000 tries', 'De cada 1,000 intentos'], tr(`${num(past)} get in`, `entran ${num(past)}`)], [['Stopped', 'Detenidos'], `${num(100 - past / 10, 2)}%`], [['Risk in this model', 'Riesgo en el modelo'], inLang(risk)]],
+                                art: `${range(layers + 1).map(i => `<rect x="${i ? x(i) : 10}" y="${100 - w(i) / 2}" width="${i === layers ? 420 - x(i) : i ? 66 : x(1) - 10}" height="${w(i)}" fill="#ff7d48"/>`).join('')}${range(layers).map(i => `<rect x="${x(i + 1) - 6}" y="30" width="12" height="140" rx="5" fill="var(--lab)"/>${svgText(x(i + 1), 194, i + 1, 'text-anchor="middle"')}`).join('')}<path d="M416 170v-84h54v84z" fill="#e3edf9" stroke="#0f2e36" stroke-width="2"/><path d="M408 86l35-30 35 30z" fill="#ffc93c" stroke="#0f2e36" stroke-width="2"/>${svgText(10, 20, tr('Intruders left after each layer', 'Intrusos que quedan tras cada capa'))}`,
+                                note: layers === 1 ? ['With one layer, everything depends on it. Add a second.', 'Con una sola capa, todo depende de ella. Añade otra.'] : [`Each layer stops ${stop}% of those who are left. This assumes the layers fail independently: one stolen badge that opens every door would break that.`, `Cada capa detiene al ${stop}% de los que quedan. Esto supone que las capas fallan por separado: una tarjeta robada que abre todas las puertas lo rompería.`]
+                            };
+                        } },
+                    { name: ['Securing Networks', 'Proteger redes'], meta: ['26 classes', '26 clases'], bench: ['Split up a network', 'Divide una red'],
+                        text: ['On one open network, an infected device can try to reach every other device. Segmentation splits the network into parts with a firewall between them, so trouble in one part is contained.', 'En una sola red abierta, un dispositivo infectado puede intentar llegar a todos los demás. La segmentación divide la red en partes con un cortafuegos entre ellas, para contener el problema.'],
+                        sliders: [{ label: ['Devices', 'Dispositivos'], min: 12, max: 60, step: 12, value: 48 }, { label: ['Segments', 'Segmentos'], min: 0, max: 4, value: 0, show: v => SEGMENTS[v] }],
+                        run: ([devices, pick]) => {
+                            const parts = SEGMENTS[pick], each = devices / parts, cols = Math.min(parts, 3), rows = Math.ceil(parts / cols), w = 460 / cols, h = 200 / rows;
+                            const across = Math.max(2, Math.ceil(Math.sqrt(each * w / h))), down = Math.ceil(each / across);
+                            return {
+                                metrics: [[['In each segment', 'En cada segmento'], each], [['At risk from one infection', 'En riesgo por una infección'], each - 1], [['Kept apart', 'Aislados'], devices - each]],
+                                art: range(parts).map(p => { const x = 10 + p % cols * w, y = 10 + (p / cols | 0) * h; return `<rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="12" fill="${p ? '#fff' : '#fbe3dc'}" stroke="var(--lab)" stroke-width="3"/>${range(each).map(i => `<circle cx="${(x + w * (i % across + 1) / (across + 1)).toFixed(1)}" cy="${(y + h * ((i / across | 0) + 1) / (down + 1)).toFixed(1)}" r="8" fill="${p ? '#74c5ee' : i ? '#ff7d48' : '#8b2a17'}" stroke="#0f2e36" stroke-width="1.5"/>`).join('')}`; }).join(''),
+                                note: parts === 1 ? ['The dark red device is infected, and it can reach everything else. Add segments.', 'El dispositivo rojo oscuro está infectado y puede llegar a todos. Añade segmentos.'] : [`The infection can reach ${each - 1} devices instead of ${devices - 1}, as long as the firewall blocks traffic between segments.`, `La infección puede llegar a ${each - 1} dispositivos en vez de ${devices - 1}, siempre que el cortafuegos bloquee el paso entre segmentos.`]
+                            };
+                        } },
+                    { name: ['Securing Devices', 'Proteger dispositivos'], meta: ['23 classes', '23 clases'], bench: ['When should the alarm ring?', '¿Cuándo debe sonar la alarma?'],
+                        text: ['Many wrong passwords in a short time can mean an attack, but people also forget theirs. Choose how many wrong tries in an hour set off an alert. Orange accounts are under attack.', 'Muchas contraseñas erróneas en poco tiempo pueden ser un ataque, pero la gente también olvida la suya. Elige cuántos fallos en una hora activan la alerta. Las cuentas naranjas están bajo ataque.'],
+                        sliders: [{ label: ['Alert at this many wrong tries', 'Avisar con esta cantidad de fallos'], min: 1, max: 25, value: 10 }],
+                        run: ([limit]) => {
+                            const caught = LOGIN_FAILS.filter(([n, bad]) => bad && n >= limit).length, wrong = LOGIN_FAILS.filter(([n, bad]) => !bad && n >= limit).length;
+                            const Y = v => 180 - v / 25 * 145;
+                            return {
+                                metrics: [[['Attacks caught', 'Ataques detectados'], tr(`${caught} of 3`, `${caught} de 3`)], [['Attacks missed', 'Ataques no vistos'], 3 - caught], [['False alarms', 'Falsas alarmas'], wrong]],
+                                art: `${LOGIN_FAILS.map(([n, bad], i) => `<rect x="${52 + i * 35}" y="${Y(Math.max(n, 0.3))}" width="24" height="${180 - Y(Math.max(n, 0.3))}" rx="4" fill="${bad ? '#ff7d48' : '#74c5ee'}" stroke="#0f2e36" stroke-width="${n >= limit ? 3 : 1}"/>${svgText(64 + i * 35, 198, n, 'text-anchor="middle"')}`).join('')}<path d="M44 ${Y(limit)}H470" stroke="#0f2e36" stroke-width="3" stroke-dasharray="7 5"/>${svgText(36, Y(limit) + 5, limit, 'text-anchor="end"')}${svgText(4, 18, tr('Wrong passwords by account', 'Contraseñas erróneas por cuenta'))}`,
+                                note: caught === 3 && wrong ? [`Every attack is caught, along with ${wrong} ${wrong === 1 ? 'person who just forgot' : 'people who just forgot'}.`, `Se detectan todos los ataques, y también ${wrong} ${wrong === 1 ? 'persona que solo la olvidó' : 'personas que solo la olvidaron'}.`] : wrong ? ['This misses an attack and still bothers someone who just forgot.', 'Esto deja pasar un ataque y aun así molesta a quien solo la olvidó.']
+                                    : caught ? ['No false alarms, but the slow attack with 5 tries slips by. No single limit gets everything right here.', 'Sin falsas alarmas, pero el ataque lento de 5 intentos se escapa. Aquí ningún límite acierta en todo.'].map((s, i) => (caught === 1 ? ['No false alarms, but two attacks slip by.', 'Sin falsas alarmas, pero se escapan dos ataques.'][i] : s)) : ['The limit is so high that nothing sets it off.', 'El límite es tan alto que nada lo activa.']
+                            };
+                        } },
+                    { name: ['Securing Applications and Data', 'Proteger aplicaciones y datos'], meta: ['30 classes', '30 clases'], bench: ['Who can open this file?', '¿Quién puede abrir este archivo?'],
+                        text: ['Linux gives three permissions, read (4), write (2) and execute (1), to a file\'s owner, its group and everyone else. Add the numbers for each. Least privilege means giving only what people need.', 'Linux da tres permisos, leer (4), escribir (2) y ejecutar (1), al dueño del archivo, a su grupo y a los demás. Suma los números de cada uno. El mínimo privilegio es dar solo lo que cada quien necesita.'],
+                        sliders: [['Owner', 'Dueño', 6], ['Group', 'Grupo', 4], ['Everyone else', 'Los demás', 4]].map(([en, es, value]) => ({ label: [en, es], min: 0, max: 7, value, show: v => `${v} (${RWX(v)})` })),
+                        run: digits => ({
+                            metrics: [[['In a file list', 'En la lista'], `-${digits.map(RWX).join('')}`], [['Command', 'Comando'], `chmod ${digits.join('')}`], [['Strangers can', 'Los demás pueden'], digits[2] ? [[4, 'read', 'leer'], [2, 'write', 'escribir'], [1, 'run', 'ejecutar']].filter(([bit]) => digits[2] & bit).map(([, en, es]) => tr(en, es)).join(', ') : tr('do nothing', 'nada')]],
+                            art: [['Read 4', 'Leer 4'], ['Write 2', 'Escribir 2'], ['Run 1', 'Ejec. 1']].map((h, i) => svgText(200 + i * 108, 26, inLang(h), 'text-anchor="middle"')).join('') + digits.map((d, y) => svgText(8, 72 + y * 60, tr(...[['Owner', 'Dueño'], ['Group', 'Grupo'], ['Others', 'Demás']][y])) + [4, 2, 1].map((bit, x) => `<rect x="${152 + x * 108}" y="${42 + y * 60}" width="96" height="48" rx="10" fill="${d & bit ? 'var(--lab)' : '#fff'}" stroke="var(--lab)" stroke-width="2"/>${svgText(200 + x * 108, 73 + y * 60, d & bit ? 'rwx'[x] : '-', `class="big" text-anchor="middle" ${d & bit ? 'style="fill:#fff"' : ''}`)}`).join('')).join(''),
+                            note: digits[2] & 2 ? ['Anyone on this computer can change the file. That is rarely right.', 'Cualquiera en esta computadora puede cambiar el archivo. Casi nunca es correcto.'] : digits[2] & 4 ? ['Anyone on this computer can read it. For grades or medical records, set everyone else to 0.', 'Cualquiera en esta computadora puede leerlo. Para notas o datos médicos, pon a los demás en 0.']
+                                : (digits[0] & 6) !== 6 ? ['The owner cannot both read and change the file. Is that what you want?', 'El dueño no puede leer y cambiar el archivo. ¿Es lo que quieres?'] : ['Strangers cannot read or change it. Now check that the group has only what it needs.', 'Los demás no pueden leerlo ni cambiarlo. Revisa que el grupo tenga solo lo que necesita.']
+                        }) }
+                ]
+            }
+        };
+        Object.values(UNIT_LABS).forEach(lab => {
+            lab.at = 0;
+            lab.notes = {}; // puzzle letter: ['fb-ok' or 'fb-no', English, Spanish]
+            lab.units.forEach(unit => { unit.now = unit.sliders.map(s => s.value); });
+        });
+
+        /* The bench: sliders on the left column of data above, everything below them drawn by run() */
+        function renderUnitLab(tab) {
+            const lab = UNIT_LABS[tab], view = document.getElementById(lab.view);
+            keepFocus(view, () => {
+                view.innerHTML = `
+                    <div class="band"><div class="wrap band-in">
+                        <div class="band-text">
+                            <h2>${tr(...lab.title)}</h2>
+                            <p>${tr(...lab.intro)}</p>
+                            <ul class="goals" aria-label="${tr('You will practice', 'Vas a practicar')}">${lab.goals.map(g => `<li>${icon('check')}<span>${tr(...g)}</span></li>`).join('')}</ul>
+                        </div>
+                        <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true">${lab.art}</svg>
+                    </div></div>
+                    <div class="wrap lab-body"><div class="lab-grid grid grid-cols-1 lg:grid-cols-12 gap-y-6">
+                        <div class="lg:col-span-5 space-y-3">
+                            <h3 class="text-lg font-medium">${tr(...lab.listTitle)}</h3>
+                            <div class="concept-list" id="${lab.key}Concepts">${lab.units.map((u, i) => conceptRow(`pickUnit.${tab}`, i, lab.at, inLang(u.meta), `${i + 1}. ${tr(...u.name)}`, tr(...u.bench)).replace('<button ', `<button data-key="unit-${i}" `)).join('')}</div>
+                            <p class="text-[15px] leading-5 text-ink2 lg:pr-6">${tr(...lab.listNote)} ${tr(...lab.source)} ${tr('AP® is a trademark of the College Board, which did not make or approve this lab.', 'AP® es una marca de College Board, que no creó ni aprobó este laboratorio.')}</p>
+                        </div>
+                        <div class="lg:col-span-7 bench space-y-5" id="${lab.key}Bench"></div>
+                    </div></div>
+                    <div class="practice"><div class="wrap space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                            <div><h3 class="text-[32px] leading-9 font-medium">${tr(...lab.puzzles)}</h3><p class="text-base text-ink2 mt-1">${tr(...lab.puzzlesIntro)}</p></div>
+                            <span id="${lab.key}Score" class="display text-xl font-semibold text-ink tabular-nums shrink-0"></span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="${lab.key}Puzzles"></div>
+                        <div data-practice="${tab}" class="!mt-14"></div>
+                    </div></div>`;
+                renderUnitBench(tab);
+                renderUnitPuzzles(tab);
+                renderPractice(tab);
+            });
+        }
+
+        function renderUnitBench(tab) {
+            const lab = UNIT_LABS[tab], unit = lab.units[lab.at], box = document.getElementById(`${lab.key}Bench`);
+            box.innerHTML = `
+                <div class="flex items-start justify-between gap-3">
+                    <h3 class="text-2xl font-medium">${tr(...unit.bench)}</h3>
+                    <button data-key="reset" onclick="resetUnit('${tab}')" class="btn btn-sm shrink-0">${tr('Reset', 'Reiniciar')}</button>
+                </div>
+                <div class="space-y-2 border-t border-line pt-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="font-medium text-ink text-base">${tr('Unit', 'Unidad')} ${lab.at + 1}: ${tr(...unit.name)}</div>
+                        <button data-key="listen" onclick="speakUnit('${tab}')" class="btn btn-sm shrink-0">${icon('speech')}${tr('Listen', 'Escuchar')}</button>
+                    </div>
+                    <p class="text-ink2 leading-relaxed text-[15px]">${tr(...unit.text)}</p>
+                </div>
+                <div class="space-y-2 border-t border-line pt-4">${unit.sliders.map((s, i) => `
+                    <div class="space-y-1">
+                        <div class="flex justify-between gap-3 text-sm font-medium"><label for="${lab.key}Slider${i}" class="text-ink">${tr(...s.label)}</label><span id="${lab.key}Value${i}" class="text-ink mono-font text-right"></span></div>
+                        <input id="${lab.key}Slider${i}" data-key="slider-${i}" type="range" min="${s.min}" max="${s.max}" step="${s.step || 1}" value="${unit.now[i]}" oninput="moveUnitSlider('${tab}', ${i}, this.value)" class="w-full accent-leaf cursor-pointer">
+                    </div>`).join('')}
+                </div>
+                <div id="${lab.key}Metrics" class="grid grid-cols-3 gap-4"></div>
+                <svg id="${lab.key}Art" class="unit-art" viewBox="0 0 480 220" role="img" aria-labelledby="${lab.key}Note"></svg>
+                <p id="${lab.key}Note" class="text-[15px] text-ink leading-relaxed"></p>`;
+            showUnit(tab);
+        }
+
+        function showUnit(tab) {
+            const lab = UNIT_LABS[tab], unit = lab.units[lab.at], { metrics, art, note } = unit.run(unit.now);
+            const el = part => document.getElementById(lab.key + part);
+            unit.sliders.forEach((s, i) => {
+                const text = String(s.show ? s.show(unit.now[i]) : unit.now[i]);
+                el(`Value${i}`).textContent = text;
+                el(`Slider${i}`).setAttribute('aria-valuetext', text);
+            });
+            el('Metrics').innerHTML = metrics.map(([name, value]) => `<div class="border-t border-line pt-3"><div class="tag">${inLang(name)}</div><div class="metric-value unit-metric">${value}</div></div>`).join('');
+            el('Art').innerHTML = art;
+            el('Note').textContent = tr(...note);
+        }
+
+        function moveUnitSlider(tab, i, value) {
+            const lab = UNIT_LABS[tab];
+            lab.units[lab.at].now[i] = Number(value);
+            showUnit(tab);
+        }
+
+        function openUnit(tab, idx) {
+            playSoundEffect('click');
+            const lab = UNIT_LABS[tab];
+            lab.at = idx;
+            markConcept(`${lab.key}Concepts`, idx);
+            renderUnitBench(tab);
+        }
+        const pickUnit = { apbio: idx => openUnit('apbio', idx), apcyber: idx => openUnit('apcyber', idx) };
+
+        function resetUnit(tab) {
+            const lab = UNIT_LABS[tab], unit = lab.units[lab.at];
+            playSoundEffect('click');
+            unit.now = unit.sliders.map(s => s.value);
+            keepFocus(document.getElementById(`${lab.key}Bench`), () => renderUnitBench(tab));
+        }
+
+        function speakUnit(tab) {
+            const lab = UNIT_LABS[tab], unit = lab.units[lab.at];
+            speakTextInstant(`${tr(...unit.name)}. ${tr(...unit.text)} ${tr(...unit.run(unit.now).note)}`, true);
+        }
+
+        /* Puzzles */
+        const FIREWALL_RULES = [
+            { action: 'DENY', from: ['any', 'cualquiera'], port: ['any', 'cualquiera'], hits: () => true },
+            { action: 'ALLOW', from: ['any', 'cualquiera'], port: '443', hits: p => p.port === 443 },
+            { action: 'DENY', from: '203.0.113.9', port: ['any', 'cualquiera'], hits: p => p.from === '203.0.113.9' },
+            { action: 'ALLOW', from: '192.0.2.10', port: '22', hits: p => p.from === '192.0.2.10' && p.port === 22 }
+        ];
+        const VISITS = [
+            { from: '198.51.100.7', port: 443, want: 'ALLOW', who: ['A visitor opening the website', 'Un visitante que abre el sitio'] },
+            { from: '203.0.113.9', port: 443, want: 'DENY', who: ['The known attacker opening the website', 'El atacante conocido que abre el sitio'] },
+            { from: '192.0.2.10', port: 22, want: 'ALLOW', who: ['The administrator signing in', 'La persona administradora al entrar'] },
+            { from: '198.51.100.7', port: 22, want: 'DENY', who: ['A stranger trying to sign in as administrator', 'Un extraño que intenta entrar a administrar'] }
+        ];
+        let ruleOrder = [0, 1, 2, 3];
+        const firewallSays = visit => FIREWALL_RULES[ruleOrder.find(r => FIREWALL_RULES[r].hits(visit))].action;
+
+        // right: the index of the correct choice. says: feedback for each choice
+        const CHOICE_PUZZLES = {
+            apbio: {
+                a: { title: ['Is it really 3 to 1?', '¿De verdad es 3 a 1?'], right: 0,
+                    text: ['Two Aa flowers should give 75 purple and 25 white in 100 seeds. Sparky counts <b>84 purple and 16 white</b>. Is that just chance?', 'Dos flores Aa deberían dar 75 moradas y 25 blancas en 100 semillas. Sparky cuenta <b>84 moradas y 16 blancas</b>. ¿Es solo azar?'],
+                    code: ['χ² = Σ (observed − expected)² ÷ expected\n(84 − 75)² ÷ 75 = 1.08\n(16 − 25)² ÷ 25 = 3.24\nχ² = 4.32\nCritical value, p = 0.05, 1 degree of freedom: 3.84', 'χ² = Σ (observado − esperado)² ÷ esperado\n(84 − 75)² ÷ 75 = 1.08\n(16 − 25)² ÷ 25 = 3.24\nχ² = 4.32\nValor crítico, p = 0.05, 1 grado de libertad: 3.84'],
+                    options: [['Reject 3 to 1: 4.32 is above 3.84', 'Rechazar 3 a 1: 4.32 supera 3.84'], ['Keep 3 to 1: 4.32 is above 3.84', 'Mantener 3 a 1: 4.32 supera 3.84'], ['Keep 3 to 1: 4.32 is close to 3.84', 'Mantener 3 a 1: 4.32 está cerca de 3.84']],
+                    ask: ['Compare χ² with the critical value', 'Compara χ² con el valor crítico'],
+                    says: [['<b>Correct.</b> If the ratio were 3 to 1, a gap this big would happen by chance less than 5% of the time. Something else may be going on.', '<b>Correcto.</b> Si la proporción fuera 3 a 1, una diferencia así saldría por azar menos del 5% de las veces. Puede estar pasando otra cosa.'],
+                        ['The comparison is right, but above the critical value means the data do not fit the prediction.', 'La comparación es correcta, pero superar el valor crítico significa que los datos no encajan con la predicción.'], ['Close does not count. The rule is set before the test: above 3.84, reject.', 'Estar cerca no cuenta. La regla se fija antes de la prueba: por encima de 3.84, se rechaza.']] },
+                b: { title: ['Read the family tree', 'Lee el árbol evolutivo'], right: 1,
+                    text: ['Each fork is a shared ancestor, with older ones on the left. Which animal is the <b>closest relative of the bat</b>?', 'Cada bifurcación es un ancestro común, con los más antiguos a la izquierda. ¿Qué animal es el <b>pariente más cercano del murciélago</b>?'],
+                    picture: () => `<svg class="unit-art" viewBox="0 0 320 190" role="img" aria-label="${tr('The lizard and the bird share a recent fork. The mouse and the bat share a recent fork. Those two pairs join at an older fork, and the fish joins at the oldest.', 'El lagarto y el pájaro comparten una bifurcación reciente. El ratón y el murciélago comparten otra. Esos dos pares se unen en una más antigua, y el pez en la más antigua de todas.')}"><path d="M10 124H36M36 172V76M36 172H196M36 76H84M84 40V112M84 40H140M84 112H140M140 22V58M140 22H196M140 58H196M140 94V130M140 94H196M140 130H196" fill="none" stroke="var(--lab)" stroke-width="4" stroke-linecap="round"/>${[[27, 'Lizard', 'Lagarto'], [63, 'Bird', 'Pájaro'], [99, 'Bat', 'Murciélago'], [135, 'Mouse', 'Ratón'], [177, 'Fish', 'Pez']].map(([y, en, es]) => svgText(204, y, tr(en, es))).join('')}</svg>`,
+                    options: [['Bird', 'Pájaro'], ['Mouse', 'Ratón'], ['Lizard', 'Lagarto']], ask: ['Find the most recent fork that includes the bat', 'Busca la bifurcación más reciente que incluye al murciélago'],
+                    says: [['The bird is next to the bat on the page and also flies, but their shared fork is older. Wings evolved separately in each.', 'El pájaro está al lado del murciélago en el dibujo y también vuela, pero su bifurcación común es más antigua. Las alas evolucionaron por separado.'], ['<b>Correct.</b> The bat and the mouse share the most recent ancestor. Both are mammals.', '<b>Correcto.</b> El murciélago y el ratón comparten el ancestro más reciente. Los dos son mamíferos.'], ['The lizard joins the bat only at an older fork. Follow the lines back from the bat.', 'El lagarto se une al murciélago solo en una bifurcación más antigua. Sigue las líneas hacia atrás desde el murciélago.']] },
+                c: { title: ['A mutation nobody notices', 'Una mutación que nadie nota'], right: 2,
+                    text: ['One codon in a gene\'s mRNA is <b>GAA</b>. Which change leaves the protein <b>exactly the same</b>?', 'Un codón del ARNm de un gen es <b>GAA</b>. ¿Qué cambio deja la proteína <b>exactamente igual</b>?'],
+                    code: ['GAA = Glu    GAG = Glu\nGUA = Val    UAA = STOP', 'GAA = Glu    GAG = Glu\nGUA = Val    UAA = STOP'],
+                    options: [['GAA → GUA', 'GAA → GUA'], ['GAA → UAA', 'GAA → UAA'], ['GAA → GAG', 'GAA → GAG']], ask: ['Look up each codon', 'Busca cada codón'],
+                    says: [['GUA means Val, so one amino acid changes. That is a missense mutation.', 'GUA significa Val, así que cambia un aminoácido. Es una mutación de cambio de sentido.'], ['UAA means stop, so the protein is cut short. That is a nonsense mutation.', 'UAA significa parar, así que la proteína queda corta. Es una mutación sin sentido.'], ['<b>Correct.</b> GAA and GAG both mean Glu. This is a silent mutation.', '<b>Correcto.</b> GAA y GAG significan Glu. Es una mutación silenciosa.']] }
+            },
+            apcyber: {
+                b: { title: ['Find the break-in', 'Halla la invasión'], right: 1,
+                    text: ['This is the base\'s sign-in log from last night and this morning. <b>Whose account did an attacker get into?</b>', 'Este es el registro de entradas de anoche y esta mañana. <b>¿En qué cuenta entró un atacante?</b>'],
+                    code: ['02:13:01 sam FAIL 203.0.113.9\n02:13:02 sam FAIL 203.0.113.9\n02:13:03 sam FAIL 203.0.113.9\n02:13:07 mia FAIL 203.0.113.9\n02:13:08 mia FAIL 203.0.113.9\n02:13:09 mia OK   203.0.113.9\n08:01:40 leo FAIL 192.0.2.24\n08:01:52 leo OK   192.0.2.24', '02:13:01 sam FAIL 203.0.113.9\n02:13:02 sam FAIL 203.0.113.9\n02:13:03 sam FAIL 203.0.113.9\n02:13:07 mia FAIL 203.0.113.9\n02:13:08 mia FAIL 203.0.113.9\n02:13:09 mia OK   203.0.113.9\n08:01:40 leo FAIL 192.0.2.24\n08:01:52 leo OK   192.0.2.24'],
+                    options: [['sam', 'sam'], ['mia', 'mia'], ['leo', 'leo']], ask: ['Look at the times, the addresses and who got in', 'Mira las horas, las direcciones y quién entró'],
+                    says: [['Sam was attacked, but every try failed.', 'A sam lo atacaron, pero todos los intentos fallaron.'], ['<b>Correct.</b> One address tried two accounts within seconds at 2 a.m., then got in as mia. Sign mia out, change the password and turn on multifactor authentication.', '<b>Correcto.</b> Una dirección probó dos cuentas en segundos a las 2 a. m. y entró como mia. Cierra su sesión, cambia la contraseña y activa la autenticación multifactor.'], ['One wrong try, then a correct one 12 seconds later in the morning looks like a typo.', 'Un fallo y luego un acierto 12 segundos después, por la mañana, parece un error al escribir.']] },
+                c: { title: ['Pick the right key', 'Elige la clave correcta'], right: 0,
+                    text: ['Sparky and the base each have a <b>public key</b> that anyone can see and a <b>private key</b> they never share. What one key locks, only its partner opens. Which key should Sparky use so that <b>only the base can read</b> a message?', 'Sparky y la base tienen cada uno una <b>clave pública</b> que todos ven y una <b>clave privada</b> que nunca comparten. Lo que una cierra, solo su pareja lo abre. ¿Qué clave debe usar Sparky para que <b>solo la base pueda leer</b> un mensaje?'],
+                    options: [['The base\'s public key', 'La clave pública de la base'], ['Sparky\'s private key', 'La clave privada de Sparky'], ['The base\'s private key', 'La clave privada de la base']], ask: ['Ask who could open it', 'Pregúntate quién podría abrirlo'],
+                    says: [['<b>Correct.</b> Only the base\'s private key opens it, and only the base has that key.', '<b>Correcto.</b> Solo la clave privada de la base lo abre, y solo la base la tiene.'], ['Its partner is Sparky\'s public key, which everyone has, so anyone could read it. This is how signatures prove who sent something.', 'Su pareja es la clave pública de Sparky, que todos tienen, así que cualquiera podría leerlo. Así es como una firma demuestra quién envió algo.'], ['Sparky does not have that key. If the base shared it, it would no longer be private.', 'Sparky no tiene esa clave. Si la base la compartiera, ya no sería privada.']] }
+            }
+        };
+
+        function puzzleCard(tab, letter, title, body, ask) {
+            const note = UNIT_LABS[tab].notes[letter];
+            return `<div class="card p-5 flex flex-col gap-4 min-w-0">
+                <div class="space-y-3">
+                    <div class="flex items-start justify-between gap-3 min-h-[40px]"><h4 class="text-xl font-medium">${tr(...title)}</h4><button data-key="say-${letter}" onclick="speakCard(this)" class="icon-btn -mr-2 -mt-1.5" aria-label="${tr('Listen', 'Escuchar')}">${icon('speech')}</button></div>
+                    ${body}
+                </div>
+                <div role="status" class="fb ${note ? note[0] : ''}">${note ? tr(note[1], note[2]) : tr(...ask)}</div>
+            </div>`;
+        }
+
+        function firewallCard() {
+            const cell = value => inLang(value);
+            return puzzleCard('apcyber', 'a', ['Order the firewall rules', 'Ordena las reglas del cortafuegos'], `
+                <p class="text-[15px] text-ink2 leading-relaxed">${tr('This firewall reads from the top and obeys the <b>first rule that matches</b>. Visitors need the website (port 443), only 192.0.2.10 may sign in to manage it (port 22), and 203.0.113.9 is a known attacker. Put the rules in order.', 'Este cortafuegos lee desde arriba y obedece la <b>primera regla que coincide</b>. Los visitantes necesitan el sitio (puerto 443), solo 192.0.2.10 puede entrar a administrarlo (puerto 22) y 203.0.113.9 es un atacante conocido. Ordena las reglas.')}</p>
+                <ol class="space-y-2">${ruleOrder.map((r, i) => { const rule = FIREWALL_RULES[r], name = `${rule.action} ${cell(rule.from)}, ${tr('port', 'puerto')} ${cell(rule.port)}`; return `
+                    <li class="flex items-center gap-1 code !py-1 !pr-1 mono-font"><span class="flex-1 min-w-0">${i + 1}. <b>${rule.action}</b> ${cell(rule.from)}<br>${tr('port', 'puerto')} ${cell(rule.port)}</span>
+                        <button data-key="up-${r}" onclick="moveRule(${i}, -1)" aria-disabled="${i === 0}" class="icon-btn text-xl ${i === 0 ? 'opacity-30' : ''}" aria-label="${tr('Move up', 'Subir')}: ${name}"><span aria-hidden="true">↑</span></button><button data-key="down-${r}" onclick="moveRule(${i}, 1)" aria-disabled="${i === 3}" class="icon-btn text-xl ${i === 3 ? 'opacity-30' : ''}" aria-label="${tr('Move down', 'Bajar')}: ${name}"><span aria-hidden="true">↓</span></button></li>`; }).join('')}
+                </ol>
+                <button data-key="test" onclick="testFirewall()" class="btn btn-primary w-full">${tr('Test the rules', 'Probar las reglas')}</button>`,
+                ['Use the arrows, then test', 'Usa las flechas y luego prueba']);
+        }
+
+        function moveRule(i, by) {
+            if (i + by < 0 || i + by > 3) return;
+            playSoundEffect('click');
+            [ruleOrder[i], ruleOrder[i + by]] = [ruleOrder[i + by], ruleOrder[i]];
+            delete UNIT_LABS.apcyber.notes.a;
+            renderUnitPuzzles('apcyber');
+        }
+
+        function testFirewall() {
+            const wrong = VISITS.filter(v => firewallSays(v) !== v.want);
+            const line = i => wrong.map(v => `${v.who[i]}: ${i ? (v.want === 'DENY' ? 'pasó' : 'quedó bloqueado') : (v.want === 'DENY' ? 'let in' : 'blocked')}.`).join('<br>');
+            settlePuzzle('apcyber', 'a', !wrong.length, wrong.length
+                ? [`${line(0)}<br>Find the first rule that matches.`, `${line(1)}<br>Busca la primera regla que coincide.`]
+                : ['<b>Correct.</b> All four tests pass. Exact blocks come first, and "deny any" goes last to catch everything not allowed.', '<b>Correcto.</b> Las cuatro pruebas pasan. Los bloqueos exactos van primero y «DENY cualquiera» al final, para frenar todo lo no permitido.']);
+        }
+
+        function choosePuzzle(tab, letter, choice) {
+            const puzzle = CHOICE_PUZZLES[tab][letter];
+            settlePuzzle(tab, letter, choice === puzzle.right, puzzle.says[choice]);
+        }
+
+        function settlePuzzle(tab, letter, right, text) {
+            const lab = UNIT_LABS[tab];
+            playSoundEffect(right ? 'win' : 'fail');
+            lab.notes[letter] = [right ? 'fb-ok' : 'fb-no', ...text];
+            if (right) lab.solved[letter] = true;
+            renderUnitPuzzles(tab);
+            saveProgress();
+            speakTextInstant(tr(...text).replace(/<br>/g, ' ').replace(/<[^>]+>/g, ''));
+        }
+
+        function renderUnitPuzzles(tab) {
+            const lab = UNIT_LABS[tab], box = document.getElementById(`${lab.key}Puzzles`);
+            if (!box) return;
+            const choice = letter => {
+                const p = CHOICE_PUZZLES[tab][letter];
+                return puzzleCard(tab, letter, p.title, `
+                    <p class="text-[15px] text-ink2 leading-relaxed">${tr(...p.text)}</p>
+                    ${p.picture ? p.picture() : ''}${p.code ? `<pre class="code mono-font !text-[13px]">${tr(...p.code)}</pre>` : ''}
+                    <div class="grid gap-2">${p.options.map((o, i) => `<button data-key="${letter}-${i}" onclick="choosePuzzle('${tab}', '${letter}', ${i})" class="opt">${tr(...o)}</button>`).join('')}</div>`, p.ask);
+            };
+            keepFocus(box, () => { box.innerHTML = ['a', 'b', 'c'].map(k => (CHOICE_PUZZLES[tab][k] ? choice(k) : firewallCard())).join(''); });
+            const count = Object.values(lab.solved).filter(Boolean).length;
+            document.getElementById(`${lab.key}Score`).textContent = tr(`${count} of 3 solved`, `${count} de 3 resueltos`);
+        }
+
+        const renderUnitLabs = () => Object.keys(UNIT_LABS).forEach(renderUnitLab);
+        const updateUnitBadges = () => Object.keys(UNIT_LABS).forEach(renderUnitPuzzles);
 
         const practice = {}; // for each lab: the open problem and what was typed. The counts are saved
         const practiceDone = {}; // for each lab: { middle: right answers, high: right answers }
@@ -9058,7 +9744,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 <div class="flex flex-wrap items-end justify-between gap-3 max-w-3xl">
                     <div>
                         <h3 class="text-[28px] leading-8 font-medium">${mixed ? tr('Mixed review', 'Repaso mixto') : tr('Endless practice', 'Práctica sin fin')}</h3>
-                        <p class="text-base text-ink2 mt-1">${mixed ? tr('Problems from all five labs, in any order. Work out which idea each one needs first.', 'Problemas de los cinco laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
+                        <p class="text-base text-ink2 mt-1">${mixed ? tr('Problems from all seven labs, in any order. Work out which idea each one needs first.', 'Problemas de los siete laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
                     </div>
                     <div class="flex gap-2" role="group" aria-label="${tr('Difficulty', 'Dificultad')}">${level('middle', tr('Middle school', 'Escuela intermedia'))}${level('high', tr('High school', 'Secundaria'))}</div>
                 </div>
@@ -9085,7 +9771,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     }[p.state]}</div>
                     ${mixed && !open ? `<p class="text-[15px] text-ink2">${tr('This one came from', 'Este venía de')} <button type="button" data-key="from" onclick="leaveCourses('${p.from}')" class="text-btn">${tr(...COURSES.find(c => c.tab === p.from).name)}</button></p>` : ''}
                 </form>
-                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all five labs', 'Mezclar los cinco laboratorios')}</button></p>`}`;
+                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all seven labs', 'Mezclar los siete laboratorios')}</button></p>`}`;
             if (focusOn) box.querySelector(`[data-key="${focusOn}"]`).focus({ preventScroll: true });
         }
 
@@ -9146,7 +9832,7 @@ y(t) = 25 · t − 5 · t²</pre>
         const renderAllPractice = () => Object.keys(PRACTICE).forEach(lab => renderPractice(lab));
 
         /* A worksheet for class: ten problems, then the answers on a page of their own */
-        const labName = lab => (lab === 'mixed' ? tr('All five labs', 'Los cinco laboratorios') : tr(...COURSES.find(c => c.tab === lab).name));
+        const labName = lab => (lab === 'mixed' ? tr('All seven labs', 'Los siete laboratorios') : tr(...COURSES.find(c => c.tab === lab).name));
         const levelName = level => (level === 'middle' ? tr('Middle school', 'Escuela intermedia') : tr('High school', 'Secundaria'));
 
         function renderSheetChoices() {
@@ -9312,6 +9998,7 @@ y(t) = 25 · t − 5 · t²</pre>
             renderApesConceptsGrid();
             renderPrecalcConceptsGrid();
             renderPhysicsCSandboxCards();
+            renderUnitLabs();
             renderQuizQuestions();
             renderResearchAnalytics();
             renderAllPractice();
@@ -9369,6 +10056,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 tabBtnApes: ['Environment', 'Medio ambiente'],
                 tabBtnApPrecalc: ['Precalculus', 'Precálculo'],
                 tabBtnApPhysicsC: ['Physics', 'Física'],
+                tabBtnApBio: ['Biology', 'Biología'],
+                tabBtnApCyber: ['Cybersecurity', 'Ciberseguridad'],
                 tabBtnResearch: ['Quiz', 'Prueba'],
                 tabBtnStandards: ['Guide', 'Guía'],
                 uiSubHeader: ['Coding, physics and environmental science for middle school and high school', 'Programación, física y ciencias ambientales para escuela intermedia y secundaria'],
