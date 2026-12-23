@@ -40,7 +40,7 @@
         body[data-tab="apes"] { --lab: #1f7145; --lab-soft: #e2f2e4; }
         body[data-tab="apprecalc"] { --lab: #0b6b74; --lab-soft: #dff1f1; }
         body[data-tab="apphysicsc"] { --lab: #a63d1e; --lab-soft: #fbece4; }
-        body[data-tab="research"], body[data-tab="standards"] { --lab: #0f5566; --lab-soft: #e3f0f0; }
+        body[data-tab="research"], body[data-tab="standards"], body[data-tab="progress"] { --lab: #0f5566; --lab-soft: #e3f0f0; }
 
         body {
             font-family: 'Figtree', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
@@ -60,6 +60,7 @@
         .skip { position: absolute; left: 16px; top: -6rem; z-index: 60; padding: 8px 16px; border-radius: 8px; background: var(--deep); color: #fff; }
         .skip:focus { top: 12px; }
         :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+        h2[tabindex="-1"]:focus-visible { outline: none; }
         header :focus-visible, .band :focus-visible, .deck :focus-visible { outline-color: currentColor; }
         .icon {
             width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
@@ -261,6 +262,8 @@
         .shot-dot.is-hot { stroke: #0f2e36; stroke-width: 2; }
         .shot-table th { font-weight: 500; color: var(--ink3); text-align: right; padding: 4px 8px; font-size: 14px; }
         .shot-table td { text-align: right; padding: 6px 8px; border-top: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
+        .shot-table tbody th { border-top: 1px solid var(--line); }
+        .shot-table tbody th .text-btn { text-align: left; }
         .shot-table th:first-child, .shot-table td:first-child { text-align: left; padding-left: 4px; }
         .shot-table tr.is-hot td { background: var(--page); }
         #shotLog .btn.is-on { background: var(--lab); color: #fff; }
@@ -292,6 +295,26 @@
         }
         .lab-body { --raised: var(--lab-soft); padding-top: 40px; padding-bottom: 64px; display: grid; gap: 48px; }
         .lab-body > * { min-width: 0; }
+        .practice-input {
+            width: 11rem; height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line);
+            background: #fff; color: var(--ink); font-size: 17px;
+        }
+
+        /* My progress */
+        .progress-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; text-align: left; border-radius: 10px; }
+        .progress-row:hover { background: var(--raised); }
+        .progress-row svg { width: 44px; height: 55px; flex: none; }
+        .day-row { display: grid; grid-template-columns: repeat(14, 1fr); max-width: 48rem; margin-top: 16px; text-align: center; font-size: 15px; color: var(--ink2); }
+        .day-row li { position: relative; }
+        .day-row svg { display: block; width: 100%; max-width: 48px; margin: 0 auto 4px; }
+        @media (max-width: 640px) { .day-row { grid-template-columns: repeat(7, 1fr); row-gap: 12px; } }
+        @media print {
+            header, footer, .no-print, .band-art { display: none !important; }
+            .band { background: none; color: #000; }
+            .lab-body { padding: 0; gap: 24px; }
+            .progress-row { padding: 2px 0; }
+            .progress-row svg { width: 26px; height: 32px; }
+        }
         .bench { background: var(--lab-soft); border-radius: 20px; padding: 24px; --raised: #ffffff; --page: #ffffff; --line: color-mix(in srgb, var(--lab) 22%, transparent); }
         .concept-list { display: grid; gap: 4px; }
         .concept { display: block; width: 100%; text-align: left; padding: 12px 16px; border-radius: 14px; transition: background-color 150ms var(--ease); }
@@ -328,7 +351,7 @@
         }
     </style>
     <!-- Built from the classes in this file. After adding a new class, run: npm --prefix tools run css -->
-    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-y-1{row-gap: 0.25rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
+    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-1{margin-left: 0.25rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-10{column-gap: 2.5rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
 </head>
 <body class="flex flex-col min-h-screen" data-tab="game">
     <a href="#main" class="skip">Skip to content</a>
@@ -838,6 +861,7 @@ DISPLAY(power)</pre>
                     </div>
                 </div>
             </div>
+            <div data-practice="apcsp"></div>
             </div>
         </section>
 
@@ -1074,6 +1098,7 @@ DISPLAY(power)</pre>
                     </div>
                 </div>
             </div>
+            <div data-practice="apstats"></div>
             </div>
         </section>
 
@@ -1291,6 +1316,7 @@ DISPLAY(power)</pre>
                     </div>
                 </div>
             </div>
+            <div data-practice="apes"></div>
             </div>
         </section>
 
@@ -1495,6 +1521,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     </div>
                 </div>
             </div>
+            <div data-practice="apprecalc"></div>
             </div>
         </section>
 
@@ -1807,6 +1834,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     </div>
                 </div>
             </div>
+            <div data-practice="apphysicsc"></div>
             </div>
         </section>
 
@@ -2001,6 +2029,18 @@ y(t) = 25 · t − 5 · t²</pre>
         </section>
 
         <!-- PAST COURSES: opens once, after the tutorial. renderCourses() fills in the text -->
+        <section id="viewProgress" class="hidden">
+            <div class="band">
+                <div class="wrap band-in">
+                    <div class="band-text">
+                        <h2 id="progressTitle" tabindex="-1"></h2>
+                        <p id="progressIntro"></p>
+                    </div>
+                    <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><use href="#s-tree-light" transform="translate(110 184) scale(2)"/><use href="#s-tree-light" transform="translate(210 184) scale(1.3)"/><use href="#s-sparky" transform="translate(330 184) scale(1.6)"/></svg>
+                </div>
+            </div>
+            <div id="progressBody" class="wrap lab-body"></div>
+        </section>
         <section id="viewCourses" class="hidden">
             <div class="band">
                 <div class="wrap band-in">
@@ -2239,7 +2279,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 apphysicsc: { viewId: 'viewApPhysicsC', btnId: 'tabBtnApPhysicsC' },
                 research:   { viewId: 'viewResearch',   btnId: 'tabBtnResearch' },
                 standards:  { viewId: 'viewStandards',  btnId: 'tabBtnStandards' },
-                courses:    { viewId: 'viewCourses' } // no menu button: it opens after the tutorial
+                courses:    { viewId: 'viewCourses' }, // no menu button: it opens after the tutorial
+                progress:   { viewId: 'viewProgress' } // opens from the missions page
             };
 
             Object.entries(tabMap).forEach(([key, ids]) => {
@@ -3287,7 +3328,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const data = {
                 lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
                 fruit: [...fruitLevels], daily: dailyDone, speed: speedIndex, view: programView,
-                labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
+                labs: [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved], practice: practiceDone
             };
             const text = JSON.stringify(data);
             if (text === lastSave) return; // nothing new here, so do not overwrite what another tab saved
@@ -3331,6 +3372,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
                     .forEach((solved, i) => ['a', 'b', 'c'].forEach(k => { solved[k] = Boolean(saved.labs[i] && saved.labs[i][k]); }));
             }
+            Object.entries(practiceDone).forEach(([lab, done]) => ['middle', 'high'].forEach(level => {
+                const count = Object(Object(saved.practice)[lab])[level];
+                if (Number.isInteger(count) && count >= 0 && count < 1e6) done[level] = count;
+            }));
             const quizzes = readQuizzes();
             if (quizzes) {
                 hasExampleData = false;
@@ -3340,15 +3385,19 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function startOver() {
-            if (!confirm(tr('Clear your finished missions and lab puzzles? Saved quizzes stay.', '¿Borrar las misiones y los retos completados? Las pruebas guardadas se quedan.'))) return;
+            if (!confirm(tr('Clear all your trees, maps, saved programs, lab puzzles and practice counts? Saved quizzes stay.', '¿Borrar todos tus árboles, mapas, programas guardados, retos y ejercicios? Las pruebas guardadas se quedan.'))) return;
             completedLevels = new Set();
             fruitLevels = new Set();
             dailyDone = {};
             writePrograms({});
             [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved]
                 .forEach(solved => ['a', 'b', 'c'].forEach(k => { solved[k] = false; }));
+            Object.values(practiceDone).forEach(done => { done.middle = done.high = 0; });
             updateAllBadges();
+            renderAllPractice();
             loadLevel(0);
+            saveProgress();
+            renderProgress();
         }
 
         function updateAllBadges() {
@@ -3382,6 +3431,7 @@ y(t) = 25 · t − 5 · t²</pre>
             showSoundButton();
             ttsEnabled = saved.tts !== false;
             document.getElementById('ttsToggleBtn').setAttribute('aria-pressed', String(ttsEnabled));
+            renderAllPractice();
             if (saved.lang === 'es') switchLanguage('es');
             lastSave = localStorageText();
             document.addEventListener('click', showLabOnTap);
@@ -4848,10 +4898,8 @@ y(t) = 25 · t − 5 · t²</pre>
         const DAILY_MAPS = 'oARKhAoKHIyIMUAQV0jIfTV4-8rdAJoZvITqjFBKBmE3BJFFhGAIejCLlkPHr6Kzf7LuAHkUmHM-fexIDiECGmYIhIJHA8KIrqCJeBKEB1kXtKXQ7OnMmqCGkb0BnFVbxH_w0ZkCkdZHNeEdBchvEItfo0leBuAIjX2me0du_JnNQhM8tEPKBmAzIIgshG7zwow2l1nHBO6mlThjrHrvlwjstPCIozok9BmChIDbkOHad3hJBUBQshsCMK4iTAiPMKIGSSXR6YAG1HYMq8Bos6cHeCo0iuKYqIlw7C2Elo8I2NwwdSfl5JYSTNQBIQbKqRIgUkovFGItNAupk4jH7c46oEni3H7PRCoCXToI8zDwVIR67I-A59pqLXtJ2IpsDNO0lKp3piB0tIrG0i2miop67HqQA5uIn3BH7PAxbObBgI2k1lqEYc6IKYZ6rIgO8Js2QhIKWOZKAKFjKGZjpGQCPbJfFxkHMYQ2FsF8eH1Hn9Vgti8IJKQJgxVTCIyBbjTKE60JXPSaorJf8K7QzDf3XRjGV5XgFAcdwHSTQgUgppUHr_hvhVr4zIKDtIhYpxsI0BZbdissaJIV1roogQZK3A1vo7gBWGyDyBOXXeHHiUsSidNE3HiYJMKlDz8IxUIAJjC5AInF80kLKBCJiVczLkLSwKBebvMYB5-GXBYAoGWzQHFyARXGfJxHrO3I_ipZ_InPnfkKm-uIfYlpgFPH5JtowSJAJyBKazAqsfP9NG6-_U2-XSzHcbgo3CQmoHeFASICAnNIQGE4AHe1lIjooQkzNKFJF0HrotlqcKwCmBNBmkWGghE6UhPw1HdkwEbGW6PHpIqwvydMdIgBLoBmbs_IEsZik5J9HJojN1ZCnlEKibPVdldGKGwe8g0rPE_HUDv-hxrpNHnuZsQwksnIUWgjwCFhPIYASDXIXgwJyCByKISTDK6JRESEILSGVIRrAAPRlHgwk3kgWpNHFLeqdFI0KI2WtSlHpS4I7mSJbrfKPJRpFv5PjLuK1CAJicfyvGFadUkgUckHKGkhmkcCUHrrpA9mbr_IkNWGK5C3MICmMEgZm22Jwo8HAvYNTKXo-n_qtNGGtyz0c_OGsHooIEkhB99HhCAvsgoNjIvsRpWjhhEIN-SgxhqkwJiWGGiQeXpKS9JAZwpHKGG0qq8QKOuHAQICMtfcNH0NhCpQSf-I21JGo0RVrIjxU9zRCSmJSckAFaRdkK_wqOj_WX_G20LpZ9kjpHR1BKypXa7H9Y0U5tFXkIkDAHAQHl-IrCaEZuIDCJtEuz4OsjEKiVRIfDamuG04GJBwNzbHzqP2PdfH7HAFqQn3TxtIFPBH5yIEzIUULEWGZW6J1wwIDioVWKMQFIYVmOSGxSU4KAIISH566pNAqW1HLFa2gRKpdIwmCAwImLSIFs7NJAY7UJw-HpeWGW_KV8cpB3hiiGrC0YOgp3kHLMkxyTaEeHr2QSCQrSmIFVWIi3FHkIYAyWg9D5eJSiWp5_WoeKlgcCCJOpGGom08vOeFjHZAYJBLTcWHge1lVgfn2Iqlr7ZpkIdIcnIKcdkR0JUUKKlYtCYKKQwASlWCUG8B2WUkNyiH7QBQmFMSxHFDvaFioeaITQFQMQmc1InXxnQKe3EJdhY1_EoxlKUBZwteHUUGgLcaCpiD9HrEgEARnGbHyABUEIs-WIoMkl4JrwZIWUPBc9sPOJJkDZaGmzGKzEgv4ljlfGGuAIAif9JH469Y1RU1aHJPW22gV1AIjFwhGWb_gI856194rmPJRCNLeDFpgKQzWRNRqqkG_RoKB6MRPHJAaAKLjStHjviJwKYE9IlBNgEImXcIAIaNuLVlIJY2KWvzESyKRJFf3_Me8GAiQzGAmmlHAXWJFiPa-HSjBQRyLuwIf4uYqUM5sIUApQbeXMkJ4sSfSaHiWKEhpmA1JF4GkuAEk4O5SHgvlKBQmghHdN6aEYszeIzwsTQAWS0IPLaHTYaZSJ6BLFjQnOiKiByjqsJZlGYf0p61lKeHAFx5IGkahHBjQ2lBPgZIQ7VK4yGryImToMEYteDJngCrTWUAKK80700fLT1G64BCJpTIFHU9UWaQW34Hn6EyIgfcbIRDnjV1GIvISB6RShieQJBgIAMEelSKWIPYgCk85G3z_jyKMBZHSRRwAXVYGHEEMUJEfHDIiysWg1f45IbIGDotNzGJ-5O8EPVoIKFTik8iTsAGqopSlROVaHCpmqWUl1pHLAGKCnB9RIYQ8brBBPRI2dKYi1N2ZJIUVsQAmfNKG_xhRnUYvGIGBYMmFLgHXZDiQgRk-HRTcBAUh74IqSI7HkgWRIAIAeK1igeJIsTOYEtdaKxaZfa5leAGkyD7qqgZgH1wioKtfgvHuAeVf8PqjIwQTyEhQGcIdA7BZMkfEJaTmf-MHpXKPxglj1NJhGqgqAEAnOVHYEAqYQol1HoGnCEnY5nIIY2KhSsw3Iybv0Fcm07JPGQ9zuWtCKmA6KdKTxJGmchXQZSmJHma4kC4fx_HpjiTUikPxIQYCeD9e6ZIfISFIbJa6JIBTyhEHQCKBUBpZQcK3G18hBqGfw8HBIHUIFMIpHeKU79AI6jIG4izAAj3kIkkJQdFOT8JGFDHECNj9KiuFKFjd21G_AlM1Aj5vH3deBjRmlKHGUEFuQNuiIoWxGaoON_ILKJqkaQA3Jy5k2EsgOuKlFHEBQRLeGs5AiBATNpHYRKVB9NIxHQpI0z_I5hI-YRiH7SLEII5GzaEbzkJ3AUGh0Jy_KQUysJYG9dGRFjgSpefcHpQGxRyIdvHUSwGhoVCqIP7WkzRospIRTAHqUnEiJ006Xj0OSWKOnODbPnG_GNeHy5uBESHfgRgC_MNHHh0UMRYsgUIhq4BUVFKuIIFuRA3GtDJQVd8gsiMMK79goXpassGEMV2G5ZpcHKTlIjFXzgHCplnxQI4jIFzg990caAIIQNvZuAD0JZ6jF9fLjmK4NKRoFQ9aGxggYYNi7gHAeQRBaDiZHRQZmwSH7nIKBGxPRqlUIj0jBYJDuzJNDqwsFlNdKuIuNJlkT3GwRCTYCLh_HJuAFICc1ZHD4yB2pS3TIrgDoBvCSCIQRWg3shnRJWGPKx7DuWK2CaXRKVpkGsLUNzuPqoHv_gtyZiZ5HNxA_FxBuGIIuDpxXR4sIJlaLwuoARJHuQBQBlCHKmCIeDIIDHGgkgT8tKQ-Hb4BiW6sseHpEGjyaaSmIHhQBLFcwEIAFDJEstauJ8QZTCTPuZKQorIdXdNOGqu4_iWCP_HdEAKhSbfnHma3CiyOJ8IWsAZ7FXt4Idp2CZzSa0JyMRMQ0N8OKIgCKpzVpEGLkTBvkf6yHBoRNyUlxqHxzAqDXgY4IjBjCSAT9XIoz6K0MGUbJ66D9E1Oi0KKop0J9NzVG6c4k6OZdnHaoluEPlbvHC28piIi9HIACMIHCm4SIocSVctXdjJAByJm8V0vKoopAjbFRQGAqO5gmlDiHCuZC4WAqnHVMh0FjDlTIiyWUAJeh7IXOqxl-kP3JlwXkIvR-PKQwI_B4DM8Grel-k8drlHIVFJTGcfWHakg0gCocUIhTpjGUr-qIOEsLHMWmwJtsVEl6NA5KLVrvL6jJcGDJCCEIgfJHAwiC6LEW6H';
         let dailyDone = {}; // date: blocks used
 
-        function todayKey() {
-            const now = new Date();
-            return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-        }
+        const dayKey = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+        const todayKey = () => dayKey(new Date());
 
         function dailyCode() {
             const now = new Date();
@@ -4911,8 +4959,148 @@ y(t) = 25 · t − 5 · t²</pre>
             setTimeout(() => { btn.textContent = tr('Copy link', 'Copiar enlace'); }, 2500);
         }
 
-        // My progress
-        function openProgress() {}
+        /* My progress */
+        const LAB_SOLVED = () => [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved];
+        let moveNote = null; // the result of the last copy or paste, kept as a function so it can switch language
+
+        function openProgress() {
+            moveNote = null;
+            switchAppTab('progress');
+            renderProgress();
+            document.getElementById('progressTitle').focus({ preventScroll: true });
+        }
+
+        // Days in a row with a solved map. Today does not break it until the day is over
+        function dailyStreak() {
+            const day = new Date();
+            if (!dailyDone[dayKey(day)]) day.setDate(day.getDate() - 1);
+            let days = 0;
+            while (dailyDone[dayKey(day)]) {
+                days++;
+                day.setDate(day.getDate() - 1);
+            }
+            return days;
+        }
+
+        function openMission(idx) {
+            switchAppTab('game');
+            loadLevel(idx);
+            document.getElementById('main').focus({ preventScroll: true });
+        }
+
+        function renderProgress() {
+            const set = (id, text) => { document.getElementById(id).textContent = text; };
+            const trees = completedLevels.size, fruit = fruitLevels.size;
+            set('progressTitle', tr('My progress', 'Mi progreso'));
+            set('progressIntro', trees
+                ? tr(`${trees} of ${LEVELS.length} trees planted, ${fruit} with fruit.`, `${trees} de ${LEVELS.length} árboles plantados, ${fruit} con fruta.`)
+                : tr('Finish a mission to plant your first tree.', 'Completa una misión para plantar tu primer árbol.'));
+            const art = lvl => (completedLevels.has(lvl.id) ? `<use href="#s-tree"/>${fruitLevels.has(lvl.id) ? '<use href="#s-fruit"/>' : ''}` : '<use href="#s-plot"/>');
+            const status = lvl => (fruitLevels.has(lvl.id) ? tr('Tree with fruit', 'Árbol con fruta') : completedLevels.has(lvl.id) ? tr('Tree planted', 'Árbol plantado') : tr('Not finished', 'Sin terminar'));
+            const island = (name, title, fruitRule) => `
+                <div>
+                    <h3 class="text-2xl font-medium">${title}</h3>
+                    <p class="text-[15px] text-ink2 mt-1 sm:min-h-[44px]">${fruitRule}</p>
+                    <ul class="mt-3">${LEVELS.map((lvl, idx) => (islandOf(lvl) === name ? `
+                        <li class="border-t border-line"><button data-key="mission-${lvl.id}" onclick="openMission(${idx})" class="progress-row">
+                            <svg viewBox="-32 -76 64 80" aria-hidden="true">${art(lvl)}</svg>
+                            <span><span class="block font-semibold">${lvlText(lvl, 'title')}</span><span class="block text-[15px] text-ink2">${status(lvl)}</span></span>
+                        </button></li>` : '')).join('')}</ul>
+                </div>`;
+            const codeFruit = tr('A tree grows fruit when your program is as short as it can be.', 'Un árbol da fruta cuando tu programa es lo más corto posible.');
+            const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return d; });
+            const locale = tr('en-US', 'es-US');
+            const streak = dailyStreak(), solvedDays = Object.keys(dailyDone).length;
+            const body = document.getElementById('progressBody');
+            keepFocus(body, () => {
+                body.innerHTML = `
+                    <div class="grid md:grid-cols-3 gap-x-10 gap-y-10">
+                        ${island('CODING', tr('Coding', 'Código'), codeFruit)}
+                        ${island('PHYSICS', tr('Physics', 'Física'), tr(`A tree grows fruit when every pod lands within ${BULLSEYE} m of the center.`, `Un árbol da fruta cuando cada cápsula cae a menos de ${BULLSEYE} m del centro.`))}
+                        ${island('EXPERT', tr('Expert coding', 'Código experto'), codeFruit)}
+                    </div>
+                    <div>
+                        <h3 class="text-[28px] leading-8 font-medium">${tr('Today\'s maps', 'Mapas del día')}</h3>
+                        <p class="text-base text-ink2 mt-1">${solvedDays
+                            ? `${tr(`${solvedDays} solved in all`, `${solvedDays} resueltos en total`)}${streak > 1 ? tr(`, ${streak} days in a row`, `, ${streak} días seguidos`) : ''}. ${tr('Here are the last two weeks.', 'Aquí están las últimas dos semanas.')}`
+                            : tr('A new map every day, easier on Monday and harder by Sunday. Each one you solve plants a tree here.', 'Un mapa nuevo cada día, más fácil el lunes y más difícil el domingo. Cada uno que resuelves planta un árbol aquí.')}</p>
+                        <ol class="day-row">${days.map(d => {
+                            const blocks = dailyDone[dayKey(d)];
+                            return `<li><svg viewBox="-32 -76 64 80" aria-hidden="true"><use href="#${blocks ? 's-tree' : 's-plot'}"/></svg><span aria-hidden="true">${d.toLocaleDateString(locale, { day: 'numeric' })}</span><span class="sr-only">${d.toLocaleDateString(locale, { month: 'long', day: 'numeric' })}: ${blocks ? tr(`solved with ${blocks} blocks`, `resuelto con ${blocks} bloques`) : tr('not solved', 'sin resolver')}</span></li>`;
+                        }).join('')}</ol>
+                        <button data-key="today" onclick="switchAppTab('game'); openDailyMap()" class="btn mt-4">${dailyDone[todayKey()] ? tr('Play today\'s map again', 'Jugar otra vez el mapa de hoy') : tr('Play today\'s map', 'Jugar el mapa de hoy')}</button>
+                    </div>
+                    <div>
+                        <h3 class="text-[28px] leading-8 font-medium">${tr('Labs', 'Laboratorios')}</h3>
+                        <div class="overflow-x-auto mt-3"><table class="shot-table w-full max-w-3xl tabular-nums">
+                            <thead><tr><th scope="col">${tr('Lab', 'Laboratorio')}</th><th scope="col">${tr('Puzzles', 'Retos')}</th><th scope="col">${tr('Practice, middle', 'Práctica, intermedia')}</th><th scope="col">${tr('Practice, high', 'Práctica, secundaria')}</th></tr></thead>
+                            <tbody>${COURSES.map((c, i) => `<tr><th scope="row"><button data-key="lab-${c.tab}" onclick="leaveCourses('${c.tab}')" class="text-btn">${tr(...c.name)}</button></th><td>${tr(`${Object.values(LAB_SOLVED()[i]).filter(Boolean).length} of 3`, `${Object.values(LAB_SOLVED()[i]).filter(Boolean).length} de 3`)}</td><td>${practiceDone[c.tab].middle}</td><td>${practiceDone[c.tab].high}</td></tr>`).join('')}</tbody>
+                        </table></div>
+                    </div>
+                    <div class="no-print max-w-3xl">
+                        <h3 class="text-[28px] leading-8 font-medium">${tr('Move to another device', 'Pasar a otro dispositivo')}</h3>
+                        <p class="text-base text-ink2 mt-1">${tr('Your progress is saved only in this browser. Copy your code here, then paste it on the other device. It adds to what is already there. Saved programs and quizzes stay behind.',
+                            'Tu progreso se guarda solo en este navegador. Copia tu código aquí y pégalo en el otro dispositivo. Se suma a lo que ya haya allí. Los programas y las pruebas guardadas no se pasan.')}</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-4">
+                            <button data-key="copy-code" onclick="copyProgressCode()" class="btn">${tr('Copy my code', 'Copiar mi código')}</button>
+                            <input id="progressCodeInput" data-key="paste-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${tr('Paste a code', 'Pega un código')}" aria-label="${tr('Progress code from another device', 'Código de progreso de otro dispositivo')}" class="practice-input !w-64">
+                            <button data-key="add-code" onclick="addProgressCode()" class="btn">${tr('Add it', 'Añadirlo')}</button>
+                        </div>
+                        <div role="status" id="moveNote" class="${moveNote ? 'fb mt-3' : ''}">${moveNote ? moveNote() : ''}</div>
+                    </div>
+                    <div class="no-print flex flex-wrap gap-x-6 gap-y-2">
+                        <button data-key="print" onclick="window.print()" class="text-btn">${tr('Print this page', 'Imprimir esta página')}</button>
+                        <button data-key="start-over" onclick="startOver()" class="text-btn">${tr('Start over', 'Empezar de nuevo')}</button>
+                    </div>`;
+            });
+        }
+
+        // Only finished things go in the code: no names, no quizzes, nothing about the device
+        function progressCode() {
+            return `STEM1.${btoa(JSON.stringify({ done: [...completedLevels], fruit: [...fruitLevels], daily: dailyDone, labs: LAB_SOLVED(), practice: practiceDone }))}`;
+        }
+
+        function showMoveNote(note) {
+            moveNote = note;
+            renderProgress();
+            speakTextInstant(note());
+        }
+
+        async function copyProgressCode() {
+            playSoundEffect('click');
+            const copied = await copyText(progressCode());
+            showMoveNote(() => (copied ? tr('Code copied. Send it to yourself, then paste it on the other device.', 'Código copiado. Envíatelo y pégalo en el otro dispositivo.')
+                : tr('This browser blocked copying. Try another browser.', 'Este navegador bloqueó la copia. Prueba con otro.')));
+        }
+
+        // Adds the progress in a code to what is here. Nothing already finished is lost
+        function addProgressCode() {
+            const text = document.getElementById('progressCodeInput').value.trim();
+            let found = null;
+            try { found = JSON.parse(atob(text.match(/^STEM1\.([\w+/=]+)$/)[1])); } catch (e) { /* not a code */ }
+            if (!found || !Array.isArray(found.done)) {
+                playSoundEffect('fail');
+                showMoveNote(() => tr('That is not a complete code. Copy it again on the other device and paste all of it.', 'Ese código no está completo. Cópialo otra vez en el otro dispositivo y pégalo entero.'));
+                return;
+            }
+            const before = completedLevels.size;
+            const list = value => (Array.isArray(value) ? value : []);
+            restoreProgress({
+                done: [...completedLevels, ...found.done], fruit: [...fruitLevels, ...list(found.fruit)], daily: { ...Object(found.daily), ...dailyDone },
+                labs: LAB_SOLVED().map((here, i) => Object.fromEntries(['a', 'b', 'c'].map(k => [k, here[k] || Boolean(Object(list(found.labs)[i])[k])]))),
+                practice: Object.fromEntries(Object.entries(practiceDone).map(([lab, here]) => {
+                    const there = Object(Object(found.practice)[lab]);
+                    return [lab, { middle: Math.max(here.middle, Number(there.middle) || 0), high: Math.max(here.high, Number(there.high) || 0) }];
+                }))
+            });
+            updateAllBadges();
+            renderAllPractice();
+            renderLevelButtons();
+            saveProgress();
+            playSoundEffect('win');
+            const added = completedLevels.size - before;
+            showMoveNote(() => (added ? tr(`Added. ${added} more ${added === 1 ? 'tree' : 'trees'} on your islands.`, `Añadido. ${added} ${added === 1 ? 'árbol más' : 'árboles más'} en tus islas.`) : tr('Added. You already had all of those trees.', 'Añadido. Ya tenías todos esos árboles.')));
+        }
 
         // The buttons under the description of a map that is not a mission
         function showMapActions() {
@@ -7434,6 +7622,481 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* ==========================================================
+         * ENDLESS PRACTICE (one card in every lab)
+         * ========================================================== */
+        // Each maker builds one problem with new numbers. q, unit and steps are [English, Spanish], a is the answer,
+        // d is how many decimals to round to, signed means the answer can be negative
+        const dice = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+        const oneOf = list => list[dice(0, list.length - 1)];
+        const num = (n, d = 1) => String(Number(n.toFixed(d)));
+        const sum = list => list.reduce((a, b) => a + b, 0);
+        const shuffled = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+        const G = 9.8;
+        const says = ['What does this program display?', '¿Qué muestra este programa?'];
+
+        const PRACTICE = {
+            apcsp: {
+                middle: [
+                    () => { // a loop that adds
+                        const start = dice(2, 20), n = dice(3, 6), add = dice(2, 9);
+                        const trace = Array.from({ length: n }, (_, i) => start + add * (i + 1)).join(', ');
+                        return { q: says, code: `pods ← ${start}\nREPEAT ${n} TIMES {\n    pods ← pods + ${add}\n}\nDISPLAY(pods)`, a: start + n * add,
+                            steps: [`pods starts at ${start}. After each turn it is ${trace}.`, `pods empieza en ${start}. Después de cada vuelta vale ${trace}.`] };
+                    },
+                    () => { // MOD
+                        const b = dice(3, 9), a = dice(20, 60), k = Math.floor(a / b);
+                        return { q: says, code: `DISPLAY(${a} MOD ${b})`, a: a % b,
+                            steps: [`MOD gives the remainder. ${b} fits into ${a} ${k} times, which is ${b * k}, and ${a} − ${b * k} = ${a % b}.`, `MOD da el residuo. ${b} cabe ${k} veces en ${a}, o sea ${b * k}, y ${a} − ${b * k} = ${a % b}.`] };
+                    },
+                    () => { // IF and ELSE
+                        const power = dice(10, 60), limit = dice(20, 50), up = dice(3, 12), down = dice(3, 9), big = power > limit;
+                        return { q: says, code: `power ← ${power}\nIF (power > ${limit}) {\n    power ← power - ${down}\n} ELSE {\n    power ← power + ${up}\n}\nDISPLAY(power)`, a: big ? power - down : power + up,
+                            steps: [`${power} > ${limit} is ${big ? 'true, so the IF part runs' : 'false, so the ELSE part runs'}: ${power} ${big ? `− ${down}` : `+ ${up}`} = ${big ? power - down : power + up}.`,
+                                `${power} > ${limit} es ${big ? 'verdadero, así que corre la parte IF' : 'falso, así que corre la parte ELSE'}: ${power} ${big ? `− ${down}` : `+ ${up}`} = ${big ? power - down : power + up}.`] };
+                    },
+                    () => { // list positions
+                        const list = Array.from({ length: 5 }, () => dice(2, 20)), i = dice(1, 5), j = i % 5 + 1;
+                        return { q: says, code: `trees ← [${list.join(', ')}]\nDISPLAY(trees[${i}] + trees[${j}])`, a: list[i - 1] + list[j - 1],
+                            steps: [`AP® pseudocode counts from 1, so trees[${i}] is ${list[i - 1]} and trees[${j}] is ${list[j - 1]}.`, `El pseudocódigo AP® cuenta desde 1, así que trees[${i}] es ${list[i - 1]} y trees[${j}] es ${list[j - 1]}.`] };
+                    },
+                    () => { // binary
+                        const n = dice(5, 31), bits = n.toString(2);
+                        const parts = [...bits].map((b, i) => (b === '1' ? 2 ** (bits.length - 1 - i) : 0)).filter(Boolean).join(' + ');
+                        return { q: [`Write the binary number ${bits} as a normal decimal number.`, `Escribe el número binario ${bits} como número decimal.`], a: n,
+                            steps: [`From the right, the places are worth 1, 2, 4, 8, 16. Add the ones that hold a 1: ${parts} = ${n}.`, `Desde la derecha, las posiciones valen 1, 2, 4, 8, 16. Suma las que tienen un 1: ${parts} = ${n}.`] };
+                    }
+                ],
+                high: [
+                    () => { // nested loops
+                        const a = dice(3, 7), b = dice(2, 6), c = dice(2, 5);
+                        return { q: says, code: `count ← 0\nREPEAT ${a} TIMES {\n    REPEAT ${b} TIMES {\n        count ← count + 1\n    }\n    count ← count + ${c}\n}\nDISPLAY(count)`, a: a * (b + c),
+                            steps: [`Each turn of the outer loop adds ${b} from the inner loop and then ${c}. That is ${b + c}, and ${a} × ${b + c} = ${a * (b + c)}.`, `Cada vuelta del bucle exterior suma ${b} del bucle interior y luego ${c}. Son ${b + c}, y ${a} × ${b + c} = ${a * (b + c)}.`] };
+                    },
+                    () => { // REPEAT UNTIL
+                        const start = dice(2, 6), k = oneOf([2, 3]), limit = dice(40, 150), seen = [start];
+                        while (seen[seen.length - 1] <= limit) seen.push(seen[seen.length - 1] * k);
+                        return { q: says, code: `n ← ${start}\nturns ← 0\nREPEAT UNTIL (n > ${limit}) {\n    n ← n * ${k}\n    turns ← turns + 1\n}\nDISPLAY(turns)`, a: seen.length - 1,
+                            steps: [`n goes ${seen.join(', ')}. It passes ${limit} after ${seen.length - 1} turns.`, `n vale ${seen.join(', ')}. Pasa de ${limit} después de ${seen.length - 1} vueltas.`] };
+                    },
+                    () => { // a procedure used twice
+                        const m = dice(2, 5), c = dice(1, 9), x = dice(2, 6), y = m * x + c;
+                        return { q: says, code: `PROCEDURE grow(x) {\n    RETURN(x * ${m} + ${c})\n}\nDISPLAY(grow(grow(${x})))`, a: m * y + c,
+                            steps: [`The inside call runs first: ${x} × ${m} + ${c} = ${y}. Then ${y} × ${m} + ${c} = ${m * y + c}.`, `Primero corre la llamada de adentro: ${x} × ${m} + ${c} = ${y}. Luego ${y} × ${m} + ${c} = ${m * y + c}.`] };
+                    },
+                    () => { // filter a list
+                        const list = Array.from({ length: 6 }, () => dice(1, 20)), limit = dice(6, 12), kept = list.filter(v => v > limit);
+                        return { q: says, code: `total ← 0\nFOR EACH h IN [${list.join(', ')}] {\n    IF (h > ${limit}) {\n        total ← total + h\n    }\n}\nDISPLAY(total)`, a: sum(kept),
+                            steps: kept.length ? [`Only the numbers above ${limit} are added: ${kept.join(' + ')} = ${sum(kept)}.`, `Solo se suman los números mayores que ${limit}: ${kept.join(' + ')} = ${sum(kept)}.`]
+                                : [`No number is above ${limit}, so the total stays 0.`, `Ningún número es mayor que ${limit}, así que el total sigue en 0.`] };
+                    },
+                    () => { // binary search
+                        const k = dice(4, 10), n = 2 ** k - 1 - dice(0, 2 ** (k - 1) - 1);
+                        return { q: [`A sorted list has ${n} seed IDs. A binary search checks the middle one, then drops half the list. At most how many IDs does it have to check?`, `Una lista ordenada tiene ${n} códigos de semillas. Una búsqueda binaria revisa el del medio y descarta la mitad. ¿Cuántos códigos revisa como máximo?`], a: k,
+                            steps: [`${k} checks can cover 2^${k} − 1 = ${2 ** k - 1} items, and ${k - 1} checks only cover ${2 ** (k - 1) - 1}. So ${n} items need up to ${k}.`, `Con ${k} revisiones se cubren 2^${k} − 1 = ${2 ** k - 1} elementos, y con ${k - 1} solo ${2 ** (k - 1) - 1}. Así que ${n} elementos necesitan hasta ${k}.`] };
+                    },
+                    () => { // bits
+                        const need = dice(5, 500), k = Math.ceil(Math.log2(need));
+                        return { q: [`Every one of ${need} trees needs its own binary ID. What is the smallest number of bits that is enough?`, `Cada uno de ${need} árboles necesita su propio código binario. ¿Cuál es el menor número de bits que alcanza?`], a: k,
+                            steps: [`${k - 1} bits give 2^${k - 1} = ${2 ** (k - 1)} IDs, which is too few. ${k} bits give ${2 ** k}, which is enough.`, `Con ${k - 1} bits hay 2^${k - 1} = ${2 ** (k - 1)} códigos, muy pocos. Con ${k} bits hay ${2 ** k}, suficientes.`] };
+                    },
+                    () => { // Boolean condition
+                        const a = oneOf([3, 5, 7]), n = dice(15, 40), list = Array.from({ length: n }, (_, i) => i + 1).filter(i => i % a === 0 && i % 2 !== 0);
+                        return { q: says, code: `count ← 0\ni ← 1\nREPEAT ${n} TIMES {\n    IF (i MOD ${a} = 0 AND NOT(i MOD 2 = 0)) {\n        count ← count + 1\n    }\n    i ← i + 1\n}\nDISPLAY(count)`, a: list.length,
+                            steps: [`It counts every odd number up to ${n} that ${a} divides evenly. Those are: ${list.join(', ')}.`, `Cuenta cada número impar hasta ${n} que se divide exactamente entre ${a}. Son: ${list.join(', ')}.`] };
+                    }
+                ]
+            },
+            apstats: {
+                middle: [
+                    () => {
+                        const list = Array.from({ length: 5 }, () => dice(2, 20)); list[4] += (5 - sum(list) % 5) % 5;
+                        return { q: [`Five trees grew ${list.join(', ')} cm this month. What is the mean?`, `Cinco árboles crecieron ${list.join(', ')} cm este mes. ¿Cuál es la media?`], unit: 'cm', a: sum(list) / 5,
+                            steps: [`Add them and divide by 5: ${sum(list)} ÷ 5 = ${sum(list) / 5}.`, `Súmalos y divide entre 5: ${sum(list)} ÷ 5 = ${sum(list) / 5}.`] };
+                    },
+                    () => {
+                        const even = dice(0, 1), list = Array.from({ length: 7 + even }, () => dice(1, 30)), order = [...list].sort((a, b) => a - b);
+                        const mid = even ? (order[3] + order[4]) / 2 : order[3];
+                        return { q: [`Find the median: ${list.join(', ')}.`, `Halla la mediana: ${list.join(', ')}.`], a: mid,
+                            steps: [`In order: ${order.join(', ')}. ${even ? `The two in the middle are ${order[3]} and ${order[4]}, and halfway between them is ${mid}.` : `The middle one is ${mid}.`}`, `En orden: ${order.join(', ')}. ${even ? `Los dos del medio son ${order[3]} y ${order[4]}, y a la mitad entre ellos está ${mid}.` : `El del medio es ${mid}.`}`] };
+                    },
+                    () => {
+                        const list = Array.from({ length: 6 }, () => dice(3, 45)), hi = Math.max(...list), lo = Math.min(...list);
+                        return { q: [`Find the range: ${list.join(', ')}.`, `Halla el rango: ${list.join(', ')}.`], a: hi - lo,
+                            steps: [`Largest minus smallest: ${hi} − ${lo} = ${hi - lo}.`, `El mayor menos el menor: ${hi} − ${lo} = ${hi - lo}.`] };
+                    },
+                    () => {
+                        const mean = dice(8, 16), three = [dice(-4, 4), dice(-4, 4), dice(-3, 3)].map(v => mean + v), x = 4 * mean - sum(three);
+                        return { q: [`Sparky scored ${three.join(', ')} in three rounds. What must round four be for a mean of ${mean}?`, `Sparky sacó ${three.join(', ')} en tres rondas. ¿Cuánto necesita en la cuarta para una media de ${mean}?`], signed: true, a: x,
+                            steps: [`A mean of ${mean} over 4 rounds needs a total of ${4 * mean}. So far it is ${sum(three)}, so ${4 * mean} − ${sum(three)} = ${x}.`, `Una media de ${mean} en 4 rondas necesita un total de ${4 * mean}. Hasta ahora hay ${sum(three)}, así que ${4 * mean} − ${sum(three)} = ${x}.`] };
+                    },
+                    () => {
+                        const total = oneOf([10, 20, 25, 50]), oak = dice(2, total - 3);
+                        return { q: [`A bag holds ${total} seeds and ${oak} are oak. You pick one without looking. What is the chance of an oak, as a percent?`, `Una bolsa tiene ${total} semillas y ${oak} son de roble. Sacas una sin mirar. ¿Qué probabilidad hay de que sea roble, en porcentaje?`], unit: '%', a: 100 * oak / total,
+                            steps: [`${oak} ÷ ${total} × 100 = ${100 * oak / total}%.`, `${oak} ÷ ${total} × 100 = ${100 * oak / total}%.`] };
+                    }
+                ],
+                high: [
+                    () => {
+                        const mean = dice(40, 80), sd = dice(2, 9), z = oneOf([-2.5, -2, -1.5, -0.5, 0.5, 1, 1.5, 2, 2.5]), x = mean + z * sd;
+                        return { q: [`Tree heights have a mean of ${mean} cm and a standard deviation of ${sd} cm. What is the z-score of a tree that is ${x} cm tall?`, `La altura de los árboles tiene una media de ${mean} cm y una desviación estándar de ${sd} cm. ¿Cuál es la puntuación z de un árbol de ${x} cm?`], signed: true, a: z,
+                            steps: [`z = (value − mean) ÷ standard deviation = (${x} − ${mean}) ÷ ${sd} = ${z}.`, `z = (valor − media) ÷ desviación estándar = (${x} − ${mean}) ÷ ${sd} = ${z}.`] };
+                    },
+                    () => {
+                        const q1 = dice(10, 30), iqr = 2 * dice(3, 12), q3 = q1 + iqr, top = q3 + 1.5 * iqr;
+                        return { q: [`A data set has Q1 = ${q1} and Q3 = ${q3}. With the 1.5 × IQR rule, above what value is a point an outlier?`, `Un conjunto de datos tiene Q1 = ${q1} y Q3 = ${q3}. Con la regla de 1.5 × RIC, ¿a partir de qué valor un punto es atípico por arriba?`], a: top,
+                            steps: [`IQR = ${q3} − ${q1} = ${iqr}. The upper fence is Q3 + 1.5 × IQR = ${q3} + ${1.5 * iqr} = ${top}.`, `RIC = ${q3} − ${q1} = ${iqr}. El límite superior es Q3 + 1.5 × RIC = ${q3} + ${1.5 * iqr} = ${top}.`] };
+                    },
+                    () => {
+                        const p = dice(3, 9) * 10, n = oneOf([2, 3]), all = 100 * (p / 100) ** n;
+                        return { q: [`Each pod sprouts with probability ${p}%, independent of the others. What is the chance that all ${n} pods sprout, as a percent?`, `Cada cápsula germina con una probabilidad de ${p}%, sin depender de las demás. ¿Qué probabilidad hay de que germinen las ${n}, en porcentaje?`], unit: '%', d: 1, a: all,
+                            steps: [`Multiply independent chances: ${Array(n).fill(p / 100).join(' × ')} = ${num(all / 100, 3)}, which is ${num(all)}%.`, `Multiplica las probabilidades independientes: ${Array(n).fill(p / 100).join(' × ')} = ${num(all / 100, 3)}, o sea ${num(all)}%.`] };
+                    },
+                    () => {
+                        const p = dice(3, 9) * 10, n = oneOf([2, 3]), none = ((100 - p) / 100) ** n, some = 100 * (1 - none);
+                        return { q: [`Each pod sprouts with probability ${p}%, independent of the others. You plant ${n}. What is the chance that at least one sprouts, as a percent?`, `Cada cápsula germina con una probabilidad de ${p}%, sin depender de las demás. Plantas ${n}. ¿Qué probabilidad hay de que germine al menos una, en porcentaje?`], unit: '%', d: 1, a: some,
+                            steps: [`Start with none sprouting: ${num(1 - p / 100)}^${n} = ${num(none, 3)}. At least one is 1 − ${num(none, 3)}, which is ${num(some)}%.`, `Empieza con que no germine ninguna: ${num(1 - p / 100)}^${n} = ${num(none, 3)}. Al menos una es 1 − ${num(none, 3)}, o sea ${num(some)}%.`] };
+                    },
+                    () => {
+                        const mean = dice(50, 90), sd = dice(2, 8), k = dice(1, 3), pct = [68, 95, 99.7][k - 1];
+                        return { q: [`Heights are normal with mean ${mean} and standard deviation ${sd}. By the 68–95–99.7 rule, about what percent are between ${mean - k * sd} and ${mean + k * sd}?`, `Las alturas son normales, con media ${mean} y desviación estándar ${sd}. Según la regla 68–95–99.7, ¿qué porcentaje está entre ${mean - k * sd} y ${mean + k * sd}?`], unit: '%', a: pct,
+                            steps: [`Both ends are ${k} standard deviation${k > 1 ? 's' : ''} from the mean, so about ${pct}%.`, `Los dos extremos están a ${k} desviaci${k > 1 ? 'ones' : 'ón'} estándar de la media, así que alrededor de ${pct}%.`] };
+                    },
+                    () => {
+                        const b = dice(2, 8), c = dice(5, 20), x = dice(3, 10), off = oneOf([-4, -3, -2, 2, 3, 5]), fit = c + b * x;
+                        return { q: [`A regression line predicts height = ${c} + ${b} × weeks. At ${x} weeks a tree is really ${fit + off} cm tall. What is its residual?`, `Una recta de regresión predice altura = ${c} + ${b} × semanas. A las ${x} semanas un árbol mide en realidad ${fit + off} cm. ¿Cuál es su residuo?`], unit: 'cm', signed: true, a: off,
+                            steps: [`Prediction: ${c} + ${b} × ${x} = ${fit}. Residual = real − predicted = ${fit + off} − ${fit} = ${off}.`, `Predicción: ${c} + ${b} × ${x} = ${fit}. Residuo = real − predicho = ${fit + off} − ${fit} = ${off}.`] };
+                    },
+                    () => {
+                        const root = dice(3, 10), sd = root * dice(1, 5) / oneOf([1, 2]);
+                        return { q: [`Heights have a standard deviation of ${sd} cm. What is the standard error of the mean for a random sample of ${root * root} trees?`, `Las alturas tienen una desviación estándar de ${sd} cm. ¿Cuál es el error estándar de la media en una muestra aleatoria de ${root * root} árboles?`], unit: 'cm', a: sd / root,
+                            steps: [`Divide by the square root of the sample size: ${sd} ÷ √${root * root} = ${sd} ÷ ${root} = ${sd / root}.`, `Divide entre la raíz cuadrada del tamaño de la muestra: ${sd} ÷ √${root * root} = ${sd} ÷ ${root} = ${sd / root}.`] };
+                    }
+                ]
+            },
+            apes: {
+                middle: [
+                    () => {
+                        const e = dice(2, 90) * 1000;
+                        return { q: [`Island plants store ${e} kcal. About 10% passes to the animals that eat them. How much energy is that?`, `Las plantas de la isla guardan ${e} kcal. Cerca del 10% pasa a los animales que las comen. ¿Cuánta energía es?`], unit: 'kcal', a: e / 10,
+                            steps: [`10% of ${e} is ${e} ÷ 10 = ${e / 10}. The rest is used up or lost as heat.`, `El 10% de ${e} es ${e} ÷ 10 = ${e / 10}. El resto se usa o se pierde como calor.`] };
+                    },
+                    () => {
+                        const trees = dice(6, 60);
+                        return { q: [`A grown tree takes in about 22 kg of CO₂ a year. How much do ${trees} trees take in?`, `Un árbol adulto absorbe unos 22 kg de CO₂ al año. ¿Cuánto absorben ${trees} árboles?`], unit: 'kg', a: 22 * trees,
+                            steps: [`${trees} × 22 = ${22 * trees} kg.`, `${trees} × 22 = ${22 * trees} kg.`] };
+                    },
+                    () => {
+                        const area = dice(4, 20), per = dice(3, 25);
+                        return { q: [`${area * per} crabs live on ${area} km² of beach. What is the population density, in crabs per km²?`, `${area * per} cangrejos viven en ${area} km² de playa. ¿Cuál es la densidad de población, en cangrejos por km²?`], a: per,
+                            steps: [`Density = number ÷ area = ${area * per} ÷ ${area} = ${per}.`, `Densidad = cantidad ÷ área = ${area * per} ÷ ${area} = ${per}.`] };
+                    },
+                    () => {
+                        const panels = dice(4, 20), each = oneOf([1.5, 2]), days = dice(5, 30);
+                        return { q: [`One solar panel makes ${each} kWh a day. How much do ${panels} panels make in ${days} days?`, `Un panel solar produce ${each} kWh al día. ¿Cuánto producen ${panels} paneles en ${days} días?`], unit: 'kWh', a: each * panels * days,
+                            steps: [`${each} × ${panels} × ${days} = ${each * panels * days} kWh.`, `${each} × ${panels} × ${days} = ${each * panels * days} kWh.`] };
+                    },
+                    () => {
+                        const old = oneOf([20, 40, 50, 80, 200]), pct = dice(1, 9) * 10, now = old * (1 + pct / 100);
+                        return { q: [`The island had ${old} birds last year and has ${num(now)} now. By what percent did the number grow?`, `La isla tenía ${old} aves el año pasado y ahora tiene ${num(now)}. ¿En qué porcentaje creció el número?`], unit: '%', a: pct,
+                            steps: [`Change ÷ start: (${num(now)} − ${old}) ÷ ${old} = ${num(pct / 100)}, which is ${pct}%.`, `Cambio ÷ inicio: (${num(now)} − ${old}) ÷ ${old} = ${num(pct / 100)}, o sea ${pct}%.`] };
+                    }
+                ],
+                high: [
+                    () => {
+                        const rate = oneOf([1, 1.4, 2, 2.5, 3.5, 5, 7]);
+                        return { q: [`A population grows ${rate}% a year. By the rule of 70, about how many years does it take to double?`, `Una población crece ${rate}% al año. Según la regla del 70, ¿en cuántos años se duplica?`], unit: ['years', 'años'], a: Math.round(70 / rate),
+                            steps: [`70 ÷ ${rate} = ${num(70 / rate)} years.`, `70 ÷ ${rate} = ${num(70 / rate)} años.`] };
+                    },
+                    () => {
+                        const half = oneOf([5, 8, 12, 30]), n = dice(2, 4), left = dice(3, 15), start = left * 2 ** n;
+                        return { q: [`A pollutant has a half-life of ${half} years. If ${start} g is in the soil now, how much is left after ${half * n} years?`, `Un contaminante tiene una vida media de ${half} años. Si hay ${start} g en el suelo, ¿cuánto queda después de ${half * n} años?`], unit: 'g', a: left,
+                            steps: [`${half * n} ÷ ${half} = ${n} half-lives. Halve ${start} that many times: ${Array.from({ length: n + 1 }, (_, i) => start / 2 ** i).join(', ')}.`, `${half * n} ÷ ${half} = ${n} vidas medias. Divide ${start} a la mitad esas veces: ${Array.from({ length: n + 1 }, (_, i) => start / 2 ** i).join(', ')}.`] };
+                    },
+                    () => {
+                        const births = dice(12, 40), deaths = dice(5, births - 3);
+                        return { q: [`A country has ${births} births and ${deaths} deaths a year for every 1000 people. What is its natural growth rate, as a percent?`, `Un país tiene ${births} nacimientos y ${deaths} muertes al año por cada 1000 personas. ¿Cuál es su tasa de crecimiento natural, en porcentaje?`], unit: '%', d: 1, a: (births - deaths) / 10,
+                            steps: [`(${births} − ${deaths}) ÷ 10 = ${num((births - deaths) / 10)}%. Dividing by 10 turns "per 1000" into "per 100".`, `(${births} − ${deaths}) ÷ 10 = ${num((births - deaths) / 10)}%. Dividir entre 10 convierte "por 1000" en "por 100".`] };
+                    },
+                    () => {
+                        const gpp = dice(12, 40) * 100, resp = dice(3, 10) * 100;
+                        return { q: [`A forest makes ${gpp} g/m² of plant matter a year (GPP) and uses ${resp} g/m² in respiration. What is its NPP?`, `Un bosque produce ${gpp} g/m² de materia vegetal al año (PPB) y usa ${resp} g/m² en la respiración. ¿Cuál es su PPN?`], unit: 'g/m²', a: gpp - resp,
+                            steps: [`NPP = GPP − respiration = ${gpp} − ${resp} = ${gpp - resp}. This is what other living things can eat.`, `PPN = PPB − respiración = ${gpp} − ${resp} = ${gpp - resp}. Es lo que otros seres vivos pueden comer.`] };
+                    },
+                    () => {
+                        const top = dice(2, 60), n = dice(2, 3), e = top * 10 ** n;
+                        return { q: [`Producers in a food chain hold ${e} kcal. With the 10% rule, how much reaches the ${n === 2 ? 'secondary' : 'tertiary'} consumers?`, `Los productores de una cadena alimenticia tienen ${e} kcal. Con la regla del 10%, ¿cuánto llega a los consumidores ${n === 2 ? 'secundarios' : 'terciarios'}?`], unit: 'kcal', a: top,
+                            steps: [`That is ${n} steps up, so divide by 10 ${n} times: ${e} ÷ ${10 ** n} = ${top}.`, `Son ${n} niveles hacia arriba, así que divide entre 10 ${n} veces: ${e} ÷ ${10 ** n} = ${top}.`] };
+                    },
+                    () => {
+                        const hi = dice(6, 7), k = dice(1, 2);
+                        return { q: [`Lake water went from pH ${hi} to pH ${hi - k}. How many times more acidic is it now?`, `El agua de un lago pasó de pH ${hi} a pH ${hi - k}. ¿Cuántas veces más ácida es ahora?`], a: 10 ** k,
+                            steps: [`Each step down in pH means 10 times more hydrogen ions. ${k} step${k > 1 ? 's' : ''} is 10^${k} = ${10 ** k}.`, `Cada punto menos de pH son 10 veces más iones de hidrógeno. ${k} punto${k > 1 ? 's' : ''} son 10^${k} = ${10 ** k}.`] };
+                    },
+                    () => {
+                        const watts = dice(4, 20) * 50, hours = dice(2, 8), days = 30, kwh = watts * hours * days / 1000;
+                        return { q: [`A ${watts} W pump runs ${hours} hours a day for ${days} days. How many kWh does it use?`, `Una bomba de ${watts} W funciona ${hours} horas al día durante ${days} días. ¿Cuántos kWh usa?`], unit: 'kWh', a: kwh,
+                            steps: [`${watts} W is ${watts / 1000} kW. ${watts / 1000} × ${hours} × ${days} = ${num(kwh)} kWh.`, `${watts} W son ${watts / 1000} kW. ${watts / 1000} × ${hours} × ${days} = ${num(kwh)} kWh.`] };
+                    }
+                ]
+            },
+            apprecalc: {
+                middle: [
+                    () => {
+                        const x1 = dice(0, 4), run = dice(1, 5), m = oneOf([-4, -3, -2, 2, 3, 4, 5]), y1 = dice(-5, 9);
+                        return { q: [`What is the slope of the line through (${x1}, ${y1}) and (${x1 + run}, ${y1 + m * run})?`, `¿Cuál es la pendiente de la recta que pasa por (${x1}, ${y1}) y (${x1 + run}, ${y1 + m * run})?`], signed: true, a: m,
+                            steps: [`Rise ÷ run: the y value changes by ${m * run} and x by ${run}, so ${m * run} ÷ ${run} = ${m}.`, `Subida ÷ avance: y cambia ${m * run} y x cambia ${run}, así que ${m * run} ÷ ${run} = ${m}.`] };
+                    },
+                    () => {
+                        const m = dice(2, 9), x = dice(2, 12), b = dice(1, 20);
+                        return { q: [`Solve for x: ${m}x + ${b} = ${m * x + b}.`, `Resuelve para x: ${m}x + ${b} = ${m * x + b}.`], a: x,
+                            steps: [`Take ${b} from both sides: ${m}x = ${m * x}. Then divide by ${m}: x = ${x}.`, `Resta ${b} en ambos lados: ${m}x = ${m * x}. Luego divide entre ${m}: x = ${x}.`] };
+                    },
+                    () => {
+                        const [a, b, c] = oneOf([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]), k = c < 10 ? dice(1, 5) : dice(1, 2);
+                        return { q: [`Sparky drives ${a * k} m east and then ${b * k} m north. How far is it from the start in a straight line?`, `Sparky avanza ${a * k} m al este y luego ${b * k} m al norte. ¿A qué distancia está del inicio en línea recta?`], unit: 'm', a: c * k,
+                            steps: [`Pythagorean theorem: √(${a * k}² + ${b * k}²) = √${(c * k) ** 2} = ${c * k}.`, `Teorema de Pitágoras: √(${a * k}² + ${b * k}²) = √${(c * k) ** 2} = ${c * k}.`] };
+                    },
+                    () => {
+                        const a = dice(2, 5), x = dice(-4, 5), c = dice(1, 9);
+                        return { q: [`If f(x) = ${a}x² − ${c}, what is f(${x})?`, `Si f(x) = ${a}x² − ${c}, ¿cuánto es f(${x})?`], signed: true, a: a * x * x - c,
+                            steps: [`Square first: ${x < 0 ? `(${x})` : x}² = ${x * x}. Then ${a} × ${x * x} − ${c} = ${a * x * x - c}.`, `Primero el cuadrado: ${x < 0 ? `(${x})` : x}² = ${x * x}. Luego ${a} × ${x * x} − ${c} = ${a * x * x - c}.`] };
+                    },
+                    () => {
+                        const a = dice(2, 9), k = dice(3, 9), b = a + dice(1, 6);
+                        return { q: [`${a} trays hold ${a * k} seedlings. How many seedlings do ${b} trays hold?`, `${a} bandejas tienen ${a * k} plantitas. ¿Cuántas plantitas tienen ${b} bandejas?`], a: b * k,
+                            steps: [`One tray holds ${a * k} ÷ ${a} = ${k}, so ${b} trays hold ${b} × ${k} = ${b * k}.`, `Una bandeja tiene ${a * k} ÷ ${a} = ${k}, así que ${b} bandejas tienen ${b} × ${k} = ${b * k}.`] };
+                    }
+                ],
+                high: [
+                    () => {
+                        const a = dice(1, 4), b = dice(1, 8), p = dice(0, 3), q = p + dice(1, 4), f = x => a * x * x + b * x;
+                        const slope = (f(q) - f(p)) / (q - p);
+                        return { q: [`f(x) = ${a > 1 ? a : ''}x² + ${b > 1 ? b : ''}x. What is the average rate of change from x = ${p} to x = ${q}?`, `f(x) = ${a > 1 ? a : ''}x² + ${b > 1 ? b : ''}x. ¿Cuál es la tasa de cambio promedio de x = ${p} a x = ${q}?`], a: slope,
+                            steps: [`(f(${q}) − f(${p})) ÷ (${q} − ${p}) = (${f(q)} − ${f(p)}) ÷ ${q - p} = ${slope}.`, `(f(${q}) − f(${p})) ÷ (${q} − ${p}) = (${f(q)} − ${f(p)}) ÷ ${q - p} = ${slope}.`] };
+                    },
+                    () => {
+                        const h = dice(1, 6), k = dice(5, 40), a = dice(1, 3), c = k - a * h * h;
+                        return { q: [`What is the largest value of f(x) = −${a > 1 ? a : ''}x² + ${2 * a * h}x${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}?`, `¿Cuál es el valor máximo de f(x) = −${a > 1 ? a : ''}x² + ${2 * a * h}x${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}?`], a: k,
+                            steps: [`The top is at x = −b ÷ 2a = ${h}. Put that back in: f(${h}) = ${k}.`, `El punto más alto está en x = −b ÷ 2a = ${h}. Sustituye: f(${h}) = ${k}.`] };
+                    },
+                    () => {
+                        const b = oneOf([2, 3, 5, 10]), k = dice(2, b === 2 ? 8 : b === 3 ? 5 : 4);
+                        return { q: [`What is log base ${b} of ${b ** k}?`, `¿Cuánto es el logaritmo en base ${b} de ${b ** k}?`], a: k,
+                            steps: [`Ask which power of ${b} gives ${b ** k}. ${b}^${k} = ${b ** k}, so the answer is ${k}.`, `Pregunta qué potencia de ${b} da ${b ** k}. ${b}^${k} = ${b ** k}, así que la respuesta es ${k}.`] };
+                    },
+                    () => {
+                        const start = dice(2, 20) * 50, pct = oneOf([5, 10, 20, 50]), n = dice(2, 4), end = start * (1 + pct / 100) ** n;
+                        return { q: [`A forest of ${start} trees grows ${pct}% every year. How many trees are there after ${n} years? Round to the nearest whole tree.`, `Un bosque de ${start} árboles crece ${pct}% cada año. ¿Cuántos árboles hay después de ${n} años? Redondea al entero más cercano.`], slack: 1, a: Math.round(end),
+                            steps: [`${start} × ${1 + pct / 100}^${n} = ${num(end)}, about ${Math.round(end)} trees.`, `${start} × ${1 + pct / 100}^${n} = ${num(end)}, unos ${Math.round(end)} árboles.`] };
+                    },
+                    () => {
+                        const a = dice(2, 9), k = dice(2, 6), c = dice(10, 20);
+                        return { q: [`A tide follows h(t) = ${a} sin(π t ÷ ${k}) + ${c}, with t in hours. What is its period, in hours?`, `Una marea sigue h(t) = ${a} sin(π t ÷ ${k}) + ${c}, con t en horas. ¿Cuál es su periodo, en horas?`], unit: 'h', a: 2 * k,
+                            steps: [`Period = 2π ÷ (π ÷ ${k}) = 2 × ${k} = ${2 * k}. The ${a} and the ${c} change the height, not the timing.`, `Periodo = 2π ÷ (π ÷ ${k}) = 2 × ${k} = ${2 * k}. El ${a} y el ${c} cambian la altura, no el tiempo.`] };
+                    },
+                    () => {
+                        const first = dice(1, 5), r = oneOf([2, 3]), n = dice(4, 6);
+                        return { q: [`A geometric sequence starts ${first}, ${first * r}, ${first * r * r}. What is term number ${n}?`, `Una sucesión geométrica empieza con ${first}, ${first * r}, ${first * r * r}. ¿Cuál es el término número ${n}?`], a: first * r ** (n - 1),
+                            steps: [`Each term is ${r} times the one before. Term ${n} is ${first} × ${r}^${n - 1} = ${first * r ** (n - 1)}.`, `Cada término es ${r} veces el anterior. El término ${n} es ${first} × ${r}^${n - 1} = ${first * r ** (n - 1)}.`] };
+                    },
+                    () => {
+                        const a = dice(2, 9), b = dice(2, 9), size = Math.hypot(a, b);
+                        return { q: [`What is the magnitude of the vector ⟨${a}, −${b}⟩?`, `¿Cuál es la magnitud del vector ⟨${a}, −${b}⟩?`], d: 1, a: size,
+                            steps: [`√(${a}² + (−${b})²) = √${a * a + b * b} = ${num(size)}.`, `√(${a}² + (−${b})²) = √${a * a + b * b} = ${num(size)}.`] };
+                    }
+                ]
+            },
+            apphysicsc: {
+                middle: [
+                    () => {
+                        const v = dice(2, 12), s = dice(5, 40);
+                        return { q: [`Sparky drives ${v * s} m in ${s} s. What is its average speed?`, `Sparky recorre ${v * s} m en ${s} s. ¿Cuál es su rapidez media?`], unit: 'm/s', a: v,
+                            steps: [`Speed = distance ÷ time = ${v * s} ÷ ${s} = ${v} m/s.`, `Rapidez = distancia ÷ tiempo = ${v * s} ÷ ${s} = ${v} m/s.`] };
+                    },
+                    () => {
+                        const m = dice(2, 12), a = dice(2, 9);
+                        return { q: [`What net force speeds up a ${m} kg pod at ${a} m/s²?`, `¿Qué fuerza neta acelera una cápsula de ${m} kg a ${a} m/s²?`], unit: 'N', a: m * a,
+                            steps: [`F = m × a = ${m} × ${a} = ${m * a} N.`, `F = m × a = ${m} × ${a} = ${m * a} N.`] };
+                    },
+                    () => {
+                        const m = 2 * dice(1, 8), v = dice(2, 10);
+                        return { q: [`A ${m} kg rover moves at ${v} m/s. What is its kinetic energy?`, `Un robot de ${m} kg se mueve a ${v} m/s. ¿Cuál es su energía cinética?`], unit: 'J', a: m * v * v / 2,
+                            steps: [`Ek = ½ × m × v² = ½ × ${m} × ${v * v} = ${m * v * v / 2} J.`, `Ek = ½ × m × v² = ½ × ${m} × ${v * v} = ${m * v * v / 2} J.`] };
+                    },
+                    () => {
+                        const right = dice(20, 60), left = dice(5, right - 5), m = oneOf([1, 2, 5]), a = (right - left) / m;
+                        return { q: [`A motor pushes a ${m} kg cart with ${right} N, and friction pushes back with ${left} N. What is the acceleration?`, `Un motor empuja un carrito de ${m} kg con ${right} N y la fricción empuja en contra con ${left} N. ¿Cuál es la aceleración?`], unit: 'm/s²', a,
+                            steps: [`Net force: ${right} − ${left} = ${right - left} N. Then a = F ÷ m = ${right - left} ÷ ${m} = ${a} m/s².`, `Fuerza neta: ${right} − ${left} = ${right - left} N. Luego a = F ÷ m = ${right - left} ÷ ${m} = ${a} m/s².`] };
+                    },
+                    () => {
+                        const m1 = dice(1, 6), v = dice(2, 9), m2 = m1 * dice(1, 2), after = m1 * v / (m1 + m2);
+                        return { q: [`A ${m1} kg cart at ${v} m/s hits a still ${m2} kg cart and they stick together. How fast do they move?`, `Un carrito de ${m1} kg a ${v} m/s choca con uno quieto de ${m2} kg y quedan pegados. ¿A qué velocidad se mueven?`], unit: 'm/s', d: 1, a: after,
+                            steps: [`Momentum stays the same: ${m1} × ${v} = ${m1 * v} kg·m/s. Divide by the total mass, ${m1 + m2} kg: ${num(after)} m/s.`, `La cantidad de movimiento se conserva: ${m1} × ${v} = ${m1 * v} kg·m/s. Divide entre la masa total, ${m1 + m2} kg: ${num(after)} m/s.`] };
+                    }
+                ],
+                high: [
+                    () => {
+                        const h = dice(5, 60), v = Math.sqrt(2 * G * h);
+                        return { q: [`A seed pod falls from rest from ${h} m. How fast is it going when it lands? Use g = 9.8 m/s² and ignore the air.`, `Una cápsula cae desde el reposo desde ${h} m. ¿A qué velocidad llega al suelo? Usa g = 9.8 m/s² e ignora el aire.`], unit: 'm/s', d: 1, a: v,
+                            steps: [`mgh = ½mv², so v = √(2gh) = √(2 × 9.8 × ${h}) = ${num(v)} m/s. The mass cancels.`, `mgh = ½mv², así que v = √(2gh) = √(2 × 9.8 × ${h}) = ${num(v)} m/s. La masa se cancela.`] };
+                    },
+                    () => {
+                        const a = dice(1, 4), b = dice(2, 9), at = dice(1, 4);
+                        return { q: [`A rover's position is x(t) = ${a > 1 ? a : ''}t³ + ${b}t, in meters. What is its velocity at t = ${at} s?`, `La posición de un robot es x(t) = ${a > 1 ? a : ''}t³ + ${b}t, en metros. ¿Cuál es su velocidad en t = ${at} s?`], unit: 'm/s', a: 3 * a * at * at + b,
+                            steps: [`Take the derivative: v(t) = ${3 * a}t² + ${b}. At ${at} s that is ${3 * a} × ${at * at} + ${b} = ${3 * a * at * at + b} m/s.`, `Deriva: v(t) = ${3 * a}t² + ${b}. En ${at} s es ${3 * a} × ${at * at} + ${b} = ${3 * a * at * at + b} m/s.`] };
+                    },
+                    () => {
+                        const k = 3 * dice(1, 5), end = dice(2, 5);
+                        return { q: [`A force F(x) = ${k}x² newtons pushes a cart from x = 0 to x = ${end} m. How much work does it do?`, `Una fuerza F(x) = ${k}x² newtons empuja un carrito de x = 0 a x = ${end} m. ¿Cuánto trabajo hace?`], unit: 'J', a: k / 3 * end ** 3,
+                            steps: [`Work is the integral of F: ${k / 3}x³ from 0 to ${end}, which is ${k / 3} × ${end ** 3} = ${k / 3 * end ** 3} J.`, `El trabajo es la integral de F: ${k / 3}x³ de 0 a ${end}, o sea ${k / 3} × ${end ** 3} = ${k / 3 * end ** 3} J.`] };
+                    },
+                    () => {
+                        const m = dice(1, 6), v = dice(2, 9), r = oneOf([1, 2, 4, 5]), f = m * v * v / r;
+                        return { q: [`A ${m} kg drone flies in a circle of radius ${r} m at ${v} m/s. What force points to the center?`, `Un dron de ${m} kg vuela en un círculo de radio ${r} m a ${v} m/s. ¿Qué fuerza apunta al centro?`], unit: 'N', a: f,
+                            steps: [`F = m × v² ÷ r = ${m} × ${v * v} ÷ ${r} = ${f} N.`, `F = m × v² ÷ r = ${m} × ${v * v} ÷ ${r} = ${f} N.`] };
+                    },
+                    () => {
+                        const i2 = dice(1, 5), k = dice(2, 4), w = dice(1, 6);
+                        return { q: [`A skater spins at ${w} rad/s with a moment of inertia of ${i2 * k} kg·m². They pull in their arms and it drops to ${i2} kg·m². How fast do they spin now?`, `Alguien en patines gira a ${w} rad/s con un momento de inercia de ${i2 * k} kg·m². Al cerrar los brazos baja a ${i2} kg·m². ¿A qué velocidad gira ahora?`], unit: 'rad/s', a: k * w,
+                            steps: [`Angular momentum stays the same: ${i2 * k} × ${w} = ${i2} × ω, so ω = ${i2 * k * w} ÷ ${i2} = ${k * w} rad/s.`, `El momento angular se conserva: ${i2 * k} × ${w} = ${i2} × ω, así que ω = ${i2 * k * w} ÷ ${i2} = ${k * w} rad/s.`] };
+                    },
+                    () => {
+                        const k = dice(2, 12) * 50, x = dice(1, 5) / 10;
+                        return { q: [`A launcher spring has k = ${k} N/m and is pressed in ${x} m. How much energy does it store?`, `El resorte de un lanzador tiene k = ${k} N/m y se comprime ${x} m. ¿Cuánta energía guarda?`], unit: 'J', d: 1, a: k * x * x / 2,
+                            steps: [`U = ½ × k × x² = ½ × ${k} × ${num(x * x, 2)} = ${num(k * x * x / 2, 2)} J.`, `U = ½ × k × x² = ½ × ${k} × ${num(x * x, 2)} = ${num(k * x * x / 2, 2)} J.`] };
+                    },
+                    () => {
+                        const v = dice(10, 40), up = v / G;
+                        return { q: [`A pod is launched straight up at ${v} m/s. How many seconds does it take to come back to the same height? Use g = 9.8 m/s².`, `Una cápsula sale recta hacia arriba a ${v} m/s. ¿Cuántos segundos tarda en volver a la misma altura? Usa g = 9.8 m/s².`], unit: 's', d: 1, a: 2 * up,
+                            steps: [`It stops at the top after ${v} ÷ 9.8 = ${num(up, 2)} s, and coming down takes just as long: ${num(2 * up)} s.`, `Se detiene arriba después de ${v} ÷ 9.8 = ${num(up, 2)} s, y bajar tarda lo mismo: ${num(2 * up)} s.`] };
+                    }
+                ]
+            }
+        };
+
+        const practice = {}; // for each lab: the open problem and what was typed. The counts are saved
+        const practiceDone = {}; // for each lab: { middle: right answers, high: right answers }
+        Object.keys(PRACTICE).forEach(lab => {
+            practice[lab] = { level: 'middle', bag: [], state: 'open' };
+            practiceDone[lab] = { middle: 0, high: 0 };
+        });
+
+        const inLang = pair => (Array.isArray(pair) ? tr(...pair) : pair || '');
+
+        // Every kind of problem comes up once before any of them repeats
+        function makeProblem(lab) {
+            const p = practice[lab];
+            const makers = PRACTICE[lab][p.level];
+            if (!p.bag.length) {
+                p.bag = shuffled(makers.map((_, i) => i));
+                if (p.bag[p.bag.length - 1] === p.kind && p.bag.length > 1) p.bag.unshift(p.bag.pop());
+            }
+            p.kind = p.bag.pop();
+            p.problem = makers[p.kind]();
+            p.state = 'open';
+            p.typed = '';
+        }
+
+        // Accepts 1200, 1,200, 3.5 and 3,5. A comma can mean either, so both readings count
+        function readNumber(text) {
+            const clean = text.trim().replace(/\s/g, '').replace(/^[−–]/, '-');
+            const readings = [];
+            if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(clean)) readings.push(Number(clean));
+            if (/^[-+]?\d*,\d+$/.test(clean)) readings.push(Number(clean.replace(',', '.')));
+            if (/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(clean)) readings.push(Number(clean.replace(/,/g, '')));
+            return readings;
+        }
+
+        function isRight(problem, value) {
+            const slack = problem.slack || (problem.d ? Math.max(0.051, Math.abs(problem.a) * 0.003) : 1e-6);
+            return Math.abs(value - problem.a) <= slack;
+        }
+
+        function renderPractice(lab, focusOn) {
+            const box = document.querySelector(`[data-practice="${lab}"]`);
+            const p = practice[lab];
+            if (!p.problem) makeProblem(lab);
+            const { q, code, unit, d, a, signed, steps } = p.problem;
+            const done = practiceDone[lab];
+            const level = (name, text) => `<button data-key="${name}" onclick="setPracticeLevel('${lab}', '${name}')" aria-pressed="${p.level === name}" class="seg ${p.level === name ? 'is-on' : ''}">${text}</button>`;
+            const answer = `${num(a, d || 3)}${unit ? `${unit === '%' ? '' : ' '}${inLang(unit)}` : ''}`;
+            const work = `<b>${answer}</b>. ${inLang(steps)}`;
+            const open = p.state === 'open' || p.state === 'wrong' || p.state === 'unread';
+            box.innerHTML = `
+                <div class="flex flex-wrap items-end justify-between gap-3 max-w-3xl">
+                    <div>
+                        <h3 class="text-[28px] leading-8 font-medium">${tr('Endless practice', 'Práctica sin fin')}</h3>
+                        <p class="text-base text-ink2 mt-1">${tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
+                    </div>
+                    <div class="flex gap-2" role="group" aria-label="${tr('Difficulty', 'Dificultad')}">${level('middle', tr('Middle school', 'Escuela intermedia'))}${level('high', tr('High school', 'Secundaria'))}</div>
+                </div>
+                <form class="card p-5 mt-4 max-w-3xl space-y-4" onsubmit="checkPractice('${lab}'); return false" autocomplete="off">
+                    <div class="flex items-start justify-between gap-3">
+                        <p id="practiceQ-${lab}" class="text-lg leading-7 text-ink">${inLang(q)}${d ? ` ${tr('Round to one decimal place.', 'Redondea a un decimal.')}` : ''}</p>
+                        <button type="button" onclick="speakCard(this)" class="icon-btn -mr-2 -mt-1" aria-label="${tr('Listen', 'Escuchar')}">${icon('speech')}</button>
+                    </div>
+                    ${code ? `<pre class="code mono-font">${code}</pre>` : ''}
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input data-key="answer" type="text" inputmode="${signed ? 'text' : 'decimal'}" maxlength="14" aria-label="${tr('Your answer', 'Tu respuesta')}" aria-describedby="practiceQ-${lab}" placeholder="${tr('Your answer', 'Tu respuesta')}" value="${escapeHtml(p.typed)}" oninput="practice['${lab}'].typed = this.value" ${open ? '' : 'readonly'} class="practice-input">
+                        ${unit ? `<span class="text-base text-ink2 mr-2">${inLang(unit)}</span>` : ''}
+                        ${open ? `<button data-key="check" class="btn btn-primary">${tr('Check', 'Comprobar')}</button>` : `<button type="button" data-key="next" onclick="nextPractice('${lab}')" class="btn btn-primary">${tr('Next problem', 'Siguiente problema')}</button>`}
+                        ${p.state === 'wrong' ? `<button type="button" data-key="steps" onclick="showPracticeSteps('${lab}')" class="btn">${tr('Show the steps', 'Ver los pasos')}</button>` : ''}
+                        ${open ? `<button type="button" data-key="skip" onclick="nextPractice('${lab}')" class="text-btn ml-1">${tr('Skip', 'Saltar')}</button>` : ''}
+                    </div>
+                    <div role="status" class="fb ${p.state === 'right' ? 'fb-ok' : p.state === 'wrong' ? 'fb-no' : ''}">${{
+                        open: tr('Type a number and press Check', 'Escribe un número y pulsa Comprobar'),
+                        unread: tr('That is not a number yet. Use digits only, without units.', 'Eso todavía no es un número. Usa solo dígitos, sin unidades.'),
+                        wrong: tr('Not this time. Check each step and try again, or look at the steps.', 'Esta vez no. Revisa cada paso y prueba otra vez, o mira los pasos.'),
+                        right: `${tr('Correct', 'Correcto')}: ${work}`,
+                        shown: `${tr('The answer is', 'La respuesta es')} ${work}`
+                    }[p.state]}</div>
+                </form>
+                <p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)}</p>`;
+            if (focusOn) box.querySelector(`[data-key="${focusOn}"]`).focus({ preventScroll: true });
+        }
+
+        function setPracticeLevel(lab, level) {
+            playSoundEffect('click');
+            const p = practice[lab];
+            if (p.level !== level) {
+                p.level = level;
+                p.bag = [];
+                p.kind = null;
+                makeProblem(lab);
+            }
+            renderPractice(lab, level);
+        }
+
+        function checkPractice(lab) {
+            const p = practice[lab];
+            if (p.state === 'right' || p.state === 'shown') return nextPractice(lab);
+            const readings = readNumber(p.typed);
+            if (!readings.length) p.state = 'unread';
+            else if (readings.some(value => isRight(p.problem, value))) {
+                p.state = 'right';
+                practiceDone[lab][p.level]++;
+                saveProgress();
+            } else p.state = 'wrong';
+            playSoundEffect({ right: 'win', wrong: 'fail', unread: 'click' }[p.state]);
+            renderPractice(lab, p.state === 'right' ? 'next' : 'answer');
+            speakTextInstant(document.querySelector(`[data-practice="${lab}"] [role="status"]`).textContent);
+        }
+
+        function showPracticeSteps(lab) {
+            playSoundEffect('click');
+            practice[lab].state = 'shown';
+            renderPractice(lab, 'next');
+        }
+
+        function nextPractice(lab) {
+            playSoundEffect('click');
+            makeProblem(lab);
+            renderPractice(lab, 'answer');
+        }
+
+        const renderAllPractice = () => Object.keys(PRACTICE).forEach(lab => renderPractice(lab));
+
+        /* ==========================================================
          * 12. TEXT-TO-SPEECH HELPERS & MULTILINGUAL UI
          * ========================================================== */
         function readCurrentMissionBriefing() {
@@ -7562,6 +8225,8 @@ y(t) = 25 · t − 5 · t²</pre>
             renderPhysicsCSandboxCards();
             renderQuizQuestions();
             renderResearchAnalytics();
+            renderAllPractice();
+            renderProgress();
 
             const csp = AP_CSP_CONCEPTS[currentApConceptIndex];
             const set = (id, text) => { document.getElementById(id).textContent = text; };
