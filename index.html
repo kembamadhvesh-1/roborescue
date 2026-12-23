@@ -2180,7 +2180,7 @@ y(t) = 25 · t − 5 · t²</pre>
     <div id="worksheet"></div>
 
     <footer class="bg-[#0f2e36] text-white">
-        <p id="uiSubHeader" class="wrap py-6 text-base">Coding, physics and environmental science for middle school and high school</p>
+        <p id="uiSubHeader" class="wrap py-6 text-base">Coding missions and STEM labs for middle school and high school</p>
     </footer>
 
     <!-- ACCESSIBLE MODAL DIALOG -->
@@ -3620,7 +3620,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const data = {
                 lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
                 fruit: [...fruitLevels], daily: dailyDone, speed: speedIndex, view: programView,
-                labs: LAB_SOLVED(), practice: practiceDone
+                labs: LAB_SOLVED(), practice: practiceDone, missed: [...missedKinds]
             };
             const text = JSON.stringify(data);
             if (text === lastSave) return; // nothing new here, so do not overwrite what another tab saved
@@ -3668,6 +3668,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 const count = Object(Object(saved.practice)[lab])[level];
                 if (Number.isInteger(count) && count >= 0 && count < 1e6) done[level] = count;
             }));
+            missedKinds = new Set((Array.isArray(saved.missed) ? saved.missed : []).filter(key => typeof key === 'string' && makerOf(key)));
             const quizzes = readQuizzes();
             if (quizzes) {
                 hasExampleData = false;
@@ -3691,7 +3692,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function startOver() {
-            if (!confirm(tr('Clear all your trees, maps, saved programs, lab puzzles and practice counts? Saved quizzes stay.', '¿Borrar todos tus árboles, mapas, programas guardados, retos y ejercicios? Las pruebas guardadas se quedan.'))) return;
+            if (!confirm(tr('Clear all your trees, maps, saved programs, lab puzzles, practice counts and missed problems? Saved quizzes stay.', '¿Borrar todos tus árboles, mapas, programas guardados, retos, ejercicios y problemas fallados? Las pruebas guardadas se quedan.'))) return;
             codeDraft = codeMistake = null;
             drafts.clear();
             completedLevels = new Set();
@@ -3701,6 +3702,7 @@ y(t) = 25 · t − 5 · t²</pre>
             LAB_SOLVED()
                 .forEach(solved => ['a', 'b', 'c'].forEach(k => { solved[k] = false; }));
             Object.values(practiceDone).forEach(done => { done.middle = done.high = 0; });
+            missedKinds = new Set();
             updateAllBadges();
             renderAllPractice();
             loadLevel(0);
@@ -5759,8 +5761,8 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div class="no-print" data-practice="mixed"></div>
                     <div class="no-print max-w-3xl">
                         <h3 class="text-[28px] leading-8 font-medium">${tr('Move to another device', 'Pasar a otro dispositivo')}</h3>
-                        <p class="text-base text-ink2 mt-1">${tr('Your progress is saved only in this browser. Copy your code here, then paste it on the other device. It adds to what is already there. Saved programs and quizzes stay behind.',
-                            'Tu progreso se guarda solo en este navegador. Copia tu código aquí y pégalo en el otro dispositivo. Se suma a lo que ya haya allí. Los programas y las pruebas guardadas no se pasan.')}</p>
+                        <p class="text-base text-ink2 mt-1">${tr('Your progress is saved only in this browser. Copy your code here, then paste it on the other device. It adds to what is already there. Saved programs, quizzes and the list of missed problems stay behind.',
+                            'Tu progreso se guarda solo en este navegador. Copia tu código aquí y pégalo en el otro dispositivo. Se suma a lo que ya haya allí. Los programas, las pruebas y la lista de problemas fallados no se pasan.')}</p>
                         <div class="flex flex-wrap items-center gap-2 mt-4">
                             <button data-key="copy-code" onclick="copyProgressCode()" class="btn">${tr('Copy my code', 'Copiar mi código')}</button>
                             <input id="progressCodeInput" data-key="paste-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${tr('Paste a code', 'Pega un código')}" aria-label="${tr('Progress code from another device', 'Código de progreso de otro dispositivo')}" class="practice-input !w-64">
@@ -9306,8 +9308,8 @@ y(t) = 25 · t − 5 · t²</pre>
                                 metrics: [[['Reaction speed', 'Velocidad'], `${Math.round(rate)}%`], [['Best temperature', 'Mejor temperatura'], '37 °C'], [['Best pH', 'Mejor pH'], '7']],
                                 art: unitGraph(range(81).map(x => [x, enzymeRate(x, ph, food)]), 80, 100, ['Temperature (°C)', 'Temperatura (°C)'], ['Speed (% of the fastest)', 'Velocidad (% de la máxima)'], { mark: [temp, rate] }),
                                 note: food === 0 ? ['Without substrate there is nothing to react.', 'Sin sustrato no hay nada que reaccione.']
-                                    : temp > 50 ? ['Too hot. The enzyme is denaturing, so its active site no longer fits the substrate.', 'Demasiado calor. La enzima se desnaturaliza y su sitio activo ya no encaja con el sustrato.']
-                                        : Math.abs(ph - 7) > 2 ? ['This pH is far from 7. It disturbs the hydrogen bonds that hold the enzyme in shape.', 'Este pH está lejos de 7. Altera los puentes de hidrógeno que mantienen la forma de la enzima.']
+                                    : temp > 42 ? ['Too hot. The enzyme is denaturing, so its active site no longer fits the substrate.', 'Demasiado calor. La enzima se desnaturaliza y su sitio activo ya no encaja con el sustrato.']
+                                        : Math.abs(ph - 7) >= 2 ? ['This pH is far from 7. It disturbs the hydrogen bonds that hold the enzyme in shape.', 'Este pH está lejos de 7. Altera los puentes de hidrógeno que mantienen la forma de la enzima.']
                                             : food >= 150 ? ['Nearly every enzyme is busy, so more substrate barely helps.', 'Casi todas las enzimas están ocupadas, así que más sustrato apenas ayuda.']
                                                 : temp < 25 ? ['In the cold, molecules move slowly and meet less often.', 'Con frío, las moléculas se mueven despacio y se encuentran menos.'] : ['Good conditions. Try more substrate, then more heat.', 'Buenas condiciones. Prueba con más sustrato y luego con más calor.']
                             };
@@ -9700,16 +9702,26 @@ y(t) = 25 · t − 5 · t²</pre>
         // Mixed review draws from every lab at once, so part of the work is spotting which idea a question needs
         practice.mixed = { level: 'middle', bag: [], missed: [], state: 'open' };
         const makersOf = (lab, level) => (lab === 'mixed' ? Object.entries(PRACTICE) : [[lab, PRACTICE[lab]]])
-            .flatMap(([from, levels]) => levels[level].map(make => ({ from, make })));
+            .flatMap(([from, levels]) => levels[level].map((make, i) => ({ key: `${from}.${level}.${i}`, make })));
+
+        // Kinds of problem to try again, saved as 'lab.level.place in its list'. A kind goes in when someone needs the steps or gives up
+        // after a wrong answer, and comes out when they get one right on the first try. So add new kinds at the end of a list in PRACTICE
+        let missedKinds = new Set();
+        function makerOf(key) {
+            const [lab, level, i] = key.split('.');
+            return Object.hasOwn(PRACTICE, lab) && ['middle', 'high'].includes(level) && /^\d+$/.test(i) ? PRACTICE[lab][level][i] : undefined;
+        }
 
         const inLang = pair => (Array.isArray(pair) ? tr(...pair) : pair || '');
 
         // Every kind of problem comes up once before any of them repeats
         function makeProblem(lab) {
             const p = practice[lab];
-            const makers = makersOf(lab, p.level);
+            if (p.level === 'missed' && !missedKinds.size) p.level = 'middle';
+            const keys = p.level === 'missed' ? [...missedKinds] : makersOf(lab, p.level).map(m => m.key);
+            p.bag = p.bag.filter(key => keys.includes(key));
             if (!p.bag.length) {
-                p.bag = shuffled(makers.map((_, i) => i));
+                p.bag = shuffled(keys);
                 if (p.bag[p.bag.length - 1] === p.kind && p.bag.length > 1) p.bag.unshift(p.bag.pop());
             }
             // A kind that was missed comes back with new numbers after two others
@@ -9717,10 +9729,11 @@ y(t) = 25 · t − 5 · t²</pre>
             const back = p.missed.findIndex(m => m.wait < 0);
             p.again = back >= 0;
             p.kind = p.again ? p.missed.splice(back, 1)[0].kind : p.bag.pop();
-            p.problem = makers[p.kind].make();
-            p.from = makers[p.kind].from;
+            p.problem = makerOf(p.kind)();
+            [p.from, p.fromLevel] = p.kind.split('.');
             p.state = 'open';
             p.typed = '';
+            p.failed = false; // a wrong answer to this problem
         }
 
         // Accepts 1200, 1,200, 3.5 and 3,5. A comma can mean either, so both readings count
@@ -9751,14 +9764,15 @@ y(t) = 25 · t − 5 · t²</pre>
             const done = practiceDone[p.from];
             const level = (name, text) => `<button data-key="${name}" onclick="setPracticeLevel('${lab}', '${name}')" aria-pressed="${p.level === name}" class="seg ${p.level === name ? 'is-on' : ''}">${text}</button>`;
             const work = workedAnswer(p.problem);
+            const missedHere = [...missedKinds].some(key => key.startsWith(`${lab}.`));
             const open = p.state === 'open' || p.state === 'wrong' || p.state === 'unread';
             box.innerHTML = `
                 <div class="flex flex-wrap items-end justify-between gap-3 max-w-3xl">
                     <div>
                         <h3 class="text-[28px] leading-8 font-medium">${mixed ? tr('Mixed review', 'Repaso mixto') : tr('Endless practice', 'Práctica sin fin')}</h3>
-                        <p class="text-base text-ink2 mt-1">${mixed ? tr('Problems from all seven labs, in any order. Work out which idea each one needs first.', 'Problemas de los siete laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
+                        <p class="text-base text-ink2 mt-1">${p.level === 'missed' ? tr('Kinds of problem you missed, with new numbers. Get one right on the first try and it leaves the list.', 'Tipos de problema que fallaste, con números nuevos. Si aciertas uno al primer intento, sale de la lista.') : mixed ? tr('Problems from all seven labs, in any order. Work out which idea each one needs first.', 'Problemas de los siete laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
                     </div>
-                    <div class="flex gap-2" role="group" aria-label="${tr('Difficulty', 'Dificultad')}">${level('middle', tr('Middle school', 'Escuela intermedia'))}${level('high', tr('High school', 'Secundaria'))}</div>
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="${tr('Difficulty', 'Dificultad')}">${level('middle', tr('Middle school', 'Escuela intermedia'))}${level('high', tr('High school', 'Secundaria'))}${mixed && (missedKinds.size || p.level === 'missed') ? level('missed', `${tr('Missed', 'Fallados')} (${missedKinds.size})`) : ''}</div>
                 </div>
                 <form class="card p-5 mt-4 max-w-3xl space-y-4" onsubmit="checkPractice('${lab}'); return false" autocomplete="off">
                     <div class="flex items-start justify-between gap-3">
@@ -9778,13 +9792,13 @@ y(t) = 25 · t − 5 · t²</pre>
                         open: tr('Type a number and press Check', 'Escribe un número y pulsa Comprobar'),
                         unread: tr('That is not a number yet. Use digits only, without units.', 'Eso todavía no es un número. Usa solo dígitos, sin unidades.'),
                         wrong: p.mistake ? `${tr('Not quite.', 'Casi.')} ${inLang(p.mistake)}` : tr('Not this time. Check each step and try again, or look at the steps.', 'Esta vez no. Revisa cada paso y prueba otra vez, o mira los pasos.'),
-                        right: `${tr('Correct', 'Correcto')}: ${work}`,
+                        right: `${tr('Correct', 'Correcto')}: ${work}${p.level === 'missed' && !missedKinds.size ? ` ${tr('That was the last one on your list.', 'Ese era el último de tu lista.')}` : ''}`,
                         shown: `${tr('The answer is', 'La respuesta es')} ${work}`
                     }[p.state]}</div>
                     ${mixed && !open ? `<p class="text-[15px] text-ink2">${tr('This one came from', 'Este venía de')} <button type="button" data-key="from" onclick="leaveCourses('${p.from}')" class="text-btn">${tr(...COURSES.find(c => c.tab === p.from).name)}</button></p>` : ''}
                 </form>
-                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all seven labs', 'Mezclar los siete laboratorios')}</button></p>`}`;
-            if (focusOn) box.querySelector(`[data-key="${focusOn}"]`).focus({ preventScroll: true });
+                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all seven labs', 'Mezclar los siete laboratorios')}</button>${missedHere ? `<button data-key="missed" onclick="openMixedReview('missed')" class="text-btn ml-3">${tr('Practice what you missed', 'Practicar lo que fallaste')}</button>` : ''}</p>`}`;
+            if (focusOn) box.querySelector(`[data-key="${focusOn}"]`)?.focus({ preventScroll: true });
         }
 
         function setPracticeLevel(lab, level) {
@@ -9807,11 +9821,13 @@ y(t) = 25 · t − 5 · t²</pre>
             if (!readings.length) p.state = 'unread';
             else if (readings.some(value => isRight(p.problem, value))) {
                 p.state = 'right';
-                practiceDone[p.from][p.level]++;
+                practiceDone[p.from][p.fromLevel]++;
+                if (!p.failed) missedKinds.delete(p.kind);
                 saveProgress();
                 if (lab === 'mixed') { renderPractice(p.from); renderProgress(); }
             } else {
                 p.state = 'wrong';
+                p.failed = true;
                 const trap = (p.problem.traps || []).find(([value]) => Math.abs(value - p.problem.a) > 0.06 && readings.some(typed => Math.abs(typed - value) <= Math.max(0.051, Math.abs(value) * 0.003)));
                 p.mistake = trap ? trap.slice(1) : null;
             }
@@ -9824,18 +9840,26 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             const p = practice[lab];
             p.state = 'shown';
-            if (!p.missed.some(m => m.kind === p.kind)) p.missed.push({ kind: p.kind, wait: 2 });
+            if (p.level !== 'missed' && !p.missed.some(m => m.kind === p.kind)) p.missed.push({ kind: p.kind, wait: 2 });
+            rememberMissed(p);
             renderPractice(lab, 'next');
+        }
+
+        function rememberMissed(p) {
+            missedKinds.add(p.kind);
+            saveProgress();
         }
 
         function nextPractice(lab) {
             playSoundEffect('click');
+            if (practice[lab].failed && practice[lab].state !== 'right') rememberMissed(practice[lab]);
             makeProblem(lab);
             renderPractice(lab, 'answer');
         }
 
-        function openMixedReview() {
+        function openMixedReview(level) {
             openProgress();
+            if (level) setPracticeLevel('mixed', level);
             const box = document.querySelector('[data-practice="mixed"]');
             box.scrollIntoView();
             box.querySelector('[data-key="answer"]').focus({ preventScroll: true });
@@ -10072,7 +10096,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 tabBtnApCyber: ['Cybersecurity', 'Ciberseguridad'],
                 tabBtnResearch: ['Quiz', 'Prueba'],
                 tabBtnStandards: ['Guide', 'Guía'],
-                uiSubHeader: ['Coding, physics and environmental science for middle school and high school', 'Programación, física y ciencias ambientales para escuela intermedia y secundaria'],
+                uiSubHeader: ['Coding missions and STEM labs for middle school and high school', 'Misiones de código y laboratorios STEM para escuela intermedia y secundaria'],
                 uiSelectMissionLabel: ['Mission', 'Misión'],
                 uiStarsEarnedLabel: ['Missions completed', 'Misiones completadas'],
                 uiReadMissionBtn: ['Listen', 'Escuchar'],
