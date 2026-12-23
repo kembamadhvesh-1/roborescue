@@ -42,6 +42,9 @@
         body[data-tab="apphysicsc"] { --lab: #a63d1e; --lab-soft: #fbece4; }
         body[data-tab="apbio"] { --lab: #7a3a80; --lab-soft: #f5e9f6; }
         body[data-tab="apcyber"] { --lab: #45507a; --lab-soft: #e9ebf5; }
+        body[data-tab="apchem"] { --lab: #5a6212; --lab-soft: #f1f3dc; }
+        body[data-tab="apcalc"] { --lab: #5140a8; --lab-soft: #ecebf9; }
+        body[data-tab="apem"] { --lab: #7f5200; --lab-soft: #f8efd9; }
         body[data-tab="research"], body[data-tab="standards"], body[data-tab="progress"] { --lab: #0f5566; --lab-soft: #e3f0f0; }
 
         body {
@@ -525,6 +528,7 @@
                     <span id="stemScience" class="lab-group-name">Science</span>
                     <div>
                         <button id="tabBtnApBio" onclick="switchAppTab('apbio')" class="lab-tab">Biology</button>
+                        <button id="tabBtnApChem" onclick="switchAppTab('apchem')" class="lab-tab">Chemistry</button>
                         <button id="tabBtnApes" onclick="switchAppTab('apes')" class="lab-tab">Environment</button>
                     </div>
                 </div>
@@ -539,12 +543,14 @@
                     <span id="stemEngineering" class="lab-group-name">Engineering</span>
                     <div>
                         <button id="tabBtnApPhysicsC" onclick="switchAppTab('apphysicsc')" class="lab-tab">Physics</button>
+                        <button id="tabBtnApEm" onclick="switchAppTab('apem')" class="lab-tab">Electricity</button>
                     </div>
                 </div>
                 <div role="group" aria-labelledby="stemMath" class="lab-group">
                     <span id="stemMath" class="lab-group-name">Math</span>
                     <div>
                         <button id="tabBtnApPrecalc" onclick="switchAppTab('apprecalc')" class="lab-tab">Precalculus</button>
+                        <button id="tabBtnApCalc" onclick="switchAppTab('apcalc')" class="lab-tab">Calculus</button>
                         <button id="tabBtnApStats" onclick="switchAppTab('apstats')" class="lab-tab">Statistics</button>
                     </div>
                 </div>
@@ -1622,7 +1628,7 @@ y(t) = 25 · t − 5 · t²</pre>
             <div class="band">
                 <div class="wrap band-in">
                     <div class="band-text">
-                        <h2>AP® Physics C lab</h2>
+                        <h2>AP® Physics C: Mechanics lab</h2>
                         <p>See <b>derivatives as stop-motion</b> and <b>integrals as counting graph squares</b>, and match every straight-line rule (F = m × a) to its spinning twin (τ = I × α).</p>
                         <ul class="goals" aria-label="You will practice">
                             <li><svg class="icon"><use href="#i-check"/></svg><span>Derivatives and integrals</span></li>
@@ -1928,9 +1934,12 @@ y(t) = 25 · t − 5 · t²</pre>
             </div>
         </section>
 
-        <!-- BIOLOGY AND CYBERSECURITY LABS: renderUnitLab() fills them in from UNIT_LABS -->
+        <!-- LABS BUILT FROM COLLEGE BOARD UNITS: renderUnitLab() fills them in from UNIT_LABS -->
         <section id="viewApBio" class="hidden"></section>
         <section id="viewApCyber" class="hidden"></section>
+        <section id="viewApChem" class="hidden"></section>
+        <section id="viewApCalc" class="hidden"></section>
+        <section id="viewApEm" class="hidden"></section>
 
         <!-- ======================================================== -->
         <!-- TAB 5: RESEARCH & SI EVALUATION LAB                      -->
@@ -2424,6 +2433,7 @@ y(t) = 25 · t − 5 · t²</pre>
         // The address of each page, so Back works and a class can be sent straight to a lab. Missions keep the plain address
         const PAGE_ADDRESS = {
             apcsp: 'computer-science', apstats: 'statistics', apes: 'environment', apprecalc: 'precalculus', apphysicsc: 'physics', apbio: 'biology', apcyber: 'cybersecurity',
+            apchem: 'chemistry', apcalc: 'calculus', apem: 'electricity',
             research: 'quiz', standards: 'guide', progress: 'progress'
         };
 
@@ -2469,6 +2479,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 apphysicsc: { viewId: 'viewApPhysicsC', btnId: 'tabBtnApPhysicsC' },
                 apbio:      { viewId: 'viewApBio',      btnId: 'tabBtnApBio' },
                 apcyber:    { viewId: 'viewApCyber',    btnId: 'tabBtnApCyber' },
+                apchem:     { viewId: 'viewApChem',     btnId: 'tabBtnApChem' },
+                apcalc:     { viewId: 'viewApCalc',     btnId: 'tabBtnApCalc' },
+                apem:       { viewId: 'viewApEm',       btnId: 'tabBtnApEm' },
                 research:   { viewId: 'viewResearch',   btnId: 'tabBtnResearch' },
                 standards:  { viewId: 'viewStandards',  btnId: 'tabBtnStandards' },
                 courses:    { viewId: 'viewCourses' }, // no menu button: it opens after the tutorial
@@ -3287,7 +3300,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "Check x first: multiply 18 m/s by 2 seconds.": "Revisa x primero: multiplica 18 m/s por 2 segundos.",
             "<b>Correct.</b> At 45° (π/4), cos and sin are both √2/2 ≈ 0.707, so both parts are <b>28.3 m/s</b>.": "<b>Correcto.</b> A 45° (π/4), cos y sin valen √2/2 ≈ 0.707, así que las dos partes son <b>28.3 m/s</b>.",
             "<b>Correct.</b> A logistic curve grows fastest at half its carrying capacity: 400 ÷ 2 = <b>200 trees</b>.": "<b>Correcto.</b> Una curva logística crece más rápido en la mitad de su capacidad de carga: 400 ÷ 2 = <b>200 árboles</b>.",
-            "AP® Physics C lab": "Laboratorio de AP® Physics C",
+            "AP® Physics C: Mechanics lab": "Laboratorio de AP® Physics C: Mechanics",
             "See <b>derivatives as stop-motion</b> and <b>integrals as counting graph squares</b>, and match every straight-line rule (F = m × a) to its spinning twin (τ = I × α).": "Mira las <b>derivadas como fotogramas</b> y las <b>integrales como contar cuadros de una gráfica</b>, y une cada regla en línea recta (F = m × a) con su gemela de giro (τ = I × α).",
             "Derivatives and integrals": "Derivadas e integrales",
             "Straight-line and spinning twins": "Gemelos: línea recta y giro",
@@ -3997,15 +4010,24 @@ y(t) = 25 · t − 5 · t²</pre>
                 lab: ['Cross flowers, change a gene and watch beetles evolve.', 'Cruza flores, cambia un gen y mira evolucionar a unos escarabajos.'] },
             { tab: 'apcyber', name: ['Cybersecurity', 'Ciberseguridad'], ap: 'AP® Cybersecurity',
                 other: ['or a class about online safety', 'o una clase sobre seguridad en internet'],
-                lab: ['Order firewall rules, read a log and protect a file.', 'Ordena reglas de un cortafuegos, lee un registro y protege un archivo.'] }
+                lab: ['Order firewall rules, read a log and protect a file.', 'Ordena reglas de un cortafuegos, lee un registro y protege un archivo.'] },
+            { tab: 'apchem', name: ['Chemistry', 'Química'], ap: 'AP® Chemistry',
+                other: ['or any chemistry class', 'o cualquier clase de química'],
+                lab: ['Balance a flame, squeeze a gas and build a battery.', 'Ajusta una llama, comprime un gas y arma una batería.'] },
+            { tab: 'apcalc', name: ['Calculus', 'Cálculo'], ap: 'AP® Calculus AB or BC',
+                other: ['or any calculus class', 'o cualquier clase de cálculo'],
+                lab: ['Find the slope at one point and fill a curve with rectangles.', 'Halla la pendiente en un punto y llena una curva con rectángulos.'] },
+            { tab: 'apem', name: ['Electricity', 'Electricidad'], ap: 'AP® Physics C: E&M',
+                other: ['or a class about circuits', 'o una clase sobre circuitos'],
+                lab: ['Light a base, charge a capacitor and bend a proton\'s path.', 'Ilumina una base, carga un condensador y curva el camino de un protón.'] }
         ];
         // The labs as people see them: one group for each letter of STEM, the same as the menu.
         // COURSES keeps its own order, because saved progress and progress codes depend on it
         const STEM_GROUPS = [
-            { name: ['Science', 'Ciencia'], tabs: ['apbio', 'apes'] },
+            { name: ['Science', 'Ciencia'], tabs: ['apbio', 'apchem', 'apes'] },
             { name: ['Technology', 'Tecnología'], tabs: ['apcsp', 'apcyber'] },
-            { name: ['Engineering', 'Ingeniería'], tabs: ['apphysicsc'] },
-            { name: ['Math', 'Matemáticas'], tabs: ['apprecalc', 'apstats'] }
+            { name: ['Engineering', 'Ingeniería'], tabs: ['apphysicsc', 'apem'] },
+            { name: ['Math', 'Matemáticas'], tabs: ['apprecalc', 'apcalc', 'apstats'] }
         ].map(group => ({ name: group.name, courses: group.tabs.map(tab => COURSES.find(c => c.tab === tab)) }));
         const takenCourses = new Set();
         let showingSuggestions = false;
@@ -5723,7 +5745,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* My progress */
-        const LAB_SOLVED = () => [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved, UNIT_LABS.apbio.solved, UNIT_LABS.apcyber.solved];
+        const LAB_SOLVED = () => [apActivitiesSolved, apStatsActivitiesSolved, apesCrisesSolved, apPrecalcActivitiesSolved, apPhysicsCActivitiesSolved, UNIT_LABS.apbio.solved, UNIT_LABS.apcyber.solved, UNIT_LABS.apchem.solved, UNIT_LABS.apcalc.solved, UNIT_LABS.apem.solved];
         let moveNote = null; // the result of the last copy or paste, kept as a function so it can switch language
 
         function openProgress() {
@@ -9227,13 +9249,286 @@ y(t) = 25 · t − 5 · t²</pre>
                             steps: [`${total} − ${total - real} = ${real} real, and ${real} ÷ ${total} = ${100 * real / total}%.`, `${total} − ${total - real} = ${real} reales, y ${real} ÷ ${total} = ${100 * real / total}%.`] };
                     }
                 ]
+            },
+            apchem: {
+                middle: [
+                    () => { // atoms in a formula
+                        const [name, each, parts] = oneOf([['H₂O', 3, '2 + 1'], ['CO₂', 3, '1 + 2'], ['CH₄', 5, '1 + 4'], ['NH₃', 4, '1 + 3'], ['C₃H₈', 11, '3 + 8'], ['C₆H₁₂O₆', 24, '6 + 12 + 6']]), n = dice(2, 9);
+                        return { q: [`How many atoms are in ${n} molecules of ${name}?`, `¿Cuántos átomos hay en ${n} moléculas de ${name}?`], a: n * each,
+                            traps: [[each, 'That is one molecule. Multiply by how many there are.', 'Eso es una molécula. Multiplica por cuántas hay.'], [n + each, 'Every molecule has the same number of atoms, so multiply.', 'Todas las moléculas tienen los mismos átomos, así que multiplica.']],
+                            steps: [`One molecule has ${parts} = ${each} atoms, and ${n} × ${each} = ${n * each}.`, `Una molécula tiene ${parts} = ${each} átomos, y ${n} × ${each} = ${n * each}.`] };
+                    },
+                    () => { // density
+                        const d = dice(2, 12), v = dice(3, 25);
+                        return { q: [`A pebble has a mass of ${d * v} g and a volume of ${v} cm³. What is its density?`, `Una piedrita tiene una masa de ${d * v} g y un volumen de ${v} cm³. ¿Cuál es su densidad?`], unit: 'g/cm³', a: d,
+                            traps: [[d * v * v, 'Divide the mass by the volume.', 'Divide la masa entre el volumen.']],
+                            steps: [`Density = mass ÷ volume = ${d * v} ÷ ${v} = ${d} g/cm³.`, `Densidad = masa ÷ volumen = ${d * v} ÷ ${v} = ${d} g/cm³.`] };
+                    },
+                    () => { // conservation of mass
+                        const metal = dice(10, 60), gas = dice(4, 30);
+                        return { q: [`${metal} g of a metal burns completely and makes ${metal + gas} g of metal oxide. How much oxygen joined the metal?`, `${metal} g de un metal arden por completo y forman ${metal + gas} g de óxido. ¿Cuánto oxígeno se unió al metal?`], unit: 'g', a: gas,
+                            traps: [[2 * metal + gas, 'The oxide already contains the metal. Subtract.', 'El óxido ya contiene el metal. Resta.']],
+                            steps: [`Mass is never lost or made in a reaction: ${metal + gas} − ${metal} = ${gas} g.`, `En una reacción la masa no se pierde ni se crea: ${metal + gas} − ${metal} = ${gas} g.`] };
+                    },
+                    () => { // neutrons
+                        const [en, es, z, mass] = oneOf([['carbon', 'carbono', 6, 14], ['sodium', 'sodio', 11, 23], ['chlorine', 'cloro', 17, 37], ['iron', 'hierro', 26, 56], ['copper', 'cobre', 29, 63], ['oxygen', 'oxígeno', 8, 18]]);
+                        return { q: [`An atom of ${en} has ${z} protons and a mass number of ${mass}. How many neutrons does it have?`, `Un átomo de ${es} tiene ${z} protones y número de masa ${mass}. ¿Cuántos neutrones tiene?`], a: mass - z,
+                            traps: [[mass + z, 'The mass number already counts the protons.', 'El número de masa ya cuenta los protones.'], [z, 'That is the number of protons.', 'Esa es la cantidad de protones.']],
+                            steps: [`Mass number = protons + neutrons, so ${mass} − ${z} = ${mass - z}.`, `Número de masa = protones + neutrones, así que ${mass} − ${z} = ${mass - z}.`] };
+                    },
+                    () => { // grams to moles
+                        const [name, molar] = oneOf([['H₂O', 18], ['CO₂', 44], ['CH₄', 16], ['NaOH', 40], ['O₂', 32]]), n = dice(2, 12) / 2;
+                        return { q: [`One mole of ${name} has a mass of ${molar} g. How many moles are in ${n * molar} g?`, `Un mol de ${name} tiene una masa de ${molar} g. ¿Cuántos moles hay en ${n * molar} g?`], unit: 'mol', a: n,
+                            traps: [[n * molar * molar, 'Divide by the mass of one mole.', 'Divide entre la masa de un mol.']],
+                            steps: [`${n * molar} g ÷ ${molar} g per mole = ${n} mol.`, `${n * molar} g ÷ ${molar} g por mol = ${n} mol.`] };
+                    },
+                    () => { // ratio from a balanced equation
+                        const n = 2 * dice(2, 15);
+                        return { q: [`2H₂ + O₂ → 2H₂O. How many O₂ molecules react with ${n} H₂ molecules?`, `2H₂ + O₂ → 2H₂O. ¿Cuántas moléculas de O₂ reaccionan con ${n} moléculas de H₂?`], a: n / 2,
+                            traps: [[n, 'The numbers in front show 2 H₂ for every 1 O₂.', 'Los números de delante muestran 2 H₂ por cada O₂.'], [2 * n, 'It is the other way around: half as many O₂.', 'Es al revés: la mitad de O₂.']],
+                            steps: [`Every 2 H₂ need 1 O₂, so ${n} ÷ 2 = ${n / 2}.`, `Cada 2 H₂ necesitan 1 O₂, así que ${n} ÷ 2 = ${n / 2}.`] };
+                    }
+                ],
+                high: [
+                    () => { // average atomic mass
+                        const low = dice(10, 80), high = low + 2, share = 5 * dice(1, 9), a = (low * (100 - share) + high * share) / 100;
+                        return { q: [`An element has two isotopes: ${100 - share}% have a mass of ${low} amu and ${share}% have a mass of ${high} amu. What is its average atomic mass?`, `Un elemento tiene dos isótopos: el ${100 - share}% tiene masa ${low} u y el ${share}% tiene masa ${high} u. ¿Cuál es su masa atómica media?`], unit: ['amu', 'u'], d: 1, a,
+                            traps: [[low + 1, 'That is a plain average. Weight each mass by its share.', 'Ese es el promedio simple. Pondera cada masa por su proporción.'], [(low * share + high * (100 - share)) / 100, 'The two percentages are swapped.', 'Los dos porcentajes están cambiados.']],
+                            steps: [`${low} × ${num((100 - share) / 100, 2)} + ${high} × ${num(share / 100, 2)} = ${num(a, 2)}.`, `${low} × ${num((100 - share) / 100, 2)} + ${high} × ${num(share / 100, 2)} = ${num(a, 2)}.`] };
+                    },
+                    () => { // ideal gas law
+                        const n = dice(1, 6) / 2, celsius = dice(0, 80), v = dice(5, 30), a = n * GAS_R * (celsius + 273) / v;
+                        return { q: [`${n} mol of an ideal gas fills ${v} L at ${celsius} °C. What is its pressure? Use R = 0.08206 L·atm/(mol·K).`, `${n} mol de un gas ideal ocupan ${v} L a ${celsius} °C. ¿Cuál es su presión? Usa R = 0.08206 L·atm/(mol·K).`], unit: 'atm', d: 1, a,
+                            traps: [[n * GAS_R * celsius / v, 'Change the temperature to kelvin first: add 273.', 'Primero pasa la temperatura a kelvin: suma 273.'], [n * GAS_R * (celsius + 273), 'Now divide by the volume.', 'Ahora divide entre el volumen.']],
+                            steps: [`P = nRT ÷ V = ${n} × 0.08206 × ${celsius + 273} ÷ ${v} = ${num(a, 2)} atm.`, `P = nRT ÷ V = ${n} × 0.08206 × ${celsius + 273} ÷ ${v} = ${num(a, 2)} atm.`] };
+                    },
+                    () => { // limiting reactant
+                        const x = dice(1, 8), extra = dice(1, 4), short = oneOf(['N', 'H']), n2 = short === 'N' ? x : x + extra, h2 = short === 'N' ? 3 * x + extra : 3 * x;
+                        return { q: [`N₂ + 3H₂ → 2NH₃. You mix ${n2} mol of N₂ with ${h2} mol of H₂ and they react completely. How many moles of NH₃ form?`, `N₂ + 3H₂ → 2NH₃. Mezclas ${n2} mol de N₂ con ${h2} mol de H₂ y reaccionan por completo. ¿Cuántos moles de NH₃ se forman?`], unit: 'mol', a: 2 * x,
+                            traps: [[short === 'N' ? 2 * h2 / 3 : 2 * n2, 'That one is left over. The other reactant runs out first.', 'De ese sobra. El otro reactivo se acaba primero.'], [n2 + h2, 'Moles do not simply add. Use the numbers in the equation.', 'Los moles no se suman sin más. Usa los números de la ecuación.']],
+                            steps: [`${n2} mol of N₂ needs ${3 * n2} mol of H₂, and there are ${h2}. ${short === 'N' ? 'N₂' : 'H₂'} runs out first, so ${2 * x} mol of NH₃ form.`, `${n2} mol de N₂ necesitan ${3 * n2} mol de H₂, y hay ${h2}. Se acaba primero el ${short === 'N' ? 'N₂' : 'H₂'}, así que se forman ${2 * x} mol de NH₃.`] };
+                    },
+                    () => { // half-life
+                        const half = dice(2, 12) * 5, times = dice(2, 5), end = dice(1, 9), start = end * 2 ** times;
+                        return { q: [`A first-order reaction has a half-life of ${half} s. It starts with ${start} mmol of reactant. How much is left after ${half * times} s?`, `Una reacción de primer orden tiene una vida media de ${half} s. Empieza con ${start} mmol de reactivo. ¿Cuánto queda tras ${half * times} s?`], unit: 'mmol', a: end,
+                            traps: [[start / (2 * times), 'Halve it again for each half-life. Do not divide once by a bigger number.', 'Divídelo entre 2 en cada vida media, no una sola vez entre un número mayor.'], [start - end, 'That is how much reacted.', 'Eso es lo que reaccionó.'], [end * 2, 'That is one half-life too few.', 'Falta una vida media.']],
+                            steps: [`${half * times} ÷ ${half} = ${times} half-lives, and ${start} ÷ 2^${times} = ${end}.`, `${half * times} ÷ ${half} = ${times} vidas medias, y ${start} ÷ 2^${times} = ${end}.`] };
+                    },
+                    () => { // q = mcΔT
+                        const m = 50 * dice(1, 8), from = dice(15, 30), rise = dice(5, 50), a = m * 4.18 * rise / 1000;
+                        return { q: [`How much heat warms ${m} g of water from ${from} °C to ${from + rise} °C? The specific heat of water is 4.18 J/(g·°C). Answer in kJ.`, `¿Cuánto calor calienta ${m} g de agua de ${from} °C a ${from + rise} °C? El calor específico del agua es 4.18 J/(g·°C). Responde en kJ.`], unit: 'kJ', d: 1, a,
+                            traps: [[a * 1000, 'That is in joules. Divide by 1,000.', 'Eso está en julios. Divide entre 1,000.'], [m * 4.18 * (from + rise) / 1000, 'Use the change in temperature, not the final one.', 'Usa el cambio de temperatura, no la final.']],
+                            steps: [`q = mcΔT = ${m} × 4.18 × ${rise} = ${num(a * 1000)} J, or ${num(a, 2)} kJ.`, `q = mcΔT = ${m} × 4.18 × ${rise} = ${num(a * 1000)} J, o sea ${num(a, 2)} kJ.`] };
+                    },
+                    () => { // titration of a strong acid
+                        const acid = 5 * dice(2, 10), base = oneOf([100, 200, 250, 500]), used = dice(5, 40), a = base * used / acid;
+                        return { q: [`It takes ${used} mL of ${base} mM NaOH to reach the equivalence point with ${acid} mL of HCl. What is the concentration of the HCl, in millimolar (mM)?`, `Hacen falta ${used} mL de NaOH ${base} mM para llegar al punto de equivalencia con ${acid} mL de HCl. ¿Cuál es la concentración del HCl, en milimolar (mM)?`], unit: 'mM', d: 1, a,
+                            traps: [[base * acid / used, 'The volumes are swapped. Find the moles of base first.', 'Los volúmenes están cambiados. Primero halla los moles de base.'], [base, 'That is the base. The volumes are different, so the concentrations are too.', 'Esa es la de la base. Los volúmenes no son iguales, así que las concentraciones tampoco.']],
+                            steps: [`At the equivalence point the moles match. NaOH: ${base} × ${used} = ${base * used} μmol. HCl: ${base * used} ÷ ${acid} = ${num(a, 2)} mM.`, `En el punto de equivalencia los moles son iguales. NaOH: ${base} × ${used} = ${base * used} μmol. HCl: ${base * used} ÷ ${acid} = ${num(a, 2)} mM.`] };
+                    },
+                    () => { // pH of a strong base or acid
+                        const c = dice(1, 9), power = dice(2, 5), base = oneOf([true, false]), p = power - Math.log10(c), a = base ? 14 - p : p, name = base ? 'NaOH' : 'HCl';
+                        return { q: [`What is the pH of ${c} × 10<sup>−${power}</sup> M ${name} at 25 °C?`, `¿Cuál es el pH de una solución de ${name} ${c} × 10<sup>−${power}</sup> M a 25 °C?`], d: 1, a,
+                            traps: [[14 - a, base ? 'That is the pOH. Subtract it from 14.' : 'That is the pOH.', base ? 'Ese es el pOH. Réstalo de 14.' : 'Ese es el pOH.'], [power, 'The number in front matters too. Take −log of the whole concentration.', 'El número de delante también cuenta. Calcula −log de toda la concentración.']],
+                            steps: base ? [`NaOH is a strong base, so [OH⁻] = ${c} × 10<sup>−${power}</sup> and pOH = ${num(p, 2)}. Then pH = 14 − ${num(p, 2)} = ${num(a, 2)}.`, `NaOH es una base fuerte, así que [OH⁻] = ${c} × 10<sup>−${power}</sup> y pOH = ${num(p, 2)}. Luego pH = 14 − ${num(p, 2)} = ${num(a, 2)}.`]
+                                : [`HCl is a strong acid, so all of it ionizes: pH = −log(${c} × 10<sup>−${power}</sup>) = ${num(a, 2)}.`, `HCl es un ácido fuerte, así que se ioniza todo: pH = −log(${c} × 10<sup>−${power}</sup>) = ${num(a, 2)}.`] };
+                    },
+                    () => { // equilibrium constant
+                        const a0 = dice(1, 5), b = dice(1, 5), c = dice(2, 9), a = c * c / (a0 * b);
+                        return { q: [`For A + B ⇌ 2C, the concentrations at equilibrium are [A] = ${a0} M, [B] = ${b} M and [C] = ${c} M. What is Kc?`, `Para A + B ⇌ 2C, las concentraciones en el equilibrio son [A] = ${a0} M, [B] = ${b} M y [C] = ${c} M. ¿Cuánto vale Kc?`], d: 1, a,
+                            traps: [[c / (a0 * b), 'The 2 in front of C becomes a power.', 'El 2 delante de C se vuelve un exponente.'], [2 * c / (a0 * b), 'The 2 is a power, not a multiplier.', 'El 2 es un exponente, no un multiplicador.'], [a0 * b / (c * c), 'Products go on top.', 'Los productos van arriba.']],
+                            steps: [`Kc = [C]² ÷ ([A][B]) = ${c * c} ÷ ${a0 * b} = ${num(a, 2)}.`, `Kc = [C]² ÷ ([A][B]) = ${c * c} ÷ ${a0 * b} = ${num(a, 2)}.`] };
+                    }
+                ]
+            },
+            apcalc: {
+                middle: [
+                    () => { // average rate of change
+                        const from = dice(8, 25), rate = dice(-4, 6) || 3, hours = dice(2, 6);
+                        return { q: [`It is ${from} °C at noon and ${from + rate * hours} °C ${hours} hours later. What is the average change per hour?`, `Hay ${from} °C a mediodía y ${from + rate * hours} °C ${hours} horas después. ¿Cuál es el cambio medio por hora?`], unit: ['°C per hour', '°C por hora'], signed: true, a: rate,
+                            traps: [[rate * hours, 'That is the whole change. Divide by the hours.', 'Ese es el cambio total. Divide entre las horas.'], [-rate, 'Check the sign: later minus earlier.', 'Revisa el signo: lo de después menos lo de antes.']],
+                            steps: [`(${from + rate * hours} − ${from}) ÷ ${hours} = ${rate} °C per hour.`, `(${from + rate * hours} − ${from}) ÷ ${hours} = ${rate} °C por hora.`] };
+                    },
+                    () => { // slope
+                        const x = dice(0, 5), run = dice(1, 5), y = dice(0, 9), m = dice(1, 6);
+                        return { q: [`What is the slope of the line through (${x}, ${y}) and (${x + run}, ${y + m * run})?`, `¿Cuál es la pendiente de la recta que pasa por (${x}, ${y}) y (${x + run}, ${y + m * run})?`], a: m,
+                            traps: [[1 / m, 'That is run over rise. Put the change in y on top.', 'Eso es al revés. El cambio en y va arriba.'], [m * run, 'That is the rise. Divide by the run.', 'Eso es lo que sube. Divide entre lo que avanza.']],
+                            steps: [`Rise ÷ run = ${m * run} ÷ ${run} = ${m}.`, `Subida ÷ avance = ${m * run} ÷ ${run} = ${m}.`] };
+                    },
+                    () => { // area with rectangles
+                        const w = dice(2, 5), h = range(4).map(() => dice(2, 12));
+                        return { q: [`Sparky covers a hill with 4 rectangles, each ${w} m wide. Their heights are ${h.join(', ')} m. What is the total area?`, `Sparky cubre una colina con 4 rectángulos de ${w} m de ancho. Sus alturas son ${h.join(', ')} m. ¿Cuál es el área total?`], unit: 'm²', a: w * sum(h),
+                            traps: [[sum(h), 'Those are only the heights. Multiply by the width.', 'Esas son solo las alturas. Multiplica por el ancho.'], [4 * w * sum(h), 'Each rectangle counts once. Do not multiply by 4.', 'Cada rectángulo cuenta una vez. No multipliques por 4.']],
+                            steps: [`${w} × (${h.join(' + ')}) = ${w} × ${sum(h)} = ${w * sum(h)} m².`, `${w} × (${h.join(' + ')}) = ${w} × ${sum(h)} = ${w * sum(h)} m².`] };
+                    },
+                    () => { // distance under a speed graph
+                        const v = 2 * dice(2, 10), up = dice(2, 8), flat = dice(3, 12);
+                        return { q: [`A rover speeds up steadily from 0 to ${v} m/s in ${up} s, then keeps that speed for ${flat} s. How far does it go in all?`, `Un robot acelera de forma constante de 0 a ${v} m/s en ${up} s y luego mantiene esa rapidez ${flat} s. ¿Cuánto recorre en total?`], unit: 'm', a: v * up / 2 + v * flat,
+                            traps: [[v * (up + flat), 'It was slower while speeding up. That part is a triangle on the graph.', 'Iba más lento mientras aceleraba. Esa parte es un triángulo en la gráfica.'], [v * flat, 'Add the distance while it was speeding up.', 'Suma lo que recorrió mientras aceleraba.']],
+                            steps: [`The distance is the area under the speed graph: ½ × ${up} × ${v} + ${flat} × ${v} = ${v * up / 2} + ${v * flat} = ${v * up / 2 + v * flat} m.`, `La distancia es el área bajo la gráfica de rapidez: ½ × ${up} × ${v} + ${flat} × ${v} = ${v * up / 2} + ${v * flat} = ${v * up / 2 + v * flat} m.`] };
+                    },
+                    () => { // closing in on a value
+                        const a = dice(2, 12), c = dice(1, 9), below = oneOf([true, false]), at = k => num(a + (below ? -1 : 1) * c / 10 ** k, 4);
+                        return { q: ['These values get closer and closer to one number. Which number?', 'Estos valores se acercan cada vez más a un número. ¿A cuál?'], code: range(4).map(k => at(k + 1)).join('\n'), a,
+                            traps: [[Number(at(4)), 'It keeps moving. Find the number it never quite passes.', 'Sigue moviéndose. Busca el número que nunca llega a pasar.']],
+                            steps: [`The gap to ${a} is ${range(3).map(k => num(c / 10 ** (k + 1), 4)).join(', ')} and keeps shrinking. That number is called the limit.`, `La distancia hasta ${a} es ${range(3).map(k => num(c / 10 ** (k + 1), 4)).join(', ')} y sigue bajando. Ese número se llama límite.`] };
+                    },
+                    () => { // area with a fixed fence
+                        const w = dice(3, 14), l = dice(3, 20);
+                        return { q: [`A rectangular garden uses ${2 * (w + l)} m of fence in all and is ${w} m wide. What is its area?`, `Un jardín rectangular usa ${2 * (w + l)} m de cerca en total y mide ${w} m de ancho. ¿Cuál es su área?`], unit: 'm²', a: w * l,
+                            traps: [[w * (2 * (w + l) - w), 'The fence goes around all four sides. Halve it first.', 'La cerca rodea los cuatro lados. Primero divídela entre 2.'], [l, 'That is the length. Multiply it by the width.', 'Ese es el largo. Multiplícalo por el ancho.'], [w * (2 * (w + l) - 2 * w), 'What is left is two sides. Halve it for one.', 'Lo que queda son dos lados. Divídelo entre 2.']],
+                            steps: [`Half the fence is ${w + l} m, so the length is ${w + l} − ${w} = ${l} m. The area is ${w} × ${l} = ${w * l} m².`, `La mitad de la cerca es ${w + l} m, así que el largo es ${w + l} − ${w} = ${l} m. El área es ${w} × ${l} = ${w * l} m².`] };
+                    }
+                ],
+                high: [
+                    () => { // a limit with a hole
+                        const a = dice(1, 9), b = dice(1, 9);
+                        return { q: [`What is the limit of (x² ${b === a ? '' : `${b > a ? '+' : '−'} ${Math.abs(b - a) === 1 ? '' : Math.abs(b - a)}x `}− ${a * b}) ÷ (x − ${a}) as x approaches ${a}?`, `¿Cuál es el límite de (x² ${b === a ? '' : `${b > a ? '+' : '−'} ${Math.abs(b - a) === 1 ? '' : Math.abs(b - a)}x `}− ${a * b}) ÷ (x − ${a}) cuando x tiende a ${a}?`], a: a + b,
+                            traps: [[0, '0 ÷ 0 is not 0. Factor the top first.', '0 ÷ 0 no es 0. Primero factoriza la parte de arriba.'], [b, `Now put ${a} in for x.`, `Ahora sustituye x por ${a}.`]],
+                            steps: [`The top factors into (x − ${a})(x + ${b}). Cancel x − ${a}, and x + ${b} approaches ${a + b}.`, `Arriba se factoriza como (x − ${a})(x + ${b}). Cancela x − ${a}, y x + ${b} tiende a ${a + b}.`] };
+                    },
+                    () => { // power rule
+                        const a = dice(2, 5), b = dice(2, 9), at = dice(1, 4);
+                        return { q: [`f(x) = ${a}x³ − ${b}x². What is f′(${at})?`, `f(x) = ${a}x³ − ${b}x². ¿Cuánto vale f′(${at})?`], signed: true, a: 3 * a * at * at - 2 * b * at,
+                            traps: [[a * at ** 3 - b * at * at, 'That is f, not its derivative.', 'Eso es f, no su derivada.'], [a * at * at - b * at, 'Bring each power down in front as a multiplier.', 'Baja cada exponente como multiplicador.']],
+                            steps: [`f′(x) = ${3 * a}x² − ${2 * b}x. At ${at}: ${3 * a * at * at} − ${2 * b * at} = ${3 * a * at * at - 2 * b * at}.`, `f′(x) = ${3 * a}x² − ${2 * b}x. En ${at}: ${3 * a * at * at} − ${2 * b * at} = ${3 * a * at * at - 2 * b * at}.`] };
+                    },
+                    () => { // chain rule
+                        const a = dice(2, 5), n = dice(2, 4), at = dice(1, 2), b = dice(1, 4) - a * at, inside = a * at + b, show = `(${a}x ${b < 0 ? '−' : '+'} ${Math.abs(b)})`;
+                        if (b === 0) return PRACTICE.apcalc.high[2]();
+                        return { q: [`y = ${show}<sup>${n}</sup>. What is dy/dx at x = ${at}?`, `y = ${show}<sup>${n}</sup>. ¿Cuánto vale dy/dx en x = ${at}?`], a: n * inside ** (n - 1) * a,
+                            traps: [[n * inside ** (n - 1), 'Multiply by the derivative of the inside.', 'Multiplica por la derivada de lo de adentro.'], [inside ** n, 'That is y, not its derivative.', 'Eso es y, no su derivada.']],
+                            steps: [`dy/dx = ${n}${show}${n > 2 ? `<sup>${n - 1}</sup>` : ''} × ${a}. At x = ${at} the inside is ${inside}: ${n} × ${inside ** (n - 1)} × ${a} = ${n * inside ** (n - 1) * a}.`, `dy/dx = ${n}${show}${n > 2 ? `<sup>${n - 1}</sup>` : ''} × ${a}. En x = ${at} lo de adentro vale ${inside}: ${n} × ${inside ** (n - 1)} × ${a} = ${n * inside ** (n - 1) * a}.`] };
+                    },
+                    () => { // related rates
+                        const r = dice(2, 12), dr = dice(1, 5), a = 2 * Math.PI * r * dr;
+                        return { q: [`A circular ripple's radius grows at ${dr} cm/s. How fast is its area growing when the radius is ${r} cm?`, `El radio de una onda circular crece a ${dr} cm/s. ¿A qué ritmo crece su área cuando el radio mide ${r} cm?`], unit: 'cm²/s', d: 1, a,
+                            traps: [[Math.PI * r * r * dr, 'Take the derivative of πr² first.', 'Primero deriva πr².'], [2 * Math.PI * r, 'Multiply by how fast the radius grows.', 'Multiplica por lo rápido que crece el radio.']],
+                            steps: [`A = πr², so dA/dt = 2πr × dr/dt = 2π × ${r} × ${dr} = ${num(a)} cm²/s.`, `A = πr², así que dA/dt = 2πr × dr/dt = 2π × ${r} × ${dr} = ${num(a)} cm²/s.`] };
+                    },
+                    () => { // optimization
+                        const w = dice(4, 20), fence = 4 * w;
+                        return { q: [`You have ${fence} m of fence for a rectangular garden. One side is a wall and needs no fence. What is the largest area you can enclose?`, `Tienes ${fence} m de cerca para un jardín rectangular. Un lado es una pared y no necesita cerca. ¿Cuál es el área más grande que puedes cercar?`], unit: 'm²', a: 2 * w * w,
+                            traps: [[w * w, 'A square is best with four fenced sides. Here only three need fence.', 'El cuadrado es lo mejor con cuatro lados cercados. Aquí solo tres necesitan cerca.'], [w, 'That is the best width. Now find the area.', 'Ese es el mejor ancho. Ahora halla el área.']],
+                            steps: [`A = w(${fence} − 2w), so A′ = ${fence} − 4w, which is 0 at w = ${w}. The area is ${w} × ${2 * w} = ${2 * w * w} m². A″ is negative, so it is a maximum.`, `A = w(${fence} − 2w), así que A′ = ${fence} − 4w, que vale 0 en w = ${w}. El área es ${w} × ${2 * w} = ${2 * w * w} m². A″ es negativa, así que es un máximo.`] };
+                    },
+                    () => { // definite integral
+                        const a = dice(1, 4), b = dice(1, 9), end = dice(2, 5);
+                        return { q: [`What is the integral of ${3 * a}x² + ${b} from x = 0 to x = ${end}?`, `¿Cuánto vale la integral de ${3 * a}x² + ${b} desde x = 0 hasta x = ${end}?`], a: a * end ** 3 + b * end,
+                            traps: [[3 * a * end * end + b, 'That is the height at the end. Find an antiderivative first.', 'Esa es la altura al final. Primero halla una antiderivada.'], [6 * a * end, 'That is the derivative. Go the other way.', 'Esa es la derivada. Ve al revés.'], [a * end ** 3 + b, `The antiderivative of ${b} is ${b}x.`, `La antiderivada de ${b} es ${b}x.`]],
+                            steps: [`An antiderivative is ${a > 1 ? a : ''}x³ + ${b > 1 ? b : ''}x. At ${end} it is ${a * end ** 3} + ${b * end} = ${a * end ** 3 + b * end}, and at 0 it is 0.`, `Una antiderivada es ${a > 1 ? a : ''}x³ + ${b > 1 ? b : ''}x. En ${end} vale ${a * end ** 3} + ${b * end} = ${a * end ** 3 + b * end}, y en 0 vale 0.`] };
+                    },
+                    () => { // a differential equation
+                        const k = oneOf([-0.5, -0.3, -0.2, 0.1, 0.2, 0.3]), start = dice(2, 9) * 10, time = dice(2, 6), a = start * Math.exp(k * time), shown = String(k).replace('-', '−');
+                        return { q: [`dy/dt = ${shown}y and y = ${start} at t = 0. What is y at t = ${time}?`, `dy/dt = ${shown}y e y = ${start} en t = 0. ¿Cuánto vale y en t = ${time}?`], d: 1, a,
+                            traps: [[start * (1 + k * time), 'That uses the starting rate the whole time. The rate changes as y changes.', 'Eso usa el ritmo inicial todo el tiempo. El ritmo cambia cuando cambia y.'], [k * start, 'That is dy/dt at the start.', 'Eso es dy/dt al inicio.']],
+                            steps: [`Separate and integrate: y = ${start}e<sup>${shown}t</sup>. At t = ${time} that is ${num(a, 2)}.`, `Separa e integra: y = ${start}e<sup>${shown}t</sup>. En t = ${time} vale ${num(a, 2)}.`] };
+                    },
+                    () => { // area between curves
+                        const m = dice(2, 9), a = m ** 3 / 6;
+                        return { q: [`What is the area of the region between y = ${m}x and y = x²?`, `¿Cuál es el área de la región entre y = ${m}x e y = x²?`], d: 1, a,
+                            traps: [[m ** 3 / 2, 'That is the area under the line. Subtract the area under the curve.', 'Esa es el área bajo la recta. Resta el área bajo la curva.'], [m ** 3 / 3, 'That is the area under y = x². Subtract it from the area under the line.', 'Esa es el área bajo y = x². Réstala del área bajo la recta.']],
+                            steps: [`They meet at x = 0 and x = ${m}. The line is on top, so integrate ${m}x − x²: ${num(m ** 3 / 2, 2)} − ${num(m ** 3 / 3, 2)} = ${num(a, 2)}.`, `Se cruzan en x = 0 y x = ${m}. La recta va arriba, así que integra ${m}x − x²: ${num(m ** 3 / 2, 2)} − ${num(m ** 3 / 3, 2)} = ${num(a, 2)}.`] };
+                    }
+                ]
+            },
+            apem: {
+                middle: [
+                    () => { // Ohm's law
+                        const i = dice(1, 8), r = dice(2, 15);
+                        return { q: [`A ${i * r} V battery is connected to a ${r} Ω resistor. What is the current?`, `Una batería de ${i * r} V se conecta a una resistencia de ${r} Ω. ¿Cuál es la corriente?`], unit: 'A', a: i,
+                            traps: [[i * r * r, 'Divide the voltage by the resistance.', 'Divide el voltaje entre la resistencia.']],
+                            steps: [`I = V ÷ R = ${i * r} ÷ ${r} = ${i} A.`, `I = V ÷ R = ${i * r} ÷ ${r} = ${i} A.`] };
+                    },
+                    () => { // series
+                        const i = dice(1, 4), one = dice(1, 9), two = dice(1, 9), v = i * (one + two);
+                        return { q: [`Two resistors, ${one} Ω and ${two} Ω, are in series with a ${v} V battery. What is the current?`, `Dos resistencias, de ${one} Ω y ${two} Ω, están en serie con una batería de ${v} V. ¿Cuál es la corriente?`], unit: 'A', a: i,
+                            traps: [[v / one, 'The current goes through both resistors, so add them.', 'La corriente pasa por las dos resistencias, así que súmalas.'], [v / two, 'The current goes through both resistors, so add them.', 'La corriente pasa por las dos resistencias, así que súmalas.'], [one + two, 'That is the total resistance. Now use Ohm\'s law.', 'Esa es la resistencia total. Ahora usa la ley de Ohm.']],
+                            steps: [`In series, resistances add: ${one} + ${two} = ${one + two} Ω. Then ${v} ÷ ${one + two} = ${i} A.`, `En serie las resistencias se suman: ${one} + ${two} = ${one + two} Ω. Luego ${v} ÷ ${one + two} = ${i} A.`] };
+                    },
+                    () => { // parallel
+                        const [r1, r2] = oneOf([[2, 3], [3, 4], [4, 6], [2, 6], [3, 6], [4, 12], [6, 12]]), v = 12;
+                        return { q: [`A 12 V battery feeds two lamps in parallel, one of ${r1} Ω and one of ${r2} Ω. What total current leaves the battery?`, `Una batería de 12 V alimenta dos lámparas en paralelo, una de ${r1} Ω y otra de ${r2} Ω. ¿Qué corriente total sale de la batería?`], unit: 'A', a: v / r1 + v / r2,
+                            traps: [[v / (r1 + r2), 'That is for lamps in series. In parallel each lamp gets the full 12 V.', 'Eso es para lámparas en serie. En paralelo cada una recibe los 12 V.'], [v / r1, 'Add the current of the other lamp.', 'Suma la corriente de la otra lámpara.'], [v / r2, 'Add the current of the other lamp.', 'Suma la corriente de la otra lámpara.']],
+                            steps: [`Each lamp gets 12 V: ${v} ÷ ${r1} = ${v / r1} A and ${v} ÷ ${r2} = ${v / r2} A. Together, ${v / r1 + v / r2} A.`, `Cada lámpara recibe 12 V: ${v} ÷ ${r1} = ${v / r1} A y ${v} ÷ ${r2} = ${v / r2} A. En total, ${v / r1 + v / r2} A.`] };
+                    },
+                    () => { // power
+                        const v = oneOf([5, 6, 9, 12, 24]), i = dice(1, 6);
+                        return { q: [`Sparky's motor runs on ${v} V and draws ${i} A. How much power does it use?`, `El motor de Sparky funciona con ${v} V y consume ${i} A. ¿Cuánta potencia usa?`], unit: 'W', a: v * i,
+                            traps: [[v / i, 'That is the resistance. Power is voltage times current.', 'Esa es la resistencia. La potencia es voltaje por corriente.'], [v + i, 'Multiply them.', 'Multiplícalos.']],
+                            steps: [`P = V × I = ${v} × ${i} = ${v * i} W.`, `P = V × I = ${v} × ${i} = ${v * i} W.`] };
+                    },
+                    () => { // net charge
+                        const p = dice(5, 25), e = p + (dice(-4, 5) || 3);
+                        return { q: [`A speck of dust has ${p} protons and ${e} electrons. What is its net charge, in units of e?`, `Una mota de polvo tiene ${p} protones y ${e} electrones. ¿Cuál es su carga neta, en unidades de e?`], signed: true, a: p - e,
+                            traps: [[e - p, 'Electrons are negative, so extra electrons make the charge negative.', 'Los electrones son negativos: si sobran, la carga es negativa.'], [p + e, 'Opposite charges cancel out.', 'Las cargas opuestas se cancelan.']],
+                            steps: [`${p} − ${e} = ${String(p - e).replace('-', '−')}. Neutrons have no charge, so they do not matter.`, `${p} − ${e} = ${String(p - e).replace('-', '−')}. Los neutrones no tienen carga, así que no cuentan.`] };
+                    },
+                    () => { // inverse square
+                        const k = dice(2, 5), f = dice(1, 9);
+                        return { q: [`Two charged balls push each other with ${f * k * k} N. You move them ${k} times as far apart. What is the force now?`, `Dos bolas cargadas se empujan con ${f * k * k} N. Las pones ${k} veces más lejos. ¿Cuál es la fuerza ahora?`], unit: 'N', a: f,
+                            traps: [[f * k, 'The distance is squared in Coulomb\'s law.', 'En la ley de Coulomb la distancia va al cuadrado.'], [f * k ** 4, 'Farther apart means a weaker force.', 'Más lejos significa menos fuerza.']],
+                            steps: [`${k} times the distance divides the force by ${k}² = ${k * k}: ${f * k * k} ÷ ${k * k} = ${f} N.`, `${k} veces la distancia divide la fuerza entre ${k}² = ${k * k}: ${f * k * k} ÷ ${k * k} = ${f} N.`] };
+                    }
+                ],
+                high: [
+                    () => { // Coulomb's law
+                        const q1 = dice(1, 9), q2 = dice(1, 9), cm = oneOf([10, 20, 30, 50]), a = 0.009 * q1 * q2 / (cm / 100) ** 2;
+                        return { q: [`Charges of ${q1} μC and ${q2} μC are ${cm} cm apart. How strongly do they push each other? Use k = 9.0 × 10<sup>9</sup> N·m²/C².`, `Dos cargas de ${q1} μC y ${q2} μC están a ${cm} cm. ¿Con qué fuerza se empujan? Usa k = 9.0 × 10<sup>9</sup> N·m²/C².`], unit: 'N', d: 1, a,
+                            traps: [[0.009 * q1 * q2 / (cm / 100), 'The distance is squared.', 'La distancia va al cuadrado.'], [0.009 * q1 * q2 / cm ** 2, 'Change centimeters to meters first.', 'Primero pasa los centímetros a metros.']],
+                            steps: [`F = kq₁q₂ ÷ r² = 0.009 × ${q1} × ${q2} ÷ ${cm / 100}² = ${num(a, 2)} N. The 0.009 is 9.0 × 10<sup>9</sup> with both μC changed to C.`, `F = kq₁q₂ ÷ r² = 0.009 × ${q1} × ${q2} ÷ ${cm / 100}² = ${num(a, 2)} N. El 0.009 es 9.0 × 10<sup>9</sup> con los dos μC pasados a C.`] };
+                    },
+                    () => { // potential
+                        const q = dice(1, 9) * oneOf([-1, 1]), r = dice(1, 6) / 2, a = 9 * q / r;
+                        return { q: [`What is the electric potential ${r} m from a point charge of ${String(q).replace('-', '−')} nC, taking V = 0 far away? Use k = 9.0 × 10<sup>9</sup> N·m²/C².`, `¿Cuál es el potencial eléctrico a ${r} m de una carga puntual de ${String(q).replace('-', '−')} nC, con V = 0 muy lejos? Usa k = 9.0 × 10<sup>9</sup> N·m²/C².`], unit: 'V', d: 1, signed: true, a,
+                            traps: [[9 * q / (r * r), 'That is the field. Potential divides by r only once.', 'Ese es el campo. El potencial divide entre r una sola vez.'], [-a, 'The potential has the same sign as the charge.', 'El potencial tiene el mismo signo que la carga.']],
+                            steps: [`V = kq ÷ r = 9 × ${q < 0 ? `(−${-q})` : q} ÷ ${r} = ${num(a, 2).replace('-', '−')} V. The nano cancels the 10<sup>9</sup>.`, `V = kq ÷ r = 9 × ${q < 0 ? `(−${-q})` : q} ÷ ${r} = ${num(a, 2).replace('-', '−')} V. El nano cancela el 10<sup>9</sup>.`] };
+                    },
+                    () => { // energy in a capacitor
+                        const c = 2 * dice(1, 25), v = oneOf([2, 4, 5, 6, 10, 12]);
+                        return { q: [`A ${c} μF capacitor is charged to ${v} V. How much energy does it store, in microjoules?`, `Un condensador de ${c} μF se carga a ${v} V. ¿Cuánta energía guarda, en microjulios?`], unit: 'μJ', a: c * v * v / 2,
+                            traps: [[c * v * v, 'Do not forget the ½ at the front.', 'No olvides el ½ del principio.'], [c * v, 'That is the charge, Q = CV.', 'Esa es la carga, Q = CV.'], [c * v / 2, 'The voltage is squared.', 'El voltaje va al cuadrado.']],
+                            steps: [`U = ½CV² = ½ × ${c} × ${v * v} = ${c * v * v / 2} μJ.`, `U = ½CV² = ½ × ${c} × ${v * v} = ${c * v * v / 2} μJ.`] };
+                    },
+                    () => { // series and parallel together
+                        const r = dice(1, 9), [p, q] = oneOf([[3, 6], [4, 12], [6, 12], [10, 15], [20, 30], [5, 20]]), pair = p * q / (p + q);
+                        return { q: [`A ${r} Ω resistor is in series with a pair in parallel, ${p} Ω and ${q} Ω. What is the equivalent resistance?`, `Una resistencia de ${r} Ω está en serie con un par en paralelo, de ${p} Ω y ${q} Ω. ¿Cuál es la resistencia equivalente?`], unit: 'Ω', a: r + pair,
+                            traps: [[r + p + q, 'That treats all three as series. Combine the parallel pair first.', 'Eso trata las tres como si estuvieran en serie. Primero combina el par en paralelo.'], [pair, 'That is the parallel pair. Add the one in series.', 'Ese es el par en paralelo. Suma la que está en serie.']],
+                            steps: [`The pair: 1 ÷ (1/${p} + 1/${q}) = ${num(pair)} Ω. Add ${r}: ${num(r + pair)} Ω.`, `El par: 1 ÷ (1/${p} + 1/${q}) = ${num(pair)} Ω. Suma ${r}: ${num(r + pair)} Ω.`] };
+                    },
+                    () => { // charging capacitor
+                        const r = dice(1, 9), c = dice(1, 9) * 100, v = oneOf([5, 6, 9, 12]), n = dice(1, 3), tau = r * c / 1000, a = v * (1 - Math.exp(-n));
+                        return { q: [`An empty ${c} μF capacitor charges through ${r} kΩ from a ${v} V battery. What is the capacitor's voltage after ${num(n * tau)} s?`, `Un condensador vacío de ${c} μF se carga a través de ${r} kΩ con una batería de ${v} V. ¿Qué voltaje tiene el condensador tras ${num(n * tau)} s?`], unit: 'V', d: 1, a,
+                            traps: [[v - a, 'That is the voltage across the resistor.', 'Ese es el voltaje en la resistencia.'], [v, 'It gets close to the battery voltage but is not there yet.', 'Se acerca al voltaje de la batería, pero aún no llega.']],
+                            steps: [`τ = RC = ${num(tau)} s, so this is ${n === 1 ? 'one time constant' : `${n} time constants`}. V = ${v}(1 − e<sup>−${n}</sup>) = ${num(a, 2)} V.`, `τ = RC = ${num(tau)} s, así que ${n === 1 ? 'es una constante de tiempo' : `son ${n} constantes de tiempo`}. V = ${v}(1 − e<sup>−${n}</sup>) = ${num(a, 2)} V.`] };
+                    },
+                    () => { // force on a wire
+                        const b = dice(1, 9) / 10, i = dice(2, 12), l = dice(1, 8) / 2, a = b * i * l;
+                        return { q: [`A straight wire ${l} m long carries ${i} A at a right angle to a ${b} T magnetic field. What is the force on it?`, `Un cable recto de ${l} m lleva ${i} A en ángulo recto con un campo magnético de ${b} T. ¿Qué fuerza recibe?`], unit: 'N', d: 1, a,
+                            traps: [[b * i / l, 'Multiply by the length too.', 'Multiplica también por la longitud.'], [i * l, 'Multiply by the magnetic field.', 'Multiplica por el campo magnético.']],
+                            steps: [`F = ILB = ${i} × ${l} × ${b} = ${num(a, 2)} N. At a right angle sin θ is 1.`, `F = ILB = ${i} × ${l} × ${b} = ${num(a, 2)} N. En ángulo recto sen θ vale 1.`] };
+                    },
+                    () => { // field near a long wire
+                        const i = dice(1, 20), cm = oneOf([1, 2, 4, 5, 10]), a = 20 * i / cm;
+                        return { q: [`A long straight wire carries ${i} A. What is the magnetic field ${cm} cm away, in microteslas? Use μ₀ = 4π × 10<sup>−7</sup> T·m/A.`, `Un cable recto y largo lleva ${i} A. ¿Cuál es el campo magnético a ${cm} cm, en microteslas? Usa μ₀ = 4π × 10<sup>−7</sup> T·m/A.`], unit: 'μT', a,
+                            traps: [[a / 100, 'Change centimeters to meters first.', 'Primero pasa los centímetros a metros.'], [a / cm, 'Divide by the distance once. This field does not fall with the square.', 'Divide entre la distancia una sola vez. Este campo no cae con el cuadrado.'], [Math.PI * a, 'Do not forget the π in 2πr.', 'No olvides el π de 2πr.']],
+                            steps: [`B = μ₀I ÷ (2πr) = 2 × 10<sup>−7</sup> × ${i} ÷ ${cm / 100} = ${num(a, 2)} μT.`, `B = μ₀I ÷ (2πr) = 2 × 10<sup>−7</sup> × ${i} ÷ ${cm / 100} = ${num(a, 2)} μT.`] };
+                    },
+                    () => { // Faraday's law
+                        const turns = 10 * dice(1, 20), area = dice(1, 9) / 100, change = dice(1, 8) / 10, time = oneOf([0.1, 0.2, 0.5]), a = turns * area * change / time;
+                        return { q: [`A coil has ${turns} turns, each with an area of ${area} m². The field straight through it rises by ${change} T in ${time} s. What is the size of the induced emf?`, `Una bobina tiene ${turns} vueltas, cada una con un área de ${area} m². El campo que la atraviesa de frente sube ${change} T en ${time} s. ¿Cuánto vale la fem inducida, sin signo?`], unit: 'V', d: 1, a,
+                            traps: [[a / turns, 'That is for one turn. Multiply by the number of turns.', 'Eso es para una vuelta. Multiplica por el número de vueltas.'], [turns * area * change * time, 'Divide by the time. A faster change gives a bigger emf.', 'Divide entre el tiempo. Un cambio más rápido da más fem.']],
+                            steps: [`emf = N × ΔΦ ÷ Δt = ${turns} × ${area} × ${change} ÷ ${time} = ${num(a, 2)} V.`, `fem = N × ΔΦ ÷ Δt = ${turns} × ${area} × ${change} ÷ ${time} = ${num(a, 2)} V.`] };
+                    }
+                ]
             }
         };
 
         /* ==========================================================
-         * BIOLOGY AND CYBERSECURITY LABS
+         * LABS BUILT FROM COLLEGE BOARD UNITS
          * ========================================================== */
-        // Unit names and numbers follow the AP Biology (fall 2025) and AP Cybersecurity (fall 2026) course descriptions.
+        // Unit names and numbers follow the course descriptions for AP Biology (fall 2025), AP Cybersecurity (fall 2026),
+        // AP Chemistry (fall 2024), AP Calculus AB (fall 2020) and AP Physics C: Electricity and Magnetism (fall 2024).
         // The explanations, drawings, puzzles and problems are our own. Text is [English, Spanish]
         const CODONS = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'; // first, second, third base in the order U C A G
         const AMINO = { F: 'Phe', L: 'Leu', S: 'Ser', Y: 'Tyr', '*': 'STOP', C: 'Cys', W: 'Trp', P: 'Pro', H: 'His', Q: 'Gln', R: 'Arg', I: 'Ile', M: 'Met', T: 'Thr', N: 'Asn', K: 'Lys', V: 'Val', A: 'Ala', D: 'Asp', E: 'Glu', G: 'Gly' };
@@ -9295,6 +9590,63 @@ y(t) = 25 · t − 5 · t²</pre>
         // Wrong passwords per account in one hour. true = someone is guessing passwords there
         const LOGIN_FAILS = [[0], [1], [3], [22, true], [0], [2], [6], [1], [14, true], [4], [1], [5, true]];
         const RWX = n => (n & 4 ? 'r' : '-') + (n & 2 ? 'w' : '-') + (n & 1 ? 'x' : '-');
+
+        // Chemistry: symbol, name, the two isotopes' masses, the real share of the heavier one and the average on the periodic table
+        const ISOTOPES = [['B', ['Boron', 'Boro'], 10.013, 11.009, 80, 10.81], ['Cl', ['Chlorine', 'Cloro'], 34.969, 36.966, 24, 35.45], ['Cu', ['Copper', 'Cobre'], 62.930, 64.928, 31, 63.55]];
+        const CARBON_BONDS = [[['C–C, single', 'C–C, simple'], 154, 347], [['C=C, double', 'C=C, doble'], 134, 614], [['C≡C, triple', 'C≡C, triple'], 120, 839]]; // length in pm, energy in kJ/mol
+        const GAS_R = 0.08206;
+        const METALS = [[['Lead', 'Plomo'], 0.129], [['Copper', 'Cobre'], 0.385], [['Iron', 'Hierro'], 0.449], [['Aluminum', 'Aluminio'], 0.897]]; // specific heat in J/(g·°C)
+        const K_VALUES = [0.1, 0.25, 0.5, 1, 2, 4, 10];
+        const ACIDS = [[['Strong', 'Fuerte'], 1e7], ['pKa 3.0', 1e-3], ['pKa 4.8', 10 ** -4.8], ['pKa 6.0', 1e-6]];
+        const ELECTRODES = [['Zn', ['Zinc', 'Zinc'], -0.76, 2, '#c3cfd6'], ['Fe', ['Iron', 'Hierro'], -0.44, 2, '#9aa3a8'], ['Pb', ['Lead', 'Plomo'], -0.13, 2, '#7d8790'], ['Cu', ['Copper', 'Cobre'], 0.34, 2, '#d98452'], ['Ag', ['Silver', 'Plata'], 0.80, 1, '#e6ebee']];
+
+        // Concentration left after a time, for a reaction of order 0, 1 or 2
+        const leftAfter = (order, start, k, time) => (order === 0 ? Math.max(0, start - k * time) : order === 1 ? start * Math.exp(-k * time) : start / (1 + k * start * time));
+
+        // pH after adding 0.10 M NaOH to 25 mL of acid: finds the pH where positive and negative charges balance
+        function titrationPh(acid, ka, added) {
+            const total = 25 + added, sodium = 0.1 * added / total, all = acid * 25 / total;
+            let low = 0, high = 14;
+            for (let i = 0; i < 50; i++) {
+                const mid = (low + high) / 2, h = 10 ** -mid;
+                if (sodium + h > 1e-14 / h + all * ka / (ka + h)) low = mid;
+                else high = mid;
+            }
+            return low;
+        }
+
+        // Physics: Coulomb's constant in N·m²/C²
+        const COULOMB = 8.99e9;
+        const DIELECTRICS = [[['Air', 'Aire'], 1, '#ffffff'], [['Paper', 'Papel'], 3.5, '#f0e4c4'], [['Glass', 'Vidrio'], 5, '#bfe3f3']];
+
+        const signed = (n, d = 1) => num(n, d).replace(/^-0$/, '0').replace('-', '−');
+        const arrowPath = (x, y, length, turn, color = '#0f2e36') => `<path transform="translate(${x} ${y}) rotate(${turn})" d="M0-3H${length - 11}v-6L${length} 0 ${length - 11} 9V3H0z" fill="${color}"/>`;
+
+        // A graph whose axes can go below 0. curve draws a function and leaves out what falls outside the frame
+        function plane([x0, x1], [y0, y1], xName, yName, draw) {
+            const X = v => 62 + (v - x0) / (x1 - x0) * 400, Y = v => 172 - (v - y0) / (y1 - y0) * 134;
+            const curve = (f, { from = x0, to = x1, color = 'var(--lab)', width = 3.5, dash = '' } = {}) => {
+                let pen = false, d = '';
+                for (let i = 0; i <= 240; i++) {
+                    const x = from + (to - from) * i / 240, y = f(x);
+                    if (y >= y0 && y <= y1) { d += `${pen ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`; pen = true; } else pen = false;
+                }
+                return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+            };
+            const dot = (x, y, color = '#ff7d48', r = 8) => (y >= y0 && y <= y1 ? `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${r}" fill="${color}" stroke="#0f2e36" stroke-width="2"/>` : '');
+            const axisX = x0 < 0 && x1 > 0 ? 0 : x0, axisY = y0 < 0 && y1 > 0 ? 0 : y0;
+            return `<path d="M${X(axisX)} 38V172M62 ${Y(axisY)}H462" fill="none" stroke="#4a656e" stroke-width="1.5"/>
+                ${svgText(54, 43, signed(y1), 'text-anchor="end"')}${svgText(54, 177, signed(y0), 'text-anchor="end"')}${svgText(58, 194, signed(x0))}${svgText(462, 194, signed(x1), 'text-anchor="end"')}
+                ${svgText(4, 20, inLang(yName))}${svgText(262, 212, inLang(xName), 'text-anchor="middle"')}${draw({ X, Y, curve, dot })}`;
+        }
+
+        // Calculus: the curve under the rectangles, and the outline of the vase
+        const hill = x => 1 + x * x / 4;
+        const vase = x => 1 + x * x / 8;
+        const LIMIT_GAPS = [1, 0.5, 0.25, 0.1, 0.01, 0.001];
+        const SECANT_GAPS = [2, 1, 0.5, 0.1, 0.01];
+        const SUM_KINDS = [['Left edge', 'Borde izquierdo'], ['Middle', 'Centro'], ['Right edge', 'Borde derecho']];
+        const CUBICS = [0, 1, 2.25, 4];
 
         const UNIT_LABS = {
             apbio: {
@@ -9504,6 +9856,334 @@ y(t) = 25 · t − 5 · t²</pre>
                                 : (digits[0] & 6) !== 6 ? ['The owner cannot both read and change the file. Is that what you want?', 'El dueño no puede leer y cambiar el archivo. ¿Es lo que quieres?'] : ['Strangers cannot read or change it. Now check that the group has only what it needs.', 'Los demás no pueden leerlo ni cambiarlo. Revisa que el grupo tenga solo lo que necesita.']
                         }) }
                 ]
+            },
+            apchem: {
+                view: 'viewApChem', key: 'chem', solved: { a: false, b: false, c: false },
+                title: ['AP® Chemistry lab', 'Laboratorio de AP® Chemistry'],
+                intro: ['Nine units, from atoms to batteries. Pick one, move the sliders and see how matter responds.', 'Nueve unidades, de los átomos a las baterías. Elige una, mueve los controles y mira cómo responde la materia.'],
+                goals: [['Balance reactions and count particles', 'Ajustar reacciones y contar partículas'], ['Reaction speed, heat and equilibrium', 'Velocidad, calor y equilibrio'], ['Titrations and batteries', 'Titulaciones y baterías']],
+                art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.5)"/>
+                    <g stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"><path d="M218 78v30l-34 60q-4 8 6 8h84q10 0 6-8l-34-60V78z" fill="#fff"/><path d="M201 138l-17 30q-4 8 6 8h84q10 0 6-8l-17-30z" fill="#74c5ee"/><path d="M212 78h40" stroke-width="6" stroke-linecap="round"/><path d="M316 92v66a18 18 0 0 0 36 0V92z" fill="#fff"/><path d="M316 126v32a18 18 0 0 0 36 0v-32z" fill="#ff7d48"/><path d="M311 92h46" stroke-width="6" stroke-linecap="round"/><path d="M378 92v66a18 18 0 0 0 36 0V92z" fill="#fff"/><path d="M378 112v46a18 18 0 0 0 36 0v-46z" fill="#ffc93c"/><path d="M373 92h46" stroke-width="6" stroke-linecap="round"/></g><g fill="#fff"><circle cx="222" cy="158" r="5"/><circle cx="244" cy="150" r="4"/><circle cx="334" cy="146" r="4"/></g>`,
+                listTitle: ['9 units of AP® Chemistry', '9 unidades de AP® Chemistry'],
+                listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad.'],
+                source: ['Units follow the College Board\'s AP® Chemistry course description, effective fall 2024.', 'Las unidades siguen la descripción del curso AP® Chemistry de College Board, vigente desde otoño de 2024.'],
+                puzzles: ['Three chemistry puzzles', 'Tres retos de química'],
+                puzzlesIntro: ['Balance a flame, find a rate law in a table and choose a buffer.', 'Ajusta una llama, halla una ley de velocidad en una tabla y elige una solución amortiguadora.'],
+                units: [
+                    { name: ['Atomic Structure and Properties', 'Estructura y propiedades atómicas'], meta: '7–9%', bench: ['Weigh a mix of isotopes', 'Pesa una mezcla de isótopos'],
+                        text: ['Atoms of one element can have different numbers of neutrons. These isotopes have different masses. A mass spectrum shows how common each one is, and the average atomic mass weights each mass by its share.', 'Los átomos de un elemento pueden tener distinto número de neutrones. Estos isótopos tienen masas distintas. Un espectro de masas muestra qué tan común es cada uno, y la masa atómica media pondera cada masa por su proporción.'],
+                        sliders: [{ label: ['Element', 'Elemento'], min: 0, max: 2, value: 1, show: v => tr(...ISOTOPES[v][1]) }, { label: ['Share of the heavier isotope', 'Proporción del isótopo más pesado'], min: 0, max: 100, value: 50, show: v => `${v}%` }],
+                        run: ([pick, share]) => {
+                            const [symbol, name, light, heavy, real, table] = ISOTOPES[pick], mean = (light * (100 - share) + heavy * share) / 100;
+                            const bar = (x, percent, mass) => `<rect x="${x - 34}" y="${172 - percent * 1.2}" width="68" height="${percent * 1.2}" fill="var(--lab)"/>${svgText(x, 164 - percent * 1.2, `${percent}%`, 'text-anchor="middle"')}${svgText(x, 192, `${symbol}-${Math.round(mass)}`, 'text-anchor="middle"')}`;
+                            return {
+                                metrics: [[['Average mass', 'Masa media'], `${num(mean, 2)} ${tr('amu', 'u')}`], [['On the periodic table', 'En la tabla periódica'], `${table} ${tr('amu', 'u')}`], [['Difference', 'Diferencia'], num(Math.abs(mean - table), 2)]],
+                                art: `<path d="M62 38V172H462" fill="none" stroke="#4a656e" stroke-width="1.5"/>${svgText(4, 20, tr('Share of the atoms', 'Proporción de átomos'))}${bar(170, 100 - share, light)}${bar(350, share, heavy)}${svgText(262, 214, tr('Mass number', 'Número de masa'), 'text-anchor="middle"')}`,
+                                note: Math.abs(share - real) <= 1 ? [`That matches natural ${name[0].toLowerCase()}: about ${real}% is the heavier isotope.`, `Coincide con el ${name[1].toLowerCase()} natural: cerca del ${real}% es el isótopo más pesado.`]
+                                    : mean > table ? ['Too heavy. Real samples have less of the heavier isotope.', 'Demasiado pesada. Las muestras reales tienen menos del isótopo pesado.'] : ['Too light. Real samples have more of the heavier isotope.', 'Demasiado ligera. Las muestras reales tienen más del isótopo pesado.']
+                            };
+                        } },
+                    { name: ['Compound Structure and Properties', 'Estructura y propiedades de los compuestos'], meta: '7–9%', bench: ['Bring two atoms together', 'Acerca dos átomos'],
+                        text: ['Two atoms settle at the distance where their potential energy is lowest. That distance is the bond length, and the depth of the dip is the bond energy. More shared pairs make a shorter, stronger bond.', 'Dos átomos se quedan a la distancia donde su energía potencial es mínima. Esa distancia es la longitud del enlace, y la profundidad del valle es su energía. Más pares compartidos dan un enlace más corto y fuerte.'],
+                        sliders: [{ label: ['Carbon bond', 'Enlace de carbono'], min: 0, max: 2, value: 0, show: v => tr(...CARBON_BONDS[v][0]) }, { label: ['Distance between the atoms', 'Distancia entre los átomos'], min: 100, max: 400, step: 2, value: 250, show: v => `${v} pm` }],
+                        run: ([bond, r]) => {
+                            const [, best, depth] = CARBON_BONDS[bond], energy = x => depth * ((1 - Math.exp(-0.02 * (x - best))) ** 2 - 1), now = energy(r);
+                            return {
+                                metrics: [[['Bond length', 'Longitud del enlace'], `${best} pm`], [['Bond energy', 'Energía del enlace'], `${depth} kJ/mol`], [['Energy here', 'Energía aquí'], `${signed(now, 0)} kJ/mol`]],
+                                art: plane([100, 400], [-900, 300], ['Distance between nuclei (pm)', 'Distancia entre núcleos (pm)'], ['Potential energy (kJ/mol)', 'Energía potencial (kJ/mol)'], g => g.curve(energy) + g.dot(r, Math.min(300, now))),
+                                note: r === best ? ['The lowest point. Moving either way takes energy, so the bond holds here.', 'El punto más bajo. Moverse a cualquier lado cuesta energía, así que el enlace se queda aquí.'] : r < best ? ['Too close. The nuclei repel each other, and the energy climbs steeply.', 'Demasiado cerca. Los núcleos se repelen y la energía sube muy rápido.']
+                                    : r > best + 170 ? ['Far apart, the atoms barely affect each other, so the energy is near 0.', 'Lejos, los átomos casi no se afectan, así que la energía está cerca de 0.'] : ['Attraction pulls the atoms toward the lowest point.', 'La atracción lleva a los átomos hacia el punto más bajo.']
+                            };
+                        } },
+                    { name: ['Properties of Substances and Mixtures', 'Propiedades de sustancias y mezclas'], meta: '18–22%', bench: ['Squeeze a gas', 'Comprime un gas'],
+                        text: ['Gas particles hit the walls, and that push is pressure. More particles, more heat or less space all mean harder or more frequent hits. The ideal gas law puts it together: PV = nRT, with T in kelvin.', 'Las partículas de un gas chocan con las paredes, y ese empuje es la presión. Más partículas, más calor o menos espacio dan choques más fuertes o frecuentes. La ley del gas ideal lo resume: PV = nRT, con T en kelvin.'],
+                        sliders: [{ label: ['Amount of gas (n)', 'Cantidad de gas (n)'], min: 1, max: 6, value: 2, show: v => `${v / 2} mol` }, { label: ['Temperature (T)', 'Temperatura (T)'], min: 200, max: 600, step: 10, value: 300, show: v => `${v} K` }, { label: ['Volume (V)', 'Volumen (V)'], min: 5, max: 50, value: 25, show: v => `${v} L` }],
+                        run: ([half, temp, volume]) => {
+                            const p = half / 2 * GAS_R * temp / volume, wide = volume * 7.4, tail = temp / 600 * 18;
+                            return {
+                                metrics: [[['Pressure', 'Presión'], `${num(p, 2)} atm`], [['Temperature', 'Temperatura'], `${temp - 273} °C`.replace('-', '−')], [['P × V', 'P × V'], `${num(p * volume)} L·atm`]],
+                                art: `<path d="M40 50V180H452M40 50H452" fill="none" stroke="#0f2e36" stroke-width="5" stroke-linecap="round"/><rect x="43" y="53" width="${wide}" height="124" fill="#fff"/><rect x="${43 + wide}" y="53" width="16" height="124" fill="var(--lab)"/><path d="M${59 + wide} 115H470" stroke="var(--lab)" stroke-width="9"/>
+                                    ${range(half * 8).map(i => { const x = 52 + ((i * 0.7549) % 1) * Math.max(4, wide - 18), y = 64 + ((i * 0.5698 + 0.2) % 1) * 102, turn = i * 137.5; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path transform="rotate(${turn})" d="M0 0H-${Math.min(tail, wide / 4).toFixed(1)}" stroke="#ff7d48" stroke-width="2"/><circle r="4.5" fill="#ff7d48" stroke="#0f2e36" stroke-width="1"/></g>`; }).join('')}
+                                    ${svgText(40, 34, tr('Longer tails mean faster particles', 'Colas más largas: partículas más rápidas'))}`,
+                                note: p > 10 ? ['At high pressure real gases start to differ from this law, because particles take up space and attract each other.', 'A alta presión los gases reales se apartan de esta ley, porque las partículas ocupan espacio y se atraen.'] : ['Halve the volume and the pressure doubles. Double the kelvin temperature and it doubles too.', 'Con la mitad del volumen, la presión se duplica. Con el doble de temperatura en kelvin, también.']
+                            };
+                        } },
+                    { name: ['Chemical Reactions', 'Reacciones químicas'], meta: '7–9%', bench: ['What runs out first?', '¿Qué se acaba primero?'],
+                        text: ['A balanced equation is a recipe. Making water takes two H₂ for every O₂: 2H₂ + O₂ → 2H₂O. The reactant that runs out first, the limiting reactant, decides how much product forms. Atoms are never lost.', 'Una ecuación ajustada es una receta. Para hacer agua hacen falta dos H₂ por cada O₂: 2H₂ + O₂ → 2H₂O. El reactivo que se acaba primero, el limitante, decide cuánto producto se forma. Los átomos nunca se pierden.'],
+                        sliders: [{ label: ['H₂ molecules', 'Moléculas de H₂'], min: 0, max: 12, value: 6 }, { label: ['O₂ molecules', 'Moléculas de O₂'], min: 0, max: 8, value: 5 }],
+                        run: ([h2, o2]) => {
+                            const times = Math.min(h2 >> 1, o2), h = h2 - 2 * times, o = o2 - times;
+                            const ball = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#0f2e36" stroke-width="1.5"/>`;
+                            const row = (count, y, one) => range(count).map(i => one(30 + i * 38, y)).join('');
+                            return {
+                                metrics: [[['Water made', 'Agua formada'], 2 * times], [['H₂ left', 'H₂ sobrante'], h], [['O₂ left', 'O₂ sobrante'], o]],
+                                art: `${svgText(10, 24, tr('Water after the reaction', 'Agua tras la reacción'))}${row(2 * times, 62, (x, y) => ball(x - 10, y + 9, 7, '#fff') + ball(x + 10, y + 9, 7, '#fff') + ball(x, y, 11, '#d6452b')) || svgText(10, 66, tr('None', 'Nada'))}
+                                    ${svgText(10, 114, tr('Left over', 'Sobrante'))}${row(h, 142, (x, y) => ball(x - 6, y, 7, '#fff') + ball(x + 6, y, 7, '#fff'))}${row(o, 184, (x, y) => ball(x - 8, y, 11, '#d6452b') + ball(x + 8, y, 11, '#d6452b'))}`,
+                                note: !times ? ['Not enough to react. One round takes two H₂ and one O₂.', 'No alcanza para reaccionar. Cada ronda usa dos H₂ y un O₂.'] : !h && !o ? ['A perfect match. Everything is used up.', 'Proporción perfecta. Se usa todo.']
+                                    : o && h < 2 ? ['H₂ is the limiting reactant. Adding O₂ makes no more water.', 'El H₂ es el reactivo limitante. Añadir O₂ no hace más agua.'] : ['O₂ is the limiting reactant. Adding H₂ makes no more water.', 'El O₂ es el reactivo limitante. Añadir H₂ no hace más agua.']
+                            };
+                        } },
+                    { name: ['Kinetics', 'Cinética'], meta: '7–9%', bench: ['How fast does it fade?', '¿Qué tan rápido se gasta?'],
+                        text: ['The rate law says how speed depends on concentration. In zero order the speed is constant. In first order it drops along with the concentration, so the half-life never changes. In second order it drops with the square.', 'La ley de velocidad dice cómo depende la rapidez de la concentración. En orden cero es constante. En primer orden baja junto con la concentración, así que la vida media no cambia. En segundo orden baja con el cuadrado.'],
+                        sliders: [{ label: ['Order', 'Orden'], min: 0, max: 2, value: 1 }, { label: ['Concentration at the start', 'Concentración inicial'], min: 2, max: 10, value: 10, show: v => `${num(v / 10)} M` }, { label: ['Rate constant (k)', 'Constante de velocidad (k)'], min: 1, max: 10, value: 5, show: v => num(v / 100, 2) }],
+                        run: ([order, tenths, hundredths]) => {
+                            const start = tenths / 10, k = hundredths / 100, half = [start / (2 * k), 0.693 / k, 1 / (k * start)][order];
+                            return {
+                                metrics: [[['After 30 s', 'Tras 30 s'], `${num(leftAfter(order, start, k, 30), 2)} M`], [['First half-life', 'Primera vida media'], `${num(half)} s`], [['Straight-line graph', 'Gráfica recta'], ['[A]', 'ln[A]', '1/[A]'][order]]],
+                                art: unitGraph(range(121).map(i => [i / 2, leftAfter(order, start, k, i / 2)]), 60, 1, ['Time (s)', 'Tiempo (s)'], ['Concentration [A] (M)', 'Concentración [A] (M)'], { mark: half <= 60 ? [half, start / 2] : null }),
+                                note: [['Zero order: a straight line down. k is in M/s.', 'Orden cero: una recta que baja. k está en M/s.'], ['First order: every half-life takes the same time, wherever you start. k is in 1/s. Radioactive decay works this way.', 'Primer orden: cada vida media dura lo mismo, sin importar el inicio. k está en 1/s. Así funciona la desintegración radiactiva.'], ['Second order: each half-life takes twice as long as the one before. k is in 1/(M·s).', 'Segundo orden: cada vida media dura el doble que la anterior. k está en 1/(M·s).']][order]
+                            };
+                        } },
+                    { name: ['Thermochemistry', 'Termoquímica'], meta: '7–9%', bench: ['Hot metal, cool water', 'Metal caliente, agua fría'],
+                        text: ['Drop hot metal into water and heat flows until both reach one temperature. The metal loses what the water gains: q = mcΔT. The specific heat c is the energy that warms 1 gram by 1 °C, and water\'s is unusually high.', 'Si echas metal caliente en agua, el calor fluye hasta que los dos tienen la misma temperatura. El metal pierde lo que gana el agua: q = mcΔT. El calor específico c es la energía que calienta 1 gramo 1 °C, y el del agua es muy alto.'],
+                        sliders: [{ label: ['Metal at 100 °C', 'Metal a 100 °C'], min: 0, max: 3, value: 2, show: v => `${tr(...METALS[v][0])}, c = ${METALS[v][1]}` }, { label: ['Mass of the metal', 'Masa del metal'], min: 50, max: 500, step: 50, value: 200, show: v => `${v} g` }, { label: ['Mass of water at 20 °C', 'Masa de agua a 20 °C'], min: 50, max: 500, step: 50, value: 100, show: v => `${v} g` }],
+                        run: ([pick, metal, water]) => {
+                            const one = metal * METALS[pick][1], two = water * 4.18, end = (100 * one + 20 * two) / (one + two), heat = two * (end - 20) / 1000;
+                            const tube = (x, celsius, color, en, es) => `<rect x="${x - 17}" y="42" width="34" height="126" rx="17" fill="#fff" stroke="#0f2e36" stroke-width="2.5"/><rect x="${x - 11}" y="${160 - celsius * 1.1}" width="22" height="${2 + celsius * 1.1}" rx="8" fill="${color}"/>${svgText(x, 30, `${num(celsius)} °C`, 'text-anchor="middle"')}${svgText(x, 192, tr(en, es), 'text-anchor="middle"')}`;
+                            return {
+                                metrics: [[['Final temperature', 'Temperatura final'], `${num(end)} °C`], [['Heat moved', 'Calor transferido'], `${num(heat)} kJ`], [['Water warms by', 'El agua sube'], `${num(end - 20)} °C`]],
+                                art: `${tube(80, 100, '#ff7d48', 'Metal', 'Metal')}${tube(200, 20, '#74c5ee', 'Water', 'Agua')}${arrowPath(252, 105, 62, 0)}${tube(385, end, '#ffc93c', 'Both, after', 'Los dos, al final')}`,
+                                note: end < 40 ? ['The water barely warms. It takes far more energy per gram than metal does.', 'El agua apenas se calienta. Necesita mucha más energía por gramo que el metal.'] : ['With enough metal the water gets hot, but usually still changes less than the metal does.', 'Con bastante metal el agua se calienta, pero casi siempre cambia menos que el metal.']
+                            };
+                        } },
+                    { name: ['Equilibrium', 'Equilibrio'], meta: '7–9%', bench: ['Which way will it go?', '¿Hacia dónde irá?'],
+                        text: ['In A ⇌ B both directions run at once. At equilibrium they run equally fast, so amounts stop changing. Compare Q = [B] ÷ [A] now with the constant K: if Q is less than K, more B forms. If Q is greater, more A forms.', 'En A ⇌ B las dos direcciones ocurren a la vez. En el equilibrio van igual de rápido y las cantidades dejan de cambiar. Compara Q = [B] ÷ [A] ahora con la constante K: si Q es menor que K, se forma más B. Si es mayor, más A.'],
+                        sliders: [{ label: ['Equilibrium constant (K)', 'Constante de equilibrio (K)'], min: 0, max: 6, value: 5, show: v => K_VALUES[v] }, { label: ['A at the start', 'A al inicio'], min: 1, max: 10, value: 8, show: v => `${num(v / 10)} M` }, { label: ['B at the start', 'B al inicio'], min: 0, max: 10, value: 2, show: v => `${num(v / 10)} M` }],
+                        run: ([pick, a, b]) => {
+                            const k = K_VALUES[pick], q = b / a, all = (a + b) / 10, end = all * k / (1 + k), at = x => end + (b / 10 - end) * Math.exp(-x / 2);
+                            const way = Math.abs(q - k) < 1e-9 ? 0 : Math.sign(k - q);
+                            return {
+                                metrics: [[['Q at the start', 'Q al inicio'], num(q, 2)], [['The reaction goes', 'La reacción va'], way > 0 ? tr('Toward B', 'Hacia B') : way < 0 ? tr('Toward A', 'Hacia A') : tr('Nowhere', 'A ningún lado')], [['At equilibrium', 'En equilibrio'], `A ${num(all - end, 2)}, B ${num(end, 2)}`]],
+                                art: plane([0, 10], [0, 2], ['Time', 'Tiempo'], ['Concentration (M)', 'Concentración (M)'], g => g.curve(x => all - at(x), { color: '#d2491d' }) + g.curve(at) + [[388, 'A', '#d2491d'], [444, 'B', 'var(--lab)']].map(([x, name, color]) => `<path d="M${x - 24} 14H${x - 8}" stroke="${color}" stroke-width="3"/>${svgText(x, 20, name, `class="big" style="fill:${color}"`)}`).join('')),
+                                note: way > 0 ? ['Q is less than K, so A turns into B until Q equals K.', 'Q es menor que K, así que A se convierte en B hasta que Q iguala a K.'] : way < 0 ? ['Q is greater than K, so B turns into A until Q equals K.', 'Q es mayor que K, así que B se convierte en A hasta que Q iguala a K.'] : ['Q equals K. Both directions still run, but nothing changes overall.', 'Q es igual a K. Las dos direcciones siguen, pero en conjunto nada cambia.']
+                            };
+                        } },
+                    { name: ['Acids and Bases', 'Ácidos y bases'], meta: '11–15%', bench: ['Run a titration', 'Haz una titulación'],
+                        text: ['Add 0.10 M NaOH to 25 mL of acid and watch the pH. At the equivalence point the moles of base match the moles of acid, and the curve is steepest. Halfway there, a weak acid\'s pH equals its pKa. Around that point it acts as a buffer.', 'Añade NaOH 0.10 M a 25 mL de ácido y mira el pH. En el punto de equivalencia los moles de base igualan a los de ácido y la curva es más empinada. A mitad de camino, el pH de un ácido débil es igual a su pKa. Cerca de ahí actúa como amortiguador.'],
+                        sliders: [{ label: ['Acid', 'Ácido'], min: 0, max: 3, value: 2, show: v => inLang(ACIDS[v][0]) }, { label: ['Acid concentration', 'Concentración del ácido'], min: 5, max: 15, value: 10, show: v => `${num(v / 100, 2)} M` }, { label: ['Base added', 'Base añadida'], min: 0, max: 50, step: 0.5, value: 5, show: v => `${v} mL` }],
+                        run: ([pick, hundredths, added]) => {
+                            const ka = ACIDS[pick][1], acid = hundredths / 100, equal = 2.5 * hundredths, at = x => titrationPh(acid, ka, x), ph = at(added), weak = pick > 0;
+                            return {
+                                metrics: [[['pH now', 'pH ahora'], num(ph, 2)], [['Equivalence point', 'Punto de equivalencia'], `${num(equal)} mL`], [['pH there', 'pH en ese punto'], num(at(equal))]],
+                                art: plane([0, 50], [0, 14], ['Base added (mL)', 'Base añadida (mL)'], ['pH', 'pH'], g => `<path d="M${g.X(equal)} 38V172" stroke="#4a656e" stroke-width="1.5" stroke-dasharray="6 5"/>${g.curve(at)}${g.dot(added, ph)}`),
+                                note: added === 0 ? weak ? ['Only a small part of a weak acid ionizes, so its pH starts higher than a strong acid\'s.', 'Solo se ioniza una pequeña parte de un ácido débil, así que su pH empieza más alto que el de uno fuerte.'] : ['A strong acid ionizes completely, so the pH starts low.', 'Un ácido fuerte se ioniza por completo, así que el pH empieza bajo.']
+                                    : added === equal ? weak ? ['Equivalence point. Only the conjugate base is left, so the pH is above 7.', 'Punto de equivalencia. Solo queda la base conjugada, así que el pH es mayor que 7.'] : ['Equivalence point. Only water and a neutral salt are left, so the pH is 7.', 'Punto de equivalencia. Solo quedan agua y una sal neutra, así que el pH es 7.']
+                                        : added > equal ? ['Past the equivalence point. The extra NaOH sets the pH.', 'Pasado el punto de equivalencia. El NaOH que sobra decide el pH.'] : !weak ? ['Acid is still left over. The pH stays low until just before the equivalence point.', 'Todavía sobra ácido. El pH sigue bajo hasta justo antes del punto de equivalencia.']
+                                            : Math.abs(added - equal / 2) < 0.5 ? ['Halfway: as much acid as conjugate base, so the pH equals the pKa.', 'A mitad de camino hay tanto ácido como base conjugada, así que el pH es igual al pKa.'] : ['Acid and its conjugate base are both present. This mix is a buffer, so the pH changes slowly.', 'Hay ácido y también su base conjugada. Esta mezcla es amortiguadora, así que el pH cambia despacio.']
+                            };
+                        } },
+                    { name: ['Thermodynamics and Electrochemistry', 'Termodinámica y electroquímica'], meta: '7–9%', bench: ['Build a battery', 'Arma una batería'],
+                        text: ['Put two metals in solutions of their own ions and join them with a wire and a salt bridge. The one with the lower reduction potential gives up electrons. A positive voltage means a negative ΔG°, so the reaction is thermodynamically favored: ΔG° = −nFE°.', 'Pon dos metales en soluciones de sus propios iones y únelos con un cable y un puente salino. El de menor potencial de reducción cede electrones. Un voltaje positivo da ΔG° negativo, así que la reacción es termodinámicamente favorable: ΔG° = −nFE°.'],
+                        sliders: [{ label: ['Left metal', 'Metal izquierdo'], min: 0, max: 4, value: 0, show: v => tr(...ELECTRODES[v][1]) }, { label: ['Right metal', 'Metal derecho'], min: 0, max: 4, value: 3, show: v => tr(...ELECTRODES[v][1]) }],
+                        run: ([left, right]) => {
+                            const L = ELECTRODES[left], R = ELECTRODES[right], volts = Math.abs(L[2] - R[2]), same = left === right, giver = L[2] < R[2] ? L : R, taker = giver === L ? R : L;
+                            const beaker = (x, metal) => `<path d="M${x - 62} 92V200H${x + 62}V92" fill="none" stroke="#0f2e36" stroke-width="3"/><rect x="${x - 60}" y="120" width="120" height="79" fill="#bfe3f3"/><rect x="${x - 15}" y="66" width="30" height="116" rx="3" fill="${metal[4]}" stroke="#0f2e36" stroke-width="2"/>${svgText(x, 112, metal[0], 'class="big" text-anchor="middle"')}`;
+                            return {
+                                metrics: [[['Voltage (E°)', 'Voltaje (E°)'], `${num(volts, 2)} V`], [['Gives up electrons', 'Cede electrones'], same ? tr('Neither', 'Ninguno') : tr(...giver[1])], ['ΔG°', `${signed(-2 * 96485 * volts / 1000, 0)} kJ/mol`]],
+                                art: `${beaker(110, L)}${beaker(370, R)}<path d="M150 178V84H330V178" fill="none" stroke="#ffc93c" stroke-width="17" stroke-linejoin="round"/><path d="M110 66V32H370V66" fill="none" stroke="#0f2e36" stroke-width="3"/><circle cx="240" cy="32" r="24" fill="#fff" stroke="#0f2e36" stroke-width="3"/>${svgText(240, 37, num(volts, 2), 'text-anchor="middle"')}${svgText(240, 116, tr('Salt bridge', 'Puente salino'), 'text-anchor="middle"')}
+                                    ${same ? '' : [160, 292].map(x => arrowPath(giver === L ? x : x + 32, 32, 32, giver === L ? 0 : 180, '#d2491d')).join('')}`,
+                                note: same ? ['Two of the same metal have no difference in potential, so no current flows.', 'Dos metales iguales no tienen diferencia de potencial, así que no hay corriente.']
+                                    : [`Oxidation happens at the ${giver[1][0].toLowerCase()}, the anode. Electrons go through the wire to the ${taker[1][0].toLowerCase()}, the cathode. ΔG° here is for 2 moles of electrons.`, `La oxidación ocurre en el ${giver[1][1].toLowerCase()}, el ánodo. Los electrones van por el cable al ${taker[1][1].toLowerCase()}, el cátodo. Aquí ΔG° es para 2 moles de electrones.`.replace('en el plata', 'en la plata').replace('al plata', 'a la plata')]
+                            };
+                        } }
+                ]
+            },
+            apcalc: {
+                view: 'viewApCalc', key: 'calc', solved: { a: false, b: false, c: false },
+                title: ['AP® Calculus AB lab', 'Laboratorio de AP® Calculus AB'],
+                intro: ['Eight units on how things change and how change adds up. Pick one, move the sliders and watch the graph.', 'Ocho unidades sobre cómo cambian las cosas y cómo se acumula el cambio. Elige una, mueve los controles y mira la gráfica.'],
+                goals: [['Limits and slopes at one point', 'Límites y pendientes en un punto'], ['Rates, highs and lows', 'Ritmos, máximos y mínimos'], ['Areas and volumes', 'Áreas y volúmenes']],
+                art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.4)"/>
+                    <path d="M196 176C236 176 240 82 300 82S364 176 420 176z" fill="#8fd06c" stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"/>${[[228, 26], [250, 62], [272, 85], [294, 93], [316, 87], [338, 62], [360, 34]].map(([x, h]) => `<rect x="${x - 11}" y="${176 - h}" width="22" height="${h}" fill="#ffc93c" stroke="#0f2e36" stroke-width="1.5"/>`).join('')}<path d="M196 176C236 176 240 82 300 82S364 176 420 176" fill="none" stroke="#0f2e36" stroke-width="3"/><path d="M244 82H356" stroke="#ff7d48" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="82" r="8" fill="#fff" stroke="#0f2e36" stroke-width="3"/>`,
+                listTitle: ['8 units of AP® Calculus AB', '8 unidades de AP® Calculus AB'],
+                listNote: ['The percent is each unit\'s share of the multiple-choice questions on the AB exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen AB que toca a cada unidad.'],
+                source: ['Units follow the College Board\'s AP® Calculus AB and BC course description, effective fall 2020.', 'Las unidades siguen la descripción del curso AP® Calculus AB y BC de College Board, vigente desde otoño de 2020.'],
+                puzzles: ['Three calculus puzzles', 'Tres retos de cálculo'],
+                puzzlesIntro: ['Fence the largest garden, read a derivative and estimate a distance.', 'Cerca el jardín más grande, lee una derivada y estima una distancia.'],
+                units: [
+                    { name: ['Limits and Continuity', 'Límites y continuidad'], meta: '10–15%', bench: ['Close in on x = 2', 'Acércate a x = 2'],
+                        text: ['A limit is the value a function gets closer to, whether or not it ever reaches it. Move the two orange points toward x = 2. If the left and right sides close in on the same number, that number is the limit.', 'Un límite es el valor al que se acerca una función, llegue o no a él. Mueve los dos puntos naranjas hacia x = 2. Si el lado izquierdo y el derecho se acercan al mismo número, ese número es el límite.'],
+                        sliders: [{ label: ['Kind of gap at x = 2', 'Tipo de corte en x = 2'], min: 0, max: 2, value: 0, show: v => tr(...[['Hole', 'Hueco'], ['Jump', 'Salto'], ['Vertical asymptote', 'Asíntota vertical']][v]) }, { label: ['Distance from x = 2', 'Distancia hasta x = 2'], min: 0, max: 5, value: 0, show: v => LIMIT_GAPS[v] }],
+                        run: ([kind, step]) => {
+                            const gap = LIMIT_GAPS[step], left = [x => x + 2, x => x + 1, x => 1 / (x - 2) ** 2][kind], right = [x => x + 2, x => 7 - x, x => 1 / (x - 2) ** 2][kind];
+                            const value = f => (kind === 2 ? Math.round(1 / gap ** 2).toLocaleString('en-US') : num(f, 3)), open = (g, y) => g.dot(2, y, '#fff', 6);
+                            return {
+                                metrics: [[[`x = ${num(2 - gap, 3)}`, `x = ${num(2 - gap, 3)}`], value(left(2 - gap))], [[`x = ${num(2 + gap, 3)}`, `x = ${num(2 + gap, 3)}`], value(right(2 + gap))], [['Limit at 2', 'Límite en 2'], kind === 0 ? 4 : tr('None', 'No hay')]],
+                                art: plane([0, 4], [0, 8], ['x', 'x'], ['f(x)', 'f(x)'], g => (kind === 2 ? `<path d="M${g.X(2)} 38V172" stroke="#4a656e" stroke-width="1.5" stroke-dasharray="6 5"/>` : '') + g.curve(left, { to: 1.99 }) + g.curve(right, { from: 2.01 }) + [open(g, 4), open(g, 3) + open(g, 5), ''][kind] + g.dot(2 - gap, left(2 - gap)) + g.dot(2 + gap, right(2 + gap))),
+                                note: [['f(x) = (x² − 4) ÷ (x − 2) has no value at 2, because that would be 0 ÷ 0. Its limit there is still 4.', 'f(x) = (x² − 4) ÷ (x − 2) no tiene valor en 2, porque sería 0 ÷ 0. Aun así, su límite ahí es 4.'], ['The left side closes in on 3 and the right side on 5. They disagree, so there is no limit.', 'El lado izquierdo se acerca a 3 y el derecho a 5. No coinciden, así que no hay límite.'], ['Both sides of 1 ÷ (x − 2)² grow without bound, so no number is the limit. We write ∞ to describe that.', 'Los dos lados de 1 ÷ (x − 2)² crecen sin tope, así que ningún número es el límite. Se escribe ∞ para describirlo.']][kind]
+                            };
+                        } },
+                    { name: ['Differentiation: Definition and Fundamental Properties', 'Derivación: definición y propiedades fundamentales'], meta: '10–15%', bench: ['From two points to one', 'De dos puntos a uno'],
+                        text: ['A line through two points on a curve gives the average rate of change. Bring the second point closer and that line turns into the tangent line. Its slope is the derivative: the rate of change at one instant.', 'Una recta por dos puntos de una curva da el ritmo medio de cambio. Acerca el segundo punto y esa recta se convierte en la tangente. Su pendiente es la derivada: el ritmo de cambio en un instante.'],
+                        sliders: [{ label: ['Point (x)', 'Punto (x)'], min: -6, max: 4, value: 2, show: v => signed(v / 2) }, { label: ['Gap to the second point (h)', 'Distancia al segundo punto (h)'], min: 0, max: 4, value: 0, show: v => SECANT_GAPS[v] }],
+                        run: ([half, step]) => {
+                            const x = half / 2, h = SECANT_GAPS[step], f = v => v * v / 2, slope = x + h / 2;
+                            return {
+                                metrics: [[['Slope through both', 'Pendiente por los dos'], signed(slope, 3)], [['Derivative f′(x)', 'Derivada f′(x)'], signed(x)], [['Difference', 'Diferencia'], num(h / 2, 3)]],
+                                art: plane([-4, 4], [-2, 8], ['x', 'x'], ['f(x) = x² ÷ 2', 'f(x) = x² ÷ 2'], g => g.curve(f) + g.curve(v => f(x) + x * (v - x), { color: '#4a656e', width: 2.5, dash: '7 5' }) + g.curve(v => f(x) + slope * (v - x), { color: '#d2491d', width: 2.5 }) + g.dot(x + h, f(x + h), '#ffc93c') + g.dot(x, f(x))),
+                                note: h <= 0.1 ? ['The two lines almost match. The limit as h goes to 0 is the derivative.', 'Las dos rectas casi coinciden. El límite cuando h tiende a 0 es la derivada.'] : ['The solid line goes through both points. The dashed one is the tangent. Make h smaller.', 'La recta continua pasa por los dos puntos. La discontinua es la tangente. Haz h más pequeña.']
+                            };
+                        } },
+                    { name: ['Differentiation: Composite, Implicit, and Inverse Functions', 'Derivación: funciones compuestas, implícitas e inversas'], meta: '5–10%', bench: ['Speed up a wave', 'Acelera una onda'],
+                        text: ['In y = sin(kx) one function sits inside another. The chain rule multiplies two rates: the slope of the outside, cos(kx), times the rate of the inside, k. Squeezing the wave makes every slope steeper.', 'En y = sen(kx) hay una función dentro de otra. La regla de la cadena multiplica dos ritmos: la pendiente de afuera, cos(kx), por el ritmo de adentro, k. Comprimir la onda hace cada pendiente más empinada.'],
+                        sliders: [{ label: ['Inside rate (k)', 'Ritmo de adentro (k)'], min: 1, max: 4, value: 2 }, { label: ['Point (x)', 'Punto (x)'], min: 0, max: 60, value: 10, show: v => num(v / 10) }],
+                        run: ([k, tenths]) => {
+                            const x = tenths / 10, outer = Math.cos(k * x), slope = k * outer, y = Math.sin(k * x);
+                            return {
+                                metrics: [[['Outside: cos(kx)', 'Afuera: cos(kx)'], signed(outer, 2)], [['Inside: k', 'Adentro: k'], k], [['Slope dy/dx', 'Pendiente dy/dx'], signed(slope, 2)]],
+                                art: plane([0, 6], [-2, 2], ['x', 'x'], [`y = sin(${k === 1 ? '' : k}x)`, `y = sen(${k === 1 ? '' : k}x)`], g => g.curve(v => Math.sin(k * v)) + g.curve(v => y + slope * (v - x), { color: '#d2491d', width: 2.5 }) + g.dot(x, y)),
+                                note: Math.abs(outer) < 0.15 ? ['Close to a peak or a dip, so the slope is close to 0 for any k.', 'Cerca de una cima o un valle, así que la pendiente está cerca de 0 con cualquier k.'] : k === 1 ? ['With k = 1 the inside does not change the slope. Raise k.', 'Con k = 1 lo de adentro no cambia la pendiente. Sube k.'] : [`Forgetting the inside would give ${num(outer, 2)}, which is ${k} times too small.`.replace('-', '−'), `Olvidar lo de adentro daría ${num(outer, 2)}, que es ${k} veces menor de lo debido.`.replace('-', '−')]
+                            };
+                        } },
+                    { name: ['Contextual Applications of Differentiation', 'Aplicaciones de la derivada en contexto'], meta: '10–15%', bench: ['The sliding ladder', 'La escalera que resbala'],
+                        text: ['A 5 m ladder leans on a wall, and its foot slides away at a steady speed. The two distances are tied by x² + y² = 25. Differentiate both sides with respect to time and you get the speed of the top: dy/dt = −(x ÷ y) × dx/dt.', 'Una escalera de 5 m se apoya en una pared y su pie se aleja a rapidez constante. Las dos distancias cumplen x² + y² = 25. Deriva los dos lados respecto al tiempo y tienes la velocidad de arriba: dy/dt = −(x ÷ y) × dx/dt.'],
+                        sliders: [{ label: ['Foot to wall (x)', 'Del pie a la pared (x)'], min: 5, max: 49, value: 30, show: v => `${num(v / 10)} m` }, { label: ['Speed of the foot (dx/dt)', 'Rapidez del pie (dx/dt)'], min: 1, max: 10, value: 5, show: v => `${num(v / 10)} m/s` }],
+                        run: ([tenths, speed]) => {
+                            const x = tenths / 10, v = speed / 10, y = Math.sqrt(25 - x * x), top = x / y * v, foot = 150 + x * 34, head = 196 - y * 34, long = s => Math.min(95, 14 + s * 45);
+                            return {
+                                metrics: [[['Height (y)', 'Altura (y)'], `${num(y, 2)} m`], [['Top falls at', 'Arriba baja a'], `${num(top, 2)} m/s`], ['x ÷ y', num(x / y, 2)]],
+                                art: `<rect x="128" y="10" width="22" height="186" fill="#e8c77c" stroke="#0f2e36" stroke-width="2"/><path d="M60 196H470" stroke="#0f2e36" stroke-width="4"/><path d="M150 ${head}L${foot} 196" stroke="var(--lab)" stroke-width="9" stroke-linecap="round"/>
+                                    ${arrowPath(foot, 182, long(v), 0, '#ff7d48')}${arrowPath(118, Math.min(head, 100), Math.min(long(top), 190 - Math.min(head, 100)), 90, '#d2491d')}${svgText(150 + x * 17, 214, `x = ${num(x)} m`, 'text-anchor="middle"')}${svgText(96, Math.min(head, 100) + 14, 'y', 'class="big" text-anchor="end"')}`,
+                                note: x >= 4.5 ? ['Near the ground the top falls much faster than the foot moves, because y is so small.', 'Cerca del suelo la parte de arriba cae mucho más rápido que el pie, porque y es muy pequeña.'] : y > x ? ['While the ladder is steep, the top moves slower than the foot.', 'Mientras la escalera está empinada, arriba se mueve más lento que el pie.'] : ['The ladder is past 45°, so now the top moves faster than the foot.', 'La escalera pasó de los 45°, así que ahora arriba se mueve más rápido que el pie.']
+                            };
+                        } },
+                    { name: ['Analytical Applications of Differentiation', 'Aplicaciones analíticas de la derivada'], meta: '15–20%', bench: ['Read the shape of a curve', 'Lee la forma de una curva'],
+                        text: ['The first derivative tells you whether a curve rises or falls. The second tells you how it bends: up like a cup when positive, down like a cap when negative. Where f′ = 0, the bend shows whether it is a high or a low.', 'La primera derivada dice si la curva sube o baja. La segunda dice cómo se dobla: como una taza si es positiva, como una gorra si es negativa. Donde f′ = 0, el doblez muestra si es un máximo o un mínimo.'],
+                        sliders: [{ label: ['Point (x)', 'Punto (x)'], min: -30, max: 30, step: 5, value: -25, show: v => signed(v / 10) }, { label: ['Pull on the middle (a)', 'Tirón en el centro (a)'], min: 0, max: 3, value: 2, show: v => CUBICS[v] }],
+                        run: ([tenths, pick]) => {
+                            const x = tenths / 10, a = CUBICS[pick], f = v => v ** 3 / 3 - a * v, slope = x * x - a, bend = 2 * x, flat = Math.abs(slope) < 1e-9;
+                            const shape = flat ? bend > 0 ? ['Local minimum', 'Mínimo local'] : bend < 0 ? ['Local maximum', 'Máximo local'] : ['Flat', 'Plana'] : slope > 0 ? ['Rising', 'Sube'] : ['Falling', 'Baja'];
+                            return {
+                                metrics: [['f′(x) = x² − a', signed(slope, 2)], ['f″(x) = 2x', signed(bend)], [['The curve is', 'La curva está'], inLang(shape)]],
+                                art: plane([-3, 3], [-9, 9], ['x', 'x'], [`f(x) = x³ ÷ 3${a ? ` − ${a === 1 ? '' : a}x` : ''}`, `f(x) = x³ ÷ 3${a ? ` − ${a === 1 ? '' : a}x` : ''}`], g => g.curve(f) + g.curve(v => f(x) + slope * (v - x), { from: Math.max(-3, x - 1), to: Math.min(3, x + 1), color: '#d2491d', width: 3 }) + g.dot(x, f(x))),
+                                note: flat ? bend > 0 ? ['f′ is 0 and f″ is positive, so this is a local minimum.', 'f′ es 0 y f″ es positiva, así que es un mínimo local.'] : bend < 0 ? ['f′ is 0 and f″ is negative, so this is a local maximum.', 'f′ es 0 y f″ es negativa, así que es un máximo local.'] : ['f′ is 0, but it is positive on both sides, so this is neither a high nor a low.', 'f′ es 0, pero es positiva a los dos lados, así que no es máximo ni mínimo.']
+                                    : bend === 0 ? ['f″ changes sign here. This is a point of inflection, where the bend switches.', 'f″ cambia de signo aquí. Es un punto de inflexión, donde cambia el doblez.'] : bend > 0 ? ['f″ is positive: the curve is concave up, and its slope is increasing.', 'f″ es positiva: la curva es cóncava hacia arriba y su pendiente aumenta.'] : ['f″ is negative: the curve is concave down, and its slope is decreasing.', 'f″ es negativa: la curva es cóncava hacia abajo y su pendiente disminuye.']
+                            };
+                        } },
+                    { name: ['Integration and Accumulation of Change', 'Integración y acumulación del cambio'], meta: '15–20%', bench: ['Fill the space with rectangles', 'Llena el espacio con rectángulos'],
+                        text: ['If the curve is a rate, such as liters per minute, the area under it is the total that has built up. Rectangles estimate that area. As they get thinner the sum approaches the exact value, the definite integral.', 'Si la curva es un ritmo, como litros por minuto, el área debajo es el total acumulado. Los rectángulos estiman esa área. Al hacerlos más finos, la suma se acerca al valor exacto, la integral definida.'],
+                        sliders: [{ label: ['Rectangles', 'Rectángulos'], min: 1, max: 40, value: 4 }, { label: ['Height taken at', 'Altura tomada en'], min: 0, max: 2, value: 0, show: v => tr(...SUM_KINDS[v]) }],
+                        run: ([n, kind]) => {
+                            const w = 4 / n, at = i => (i + kind / 2) * w, total = sum(range(n).map(i => hill(at(i)) * w)), exact = 28 / 3;
+                            return {
+                                metrics: [[['Rectangles add up to', 'Los rectángulos suman'], num(total, 3)], [['Exact area', 'Área exacta'], num(exact, 3)], [['Error', 'Error'], signed(total - exact, 3)]],
+                                art: plane([0, 4], [0, 5], ['x', 'x'], ['f(x) = 1 + x² ÷ 4', 'f(x) = 1 + x² ÷ 4'], g => range(n).map(i => `<rect x="${g.X(i * w).toFixed(1)}" y="${g.Y(hill(at(i))).toFixed(1)}" width="${(w * 100).toFixed(1)}" height="${(172 - g.Y(hill(at(i)))).toFixed(1)}" fill="#ffc93c" stroke="#0f2e36" stroke-width="${n > 20 ? 0.75 : 1.5}"/>`).join('') + g.curve(hill)),
+                                note: [['The curve rises, so left edges sit below it and the sum is too small.', 'La curva sube, así que los bordes izquierdos quedan por debajo y la suma se queda corta.'], ['Middle heights miss a little above and a little below, so the errors nearly cancel.', 'Las alturas del centro fallan un poco por arriba y un poco por abajo, así que los errores casi se cancelan.'], ['The curve rises, so right edges stick out above it and the sum is too big.', 'La curva sube, así que los bordes derechos sobresalen y la suma se pasa.']][kind]
+                            };
+                        } },
+                    { name: ['Differential Equations', 'Ecuaciones diferenciales'], meta: '5–10%', bench: ['Follow the slope field', 'Sigue el campo de pendientes'],
+                        text: ['A differential equation gives the slope instead of the curve. In dy/dt = ky, the more there is, the faster it changes. Each short line shows the slope at that spot. A solution follows them from its starting point: y = y₀eᵏᵗ.', 'Una ecuación diferencial da la pendiente en lugar de la curva. En dy/dt = ky, cuanto más hay, más rápido cambia. Cada rayita muestra la pendiente en ese lugar. Una solución las sigue desde su punto inicial: y = y₀eᵏᵗ.'],
+                        sliders: [{ label: ['Growth constant (k)', 'Constante de crecimiento (k)'], min: -5, max: 5, value: -3, show: v => signed(v / 10) }, { label: ['Start (y₀)', 'Inicio (y₀)'], min: 1, max: 9, value: 8 }],
+                        run: ([tenths, start]) => {
+                            const k = tenths / 10, y = time => start * Math.exp(k * time);
+                            return {
+                                metrics: [[['Slope at the start', 'Pendiente al inicio'], signed(k * start)], [['At t = 5', 'En t = 5'], num(y(5), 2)], [k < 0 ? ['Time to halve', 'Tiempo en bajar a la mitad'] : ['Time to double', 'Tiempo en duplicarse'], k ? num(Math.LN2 / Math.abs(k), 2) : tr('Never', 'Nunca')]],
+                                art: plane([0, 10], [0, 10], ['Time (t)', 'Tiempo (t)'], ['y', 'y'], g => `<path d="${range(10).flatMap(i => range(9).map(j => { const turn = Math.atan(k * (j + 1) * 13.4 / 40), dx = 11 * Math.cos(turn), dy = 11 * Math.sin(turn), x = g.X(i + 0.5), at = g.Y(j + 1); return `M${(x - dx).toFixed(1)} ${(at + dy).toFixed(1)}L${(x + dx).toFixed(1)} ${(at - dy).toFixed(1)}`; })).join('')}" stroke="#6d868e" stroke-width="2"/>${g.curve(y)}${g.dot(0, start)}`),
+                                note: k > 0 ? ['Exponential growth. The curve climbs, so its slope keeps getting steeper.', 'Crecimiento exponencial. La curva sube, así que su pendiente es cada vez mayor.'] : k < 0 ? ['Exponential decay. As y shrinks the slope flattens, so y gets close to 0 but never reaches it.', 'Decaimiento exponencial. Cuando y baja, la pendiente se aplana, así que y se acerca a 0 sin llegar.'] : ['With k = 0 every slope is 0, so y never changes.', 'Con k = 0 todas las pendientes son 0, así que y no cambia.']
+                            };
+                        } },
+                    { name: ['Applications of Integration', 'Aplicaciones de la integración'], meta: '10–15%', bench: ['Slice a vase', 'Rebana un jarrón'],
+                        text: ['Spin the curve r = 1 + x² ÷ 8 around the x-axis and it makes a vase lying on its side. Cut it into thin discs. Each has a volume of about πr² times its thickness, and adding infinitely many gives the integral of πr².', 'Gira la curva r = 1 + x² ÷ 8 alrededor del eje x y forma un jarrón acostado. Córtalo en discos finos. Cada uno tiene un volumen de cerca de πr² por su grosor, y sumar infinitos da la integral de πr².'],
+                        sliders: [{ label: ['Length', 'Longitud'], min: 2, max: 8, value: 8, show: v => `${v / 2} dm` }, { label: ['Discs', 'Discos'], min: 1, max: 20, value: 4 }],
+                        run: ([half, n]) => {
+                            const b = half / 2, w = b / n, exact = Math.PI * (b + b ** 3 / 12 + b ** 5 / 320), radius = i => vase((i + 0.5) * w), total = sum(range(n).map(i => Math.PI * radius(i) ** 2 * w));
+                            const S = 32, x = v => 240 - b * S / 2 + v * S, edge = side => range(41).map(i => `${i ? 'L' : 'M'}${x(b * i / 40).toFixed(1)} ${(110 + side * vase(b * i / 40) * S).toFixed(1)}`).join('');
+                            return {
+                                metrics: [[['Discs add up to', 'Los discos suman'], `${num(total, 2)} L`], [['Exact volume', 'Volumen exacto'], `${num(exact, 2)} L`], [['Error', 'Error'], `${num((exact - total) / exact * 100, 2)}%`]],
+                                art: `${range(n).reverse().map(i => { const r = radius(i) * S, a = x(i * w), c = x((i + 1) * w), e = r * 0.22; return `<path d="M${a.toFixed(1)} ${(110 - r).toFixed(1)}H${c.toFixed(1)}A${e.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${c.toFixed(1)} ${(110 + r).toFixed(1)}H${a.toFixed(1)}z" fill="#c9c3ee" stroke="#0f2e36" stroke-width="1.5"/><ellipse cx="${a.toFixed(1)}" cy="110" rx="${e.toFixed(1)}" ry="${r.toFixed(1)}" fill="#fff" stroke="#0f2e36" stroke-width="1.5"/>`; }).join('')}
+                                    <path d="${edge(-1)}${edge(1)}" fill="none" stroke="#d2491d" stroke-width="3"/>${arrowPath(20, 110, 66, 0, '#4a656e')}${svgText(20, 92, 'x', 'class="big"')}`,
+                                note: n === 1 ? ['One disc is a rough guess. Add more.', 'Un solo disco es una estimación burda. Añade más.'] : n < 10 ? ['The orange line is the real edge. More discs follow it more closely.', 'La línea naranja es el borde real. Con más discos se parecen más.'] : ['Thin discs hug the curve, so the sum is almost exact.', 'Los discos finos se pegan a la curva, así que la suma es casi exacta.']
+                            };
+                        } }
+                ]
+            },
+            apem: {
+                view: 'viewApEm', key: 'em', first: 8, solved: { a: false, b: false, c: false },
+                title: ['AP® Physics C: Electricity and Magnetism lab', 'Laboratorio de AP® Physics C: Electricity and Magnetism'],
+                intro: ['Six units on charges, circuits and magnets. They start at 8, because Mechanics is units 1 to 7. Pick one and move the sliders.', 'Seis unidades sobre cargas, circuitos e imanes. Empiezan en la 8, porque Mechanics tiene las unidades 1 a 7. Elige una y mueve los controles.'],
+                goals: [['Electric forces and potential', 'Fuerzas y potencial eléctrico'], ['Capacitors and circuits', 'Condensadores y circuitos'], ['Magnetic forces and induction', 'Fuerzas magnéticas e inducción']],
+                art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.5)"/>
+                    <g stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"><rect x="206" y="128" width="84" height="48" rx="6" fill="#ff7d48"/><path d="M206 128h28v48h-28z" fill="#fff"/><path d="M222 128v-10h14v10M262 128v-10h14v10" fill="#e6ebee"/><path d="M229 118V84H336M269 118V104H316V112" fill="none"/><path d="M344 128a28 28 0 1 1 36 0q-4 5-4 14h-28q0-9-4-14z" fill="#ffc93c"/><path d="M348 142h28v18h-28z" fill="#e6ebee"/><path d="M316 112V151H348" fill="none"/></g><path d="M352 112l6 10 8-14 6 10" fill="none" stroke="#0f2e36" stroke-width="2.5"/><path d="M216 152h9M246 152h12M252 146v12" stroke="#0f2e36" stroke-width="3"/>`,
+                listTitle: ['6 units of AP® Physics C: E&M', '6 unidades de AP® Physics C: E&M'],
+                listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad.'],
+                source: ['Units follow the College Board\'s AP® Physics C: Electricity and Magnetism course description, effective fall 2024.', 'Las unidades siguen la descripción del curso AP® Physics C: Electricity and Magnetism de College Board, vigente desde otoño de 2024.'],
+                puzzles: ['Three electricity puzzles', 'Tres retos de electricidad'],
+                puzzlesIntro: ['Light the base with the right current, push a magnet through a ring and slip glass into a capacitor.', 'Ilumina la base con la corriente justa, empuja un imán por un anillo y mete vidrio en un condensador.'],
+                units: [
+                    { name: ['Electric Charges, Fields, and Gauss\'s Law', 'Cargas eléctricas, campos y ley de Gauss'], meta: '15–25%', bench: ['Push and pull', 'Empuja y atrae'],
+                        text: ['Charges with the same sign repel and opposite signs attract. Coulomb\'s law gives the size of the force: F = k|q₁q₂| ÷ r². Each charge feels the same size of push, even if one is much bigger.', 'Las cargas del mismo signo se repelen y las de signo opuesto se atraen. La ley de Coulomb da el tamaño de la fuerza: F = k|q₁q₂| ÷ r². Las dos sienten una fuerza del mismo tamaño, aunque una sea mucho mayor.'],
+                        sliders: [{ label: ['Left charge (q₁)', 'Carga izquierda (q₁)'], min: -5, max: 5, value: 3, show: v => `${signed(v)} μC` }, { label: ['Right charge (q₂)', 'Carga derecha (q₂)'], min: -5, max: 5, value: -2, show: v => `${signed(v)} μC` }, { label: ['Distance (r)', 'Distancia (r)'], min: 10, max: 100, step: 5, value: 50, show: v => `${v} cm` }],
+                        run: ([q1, q2, cm]) => {
+                            const r = cm / 100, force = COULOMB * Math.abs(q1 * q2) * 1e-12 / (r * r), way = Math.sign(q1 * q2), a = 240 - 40 - cm * 1.2, b = 240 + 40 + cm * 1.2, long = 16 + 50 * Math.min(1, Math.sqrt(force / 22.5));
+                            const ball = (x, q) => `<circle cx="${x}" cy="128" r="${14 + Math.abs(q) * 2.5}" fill="${q > 0 ? '#ff7d48' : q < 0 ? '#74c5ee' : '#fff'}" stroke="#0f2e36" stroke-width="2.5"/>${svgText(x, 135, q > 0 ? '+' : q < 0 ? '−' : '0', 'class="big" text-anchor="middle"')}`;
+                            return {
+                                metrics: [[['Force on each', 'Fuerza en cada una'], `${num(force, 2)} N`], [['They', 'Se'], way > 0 ? tr('Repel', 'Repelen') : way < 0 ? tr('Attract', 'Atraen') : tr('Do nothing', 'Ignoran')], [['Field of q₁ at q₂', 'Campo de q₁ en q₂'], `${num(COULOMB * Math.abs(q1) * 1e-6 / (r * r) / 1000, 0)} kN/C`]],
+                                art: `${ball(a, q1)}${ball(b, q2)}${way ? arrowPath(a, 80, long, way > 0 ? 180 : 0, '#d2491d') + arrowPath(b, 80, long, way > 0 ? 0 : 180, '#d2491d') : ''}<path d="M${a} 176H${b}M${a} 169v14M${b} 169v14" stroke="#4a656e" stroke-width="2"/>${svgText(240, 200, `${cm} cm`, 'text-anchor="middle"')}${svgText(240, 26, tr('Force on each charge', 'Fuerza en cada carga'), 'text-anchor="middle"')}`,
+                                note: !way ? ['A neutral ball feels no force in this model. In real life a nearby charge can still attract it a little by shifting its electrons.', 'Una bola neutra no siente fuerza en este modelo. En la vida real una carga cercana puede atraerla un poco al mover sus electrones.'] : ['Double the distance and the force drops to a quarter. Double one charge and the force doubles.', 'Con el doble de distancia, la fuerza baja a un cuarto. Con el doble de una carga, la fuerza se duplica.']
+                            };
+                        } },
+                    { name: ['Electric Potential', 'Potencial eléctrico'], meta: '10–20%', bench: ['Climb a voltage hill', 'Sube una colina de voltaje'],
+                        text: ['Electric potential is potential energy per unit of charge, measured in volts. Around a point charge, V = kq ÷ r, with 0 far away. The field is the downhill slope of that graph: E = −dV/dr. A steep hill means a strong field.', 'El potencial eléctrico es la energía potencial por unidad de carga, en voltios. Alrededor de una carga puntual, V = kq ÷ r, con 0 muy lejos. El campo es la pendiente cuesta abajo de esa gráfica: E = −dV/dr. Una colina empinada es un campo fuerte.'],
+                        sliders: [{ label: ['Charge (q)', 'Carga (q)'], min: -5, max: 5, value: 4, show: v => `${signed(v)} nC` }, { label: ['Distance (r)', 'Distancia (r)'], min: 10, max: 100, step: 5, value: 30, show: v => `${v} cm` }],
+                        run: ([q, cm]) => {
+                            const V = c => COULOMB * q * 1e-9 / (c / 100), v = V(cm), field = v / (cm / 100);
+                            return {
+                                metrics: [[['Potential (V)', 'Potencial (V)'], `${signed(v)} V`], [['Field (E)', 'Campo (E)'], `${signed(field, 0)} V/m`], [['Energy of +2 nC here', 'Energía de +2 nC aquí'], `${signed(2 * v, 0)} nJ`]],
+                                art: plane([0, 100], [-450, 450], ['Distance (cm)', 'Distancia (cm)'], ['Potential (V)', 'Potencial (V)'], g => g.curve(V, { from: 8 }) + g.curve(c => v - v / cm * (c - cm), { from: Math.max(1, cm - 25), to: Math.min(100, cm + 25), color: '#d2491d', width: 3 }) + g.dot(cm, v)),
+                                note: q > 0 ? ['A positive charge makes a hill. Another positive charge rolls away from it, toward lower potential.', 'Una carga positiva forma una colina. Otra carga positiva rueda alejándose, hacia un potencial más bajo.'] : q < 0 ? ['A negative charge makes a well. A positive charge falls toward it. The minus sign on E means the field points inward.', 'Una carga negativa forma un pozo. Una carga positiva cae hacia ella. El signo menos de E indica que el campo apunta hacia dentro.'] : ['No charge, no potential and no field.', 'Sin carga no hay potencial ni campo.']
+                            };
+                        } },
+                    { name: ['Conductors and Capacitors', 'Conductores y condensadores'], meta: '10–15%', bench: ['Build a capacitor', 'Arma un condensador'],
+                        text: ['Two metal plates with a gap store charge and energy. Capacitance is the charge held per volt, and it depends only on how the capacitor is built: C = κε₀A ÷ d. The material in the gap, a dielectric, raises it. A 9 V battery stays connected here.', 'Dos placas de metal separadas guardan carga y energía. La capacitancia es la carga guardada por voltio, y solo depende de cómo está hecho el condensador: C = κε₀A ÷ d. El material entre las placas, un dieléctrico, la aumenta. Aquí hay una batería de 9 V siempre conectada.'],
+                        sliders: [{ label: ['Plate area (A)', 'Área de la placa (A)'], min: 10, max: 100, step: 10, value: 50, show: v => `${v} cm²` }, { label: ['Gap (d)', 'Separación (d)'], min: 1, max: 10, value: 4, show: v => `${v} mm` }, { label: ['Material in the gap', 'Material entre las placas'], min: 0, max: 2, value: 0, show: v => `${tr(...DIELECTRICS[v][0])}, κ = ${DIELECTRICS[v][1]}` }],
+                        run: ([area, gap, pick]) => {
+                            const [, kappa, color] = DIELECTRICS[pick], pF = kappa * 8.854 * area / gap / 10, half = 40 + area * 1.4, high = 10 + gap * 9, top = 110 - high / 2, bottom = 110 + high / 2, marks = Math.max(1, Math.min(18, Math.round(pF / 443 * 18)));
+                            return {
+                                metrics: [[['Capacitance', 'Capacitancia'], `${num(pF)} pF`], [['Charge on each plate', 'Carga en cada placa'], `${num(pF * 9 / 1000, 2)} nC`], [['Energy stored', 'Energía guardada'], `${num(pF * 81 / 2000, 2)} nJ`]],
+                                art: `<rect x="${240 - half}" y="${top}" width="${2 * half}" height="${high}" fill="${color}"/>${range(5).map(i => { const x = 240 - half + 2 * half * (i + 0.5) / 5; return high > 24 ? arrowPath(x, top + 4, high - 8, 90, '#9aaeb4') : ''; }).join('')}
+                                    <rect x="${240 - half}" y="${top - 13}" width="${2 * half}" height="13" fill="#d2491d"/><rect x="${240 - half}" y="${bottom}" width="${2 * half}" height="13" fill="#1f6fa3"/>${range(marks).map(i => { const x = 240 - half + 2 * half * (i + 0.5) / marks; return svgText(x, top - 18, '+', 'text-anchor="middle"') + svgText(x, bottom + 28, '−', 'text-anchor="middle"'); }).join('')}`,
+                                note: pick ? [`The field here is ${num(9 / gap, 2)} kV/m either way, because the battery fixes the voltage. The dielectric lets the plates hold ${kappa} times the charge.`, `El campo aquí es de ${num(9 / gap, 2)} kV/m con o sin material, porque la batería fija el voltaje. El dieléctrico permite guardar ${kappa} veces la carga.`] : ['Bigger plates or a smaller gap hold more charge at the same voltage. Each + or − stands for some of it.', 'Placas más grandes o más juntas guardan más carga con el mismo voltaje. Cada + o − representa una parte.']
+                            };
+                        } },
+                    { name: ['Electric Circuits', 'Circuitos eléctricos'], meta: '15–25%', bench: ['Charge a capacitor', 'Carga un condensador'],
+                        text: ['Connect a 9 V battery to a resistor and an empty capacitor in one loop. At first the current is largest. As the capacitor fills, it pushes back and the current fades. The time constant τ = RC tells how long that takes: after one τ the capacitor is 63% full.', 'Conecta una batería de 9 V a una resistencia y un condensador vacío en una malla. Al principio la corriente es máxima. Al llenarse, el condensador se opone y la corriente baja. La constante de tiempo τ = RC dice cuánto tarda: tras un τ está lleno al 63%.'],
+                        sliders: [{ label: ['Resistance (R)', 'Resistencia (R)'], min: 1, max: 10, value: 5, show: v => `${v} kΩ` }, { label: ['Capacitance (C)', 'Capacitancia (C)'], min: 100, max: 1000, step: 100, value: 800, show: v => `${v} μF` }, { label: ['Time since the switch closed', 'Tiempo desde el cierre'], min: 0, max: 20, step: 0.5, value: 3, show: v => `${v} s` }],
+                        run: ([r, c, time]) => {
+                            const tau = r * c / 1000, V = x => 9 * (1 - Math.exp(-x / tau)), v = V(time);
+                            return {
+                                metrics: [[['Time constant (τ)', 'Constante de tiempo (τ)'], `${num(tau)} s`], [['Capacitor', 'Condensador'], `${num(v, 2)} V`], [['Current', 'Corriente'], `${num((9 - v) / r, 2)} mA`]],
+                                art: unitGraph(range(201).map(i => [i / 10, V(i / 10)]), 20, 9, ['Time (s)', 'Tiempo (s)'], ['Capacitor voltage (V)', 'Voltaje del condensador (V)'], { mark: [time, v], line: 9 * (1 - Math.exp(-1)) }),
+                                note: time === 0 ? ['An empty capacitor acts like a plain wire, so the current is 9 V ÷ R.', 'Un condensador vacío actúa como un cable, así que la corriente es 9 V ÷ R.'] : time > 5 * tau ? ['Nearly full. The current is almost 0, so the capacitor acts like a break in the circuit.', 'Casi lleno. La corriente es casi 0, así que el condensador actúa como un corte en el circuito.']
+                                    : [`The dashed line is 63% of 9 V. The curve crosses it at τ = ${num(tau)} s. The voltages of the resistor and the capacitor always add to 9 V.`, `La línea discontinua es el 63% de 9 V. La curva la cruza en τ = ${num(tau)} s. Los voltajes de la resistencia y del condensador siempre suman 9 V.`]
+                            };
+                        } },
+                    { name: ['Magnetic Fields and Electromagnetism', 'Campos magnéticos y electromagnetismo'], meta: '10–20%', bench: ['Bend a proton\'s path', 'Curva el camino de un protón'],
+                        text: ['A magnetic field pushes a moving charge sideways, at right angles to both its motion and the field: F = qvB. That push turns the charge without changing its speed, so it goes in a circle of radius r = mv ÷ (qB).', 'Un campo magnético empuja a una carga en movimiento hacia un lado, en ángulo recto con su movimiento y con el campo: F = qvB. Ese empuje la hace girar sin cambiar su rapidez, así que recorre un círculo de radio r = mv ÷ (qB).'],
+                        sliders: [{ label: ['Speed of the proton (v)', 'Rapidez del protón (v)'], min: 2, max: 10, value: 6, show: v => `${v} × 10⁵ m/s` }, { label: ['Field strength (B)', 'Intensidad del campo (B)'], min: 5, max: 25, value: 10, show: v => `${num(v / 100, 2)} T` }, { label: ['Field points', 'El campo apunta'], min: 0, max: 1, value: 0, show: v => (v ? tr('Out of the screen', 'Hacia ti') : tr('Into the screen', 'Hacia la pantalla')) }],
+                        run: ([speed, hundredths, out]) => {
+                            const v = speed * 1e5, B = hundredths / 100, q = 1.602e-19, r = 1.673e-27 * v / (q * B), R = r * 100 * 4.4, x = 240, y = out ? 110 - R : 110 + R, side = out ? 1 : -1;
+                            const mark = (a, b) => (out ? `<circle cx="${a}" cy="${b}" r="2.5" fill="#6d868e"/><circle cx="${a}" cy="${b}" r="7" fill="none" stroke="#6d868e" stroke-width="1.5"/>` : `<path d="M${a - 5} ${b - 5}l10 10M${a + 5} ${b - 5}l-10 10" stroke="#6d868e" stroke-width="2"/>`);
+                            return {
+                                metrics: [[['Radius', 'Radio'], `${num(r * 100)} cm`], [['Force', 'Fuerza'], `${num(q * v * B * 1e15)} fN`], [['One lap takes', 'Una vuelta dura'], `${num(2 * Math.PI * r / v * 1e6, 2)} μs`]],
+                                art: `${range(9).flatMap(i => range(4).map(j => mark(36 + i * 51, 24 + j * 57))).join('')}<circle cx="${x}" cy="110" r="${R}" fill="none" stroke="var(--lab)" stroke-width="4"/>${arrowPath(x, y, 62, 0, '#d2491d')}${arrowPath(x, y, 42, side * 90)}<circle cx="${x}" cy="${y}" r="10" fill="#ff7d48" stroke="#0f2e36" stroke-width="2"/>${svgText(x, y + 5, '+', 'text-anchor="middle"')}`,
+                                note: [`The orange arrow is velocity, and the dark one is force, toward the center. The proton goes ${out ? 'clockwise' : 'counterclockwise'}. A faster proton makes a bigger circle, but each lap takes the same time.`, `La flecha naranja es la velocidad y la oscura es la fuerza, hacia el centro. El protón gira en sentido ${out ? 'horario' : 'antihorario'}. Uno más rápido hace un círculo mayor, pero cada vuelta dura lo mismo.`]
+                            };
+                        } },
+                    { name: ['Electromagnetic Induction', 'Inducción electromagnética'], meta: '10–20%', bench: ['Slide a rod, make a current', 'Desliza una barra, crea corriente'],
+                        text: ['Slide a metal rod along two rails and the loop gets bigger, so more magnetic field passes through it. That changing flux creates an emf, ε = BLv, and drives a current. The current pushes back on the rod, which is Lenz\'s law. The rails are 0.5 m apart.', 'Desliza una barra de metal sobre dos rieles y el circuito crece, así que lo atraviesa más campo magnético. Ese flujo que cambia crea una fem, ε = BLv, y mueve una corriente. La corriente frena la barra: es la ley de Lenz. Los rieles están a 0.5 m.'],
+                        sliders: [{ label: ['Speed of the rod (v)', 'Rapidez de la barra (v)'], min: -8, max: 8, value: 4, show: v => (v ? `${Math.abs(v)} m/s ${v > 0 ? tr('right', 'derecha') : tr('left', 'izquierda')}` : tr('Not moving', 'Quieta')) }, { label: ['Field strength (B)', 'Intensidad del campo (B)'], min: 0, max: 10, value: 6, show: v => `${num(v / 10)} T` }, { label: ['Resistance (R)', 'Resistencia (R)'], min: 1, max: 10, value: 2, show: v => `${v} Ω` }],
+                        run: ([v, tenths, r]) => {
+                            const B = tenths / 10, emf = B * 0.5 * Math.abs(v), current = emf / r, force = B * current * 0.5, x = 280, way = Math.sign(v), on = emf > 0;
+                            return {
+                                metrics: [[['emf (ε)', 'fem (ε)'], `${num(emf, 2)} V`], [['Current', 'Corriente'], `${num(current, 2)} A`], [['Drag on the rod', 'Freno en la barra'], `${num(force, 2)} N`]],
+                                art: `${tenths ? range(9).flatMap(i => range(3).map(j => `<path d="M${71 + i * 45} ${61 + j * 44}l10 10m0-10l-10 10" stroke="#6d868e" stroke-width="2"/>`)).join('') : ''}<path d="M456 42H50V178H456" fill="none" stroke="#0f2e36" stroke-width="5"/><path d="M50 74l-10 6 20 12-20 12 20 12-20 12 20 12-10 6" fill="#fff" stroke="#0f2e36" stroke-width="4" stroke-linejoin="round"/><rect x="${x - 7}" y="34" width="14" height="152" rx="4" fill="var(--lab)" stroke="#0f2e36" stroke-width="2"/>
+                                    ${way ? arrowPath(x + way * 9, 110, 22 + Math.abs(v) * 9, way > 0 ? 0 : 180, '#ff7d48') : ''}${on ? arrowPath(way > 0 ? 190 : 140, 42, 50, way > 0 ? 180 : 0, '#d2491d') + arrowPath(way > 0 ? 140 : 190, 178, 50, way > 0 ? 0 : 180, '#d2491d') + arrowPath(x - way * 9, 146, 22 + Math.min(1, force / 0.8) * 46, way > 0 ? 180 : 0) : ''}
+                                    ${svgText(456, 22, tr('Field into the screen', 'Campo hacia la pantalla'), 'text-anchor="end"')}${svgText(20, 206, `R = ${r} Ω`)}`,
+                                note: !on ? ['Nothing changes the flux, so there is no emf and no current.', 'Nada cambia el flujo, así que no hay fem ni corriente.'] : way > 0 ? ['Flux into the screen grows, so the current runs counterclockwise to oppose it. The dark arrow is the drag. Your push pays for the heat in the resistor.', 'El flujo hacia la pantalla crece, así que la corriente va en sentido antihorario para oponerse. La flecha oscura es el freno. Tu empuje paga el calor de la resistencia.']
+                                    : ['The loop shrinks, so flux into the screen drops. The current runs clockwise to hold it up, and the drag still opposes the motion.', 'El circuito se encoge, así que baja el flujo hacia la pantalla. La corriente va en sentido horario para sostenerlo, y el freno sigue oponiéndose al movimiento.']
+                            };
+                        } }
+                ]
             }
         };
         Object.values(UNIT_LABS).forEach(lab => {
@@ -9528,7 +10208,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div class="wrap lab-body"><div class="lab-grid grid grid-cols-1 lg:grid-cols-12 gap-y-6">
                         <div class="lg:col-span-5 space-y-3">
                             <h3 class="text-lg font-medium">${tr(...lab.listTitle)}</h3>
-                            <div class="concept-list" id="${lab.key}Concepts">${lab.units.map((u, i) => conceptRow(`pickUnit.${tab}`, i, lab.at, inLang(u.meta), `${i + 1}. ${tr(...u.name)}`, tr(...u.bench)).replace('<button ', `<button data-key="unit-${i}" `)).join('')}</div>
+                            <div class="concept-list" id="${lab.key}Concepts">${lab.units.map((u, i) => conceptRow(`pickUnit.${tab}`, i, lab.at, inLang(u.meta), `${(lab.first || 1) + i}. ${tr(...u.name)}`, tr(...u.bench)).replace('<button ', `<button data-key="unit-${i}" `)).join('')}</div>
                             <p class="text-[15px] leading-5 text-ink2 lg:pr-6">${tr(...lab.listNote)} ${tr(...lab.source)} ${tr('AP® is a trademark of the College Board, which did not make or approve this lab.', 'AP® es una marca de College Board, que no creó ni aprobó este laboratorio.')}</p>
                         </div>
                         <div class="lg:col-span-7 bench space-y-5" id="${lab.key}Bench"></div>
@@ -9556,7 +10236,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 </div>
                 <div class="space-y-2 border-t border-line pt-4">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="font-medium text-ink text-base">${tr('Unit', 'Unidad')} ${lab.at + 1}: ${tr(...unit.name)}</div>
+                        <div class="font-medium text-ink text-base">${tr('Unit', 'Unidad')} ${(lab.first || 1) + lab.at}: ${tr(...unit.name)}</div>
                         <button data-key="listen" onclick="speakUnit('${tab}')" class="btn btn-sm shrink-0">${icon('speech')}${tr('Listen', 'Escuchar')}</button>
                     </div>
                     <p class="text-ink2 leading-relaxed text-[15px]">${tr(...unit.text)}</p>
@@ -9599,7 +10279,7 @@ y(t) = 25 · t − 5 · t²</pre>
             markConcept(`${lab.key}Concepts`, idx);
             renderUnitBench(tab);
         }
-        const pickUnit = { apbio: idx => openUnit('apbio', idx), apcyber: idx => openUnit('apcyber', idx) };
+        const pickUnit = Object.fromEntries(Object.keys(UNIT_LABS).map(tab => [tab, idx => openUnit(tab, idx)]));
 
         function resetUnit(tab) {
             const lab = UNIT_LABS[tab], unit = lab.units[lab.at];
@@ -9660,6 +10340,41 @@ y(t) = 25 · t − 5 · t²</pre>
                     text: ['Sparky and the base each have a <b>public key</b> that anyone can see and a <b>private key</b> they never share. What one key locks, only its partner opens. Which key should Sparky use so that <b>only the base can read</b> a message?', 'Sparky y la base tienen cada uno una <b>clave pública</b> que todos ven y una <b>clave privada</b> que nunca comparten. Lo que una cierra, solo su pareja lo abre. ¿Qué clave debe usar Sparky para que <b>solo la base pueda leer</b> un mensaje?'],
                     options: [['The base\'s public key', 'La clave pública de la base'], ['Sparky\'s private key', 'La clave privada de Sparky'], ['The base\'s private key', 'La clave privada de la base']], ask: ['Ask who could open it', 'Pregúntate quién podría abrirlo'],
                     says: [['<b>Correct.</b> Only the base\'s private key opens it, and only the base has that key.', '<b>Correcto.</b> Solo la clave privada de la base lo abre, y solo la base la tiene.'], ['Its partner is Sparky\'s public key, which everyone has, so anyone could read it. This is how signatures prove who sent something.', 'Su pareja es la clave pública de Sparky, que todos tienen, así que cualquiera podría leerlo. Así es como una firma demuestra quién envió algo.'], ['Sparky does not have that key. If the base shared it, it would no longer be private.', 'Sparky no tiene esa clave. Si la base la compartiera, ya no sería privada.']] }
+            },
+            apchem: {
+                b: { title: ['Find the rate law', 'Halla la ley de velocidad'], right: 1,
+                    text: ['Sparky times A + B → C three times, changing one concentration at a time. Which <b>rate law</b> fits?', 'Sparky mide A + B → C tres veces y cambia una concentración cada vez. ¿Qué <b>ley de velocidad</b> encaja?'],
+                    code: ['[A]    [B]    Rate (M/s)\n0.10   0.10   0.002\n0.20   0.10   0.008\n0.10   0.20   0.004', '[A]    [B]    Velocidad (M/s)\n0.10   0.10   0.002\n0.20   0.10   0.008\n0.10   0.20   0.004'],
+                    options: [['k[A][B]', 'k[A][B]'], ['k[A]²[B]', 'k[A]²[B]'], ['k[A]²[B]²', 'k[A]²[B]²']], ask: ['Compare two rows where only one thing changes', 'Compara dos filas donde solo cambia una cosa'],
+                    says: [['That fits B, but doubling A makes the rate 4 times as fast, not 2.', 'Eso encaja con B, pero al duplicar A la velocidad se multiplica por 4, no por 2.'], ['<b>Correct.</b> Doubling A multiplies the rate by 4, so A is squared. Doubling B only doubles it. The equation\'s coefficients cannot tell you this. You have to measure.', '<b>Correcto.</b> Duplicar A multiplica la velocidad por 4, así que A va al cuadrado. Duplicar B solo la duplica. Los coeficientes de la ecuación no lo dicen: hay que medir.'], ['That fits A, but doubling B only doubles the rate, from 0.002 to 0.004.', 'Eso encaja con A, pero duplicar B solo duplica la velocidad, de 0.002 a 0.004.']] },
+                c: { title: ['Choose the buffer', 'Elige el amortiguador'], right: 2,
+                    text: ['A tank must stay near <b>pH 4.8</b> even if a little acid or base spills in. Which pair should Sparky dissolve in it, in equal amounts?', 'Un tanque debe seguir cerca de <b>pH 4.8</b> aunque le caiga un poco de ácido o base. ¿Qué par debe disolver Sparky, en cantidades iguales?'],
+                    code: ['pKa of CH₃COOH = 4.8\npKa of NH₄⁺ = 9.3', 'pKa de CH₃COOH = 4.8\npKa de NH₄⁺ = 9.3'],
+                    options: [['HCl and NaCl', 'HCl y NaCl'], ['NH₄Cl and NH₃', 'NH₄Cl y NH₃'], ['CH₃COOH and NaCH₃COO', 'CH₃COOH y NaCH₃COO']], ask: ['Look for a weak acid with its conjugate base', 'Busca un ácido débil con su base conjugada'],
+                    says: [['HCl is a strong acid. Cl⁻ barely takes H⁺ back, so nothing resists the change.', 'HCl es un ácido fuerte. Cl⁻ casi no recupera H⁺, así que nada resiste el cambio.'], ['That is a real buffer, but in equal amounts it holds the pH near its pKa, 9.3.', 'Es un amortiguador de verdad, pero en cantidades iguales mantiene el pH cerca de su pKa, 9.3.'], ['<b>Correct.</b> The acid takes care of added base, and the acetate takes care of added acid. In equal amounts, pH = pKa = 4.8.', '<b>Correcto.</b> El ácido se ocupa de la base que caiga y el acetato, del ácido. En cantidades iguales, pH = pKa = 4.8.']] }
+            },
+            apcalc: {
+                b: { title: ['Read the derivative', 'Lee la derivada'], right: 1,
+                    text: ['This is the graph of <b>f′</b>, the derivative, not of f. Where does <b>f</b> have a local maximum?', 'Esta es la gráfica de <b>f′</b>, la derivada, no de f. ¿Dónde tiene <b>f</b> un máximo local?'],
+                    picture: () => `<svg class="unit-art" viewBox="0 0 320 190" role="img" aria-label="${tr('f prime is positive from 0 to 3 with its peak at x = 1, crosses to negative at x = 3 and crosses back to positive at x = 5.', 'f prima es positiva de 0 a 3 con su cima en x = 1, pasa a negativa en x = 3 y vuelve a positiva en x = 5.')}"><path d="M30 10V170M20 100H310" stroke="#4a656e" stroke-width="1.5"/><path d="${range(61).map(i => { const x = i / 10, y = x <= 1 ? 1.5 + 1.5 * Math.sin(Math.PI / 2 * x) : x <= 3 ? 3 * Math.cos(Math.PI / 4 * (x - 1)) : x <= 5 ? -1.8 * Math.sin(Math.PI / 2 * (x - 3)) : 2.6 * (x - 5); return `${i ? 'L' : 'M'}${30 + x * 45} ${(100 - y * 26).toFixed(1)}`; }).join('')}" fill="none" stroke="var(--lab)" stroke-width="4"/>${[1, 2, 3, 4, 5, 6].map(x => `<path d="M${30 + x * 45} 95v10" stroke="#4a656e" stroke-width="1.5"/>${svgText(30 + x * 45, x === 4 ? 90 : 124, x, 'text-anchor="middle"')}`).join('')}${svgText(38, 20, 'f′')}</svg>`,
+                    options: [['x = 1', 'x = 1'], ['x = 3', 'x = 3'], ['x = 5', 'x = 5']], ask: ['Look for where f changes from rising to falling', 'Busca dónde f pasa de subir a bajar'],
+                    says: [['f′ is largest there, so f is climbing fastest. It has not reached the top yet.', 'Ahí f′ es máxima, así que f sube más rápido que nunca. Aún no llega a la cima.'], ['<b>Correct.</b> f′ goes from positive to negative, so f stops rising and starts to fall.', '<b>Correcto.</b> f′ pasa de positiva a negativa, así que f deja de subir y empieza a bajar.'], ['f′ goes from negative to positive there, so f has a local minimum.', 'Ahí f′ pasa de negativa a positiva, así que f tiene un mínimo local.']] },
+                c: { title: ['How far did it go?', '¿Cuánto recorrió?'], right: 1,
+                    text: ['A rover logs its speed every 2 seconds. Estimate the distance with a <b>trapezoidal sum</b>.', 'Un robot anota su rapidez cada 2 segundos. Estima la distancia con una <b>suma de trapecios</b>.'],
+                    code: ['Time (s)     0   2   4   6\nSpeed (m/s)  2   5   8   6', 'Tiempo (s)       0   2   4   6\nRapidez (m/s)    2   5   8   6'],
+                    options: [['30 m', '30 m'], ['34 m', '34 m'], ['38 m', '38 m']], ask: ['Average the two speeds in each interval', 'Promedia las dos rapideces de cada intervalo'],
+                    says: [['That is a left sum. It uses only the speed at the start of each interval.', 'Esa es una suma izquierda. Solo usa la rapidez al inicio de cada intervalo.'], ['<b>Correct.</b> 2 × 3.5 + 2 × 6.5 + 2 × 7 = 34 m. Area under a speed graph is distance.', '<b>Correcto.</b> 2 × 3.5 + 2 × 6.5 + 2 × 7 = 34 m. El área bajo una gráfica de rapidez es distancia.'], ['That is a right sum. It uses only the speed at the end of each interval.', 'Esa es una suma derecha. Solo usa la rapidez al final de cada intervalo.']] }
+            },
+            apem: {
+                b: { title: ['The magnet and the ring', 'El imán y el anillo'], right: 0,
+                    text: ['Sparky pushes the north end of a magnet <b>toward</b> a closed copper ring. Copper does not stick to magnets. What does the ring do?', 'Sparky empuja el polo norte de un imán <b>hacia</b> un anillo cerrado de cobre. El cobre no se pega a los imanes. ¿Qué hace el anillo?'],
+                    picture: () => `<svg class="unit-art" viewBox="0 0 320 130" role="img" aria-label="${tr('A magnet with its north end moving right toward a ring', 'Un imán con su polo norte que se mueve a la derecha hacia un anillo')}"><rect x="20" y="46" width="55" height="38" fill="#74c5ee" stroke="#0f2e36" stroke-width="2.5"/><rect x="75" y="46" width="55" height="38" fill="#ff7d48" stroke="#0f2e36" stroke-width="2.5"/>${svgText(47, 72, 'S', 'class="big" text-anchor="middle"')}${svgText(102, 72, 'N', 'class="big" text-anchor="middle"')}${arrowPath(142, 65, 52, 0)}<ellipse cx="252" cy="65" rx="20" ry="50" fill="none" stroke="#b8622e" stroke-width="9"/></svg>`,
+                    options: [['It pushes the magnet away', 'Empuja al imán'], ['It pulls the magnet in', 'Atrae al imán'], ['Nothing, because they do not touch', 'Nada, porque no se tocan']], ask: ['Think about how the flux through the ring changes', 'Piensa cómo cambia el flujo que atraviesa el anillo'],
+                    says: [['<b>Correct.</b> More flux enters the ring, so a current starts whose own field opposes the change. The ring acts like a magnet with its north end facing Sparky\'s. This is Lenz\'s law.', '<b>Correcto.</b> Entra más flujo en el anillo, así que nace una corriente cuyo campo se opone al cambio. El anillo actúa como un imán con el norte hacia el de Sparky. Es la ley de Lenz.'], ['Then the magnet would speed up and make even more current: free energy. The current must oppose the change.', 'Entonces el imán aceleraría y crearía aún más corriente: energía gratis. La corriente debe oponerse al cambio.'], ['The field reaches the ring without touching it, and a changing flux makes a current.', 'El campo llega al anillo sin tocarlo, y un flujo que cambia crea corriente.']] },
+                c: { title: ['Glass in the gap', 'Vidrio entre las placas'], right: 2,
+                    text: ['A capacitor is charged to <b>10 V</b>, then the battery is <b>disconnected</b>. Sparky fills the gap with glass, κ = 5. What is the voltage now?', 'Un condensador se carga a <b>10 V</b> y luego se <b>desconecta</b> la batería. Sparky llena el espacio con vidrio, κ = 5. ¿Cuál es el voltaje ahora?'],
+                    options: [['50 V', '50 V'], ['10 V', '10 V'], ['2 V', '2 V']], ask: ['Ask what cannot change: the charge or the voltage?', 'Pregúntate qué no puede cambiar: ¿la carga o el voltaje?'],
+                    says: [['The capacitance is what goes up 5 times. Use V = Q ÷ C.', 'Lo que sube 5 veces es la capacitancia. Usa V = Q ÷ C.'], ['That would be true with the battery still connected. Here nothing holds the voltage fixed.', 'Eso sería cierto con la batería conectada. Aquí nada mantiene fijo el voltaje.'], ['<b>Correct.</b> The charge has nowhere to go, so Q stays the same. C is 5 times as big, so V = Q ÷ C drops to 10 ÷ 5 = 2 V.', '<b>Correcto.</b> La carga no tiene adónde ir, así que Q no cambia. C es 5 veces mayor, así que V = Q ÷ C baja a 10 ÷ 5 = 2 V.']] }
             }
         };
 
@@ -9702,6 +10417,107 @@ y(t) = 25 · t − 5 · t²</pre>
                 : ['<b>Correct.</b> All four tests pass. Exact blocks come first, and "deny any" goes last to catch everything not allowed.', '<b>Correcto.</b> Las cuatro pruebas pasan. Los bloqueos exactos van primero y «DENY cualquiera» al final, para frenar todo lo no permitido.']);
         }
 
+        /* Balance a flame: a number in front of each substance */
+        const FLAME = [{ name: 'C₃H₈', atoms: { C: 3, H: 8 } }, { name: 'O₂', atoms: { O: 2 } }, { name: 'CO₂', atoms: { C: 1, O: 2 } }, { name: 'H₂O', atoms: { H: 2, O: 1 } }];
+        const ELEMENTS = { C: ['carbon', 'carbono'], H: ['hydrogen', 'hidrógeno'], O: ['oxygen', 'oxígeno'] };
+        let flameCounts = [1, 1, 1, 1];
+        const flameAtoms = (element, sides) => sum(sides.map(i => flameCounts[i] * (FLAME[i].atoms[element] || 0)));
+
+        function balanceCard() {
+            return puzzleCard('apchem', 'a', ['Balance the flame', 'Ajusta la llama'], `
+                <p class="text-[15px] text-ink2 leading-relaxed">${tr('Sparky\'s stove burns propane. Choose how many of each molecule take part, so that <b>every atom that goes in comes out</b>. Use the smallest whole numbers.', 'La estufa de Sparky quema propano. Elige cuántas moléculas de cada tipo participan, para que <b>cada átomo que entra salga</b>. Usa los números enteros más pequeños.')}</p>
+                <p class="code mono-font">${FLAME.map((m, i) => `${i === 2 ? ' → ' : i ? ' + ' : ''}<b>${flameCounts[i]}</b>${m.name}`).join('')}</p>
+                <ul class="space-y-1">${FLAME.map((m, i) => `
+                    <li class="flex items-center justify-between gap-2"><span class="mono-font text-ink">${m.name}</span><span class="flex items-center">
+                        <button data-key="less-${i}" onclick="changeFlame(${i}, -1)" aria-disabled="${flameCounts[i] === 1}" class="icon-btn text-xl ${flameCounts[i] === 1 ? 'opacity-30' : ''}" aria-label="${tr('One fewer', 'Una menos')}: ${m.name}"><span aria-hidden="true">−</span></button><span class="mono-font text-ink w-8 text-center">${flameCounts[i]}</span><button data-key="more-${i}" onclick="changeFlame(${i}, 1)" aria-disabled="${flameCounts[i] === 12}" class="icon-btn text-xl ${flameCounts[i] === 12 ? 'opacity-30' : ''}" aria-label="${tr('One more', 'Una más')}: ${m.name}"><span aria-hidden="true">+</span></button></span></li>`).join('')}
+                </ul>
+                <button data-key="test" onclick="testFlame()" class="btn btn-primary w-full">${tr('Count the atoms', 'Contar los átomos')}</button>`,
+                ['Start with carbon and leave oxygen for last', 'Empieza por el carbono y deja el oxígeno para el final']);
+        }
+
+        function changeFlame(i, by) {
+            if (flameCounts[i] + by < 1 || flameCounts[i] + by > 12) return;
+            playSoundEffect('click');
+            flameCounts[i] += by;
+            delete UNIT_LABS.apchem.notes.a;
+            renderUnitPuzzles('apchem');
+        }
+
+        function testFlame() {
+            const off = Object.keys(ELEMENTS).filter(e => flameAtoms(e, [0, 1]) !== flameAtoms(e, [2, 3]));
+            const line = (e, i) => (i ? `${ELEMENTS[e][1]}: entran ${flameAtoms(e, [0, 1])}, salen ${flameAtoms(e, [2, 3])}` : `${ELEMENTS[e][0]}: ${flameAtoms(e, [0, 1])} in, ${flameAtoms(e, [2, 3])} out`);
+            settlePuzzle('apchem', 'a', !off.length && flameCounts[0] === 1, off.length
+                ? [0, 1].map(i => `${['Not balanced yet', 'Todavía no está ajustada'][i]}: ${off.map(e => line(e, i)).join('; ')}.`)
+                : flameCounts[0] === 1 ? ['<b>Correct.</b> One propane needs five O₂ and makes three CO₂ and four H₂O. Every atom is accounted for.', '<b>Correcto.</b> Un propano necesita cinco O₂ y forma tres CO₂ y cuatro H₂O. Están todos los átomos.']
+                    : ['The atoms balance, but the numbers share a factor. Divide them all by it.', 'Los átomos están ajustados, pero los números tienen un factor común. Divídelos todos entre él.']);
+        }
+
+        /* Fence the largest garden: 40 m of fence against a wall */
+        let gardenWidth = 4;
+        const gardenLength = () => 40 - 2 * gardenWidth;
+        const gardenArt = () => `<path d="M10 24H310" stroke="#a4744a" stroke-width="14"/><rect x="${160 - gardenLength() * 3.6}" y="31" width="${gardenLength() * 7.2}" height="${gardenWidth * 7.2}" fill="#8fd06c" stroke="var(--lab)" stroke-width="5"/>${svgText(160, 186, tr(`${gardenWidth} m by ${gardenLength()} m`, `${gardenWidth} m por ${gardenLength()} m`), 'text-anchor="middle"')}`;
+
+        function gardenCard() {
+            return puzzleCard('apcalc', 'a', ['Fence the largest garden', 'Cerca el jardín más grande'], `
+                <p class="text-[15px] text-ink2 leading-relaxed">${tr('Sparky has <b>40 m of fence</b> and a wall. The wall is one side of a rectangular garden, so only three sides need fence. Which width gives the <b>largest area</b>?', 'Sparky tiene <b>40 m de cerca</b> y una pared. La pared es un lado de un jardín rectangular, así que solo tres lados necesitan cerca. ¿Qué ancho da el <b>área más grande</b>?')}</p>
+                <svg id="gardenArt" class="unit-art" viewBox="0 0 320 194" role="img" aria-label="${tr('A garden against a wall', 'Un jardín contra una pared')}">${gardenArt()}</svg>
+                <div class="space-y-1">
+                    <div class="flex justify-between gap-3 text-sm font-medium"><label for="gardenSlider" class="text-ink">${tr('Width, away from the wall', 'Ancho, desde la pared')}</label><span id="gardenValue" class="text-ink mono-font">${gardenWidth} m</span></div>
+                    <input id="gardenSlider" data-key="garden" type="range" min="1" max="19" value="${gardenWidth}" oninput="moveGarden(this.value)" aria-valuetext="${gardenWidth} m" class="w-full accent-leaf cursor-pointer">
+                </div>
+                <button data-key="test" onclick="testGarden()" class="btn btn-primary w-full">${tr('Check this width', 'Comprobar este ancho')}</button>`,
+                ['Write the area with only the width, then find where its derivative is 0', 'Escribe el área solo con el ancho y busca dónde su derivada es 0']);
+        }
+
+        function moveGarden(value) {
+            gardenWidth = Number(value);
+            document.getElementById('gardenValue').textContent = `${gardenWidth} m`;
+            document.getElementById('gardenSlider').setAttribute('aria-valuetext', `${gardenWidth} m`);
+            document.getElementById('gardenArt').innerHTML = gardenArt();
+        }
+
+        function testGarden() {
+            const w = gardenWidth, slope = 40 - 4 * w, area = w * gardenLength();
+            settlePuzzle('apcalc', 'a', slope === 0, slope === 0
+                ? ['<b>Correct.</b> A = w(40 − 2w), so A′ = 40 − 4w, which is 0 at w = 10. A″ = −4 is negative, so 200 m² is the maximum.', '<b>Correcto.</b> A = w(40 − 2w), así que A′ = 40 − 4w, que vale 0 en w = 10. A″ = −4 es negativa, así que 200 m² es el máximo.']
+                : slope > 0 ? [`The area is ${area} m², and its derivative at ${w} m is ${slope}. It is positive, so a wider garden is still larger.`, `El área es ${area} m² y su derivada en ${w} m es ${slope}. Es positiva, así que un jardín más ancho aún crece.`]
+                    : [`The area is ${area} m², and its derivative at ${w} m is −${-slope}. It is negative, so you went past the best width.`, `El área es ${area} m² y su derivada en ${w} m es −${-slope}. Es negativa, así que te pasaste del mejor ancho.`]);
+        }
+
+        /* Light the base: three lamps in parallel on 12 V, each with its own switch */
+        const LAMPS = [4, 6, 12];
+        let lampOn = [false, false, false];
+
+        function lampCard() {
+            return puzzleCard('apem', 'a', ['Light the base', 'Ilumina la base'], `
+                <p class="text-[15px] text-ink2 leading-relaxed">${tr('Three lamps are in parallel on a <b>12 V</b> battery. Close the switches so the battery gives <b>exactly 4 A</b>.', 'Hay tres lámparas en paralelo con una batería de <b>12 V</b>. Cierra los interruptores para que la batería dé <b>exactamente 4 A</b>.')}</p>
+                <svg class="unit-art" viewBox="0 0 320 180" role="img" aria-label="${tr('Circuit', 'Circuito')}: ${LAMPS.map((r, i) => `${r} Ω ${lampOn[i] ? tr('on', 'encendida') : tr('off', 'apagada')}`).join(', ')}">
+                    <path d="M36 74V24H284M36 96V156H284" fill="none" stroke="#0f2e36" stroke-width="3"/><path d="M16 74H56" stroke="#0f2e36" stroke-width="4"/><path d="M26 96H46" stroke="#0f2e36" stroke-width="8"/>${svgText(62, 90, '12 V')}
+                    ${LAMPS.map((r, i) => { const x = 140 + i * 72, on = lampOn[i]; return `<path d="M${x} 24V38M${x} 66V88M${x} 128V156" stroke="#0f2e36" stroke-width="3"/><path d="M${x} 66L${on ? x : x + 17} ${on ? 38 : 42}" stroke="#d2491d" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="38" r="4" fill="#0f2e36"/><circle cx="${x}" cy="66" r="4" fill="#0f2e36"/><circle cx="${x}" cy="108" r="20" fill="${on ? '#ffc93c' : '#fff'}" stroke="#0f2e36" stroke-width="3"/><path d="M${x - 14} 94l28 28m0-28l-28 28" stroke="#0f2e36" stroke-width="2"/>${svgText(x, 176, `${r} Ω`, 'text-anchor="middle"')}`; }).join('')}
+                </svg>
+                <div class="grid grid-cols-3 gap-2">${LAMPS.map((r, i) => `<button data-key="lamp-${i}" onclick="flipLamp(${i})" aria-pressed="${lampOn[i]}" class="seg mono-font px-1 ${lampOn[i] ? 'is-on' : ''}">${r} Ω ${lampOn[i] ? tr('on', 'sí') : tr('off', 'no')}</button>`).join('')}</div>
+                <button data-key="test" onclick="testLamps()" class="btn btn-primary w-full">${tr('Measure the current', 'Medir la corriente')}</button>`,
+                ['Work out the current in each lamp first', 'Primero calcula la corriente de cada lámpara']);
+        }
+
+        function flipLamp(i) {
+            playSoundEffect('click');
+            lampOn[i] = !lampOn[i];
+            delete UNIT_LABS.apem.notes.a;
+            renderUnitPuzzles('apem');
+        }
+
+        function testLamps() {
+            const amps = sum(LAMPS.map((r, i) => (lampOn[i] ? 12 / r : 0)));
+            settlePuzzle('apem', 'a', amps === 4, amps === 4
+                ? ['<b>Correct.</b> Each lamp gets the full 12 V, so the 4 Ω one draws 3 A and the 12 Ω one draws 1 A. At the junction the currents add: 3 + 1 = 4 A.', '<b>Correcto.</b> Cada lámpara recibe los 12 V, así que la de 4 Ω toma 3 A y la de 12 Ω toma 1 A. En el nodo las corrientes se suman: 3 + 1 = 4 A.']
+                : !amps ? ['With every switch open there is no closed loop, so the current is 0 A.', 'Con todos los interruptores abiertos no hay malla cerrada, así que la corriente es 0 A.']
+                    : [`The battery gives ${amps} A. In parallel each lamp draws 12 V ÷ its resistance, and those currents add.`, `La batería da ${amps} A. En paralelo cada lámpara toma 12 V ÷ su resistencia, y esas corrientes se suman.`]);
+        }
+
+        // Puzzles with their own controls. The rest are in CHOICE_PUZZLES
+        const MADE_PUZZLES = { apcyber: { a: firewallCard }, apchem: { a: balanceCard }, apcalc: { a: gardenCard }, apem: { a: lampCard } };
+
         function choosePuzzle(tab, letter, choice) {
             const puzzle = CHOICE_PUZZLES[tab][letter];
             settlePuzzle(tab, letter, choice === puzzle.right, puzzle.says[choice]);
@@ -9727,7 +10543,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     ${p.picture ? p.picture() : ''}${p.code ? `<pre class="code mono-font !text-[13px]">${tr(...p.code)}</pre>` : ''}
                     <div class="grid gap-2">${p.options.map((o, i) => `<button data-key="${letter}-${i}" onclick="choosePuzzle('${tab}', '${letter}', ${i})" class="opt">${tr(...o)}</button>`).join('')}</div>`, p.ask);
             };
-            keepFocus(box, () => { box.innerHTML = ['a', 'b', 'c'].map(k => (CHOICE_PUZZLES[tab][k] ? choice(k) : firewallCard())).join(''); });
+            keepFocus(box, () => { box.innerHTML = ['a', 'b', 'c'].map(k => (CHOICE_PUZZLES[tab][k] ? choice(k) : MADE_PUZZLES[tab][k]())).join(''); });
             const count = Object.values(lab.solved).filter(Boolean).length;
             document.getElementById(`${lab.key}Score`).textContent = tr(`${count} of 3 solved`, `${count} de 3 resueltos`);
         }
@@ -9813,7 +10629,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 <div class="flex flex-wrap items-end justify-between gap-3 max-w-3xl">
                     <div>
                         <h3 class="text-[28px] leading-8 font-medium">${mixed ? tr('Mixed review', 'Repaso mixto') : tr('Endless practice', 'Práctica sin fin')}</h3>
-                        <p class="text-base text-ink2 mt-1">${p.level === 'missed' ? tr('Kinds of problem you missed, with new numbers. Get one right on the first try and it leaves the list.', 'Tipos de problema que fallaste, con números nuevos. Si aciertas uno al primer intento, sale de la lista.') : mixed ? tr('Problems from all seven labs, in any order. Work out which idea each one needs first.', 'Problemas de los siete laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
+                        <p class="text-base text-ink2 mt-1">${p.level === 'missed' ? tr('Kinds of problem you missed, with new numbers. Get one right on the first try and it leaves the list.', 'Tipos de problema que fallaste, con números nuevos. Si aciertas uno al primer intento, sale de la lista.') : mixed ? tr('Problems from all ten labs, in any order. Work out which idea each one needs first.', 'Problemas de los diez laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
                     </div>
                     <div class="flex flex-wrap gap-2" role="group" aria-label="${tr('Difficulty', 'Dificultad')}">${level('middle', tr('Middle school', 'Escuela intermedia'))}${level('high', tr('High school', 'Secundaria'))}${mixed && (missedKinds.size || p.level === 'missed') ? level('missed', `${tr('Missed', 'Fallados')} (${missedKinds.size})`) : ''}</div>
                 </div>
@@ -9840,7 +10656,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     }[p.state]}</div>
                     ${mixed && !open ? `<p class="text-[15px] text-ink2">${tr('This one came from', 'Este venía de')} <button type="button" data-key="from" onclick="leaveCourses('${p.from}')" class="text-btn">${tr(...COURSES.find(c => c.tab === p.from).name)}</button></p>` : ''}
                 </form>
-                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all seven labs', 'Mezclar los siete laboratorios')}</button>${missedHere ? `<button data-key="missed" onclick="openMixedReview('missed')" class="text-btn ml-3">${tr('Practice what you missed', 'Practicar lo que fallaste')}</button>` : ''}</p>`}`;
+                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all ten labs', 'Mezclar los diez laboratorios')}</button>${missedHere ? `<button data-key="missed" onclick="openMixedReview('missed')" class="text-btn ml-3">${tr('Practice what you missed', 'Practicar lo que fallaste')}</button>` : ''}</p>`}`;
             if (focusOn) box.querySelector(`[data-key="${focusOn}"]`)?.focus({ preventScroll: true });
         }
 
@@ -9911,7 +10727,7 @@ y(t) = 25 · t − 5 · t²</pre>
         const renderAllPractice = () => Object.keys(PRACTICE).forEach(lab => renderPractice(lab));
 
         /* A worksheet for class: ten problems, then the answers on a page of their own */
-        const labName = lab => (lab === 'mixed' ? tr('All seven labs', 'Los siete laboratorios') : tr(...COURSES.find(c => c.tab === lab).name));
+        const labName = lab => (lab === 'mixed' ? tr('All ten labs', 'Los diez laboratorios') : tr(...COURSES.find(c => c.tab === lab).name));
         const levelName = level => (level === 'middle' ? tr('Middle school', 'Escuela intermedia') : tr('High school', 'Secundaria'));
 
         function renderSheetChoices() {
@@ -10143,6 +10959,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 tabBtnApPhysicsC: ['Physics', 'Física'],
                 tabBtnApBio: ['Biology', 'Biología'],
                 tabBtnApCyber: ['Cybersecurity', 'Ciberseguridad'],
+                tabBtnApChem: ['Chemistry', 'Química'],
+                tabBtnApCalc: ['Calculus', 'Cálculo'],
+                tabBtnApEm: ['Electricity', 'Electricidad'],
                 tabBtnResearch: ['Quiz', 'Prueba'],
                 tabBtnStandards: ['Guide', 'Guía'],
                 uiSubHeader: ['Coding missions and STEM labs for middle school and high school', 'Misiones de código y laboratorios STEM para escuela intermedia y secundaria'],
