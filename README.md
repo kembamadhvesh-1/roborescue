@@ -7,8 +7,15 @@ Live at https://roborescue.onrender.com
 ## What is in it
 
 - 7 coding missions: moves, turns, jumps, loops and if statements on a 6 by 6 map
-- 7 launch missions: force, mass, angle, wind and gravity
-- Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C
+- 5 bug hunts: a program that does not work, to test, understand and fix
+- 5 expert coding missions: loops in loops, repeat until, if blocked and a block of your own
+- Tools for programmers: run one step at a time, change the speed, undo, and see the program as Python, JavaScript or AP pseudocode. Programs are saved for each mission
+- 7 launch missions: force, mass, angle, wind and gravity, with a log and graph of every shot and the math behind it
+- Trees grow fruit for the shortest program or a landing in the middle of the soil
+- Today's map: a new puzzle every day, the same for everyone, easier on Monday and harder by Sunday
+- A map builder. A map travels inside its link, so nothing is uploaded
+- Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C. Each has endless practice problems at middle school and high school level
+- A progress page, with a code that moves your progress to another device
 - A 10-question quiz to take before and after playing, with a results table you can copy as CSV
 - A short tutorial on the first visit. It can be skipped, and it does not come back in that browser
 - A page after the tutorial that asks which related courses, AP or not, someone has taken and suggests labs to match
@@ -24,17 +31,19 @@ The fonts are in the `fonts` folder. If you copy `index.html` somewhere without 
 
 Open the live site once with internet and wait a few seconds. `sw.js` saves the page, fonts and icons on that device, and after that the site opens without internet. When there is internet, it loads the newest version.
 
-On an iPad or iPhone, Safari can delete saved sites after about a week without a visit. To avoid that, tap Share, then Add to Home Screen, and open STEMsphere from the new icon once while online. The icon keeps its own progress, separate from Safari's.
+On an iPad or iPhone, Safari can delete saved sites after about a week without a visit. To avoid that, tap Share, then Add to Home Screen, and open STEMsphere from the new icon once while online. The icon keeps its own progress, separate from Safari's. To move progress over, copy your code from My progress in Safari and paste it in the icon's version.
 
 ## Where data goes
 
-Finished missions, settings, quiz results and whether the tutorial was finished or skipped are saved in the browser on that device. The answers on the past-courses page are not saved. The page does not send anything anywhere, and it loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
+Finished missions, saved programs, daily maps, practice counts, settings, quiz results and whether the tutorial was finished or skipped are saved in the browser on that device. The answers on the past-courses page are not saved. The page does not send anything anywhere, and it loads nothing from other sites. The quiz asks for a student number instead of a name. Clearing the browser's site data removes them.
 
 ## Change it
 
 The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and icon on a Home Screen) and `sw.js` (offline use) are separate files.
 
 - **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
+- **Missions:** they are in `LEVELS`, with Spanish in `LEVELS_ES`. `par` is the fewest blocks that solve the map. `solveMap(level)` in the browser console finds it for missions that use only the six basic blocks, up to 9 blocks long.
+- **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer and its steps.
 - **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
 
   ```sh
