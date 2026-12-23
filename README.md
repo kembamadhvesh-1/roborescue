@@ -7,6 +7,7 @@ Live at https://roborescue.onrender.com
 ## What is in it
 
 - 7 coding missions: moves, turns, jumps, loops and if statements on a 6 by 6 map
+- 5 bug hunts: a program that does not work, to test, understand and fix
 - 5 expert coding missions: loops in loops, repeat until, if blocked and a block of your own
 - Tools for programmers: run one step at a time, change the speed, undo, and see the program as Python, JavaScript or AP pseudocode. Programs are saved for each mission
 - 7 launch missions: force, mass, angle, wind and gravity, with a log and graph of every shot and the math behind it
