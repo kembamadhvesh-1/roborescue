@@ -14,7 +14,7 @@ Live at https://roborescue.onrender.com
 - Trees grow fruit for the shortest program or a landing in the middle of the soil
 - Today's map: a new puzzle every day, the same for everyone, easier on Monday and harder by Sunday
 - A map builder. A map travels inside its link, so nothing is uploaded
-- Labs for seven AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus, Physics C, Biology and Cybersecurity. Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all seven
+- Labs for seven AP subjects, grouped by STEM: Biology and Environmental Science (science), Computer Science Principles and Cybersecurity (technology), Physics C (engineering), Precalculus and Statistics (math). Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all seven
 - A progress page, with a code that moves your progress to another device
 - Worksheets to print from the guide: ten practice problems, with the answers on their own page
 - An address for every lab, such as `/#statistics`, so a class can open it directly
@@ -48,6 +48,7 @@ The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and 
 - **Page addresses:** they are in `PAGE_ADDRESS`. A new page needs one, or Back will not return to it.
 - **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer, its steps and `traps`: the answers that common mistakes give.
 - **Biology and cybersecurity labs:** they are in `UNIT_LABS`, with one entry for each unit of the College Board course. `run` takes the slider values and returns the numbers, the drawing and the sentence below it. Their puzzles are in `CHOICE_PUZZLES`, and the firewall one in `FIREWALL_RULES`.
+- **Lab groups:** the menu in the page and `STEM_GROUPS` hold the same four groups. Keep the order of `COURSES` and `LAB_SOLVED`, because saved progress goes by position.
 - **Typed programs:** `readPython` in `index.html` turns the text into the same blocks the buttons make. It accepts only Sparky's commands and never runs the text as code.
 - **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
 
