@@ -3660,6 +3660,20 @@ y(t) = 25 · t − 5 · t²</pre>
             }
         }
 
+        // The site can be open twice, for example after opening a friend's map link. What one tab finishes shows up in the other,
+        // so neither saves over the other's trees. Language, speed and the open mission stay as they are in each tab
+        function takeProgressFromOtherTab() {
+            const text = localStorageText();
+            const saved = loadProgress();
+            if (text === lastSave || !Array.isArray(saved.fruit)) return; // nothing new, or a save from before fruit existed
+            lastSave = text;
+            restoreProgress({ ...saved, speed: null, view: null });
+            updateAllBadges();
+            renderLevelButtons();
+            renderAllPractice();
+            renderProgress();
+        }
+
         function startOver() {
             if (!confirm(tr('Clear all your trees, maps, saved programs, lab puzzles and practice counts? Saved quizzes stay.', '¿Borrar todos tus árboles, mapas, programas guardados, retos y ejercicios? Las pruebas guardadas se quedan.'))) return;
             codeDraft = codeMistake = null;
@@ -3715,7 +3729,11 @@ y(t) = 25 · t − 5 · t²</pre>
             lastSave = localStorageText();
             document.addEventListener('click', showLabOnTap);
             window.addEventListener('pagehide', saveProgress);
-            document.addEventListener('visibilitychange', () => { if (document.hidden) saveProgress(); });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) saveProgress();
+                else takeProgressFromOtherTab();
+            });
+            window.addEventListener('storage', e => { if (e.key === SAVE_KEY) takeProgressFromOtherTab(); });
 
             document.addEventListener('keydown', handleModalKeys);
             document.getElementById('customModalOverlay').addEventListener('click', e => {
