@@ -66,7 +66,7 @@
         .skip:focus { top: 12px; }
         :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
         h2[tabindex="-1"]:focus-visible { outline: none; }
-        header :focus-visible, .band :focus-visible, .deck :focus-visible { outline-color: currentColor; }
+        header :focus-visible, .lab-group-btn:focus-visible, .band :focus-visible, .deck :focus-visible { outline-color: currentColor; }
         .icon {
             width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
             stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
@@ -297,16 +297,31 @@
         .band { background: var(--lab); color: #fff; overflow: hidden; }
         #labTabs { display: none; background: var(--lab); color: #fff; }
         body[data-tab^="ap"] #labTabs { display: block; }
-        #labTabs .wrap { display: flex; flex-wrap: wrap; column-gap: 48px; }
-        @media (min-width: 641px) and (max-width: 1100px) { #labTabs .wrap { display: grid; grid-template-columns: auto 1fr; } }
-        .lab-group { display: grid; }
-        .lab-group > div { display: flex; flex-wrap: wrap; column-gap: 24px; }
-        .lab-group-name { padding-top: 8px; font-size: 15px; line-height: 20px; color: rgba(255, 255, 255, 0.85); }
-        @media (max-width: 760px) {
-            #labTabs .wrap { display: block; }
-            .lab-group { grid-template-columns: 88px 1fr; column-gap: 12px; }
-            .lab-group > div { column-gap: 16px; }
-            .lab-group-name { padding-top: 10px; }
+        #labTabs .wrap { position: relative; display: flex; column-gap: 12px; }
+        .lab-group { position: relative; }
+        .lab-group-btn {
+            display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px; font-size: 16px; font-weight: 500;
+            border-bottom: 3px solid transparent; transition: border-color 150ms var(--ease);
+        }
+        .lab-group:first-child .lab-group-btn { margin-left: -8px; }
+        .lab-group-btn:hover, .lab-group-btn[aria-expanded="true"] { border-color: rgba(255, 255, 255, 0.5); }
+        .lab-group-btn.is-on { border-color: var(--sun); font-weight: 600; }
+        .lab-group-btn .icon { width: 18px; height: 18px; transition: transform 150ms var(--ease); }
+        .lab-group-btn[aria-expanded="true"] .icon { transform: rotate(180deg); }
+        .lab-menu {
+            position: absolute; z-index: 30; top: 100%; left: 0; width: max-content; min-width: 100%; margin-top: 4px; padding: 6px;
+            background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 46, 54, 0.2);
+        }
+        .lab-menu[hidden] { display: none; }
+        .lab-item { display: block; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 10px; font-size: 16px; line-height: 22px; font-weight: 500; text-align: left; }
+        .lab-item:hover { background: var(--raised); }
+        .lab-item.is-on { background: var(--lab-soft); color: var(--lab); font-weight: 600; }
+        @media (max-width: 640px) {
+            #labTabs .wrap { display: grid; grid-template-columns: 1fr 1fr; }
+            .lab-group { position: static; }
+            .lab-group:first-child .lab-group-btn { margin-left: 0; }
+            .lab-group-btn { width: 100%; justify-content: space-between; }
+            .lab-menu { top: auto; left: 16px; right: 16px; width: auto; min-width: 0; }
         }
         .lab-tab { height: 40px; font-size: 16px; font-weight: 500; border-bottom: 3px solid transparent; transition: border-color 150ms var(--ease); }
         .lab-tab:hover { border-color: rgba(255, 255, 255, 0.5); }
@@ -426,6 +441,7 @@
         <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><path d="M3.300 7 12 12l8.700-5" /><path d="m7.500 4.270 9 5.150" /></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
         <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
         <symbol id="i-dices" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2" /><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" /><path d="M6 18h.01" /><path d="M10 14h.01" /><path d="M15 6h.01" /><path d="M18 9h.01" /></symbol>
@@ -525,34 +541,34 @@
     <main id="main" tabindex="-1" class="flex-1 flex flex-col w-full">
         <nav id="labTabs" aria-label="Labs">
             <div class="wrap">
-                <div role="group" aria-labelledby="stemScience" class="lab-group">
-                    <span id="stemScience" class="lab-group-name">Science</span>
-                    <div>
-                        <button id="tabBtnApBio" onclick="switchAppTab('apbio')" class="lab-tab">Biology</button>
-                        <button id="tabBtnApChem" onclick="switchAppTab('apchem')" class="lab-tab">Chemistry</button>
-                        <button id="tabBtnApes" onclick="switchAppTab('apes')" class="lab-tab">Environment</button>
+                <div class="lab-group">
+                    <button id="menuBtnScience" onclick="toggleLabMenu('Science')" aria-expanded="false" aria-controls="menuScience" class="lab-group-btn"><span id="stemScience">Science</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div id="menuScience" class="lab-menu" hidden>
+                        <button id="tabBtnApBio" onclick="pickLab('apbio')" class="lab-item">AP® Biology</button>
+                        <button id="tabBtnApChem" onclick="pickLab('apchem')" class="lab-item">AP® Chemistry</button>
+                        <button id="tabBtnApes" onclick="pickLab('apes')" class="lab-item">AP® Environmental Science</button>
                     </div>
                 </div>
-                <div role="group" aria-labelledby="stemTechnology" class="lab-group">
-                    <span id="stemTechnology" class="lab-group-name">Technology</span>
-                    <div>
-                        <button id="tabBtnApCsp" onclick="switchAppTab('apcsp')" class="lab-tab">Computer science</button>
-                        <button id="tabBtnApCyber" onclick="switchAppTab('apcyber')" class="lab-tab">Cybersecurity</button>
+                <div class="lab-group">
+                    <button id="menuBtnTechnology" onclick="toggleLabMenu('Technology')" aria-expanded="false" aria-controls="menuTechnology" class="lab-group-btn"><span id="stemTechnology">Technology</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div id="menuTechnology" class="lab-menu" hidden>
+                        <button id="tabBtnApCsp" onclick="pickLab('apcsp')" class="lab-item">AP® Computer Science Principles</button>
+                        <button id="tabBtnApCyber" onclick="pickLab('apcyber')" class="lab-item">AP® Cybersecurity</button>
                     </div>
                 </div>
-                <div role="group" aria-labelledby="stemEngineering" class="lab-group">
-                    <span id="stemEngineering" class="lab-group-name">Engineering</span>
-                    <div>
-                        <button id="tabBtnApPhysicsC" onclick="switchAppTab('apphysicsc')" class="lab-tab">Physics</button>
-                        <button id="tabBtnApEm" onclick="switchAppTab('apem')" class="lab-tab">Electricity</button>
+                <div class="lab-group">
+                    <button id="menuBtnEngineering" onclick="toggleLabMenu('Engineering')" aria-expanded="false" aria-controls="menuEngineering" class="lab-group-btn"><span id="stemEngineering">Engineering</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div id="menuEngineering" class="lab-menu" hidden>
+                        <button id="tabBtnApPhysicsC" onclick="pickLab('apphysicsc')" class="lab-item">AP® Physics C: Mechanics</button>
+                        <button id="tabBtnApEm" onclick="pickLab('apem')" class="lab-item">AP® Physics C: Electricity and Magnetism</button>
                     </div>
                 </div>
-                <div role="group" aria-labelledby="stemMath" class="lab-group">
-                    <span id="stemMath" class="lab-group-name">Math</span>
-                    <div>
-                        <button id="tabBtnApPrecalc" onclick="switchAppTab('apprecalc')" class="lab-tab">Precalculus</button>
-                        <button id="tabBtnApCalc" onclick="switchAppTab('apcalc')" class="lab-tab">Calculus</button>
-                        <button id="tabBtnApStats" onclick="switchAppTab('apstats')" class="lab-tab">Statistics</button>
+                <div class="lab-group">
+                    <button id="menuBtnMath" onclick="toggleLabMenu('Math')" aria-expanded="false" aria-controls="menuMath" class="lab-group-btn"><span id="stemMath">Math</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div id="menuMath" class="lab-menu" hidden>
+                        <button id="tabBtnApPrecalc" onclick="pickLab('apprecalc')" class="lab-item">AP® Precalculus</button>
+                        <button id="tabBtnApCalc" onclick="pickLab('apcalc')" class="lab-item">AP® Calculus AB</button>
+                        <button id="tabBtnApStats" onclick="pickLab('apstats')" class="lab-item">AP® Statistics</button>
                     </div>
                 </div>
             </div>
@@ -2450,6 +2466,48 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('main').focus({ preventScroll: true });
         }
 
+        /* Labs menu: one drop-down for each letter of STEM, and one open at a time */
+        const labMenuButtons = () => [...document.querySelectorAll('.lab-group-btn')];
+
+        function closeLabMenus() {
+            labMenuButtons().forEach(btn => {
+                btn.setAttribute('aria-expanded', 'false');
+                document.getElementById(btn.getAttribute('aria-controls')).hidden = true;
+            });
+        }
+
+        function toggleLabMenu(name) {
+            const btn = document.getElementById(`menuBtn${name}`), open = btn.getAttribute('aria-expanded') !== 'true';
+            playSoundEffect('click');
+            closeLabMenus();
+            btn.setAttribute('aria-expanded', open);
+            document.getElementById(`menu${name}`).hidden = !open;
+        }
+
+        function pickLab(tab) {
+            const btn = document.activeElement.closest('.lab-group')?.querySelector('.lab-group-btn');
+            switchAppTab(tab);
+            if (btn) btn.focus({ preventScroll: true });
+        }
+
+        // Down and Up move through an open menu, and Escape closes it
+        function handleLabMenuKeys(e) {
+            const group = e.target.closest('.lab-group');
+            if (!group || !['Escape', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+            const btn = group.querySelector('.lab-group-btn'), items = [...group.querySelectorAll('.lab-item')];
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            if (e.key === 'Escape') {
+                if (!isOpen) return;
+                closeLabMenus();
+                btn.focus();
+                return;
+            }
+            e.preventDefault();
+            if (!isOpen) btn.click();
+            const at = items.indexOf(e.target), last = items.length - 1;
+            items[e.key === 'ArrowDown' ? (at === last ? 0 : at + 1) : at <= 0 ? last : at - 1].focus();
+        }
+
         function switchAppTab(tab, fromAddress = false) {
             document.body.classList.remove('printing-sheet'); // so the browser's own print button prints this page
             const address = PAGE_ADDRESS[tab] ? `#${PAGE_ADDRESS[tab]}` : '';
@@ -2506,6 +2564,14 @@ y(t) = 25 · t − 5 · t²</pre>
                     if (key === tab) btnEl.setAttribute('aria-current', 'page');
                     else btnEl.removeAttribute('aria-current');
                 }
+            });
+
+            closeLabMenus();
+            labMenuButtons().forEach(btn => {
+                const here = Boolean(btn.parentElement.querySelector('.lab-item.is-on'));
+                btn.classList.toggle('is-on', here);
+                if (here) btn.setAttribute('aria-current', 'true');
+                else btn.removeAttribute('aria-current');
             });
 
             if (tab === 'game') startTourOnFirstVisit();
@@ -3798,6 +3864,10 @@ y(t) = 25 · t − 5 · t²</pre>
             window.addEventListener('storage', e => { if (e.key === SAVE_KEY) takeProgressFromOtherTab(); });
 
             document.addEventListener('keydown', handleModalKeys);
+            const labTabs = document.getElementById('labTabs');
+            labTabs.addEventListener('keydown', handleLabMenuKeys);
+            document.addEventListener('pointerdown', e => { if (!e.target.closest('.lab-group')) closeLabMenus(); });
+            labTabs.addEventListener('focusout', e => { if (e.relatedTarget && !e.target.closest('.lab-group').contains(e.relatedTarget)) closeLabMenus(); });
             document.getElementById('customModalOverlay').addEventListener('click', e => {
                 if (e.target === e.currentTarget) closeCustomModal();
             });
@@ -11053,16 +11123,16 @@ y(t) = 25 · t − 5 · t²</pre>
                 stemTechnology: ['Technology', 'Tecnología'],
                 stemEngineering: ['Engineering', 'Ingeniería'],
                 stemMath: ['Math', 'Matemáticas'],
-                tabBtnApCsp: ['Computer science', 'Informática'],
-                tabBtnApStats: ['Statistics', 'Estadística'],
-                tabBtnApes: ['Environment', 'Medio ambiente'],
-                tabBtnApPrecalc: ['Precalculus', 'Precálculo'],
-                tabBtnApPhysicsC: ['Physics', 'Física'],
-                tabBtnApBio: ['Biology', 'Biología'],
-                tabBtnApCyber: ['Cybersecurity', 'Ciberseguridad'],
-                tabBtnApChem: ['Chemistry', 'Química'],
-                tabBtnApCalc: ['Calculus', 'Cálculo'],
-                tabBtnApEm: ['Electricity', 'Electricidad'],
+                tabBtnApCsp: ['AP® Computer Science Principles', 'AP® Computer Science Principles (Informática)'],
+                tabBtnApStats: ['AP® Statistics', 'AP® Statistics (Estadística)'],
+                tabBtnApes: ['AP® Environmental Science', 'AP® Environmental Science (Ciencias ambientales)'],
+                tabBtnApPrecalc: ['AP® Precalculus', 'AP® Precalculus (Precálculo)'],
+                tabBtnApPhysicsC: ['AP® Physics C: Mechanics', 'AP® Physics C: Mechanics (Mecánica)'],
+                tabBtnApBio: ['AP® Biology', 'AP® Biology (Biología)'],
+                tabBtnApCyber: ['AP® Cybersecurity', 'AP® Cybersecurity (Ciberseguridad)'],
+                tabBtnApChem: ['AP® Chemistry', 'AP® Chemistry (Química)'],
+                tabBtnApCalc: ['AP® Calculus AB', 'AP® Calculus AB (Cálculo)'],
+                tabBtnApEm: ['AP® Physics C: Electricity and Magnetism', 'AP® Physics C: Electricity and Magnetism (Electricidad y magnetismo)'],
                 tabBtnResearch: ['Quiz', 'Prueba'],
                 tabBtnStandards: ['Guide', 'Guía'],
                 uiSubHeader: ['Coding missions and STEM labs for middle school and high school', 'Misiones de código y laboratorios STEM para escuela intermedia y secundaria'],
