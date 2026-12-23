@@ -91,6 +91,7 @@
         .icon-btn:hover { background: var(--raised); color: var(--ink); }
         .text-btn { font-size: 15px; font-weight: 600; color: var(--link); padding: 4px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
         .text-btn:hover { text-decoration-thickness: 2px; }
+        @media (pointer: coarse) { .text-btn { min-height: 40px; min-width: 40px; } .block-tool { width: 40px !important; height: 40px !important; } }
 
         /* Answer options and segmented choices */
         .opt, .seg {
@@ -243,6 +244,8 @@
         .text-btn:disabled { opacity: 0.55; text-decoration: none; cursor: default; }
         .run-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
         .run-controls .btn { flex: 1 0 auto; }
+        .step-note { flex: 1 0 100%; width: 0; font-size: 16px; line-height: 24px; min-height: 48px; }
+        .step-note:empty { display: none; }
         .run-controls .btn-primary { flex-grow: 4; }
         @media (max-width: 640px) { .run-controls .btn { padding: 8px 12px; } }
         /* On small screens the map is above the program, so the buttons follow along while Sparky moves */
@@ -584,6 +587,7 @@
                         <div id="programWorkspaceList" class="stack min-h-[96px] max-h-[420px] overflow-y-auto -mx-2 px-2 pt-2 pb-3"></div>
                         <p id="programCodeNote" class="tag mt-2 hidden"></p>
                         <div id="runControls" class="run-controls">
+                            <p id="stepNote" role="status" class="step-note"></p>
                             <button id="runCodeBtn" onclick="pressRun()" class="btn btn-primary btn-lg"></button>
                             <button id="stepCodeBtn" onclick="pressStep()" class="btn btn-lg">Step</button>
                             <button id="resetMapBtn" onclick="resetCodingStage()" class="btn btn-lg">Reset</button>
@@ -4244,7 +4248,13 @@ y(t) = 25 · t − 5 · t²</pre>
             found.list.splice(found.index, 1);
             gap = found.index < found.list.length ? { parentId: found.parentId, index: found.index } : null;
             if (selectedContainerId && selectedContainerId !== myBlock.id && !findBlock(selectedContainerId)) selectedContainerId = null;
+            const list = document.getElementById('programWorkspaceList');
+            const hadFocus = list.contains(document.activeElement);
             programChanged();
+            // The button that was pressed is gone, so the keyboard moves to the block that took its place
+            const near = found.list[Math.min(found.index, found.list.length - 1)];
+            const target = near && list.querySelector(`[data-key="remove-${near.id}"]`);
+            if (hadFocus) (target || document.getElementById('runCodeBtn')).focus({ preventScroll: true });
         }
 
         // Tapping a block opens the spot right after it for the next block
@@ -4366,6 +4376,35 @@ y(t) = 25 · t − 5 · t²</pre>
         let speedIndex = 0;
         let stepMode = false;
         let stepGate = null; // resolves when Step is pressed
+        let didStep = null;  // what the last step did, kept as a function so it can switch language
+        let nextStep = null; // the type of the block waiting for a press of Step
+
+        // Says in words what one step did and why
+        function describeStep(number, type, from, vineAhead, blocked, charged) {
+            const { x, y, dir } = sparkyState;
+            return () => {
+                const facing = tr(DIR_NAMES[dir].toLowerCase(), DIR_NAMES_ES[dir].toLowerCase());
+                const done = {
+                    LEFT: tr(`Sparky turned left and now faces ${facing}.`, `Sparky giró a la izquierda y ahora mira al ${facing}.`),
+                    RIGHT: tr(`Sparky turned right and now faces ${facing}.`, `Sparky giró a la derecha y ahora mira al ${facing}.`),
+                    MOVE: tr(`Sparky moved from (${from}) to (${x}, ${y}).`, `Sparky avanzó de (${from}) a (${x}, ${y}).`),
+                    JUMP: tr(`Sparky jumped from (${from}) to (${x}, ${y}).`, `Sparky saltó de (${from}) a (${x}, ${y}).`),
+                    IF_VINE: vineAhead ? tr(`There was a vine ahead, so Sparky jumped to (${x}, ${y}).`, `Había una liana delante, así que Sparky saltó a (${x}, ${y}).`)
+                        : tr(`No vine ahead, so Sparky moved to (${x}, ${y}).`, `No había liana delante, así que Sparky avanzó a (${x}, ${y}).`),
+                    BLOCKED: blocked ? tr('Is the way blocked? Yes, so the blocks inside run.', '¿Hay bloqueo? Sí, así que corren los bloques de dentro.')
+                        : tr('Is the way blocked? No, so Sparky skips the blocks inside.', '¿Hay bloqueo? No, así que Sparky se salta los bloques de dentro.')
+                }[type];
+                return `${tr('Step', 'Paso')} ${number}. ${done}${charged ? ` ${tr('Battery on board.', 'Batería a bordo.')}` : ''}`;
+            };
+        }
+
+        function showStepNote() {
+            const paused = isRunningCode && stepMode;
+            const next = paused && nextStep ? ` ${tr('Next', 'Sigue')}: ${getBlockMeta(nextStep).label.toLowerCase()}.` : '';
+            const text = paused ? `${didStep ? didStep() : ''}${next}`.trim() : '';
+            const el = document.getElementById('stepNote');
+            if (el.textContent !== text) el.textContent = text;
+        }
 
         function cycleSpeed() {
             playSoundEffect('click');
@@ -4405,6 +4444,7 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('stepCodeBtn').textContent = moving ? tr('Pause', 'Pausa') : tr('Step', 'Un paso');
             document.getElementById('speedBtn').textContent = `${tr('Speed', 'Velocidad')} ${[1, 2, 4][speedIndex]}×`;
             document.getElementById('undoBtn').disabled = isRunningCode || !undoSteps.length;
+            showStepNote();
         }
 
         function renderProgramWorkspace() {
@@ -4482,10 +4522,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 return;
             }
 
-            const removeBtn = id => `<button onclick="removeBlockById('${id}')" class="w-8 h-8 -mr-1 ml-auto shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10" aria-label="${tr('Remove block', 'Quitar bloque')}">${icon('x')}</button>`;
+            const removeBtn = id => `<button onclick="removeBlockById('${id}')" data-key="remove-${id}" class="block-tool w-8 h-8 -mr-1 ml-auto shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10" aria-label="${tr('Remove block', 'Quitar bloque')}">${icon('x')}</button>`;
             const outline = id => `${activeBlockIds.has(id) ? 'active-executing-block' : ''} ${stuckBlockId === id ? 'stuck-block' : ''}`;
             const label = (blk, text) => `<button onclick="insertAfter('${blk.id}')" data-key="after-${blk.id}" class="text-left flex-1 self-stretch" title="${tr('Add the next block after this one', 'Añadir el próximo bloque después de este')}">${text}${stuckBlockId === blk.id ? `<span class="block text-xs font-medium">${tr('Stopped here', 'Se detuvo aquí')}</span>` : ''}</button>`;
-            const step = 'w-8 h-8 shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10';
+            const step = 'block-tool w-8 h-8 shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10';
 
             const addButton = (id, text) => {
                 const isSelected = !gap && selectedContainerId === id;
@@ -4763,6 +4803,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     break;
                 }
                 activeBlockIds = new Set([blk.id, runningCallId]);
+                nextStep = stepMode && steps === 1 ? null : blk.type; // the first step runs right away
                 renderProgramWorkspace();
 
                 // The first press of Step moves right away. After that, each press makes one move
@@ -4770,15 +4811,20 @@ y(t) = 25 · t − 5 · t²</pre>
                 else if (steps > 1) await new Promise(resolve => { stepGate = resolve; });
                 if (thisRun !== runId) return;
 
-                if (blk.type === 'BLOCKED') { playSoundEffect('click'); continue; }
+                const from = `${sparkyState.x}, ${sparkyState.y}`;
+                if (blk.type === 'BLOCKED') {
+                    didStep = describeStep(steps, blk.type, from, false, isPathBlocked(lvl));
+                    playSoundEffect('click');
+                    continue;
+                }
                 moves += 1;
                 const vec = DIR_VECTORS[sparkyState.dir];
+                const vineAhead = isVine(lvl, sparkyState.x + vec.dx, sparkyState.y + vec.dy);
 
                 if (blk.type === 'LEFT' || blk.type === 'RIGHT') {
                     sparkyState.dir = (sparkyState.dir + (blk.type === 'LEFT' ? 3 : 1)) % 4;
                     playSoundEffect('step');
                 } else {
-                    const vineAhead = isVine(lvl, sparkyState.x + vec.dx, sparkyState.y + vec.dy);
                     const jumps = blk.type === 'JUMP' || (blk.type === 'IF_VINE' && vineAhead);
                     sparkyState.x += vec.dx * (jumps ? 2 : 1);
                     sparkyState.y += vec.dy * (jumps ? 2 : 1);
@@ -4802,10 +4848,12 @@ y(t) = 25 · t − 5 · t²</pre>
                 }
 
                 if (onTile(lvl.goal)) passedGoal = true;
-                if (!sparkyState.hasBattery && onTile(lvl.battery)) {
+                const charged = !sparkyState.hasBattery && onTile(lvl.battery);
+                if (charged) {
                     sparkyState.hasBattery = true;
                     playSoundEffect('battery');
                 }
+                didStep = describeStep(steps, blk.type, from, vineAhead, false, charged);
                 updateCodingBadges();
                 renderCodingGrid();
             }
@@ -4869,6 +4917,7 @@ y(t) = 25 · t − 5 · t²</pre>
             activeBlockIds = new Set();
             runningCallId = null;
             loopTurns.clear();
+            didStep = nextStep = null;
         }
 
         // A tree grows for finishing. It has fruit when no shorter program exists.
@@ -7799,7 +7848,8 @@ y(t) = 25 · t − 5 · t²</pre>
          * ENDLESS PRACTICE (one card in every lab)
          * ========================================================== */
         // Each maker builds one problem with new numbers. q, unit and steps are [English, Spanish], a is the answer,
-        // d is how many decimals to round to, signed means the answer can be negative
+        // d is how many decimals to round to, signed means the answer can be negative.
+        // traps are the answers that common mistakes give, each with a line about that mistake
         const dice = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
         const oneOf = list => list[dice(0, list.length - 1)];
         const num = (n, d = 1) => String(Number(n.toFixed(d)));
@@ -7815,28 +7865,38 @@ y(t) = 25 · t − 5 · t²</pre>
                         const start = dice(2, 20), n = dice(3, 6), add = dice(2, 9);
                         const trace = Array.from({ length: n }, (_, i) => start + add * (i + 1)).join(', ');
                         return { q: says, code: `pods ← ${start}\nREPEAT ${n} TIMES {\n    pods ← pods + ${add}\n}\nDISPLAY(pods)`, a: start + n * add,
+                            traps: [[start + (n + 1) * add, 'That is one turn too many.', 'Es una vuelta de más.'],
+                                [start + (n - 1) * add, 'That is one turn too few.', 'Es una vuelta de menos.'],
+                                [n * add, 'You left out the starting value of pods.', 'Te faltó el valor inicial de pods.']],
                             steps: [`pods starts at ${start}. After each turn it is ${trace}.`, `pods empieza en ${start}. Después de cada vuelta vale ${trace}.`] };
                     },
                     () => { // MOD
                         const b = dice(3, 9), a = dice(20, 60), k = Math.floor(a / b);
                         return { q: says, code: `DISPLAY(${a} MOD ${b})`, a: a % b,
+                            traps: [[k, 'That is how many times it fits. MOD asks for what is left over.', 'Eso es cuántas veces cabe. MOD pide lo que sobra.']],
                             steps: [`MOD gives the remainder. ${b} fits into ${a} ${k} times, which is ${b * k}, and ${a} − ${b * k} = ${a % b}.`, `MOD da el residuo. ${b} cabe ${k} veces en ${a}, o sea ${b * k}, y ${a} − ${b * k} = ${a % b}.`] };
                     },
                     () => { // IF and ELSE
                         const power = dice(10, 60), limit = dice(20, 50), up = dice(3, 12), down = dice(3, 9), big = power > limit;
                         return { q: says, code: `power ← ${power}\nIF (power > ${limit}) {\n    power ← power - ${down}\n} ELSE {\n    power ← power + ${up}\n}\nDISPLAY(power)`, a: big ? power - down : power + up,
+                            traps: [[big ? power + up : power - down, 'That is the other branch. Check whether the condition is true.', 'Esa es la otra parte. Revisa si la condición es verdadera.'],
+                                [power, 'One of the two branches always runs, so power changes.', 'Una de las dos partes siempre corre, así que power cambia.']],
                             steps: [`${power} > ${limit} is ${big ? 'true, so the IF part runs' : 'false, so the ELSE part runs'}: ${power} ${big ? `− ${down}` : `+ ${up}`} = ${big ? power - down : power + up}.`,
                                 `${power} > ${limit} es ${big ? 'verdadero, así que corre la parte IF' : 'falso, así que corre la parte ELSE'}: ${power} ${big ? `− ${down}` : `+ ${up}`} = ${big ? power - down : power + up}.`] };
                     },
                     () => { // list positions
                         const list = Array.from({ length: 5 }, () => dice(2, 20)), i = dice(1, 5), j = i % 5 + 1;
                         return { q: says, code: `trees ← [${list.join(', ')}]\nDISPLAY(trees[${i}] + trees[${j}])`, a: list[i - 1] + list[j - 1],
+                            traps: [[(list[i] || 0) + (list[j] || 0), 'That starts counting at 0. AP® lists start at 1.', 'Eso empieza a contar en 0. Las listas AP® empiezan en 1.'],
+                                [i + j, 'Those are the positions. Look up the numbers stored there.', 'Esas son las posiciones. Busca los números guardados ahí.']],
                             steps: [`AP® pseudocode counts from 1, so trees[${i}] is ${list[i - 1]} and trees[${j}] is ${list[j - 1]}.`, `El pseudocódigo AP® cuenta desde 1, así que trees[${i}] es ${list[i - 1]} y trees[${j}] es ${list[j - 1]}.`] };
                     },
                     () => { // binary
                         const n = dice(5, 31), bits = n.toString(2);
                         const parts = [...bits].map((b, i) => (b === '1' ? 2 ** (bits.length - 1 - i) : 0)).filter(Boolean).join(' + ');
                         return { q: [`Write the binary number ${bits} as a normal decimal number.`, `Escribe el número binario ${bits} como número decimal.`], a: n,
+                            traps: [[parseInt([...bits].reverse().join(''), 2), 'You read it from the wrong end. The place worth 1 is on the right.', 'Lo leíste al revés. La posición que vale 1 está a la derecha.'],
+                                [[...bits].filter(b => b === '1').length, 'That counts the 1s. Each one is worth its place: 1, 2, 4, 8 or 16.', 'Eso cuenta los 1. Cada uno vale su posición: 1, 2, 4, 8 o 16.']],
                             steps: [`From the right, the places are worth 1, 2, 4, 8, 16. Add the ones that hold a 1: ${parts} = ${n}.`, `Desde la derecha, las posiciones valen 1, 2, 4, 8, 16. Suma las que tienen un 1: ${parts} = ${n}.`] };
                     }
                 ],
@@ -7844,38 +7904,55 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => { // nested loops
                         const a = dice(3, 7), b = dice(2, 6), c = dice(2, 5);
                         return { q: says, code: `count ← 0\nREPEAT ${a} TIMES {\n    REPEAT ${b} TIMES {\n        count ← count + 1\n    }\n    count ← count + ${c}\n}\nDISPLAY(count)`, a: a * (b + c),
+                            traps: [[a * b + c, 'The line after the inner loop is still inside the outer loop, so it runs every turn.', 'La línea después del bucle interior sigue dentro del exterior, así que corre en cada vuelta.'],
+                                [a * b, 'Do not forget the line after the inner loop.', 'No olvides la línea que está después del bucle interior.']],
                             steps: [`Each turn of the outer loop adds ${b} from the inner loop and then ${c}. That is ${b + c}, and ${a} × ${b + c} = ${a * (b + c)}.`, `Cada vuelta del bucle exterior suma ${b} del bucle interior y luego ${c}. Son ${b + c}, y ${a} × ${b + c} = ${a * (b + c)}.`] };
                     },
                     () => { // REPEAT UNTIL
                         const start = dice(2, 6), k = oneOf([2, 3]), limit = dice(40, 150), seen = [start];
                         while (seen[seen.length - 1] <= limit) seen.push(seen[seen.length - 1] * k);
                         return { q: says, code: `n ← ${start}\nturns ← 0\nREPEAT UNTIL (n > ${limit}) {\n    n ← n * ${k}\n    turns ← turns + 1\n}\nDISPLAY(turns)`, a: seen.length - 1,
+                            traps: [[seen[seen.length - 1], 'That is the last value of n. The program displays turns.', 'Ese es el último valor de n. El programa muestra turns.'],
+                                [seen.length - 2, 'n is not past the limit yet. It needs one more turn.', 'n todavía no pasa del límite. Falta una vuelta.'],
+                                [seen.length, 'That counts the starting value too. Count only the turns.', 'Eso cuenta también el valor inicial. Cuenta solo las vueltas.']],
                             steps: [`n goes ${seen.join(', ')}. It passes ${limit} after ${seen.length - 1} turns.`, `n vale ${seen.join(', ')}. Pasa de ${limit} después de ${seen.length - 1} vueltas.`] };
                     },
                     () => { // a procedure used twice
                         const m = dice(2, 5), c = dice(1, 9), x = dice(2, 6), y = m * x + c;
                         return { q: says, code: `PROCEDURE grow(x) {\n    RETURN(x * ${m} + ${c})\n}\nDISPLAY(grow(grow(${x})))`, a: m * y + c,
+                            traps: [[y, 'That is only the inside call. Put the result through grow once more.', 'Eso es solo la llamada de adentro. Pasa el resultado por grow otra vez.'],
+                                [2 * y, 'Calling it twice does not double it. The first result becomes the new x.', 'Llamarla dos veces no duplica el resultado. El primer resultado es la nueva x.']],
                             steps: [`The inside call runs first: ${x} × ${m} + ${c} = ${y}. Then ${y} × ${m} + ${c} = ${m * y + c}.`, `Primero corre la llamada de adentro: ${x} × ${m} + ${c} = ${y}. Luego ${y} × ${m} + ${c} = ${m * y + c}.`] };
                     },
                     () => { // filter a list
                         const list = Array.from({ length: 6 }, () => dice(1, 20)), limit = dice(6, 12), kept = list.filter(v => v > limit);
                         return { q: says, code: `total ← 0\nFOR EACH h IN [${list.join(', ')}] {\n    IF (h > ${limit}) {\n        total ← total + h\n    }\n}\nDISPLAY(total)`, a: sum(kept),
+                            traps: [[sum(list), 'That adds every number. The IF only lets some through.', 'Eso suma todos los números. El IF solo deja pasar algunos.'],
+                                [sum(list.filter(v => v >= limit)), '> means greater than, so a number equal to the limit does not count.', '> significa mayor que, así que un número igual al límite no cuenta.'],
+                                [kept.length, 'That is how many pass. The program adds up their values.', 'Eso es cuántos pasan. El programa suma sus valores.']],
                             steps: kept.length ? [`Only the numbers above ${limit} are added: ${kept.join(' + ')} = ${sum(kept)}.`, `Solo se suman los números mayores que ${limit}: ${kept.join(' + ')} = ${sum(kept)}.`]
                                 : [`No number is above ${limit}, so the total stays 0.`, `Ningún número es mayor que ${limit}, así que el total sigue en 0.`] };
                     },
                     () => { // binary search
                         const k = dice(4, 10), n = 2 ** k - 1 - dice(0, 2 ** (k - 1) - 1);
                         return { q: [`A sorted list has ${n} seed IDs. A binary search checks the middle one, then drops half the list. At most how many IDs does it have to check?`, `Una lista ordenada tiene ${n} códigos de semillas. Una búsqueda binaria revisa el del medio y descarta la mitad. ¿Cuántos códigos revisa como máximo?`], a: k,
+                            traps: [[Math.ceil(n / 2), 'That drops half only once. Keep halving until one is left.', 'Eso descarta la mitad solo una vez. Sigue hasta que quede uno.'],
+                                [n, 'That is a linear search, one by one. A binary search skips half each time.', 'Eso es una búsqueda lineal, uno por uno. La binaria se salta la mitad cada vez.'],
+                                [k - 1, 'Close. Do not forget to check the last one left.', 'Casi. No olvides revisar el último que queda.']],
                             steps: [`${k} checks can cover 2^${k} − 1 = ${2 ** k - 1} items, and ${k - 1} checks only cover ${2 ** (k - 1) - 1}. So ${n} items need up to ${k}.`, `Con ${k} revisiones se cubren 2^${k} − 1 = ${2 ** k - 1} elementos, y con ${k - 1} solo ${2 ** (k - 1) - 1}. Así que ${n} elementos necesitan hasta ${k}.`] };
                     },
                     () => { // bits
                         const need = dice(5, 500), k = Math.ceil(Math.log2(need));
                         return { q: [`Every one of ${need} trees needs its own binary ID. What is the smallest number of bits that is enough?`, `Cada uno de ${need} árboles necesita su propio código binario. ¿Cuál es el menor número de bits que alcanza?`], a: k,
+                            traps: [[k - 1, 'Close, but that is not quite enough IDs. Work out 2 to that power.', 'Casi, pero no alcanzan los códigos. Calcula 2 elevado a ese número.'],
+                                [need, 'That is one bit per tree. With n bits you can make 2^n different IDs.', 'Eso es un bit por árbol. Con n bits se hacen 2^n códigos.']],
                             steps: [`${k - 1} bits give 2^${k - 1} = ${2 ** (k - 1)} IDs, which is too few. ${k} bits give ${2 ** k}, which is enough.`, `Con ${k - 1} bits hay 2^${k - 1} = ${2 ** (k - 1)} códigos, muy pocos. Con ${k} bits hay ${2 ** k}, suficientes.`] };
                     },
                     () => { // Boolean condition
                         const a = oneOf([3, 5, 7]), n = dice(15, 40), list = Array.from({ length: n }, (_, i) => i + 1).filter(i => i % a === 0 && i % 2 !== 0);
                         return { q: says, code: `count ← 0\ni ← 1\nREPEAT ${n} TIMES {\n    IF (i MOD ${a} = 0 AND NOT(i MOD 2 = 0)) {\n        count ← count + 1\n    }\n    i ← i + 1\n}\nDISPLAY(count)`, a: list.length,
+                            traps: [[Math.floor(n / a), 'That counts every multiple. The NOT part leaves out the even ones.', 'Eso cuenta todos los múltiplos. La parte NOT deja fuera los pares.'],
+                                [Math.floor(n / a) - list.length, 'Those are the even ones. NOT flips that part of the condition.', 'Esos son los pares. NOT invierte esa parte de la condición.']],
                             steps: [`It counts every odd number up to ${n} that ${a} divides evenly. Those are: ${list.join(', ')}.`, `Cuenta cada número impar hasta ${n} que se divide exactamente entre ${a}. Son: ${list.join(', ')}.`] };
                     }
                 ]
@@ -7885,27 +7962,36 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const list = Array.from({ length: 5 }, () => dice(2, 20)); list[4] += (5 - sum(list) % 5) % 5;
                         return { q: [`Five trees grew ${list.join(', ')} cm this month. What is the mean?`, `Cinco árboles crecieron ${list.join(', ')} cm este mes. ¿Cuál es la media?`], unit: 'cm', a: sum(list) / 5,
+                            traps: [[sum(list), 'That is the total. Now divide by how many trees there are.', 'Ese es el total. Ahora divide entre cuántos árboles hay.'],
+                                [[...list].sort((x, y) => x - y)[2], 'That is the median, the middle value. The mean shares the total equally.', 'Esa es la mediana, el valor del medio. La media reparte el total por igual.']],
                             steps: [`Add them and divide by 5: ${sum(list)} ÷ 5 = ${sum(list) / 5}.`, `Súmalos y divide entre 5: ${sum(list)} ÷ 5 = ${sum(list) / 5}.`] };
                     },
                     () => {
                         const even = dice(0, 1), list = Array.from({ length: 7 + even }, () => dice(1, 30)), order = [...list].sort((a, b) => a - b);
                         const mid = even ? (order[3] + order[4]) / 2 : order[3];
                         return { q: [`Find the median: ${list.join(', ')}.`, `Halla la mediana: ${list.join(', ')}.`], a: mid,
+                            traps: [[even ? (list[3] + list[4]) / 2 : list[3], 'Put the numbers in order first, then find the middle.', 'Primero ordena los números y luego busca el del medio.'],
+                                [sum(list) / list.length, 'That is the mean. The median is the middle number in order.', 'Esa es la media. La mediana es el número del medio en orden.']],
                             steps: [`In order: ${order.join(', ')}. ${even ? `The two in the middle are ${order[3]} and ${order[4]}, and halfway between them is ${mid}.` : `The middle one is ${mid}.`}`, `En orden: ${order.join(', ')}. ${even ? `Los dos del medio son ${order[3]} y ${order[4]}, y a la mitad entre ellos está ${mid}.` : `El del medio es ${mid}.`}`] };
                     },
                     () => {
                         const list = Array.from({ length: 6 }, () => dice(3, 45)), hi = Math.max(...list), lo = Math.min(...list);
                         return { q: [`Find the range: ${list.join(', ')}.`, `Halla el rango: ${list.join(', ')}.`], a: hi - lo,
+                            traps: [[hi, 'That is the largest. The range is the distance from the smallest to the largest.', 'Ese es el mayor. El rango es la distancia entre el menor y el mayor.']],
                             steps: [`Largest minus smallest: ${hi} − ${lo} = ${hi - lo}.`, `El mayor menos el menor: ${hi} − ${lo} = ${hi - lo}.`] };
                     },
                     () => {
                         const mean = dice(8, 16), three = [dice(-4, 4), dice(-4, 4), dice(-3, 3)].map(v => mean + v), x = 4 * mean - sum(three);
                         return { q: [`Sparky scored ${three.join(', ')} in three rounds. What must round four be for a mean of ${mean}?`, `Sparky sacó ${three.join(', ')} en tres rondas. ¿Cuánto necesita en la cuarta para una media de ${mean}?`], signed: true, a: x,
+                            traps: [[mean, 'That would only work if the first three already had that mean.', 'Eso solo serviría si las tres primeras ya tuvieran esa media.'],
+                                [3 * mean - sum(three), 'There will be 4 rounds in all, so the total you need is 4 times the mean.', 'Habrá 4 rondas en total, así que necesitas 4 veces la media.']],
                             steps: [`A mean of ${mean} over 4 rounds needs a total of ${4 * mean}. So far it is ${sum(three)}, so ${4 * mean} − ${sum(three)} = ${x}.`, `Una media de ${mean} en 4 rondas necesita un total de ${4 * mean}. Hasta ahora hay ${sum(three)}, así que ${4 * mean} − ${sum(three)} = ${x}.`] };
                     },
                     () => {
                         const total = oneOf([10, 20, 25, 50]), oak = dice(2, total - 3);
                         return { q: [`A bag holds ${total} seeds and ${oak} are oak. You pick one without looking. What is the chance of an oak, as a percent?`, `Una bolsa tiene ${total} semillas y ${oak} son de roble. Sacas una sin mirar. ¿Qué probabilidad hay de que sea roble, en porcentaje?`], unit: '%', a: 100 * oak / total,
+                            traps: [[oak / total, 'That is right as a decimal. Multiply by 100 for a percent.', 'Está bien como decimal. Multiplica por 100 para el porcentaje.'],
+                                [oak, 'That is the number of oak seeds. Compare it with all the seeds.', 'Esa es la cantidad de semillas de roble. Compárala con el total.']],
                             steps: [`${oak} ÷ ${total} × 100 = ${100 * oak / total}%.`, `${oak} ÷ ${total} × 100 = ${100 * oak / total}%.`] };
                     }
                 ],
@@ -7913,36 +7999,50 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const mean = dice(40, 80), sd = dice(2, 9), z = oneOf([-2.5, -2, -1.5, -0.5, 0.5, 1, 1.5, 2, 2.5]), x = mean + z * sd;
                         return { q: [`Tree heights have a mean of ${mean} cm and a standard deviation of ${sd} cm. What is the z-score of a tree that is ${x} cm tall?`, `La altura de los árboles tiene una media de ${mean} cm y una desviación estándar de ${sd} cm. ¿Cuál es la puntuación z de un árbol de ${x} cm?`], signed: true, a: z,
+                            traps: [[x - mean, 'That is the distance from the mean. Divide it by the standard deviation.', 'Esa es la distancia a la media. Divídela entre la desviación estándar.'],
+                                [-z, 'Check the sign. Values above the mean have a positive z-score.', 'Revisa el signo. Los valores por encima de la media tienen z positiva.']],
                             steps: [`z = (value − mean) ÷ standard deviation = (${x} − ${mean}) ÷ ${sd} = ${z}.`, `z = (valor − media) ÷ desviación estándar = (${x} − ${mean}) ÷ ${sd} = ${z}.`] };
                     },
                     () => {
                         const q1 = dice(10, 30), iqr = 2 * dice(3, 12), q3 = q1 + iqr, top = q3 + 1.5 * iqr;
                         return { q: [`A data set has Q1 = ${q1} and Q3 = ${q3}. With the 1.5 × IQR rule, above what value is a point an outlier?`, `Un conjunto de datos tiene Q1 = ${q1} y Q3 = ${q3}. Con la regla de 1.5 × RIC, ¿a partir de qué valor un punto es atípico por arriba?`], a: top,
+                            traps: [[1.5 * iqr, 'That is the distance to add. The fence starts from Q3.', 'Esa es la distancia que se suma. El límite parte de Q3.'],
+                                [q3 + iqr, 'Multiply the IQR by 1.5 before you add it.', 'Multiplica el RIC por 1.5 antes de sumarlo.'],
+                                [q1 - 1.5 * iqr, 'That is the lower fence. This one asks for the upper one.', 'Ese es el límite inferior. Aquí se pide el superior.']],
                             steps: [`IQR = ${q3} − ${q1} = ${iqr}. The upper fence is Q3 + 1.5 × IQR = ${q3} + ${1.5 * iqr} = ${top}.`, `RIC = ${q3} − ${q1} = ${iqr}. El límite superior es Q3 + 1.5 × RIC = ${q3} + ${1.5 * iqr} = ${top}.`] };
                     },
                     () => {
                         const p = dice(3, 9) * 10, n = oneOf([2, 3]), all = 100 * (p / 100) ** n;
                         return { q: [`Each pod sprouts with probability ${p}%, independent of the others. What is the chance that all ${n} pods sprout, as a percent?`, `Cada cápsula germina con una probabilidad de ${p}%, sin depender de las demás. ¿Qué probabilidad hay de que germinen las ${n}, en porcentaje?`], unit: '%', d: 1, a: all,
+                            traps: [[p * n, 'Chances of things happening together multiply. They do not add.', 'Las probabilidades de que pasen cosas juntas se multiplican, no se suman.'],
+                                [all / 100, 'That is right as a decimal. Multiply by 100 for a percent.', 'Está bien como decimal. Multiplica por 100 para el porcentaje.']],
                             steps: [`Multiply independent chances: ${Array(n).fill(p / 100).join(' × ')} = ${num(all / 100, 3)}, which is ${num(all)}%.`, `Multiplica las probabilidades independientes: ${Array(n).fill(p / 100).join(' × ')} = ${num(all / 100, 3)}, o sea ${num(all)}%.`] };
                     },
                     () => {
                         const p = dice(3, 9) * 10, n = oneOf([2, 3]), none = ((100 - p) / 100) ** n, some = 100 * (1 - none);
                         return { q: [`Each pod sprouts with probability ${p}%, independent of the others. You plant ${n}. What is the chance that at least one sprouts, as a percent?`, `Cada cápsula germina con una probabilidad de ${p}%, sin depender de las demás. Plantas ${n}. ¿Qué probabilidad hay de que germine al menos una, en porcentaje?`], unit: '%', d: 1, a: some,
+                            traps: [[100 * (p / 100) ** n, 'That is the chance that all of them sprout. At least one is much easier.', 'Esa es la probabilidad de que germinen todas. Al menos una es mucho más fácil.'],
+                                [100 * none, 'That is the chance that none sprouts. Take it away from 100%.', 'Esa es la probabilidad de que no germine ninguna. Réstala de 100%.']],
                             steps: [`Start with none sprouting: ${num(1 - p / 100)}^${n} = ${num(none, 3)}. At least one is 1 − ${num(none, 3)}, which is ${num(some)}%.`, `Empieza con que no germine ninguna: ${num(1 - p / 100)}^${n} = ${num(none, 3)}. Al menos una es 1 − ${num(none, 3)}, o sea ${num(some)}%.`] };
                     },
                     () => {
                         const mean = dice(50, 90), sd = dice(2, 8), k = dice(1, 3), pct = [68, 95, 99.7][k - 1];
                         return { q: [`Heights are normal with mean ${mean} and standard deviation ${sd}. By the 68–95–99.7 rule, about what percent are between ${mean - k * sd} and ${mean + k * sd}?`, `Las alturas son normales, con media ${mean} y desviación estándar ${sd}. Según la regla 68–95–99.7, ¿qué porcentaje está entre ${mean - k * sd} y ${mean + k * sd}?`], unit: '%', a: pct,
+                            traps: [[[95, 99.7, 95][k - 1], 'Count how many standard deviations each end is from the mean.', 'Cuenta a cuántas desviaciones estándar está cada extremo de la media.'],
+                                [[34, 47.5, 49.85][k - 1], 'That is only one side of the mean. Count both sides.', 'Eso es solo un lado de la media. Cuenta los dos.']],
                             steps: [`Both ends are ${k} standard deviation${k > 1 ? 's' : ''} from the mean, so about ${pct}%.`, `Los dos extremos están a ${k} desviaci${k > 1 ? 'ones' : 'ón'} estándar de la media, así que alrededor de ${pct}%.`] };
                     },
                     () => {
                         const b = dice(2, 8), c = dice(5, 20), x = dice(3, 10), off = oneOf([-4, -3, -2, 2, 3, 5]), fit = c + b * x;
                         return { q: [`A regression line predicts height = ${c} + ${b} × weeks. At ${x} weeks a tree is really ${fit + off} cm tall. What is its residual?`, `Una recta de regresión predice altura = ${c} + ${b} × semanas. A las ${x} semanas un árbol mide en realidad ${fit + off} cm. ¿Cuál es su residuo?`], unit: 'cm', signed: true, a: off,
+                            traps: [[-off, 'Residual is real minus predicted, in that order.', 'El residuo es real menos predicho, en ese orden.'],
+                                [fit, 'That is the prediction. The residual is how far the real value is from it.', 'Esa es la predicción. El residuo es cuánto se aleja el valor real.']],
                             steps: [`Prediction: ${c} + ${b} × ${x} = ${fit}. Residual = real − predicted = ${fit + off} − ${fit} = ${off}.`, `Predicción: ${c} + ${b} × ${x} = ${fit}. Residuo = real − predicho = ${fit + off} − ${fit} = ${off}.`] };
                     },
                     () => {
                         const root = dice(3, 10), sd = root * dice(1, 5) / oneOf([1, 2]);
                         return { q: [`Heights have a standard deviation of ${sd} cm. What is the standard error of the mean for a random sample of ${root * root} trees?`, `Las alturas tienen una desviación estándar de ${sd} cm. ¿Cuál es el error estándar de la media en una muestra aleatoria de ${root * root} árboles?`], unit: 'cm', a: sd / root,
+                            traps: [[sd / (root * root), 'Divide by the square root of the sample size, not by the size itself.', 'Divide entre la raíz cuadrada del tamaño de la muestra, no entre el tamaño.']],
                             steps: [`Divide by the square root of the sample size: ${sd} ÷ √${root * root} = ${sd} ÷ ${root} = ${sd / root}.`, `Divide entre la raíz cuadrada del tamaño de la muestra: ${sd} ÷ √${root * root} = ${sd} ÷ ${root} = ${sd / root}.`] };
                     }
                 ]
@@ -7952,6 +8052,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const e = dice(2, 90) * 1000;
                         return { q: [`Island plants store ${e} kcal. About 10% passes to the animals that eat them. How much energy is that?`, `Las plantas de la isla guardan ${e} kcal. Cerca del 10% pasa a los animales que las comen. ¿Cuánta energía es?`], unit: 'kcal', a: e / 10,
+                            traps: [[e * 0.9, 'That is the 90% that gets lost. The question asks what passes on.', 'Ese es el 90% que se pierde. Se pregunta cuánto pasa.']],
                             steps: [`10% of ${e} is ${e} ÷ 10 = ${e / 10}. The rest is used up or lost as heat.`, `El 10% de ${e} es ${e} ÷ 10 = ${e / 10}. El resto se usa o se pierde como calor.`] };
                     },
                     () => {
@@ -7962,16 +8063,22 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const area = dice(4, 20), per = dice(3, 25);
                         return { q: [`${area * per} crabs live on ${area} km² of beach. What is the population density, in crabs per km²?`, `${area * per} cangrejos viven en ${area} km² de playa. ¿Cuál es la densidad de población, en cangrejos por km²?`], a: per,
+                            traps: [[area * per * area, 'Divide by the area. Density says how many live on each km².', 'Divide entre el área. La densidad dice cuántos viven en cada km².']],
                             steps: [`Density = number ÷ area = ${area * per} ÷ ${area} = ${per}.`, `Densidad = cantidad ÷ área = ${area * per} ÷ ${area} = ${per}.`] };
                     },
                     () => {
                         const panels = dice(4, 20), each = oneOf([1.5, 2]), days = dice(5, 30);
                         return { q: [`One solar panel makes ${each} kWh a day. How much do ${panels} panels make in ${days} days?`, `Un panel solar produce ${each} kWh al día. ¿Cuánto producen ${panels} paneles en ${days} días?`], unit: 'kWh', a: each * panels * days,
+                            traps: [[each * panels, 'That is one day. Multiply by the number of days.', 'Eso es un día. Multiplica por el número de días.'],
+                                [each * days, 'That is one panel. Multiply by the number of panels.', 'Eso es un panel. Multiplica por el número de paneles.']],
                             steps: [`${each} × ${panels} × ${days} = ${each * panels * days} kWh.`, `${each} × ${panels} × ${days} = ${each * panels * days} kWh.`] };
                     },
                     () => {
                         const old = oneOf([20, 40, 50, 80, 200]), pct = dice(1, 9) * 10, now = old * (1 + pct / 100);
                         return { q: [`The island had ${old} birds last year and has ${num(now)} now. By what percent did the number grow?`, `La isla tenía ${old} aves el año pasado y ahora tiene ${num(now)}. ¿En qué porcentaje creció el número?`], unit: '%', a: pct,
+                            traps: [[now - old, 'That is how many birds were added. Compare it with the number at the start.', 'Esas son las aves que se sumaron. Compáralas con la cantidad del inicio.'],
+                                [Math.round((now - old) / now * 1000) / 10, 'Divide by the number at the start, not the number now.', 'Divide entre la cantidad del inicio, no la de ahora.'],
+                                [100 * now / old, 'That compares the whole new number. Growth is only the change.', 'Eso compara todo el número nuevo. El crecimiento es solo el cambio.']],
                             steps: [`Change ÷ start: (${num(now)} − ${old}) ÷ ${old} = ${num(pct / 100)}, which is ${pct}%.`, `Cambio ÷ inicio: (${num(now)} − ${old}) ÷ ${old} = ${num(pct / 100)}, o sea ${pct}%.`] };
                     }
                 ],
@@ -7979,36 +8086,47 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const rate = oneOf([1, 1.4, 2, 2.5, 3.5, 5, 7]);
                         return { q: [`A population grows ${rate}% a year. By the rule of 70, about how many years does it take to double?`, `Una población crece ${rate}% al año. Según la regla del 70, ¿en cuántos años se duplica?`], unit: ['years', 'años'], a: Math.round(70 / rate),
+                            traps: [[Math.round(100 / rate), 'Growth builds on itself, so it doubles sooner than 100 ÷ rate. Use 70.', 'El crecimiento se acumula, así que se duplica antes que 100 ÷ tasa. Usa 70.']],
                             steps: [`70 ÷ ${rate} = ${num(70 / rate)} years.`, `70 ÷ ${rate} = ${num(70 / rate)} años.`] };
                     },
                     () => {
                         const half = oneOf([5, 8, 12, 30]), n = dice(2, 4), left = dice(3, 15), start = left * 2 ** n;
                         return { q: [`A pollutant has a half-life of ${half} years. If ${start} g is in the soil now, how much is left after ${half * n} years?`, `Un contaminante tiene una vida media de ${half} años. Si hay ${start} g en el suelo, ¿cuánto queda después de ${half * n} años?`], unit: 'g', a: left,
+                            traps: [[start / n, 'Each half-life cuts what is left in half. It does not split it into equal parts.', 'Cada vida media reduce a la mitad lo que queda. No lo reparte en partes iguales.'],
+                                [start / 2, 'That is after only one half-life. How many fit into the time?', 'Eso es después de una sola vida media. ¿Cuántas caben en el tiempo?']],
                             steps: [`${half * n} ÷ ${half} = ${n} half-lives. Halve ${start} that many times: ${Array.from({ length: n + 1 }, (_, i) => start / 2 ** i).join(', ')}.`, `${half * n} ÷ ${half} = ${n} vidas medias. Divide ${start} a la mitad esas veces: ${Array.from({ length: n + 1 }, (_, i) => start / 2 ** i).join(', ')}.`] };
                     },
                     () => {
                         const births = dice(12, 40), deaths = dice(5, births - 3);
                         return { q: [`A country has ${births} births and ${deaths} deaths a year for every 1000 people. What is its natural growth rate, as a percent?`, `Un país tiene ${births} nacimientos y ${deaths} muertes al año por cada 1000 personas. ¿Cuál es su tasa de crecimiento natural, en porcentaje?`], unit: '%', d: 1, a: (births - deaths) / 10,
+                            traps: [[births - deaths, 'That is the growth per 1000 people. A percent is per 100.', 'Ese es el crecimiento por cada 1000 personas. Un porcentaje es por cada 100.']],
                             steps: [`(${births} − ${deaths}) ÷ 10 = ${num((births - deaths) / 10)}%. Dividing by 10 turns "per 1000" into "per 100".`, `(${births} − ${deaths}) ÷ 10 = ${num((births - deaths) / 10)}%. Dividir entre 10 convierte "por 1000" en "por 100".`] };
                     },
                     () => {
                         const gpp = dice(12, 40) * 100, resp = dice(3, 10) * 100;
                         return { q: [`A forest makes ${gpp} g/m² of plant matter a year (GPP) and uses ${resp} g/m² in respiration. What is its NPP?`, `Un bosque produce ${gpp} g/m² de materia vegetal al año (PPB) y usa ${resp} g/m² en la respiración. ¿Cuál es su PPN?`], unit: 'g/m²', a: gpp - resp,
+                            traps: [[gpp + resp, 'Respiration uses up plant matter, so take it away.', 'La respiración gasta materia vegetal, así que réstala.']],
                             steps: [`NPP = GPP − respiration = ${gpp} − ${resp} = ${gpp - resp}. This is what other living things can eat.`, `PPN = PPB − respiración = ${gpp} − ${resp} = ${gpp - resp}. Es lo que otros seres vivos pueden comer.`] };
                     },
                     () => {
                         const top = dice(2, 60), n = dice(2, 3), e = top * 10 ** n;
                         return { q: [`Producers in a food chain hold ${e} kcal. With the 10% rule, how much reaches the ${n === 2 ? 'secondary' : 'tertiary'} consumers?`, `Los productores de una cadena alimenticia tienen ${e} kcal. Con la regla del 10%, ¿cuánto llega a los consumidores ${n === 2 ? 'secundarios' : 'terciarios'}?`], unit: 'kcal', a: top,
+                            traps: [[e / 10, 'That is only one step up the chain. Count the steps from the producers.', 'Eso es solo un nivel. Cuenta los niveles desde los productores.'],
+                                [e / 10 ** (n + 1), 'That is one step too many. Primary consumers are the first step.', 'Es un nivel de más. Los consumidores primarios son el primer nivel.']],
                             steps: [`That is ${n} steps up, so divide by 10 ${n} times: ${e} ÷ ${10 ** n} = ${top}.`, `Son ${n} niveles hacia arriba, así que divide entre 10 ${n} veces: ${e} ÷ ${10 ** n} = ${top}.`] };
                     },
                     () => {
                         const hi = dice(6, 7), k = dice(1, 2);
                         return { q: [`Lake water went from pH ${hi} to pH ${hi - k}. How many times more acidic is it now?`, `El agua de un lago pasó de pH ${hi} a pH ${hi - k}. ¿Cuántas veces más ácida es ahora?`], a: 10 ** k,
+                            traps: [[k, 'pH is a power-of-ten scale. Each step is 10 times.', 'El pH es una escala de potencias de diez. Cada punto son 10 veces.'],
+                                [10 * k, 'The steps multiply: 10 times, then 10 times again.', 'Los puntos se multiplican: 10 veces y otra vez 10 veces.']],
                             steps: [`Each step down in pH means 10 times more hydrogen ions. ${k} step${k > 1 ? 's' : ''} is 10^${k} = ${10 ** k}.`, `Cada punto menos de pH son 10 veces más iones de hidrógeno. ${k} punto${k > 1 ? 's' : ''} son 10^${k} = ${10 ** k}.`] };
                     },
                     () => {
                         const watts = dice(4, 20) * 50, hours = dice(2, 8), days = 30, kwh = watts * hours * days / 1000;
                         return { q: [`A ${watts} W pump runs ${hours} hours a day for ${days} days. How many kWh does it use?`, `Una bomba de ${watts} W funciona ${hours} horas al día durante ${days} días. ¿Cuántos kWh usa?`], unit: 'kWh', a: kwh,
+                            traps: [[watts * hours * days, 'That is in watt-hours. Divide by 1000 for kWh.', 'Eso está en vatios hora. Divide entre 1000 para kWh.'],
+                                [watts * hours / 1000, 'That is one day. Multiply by the number of days.', 'Eso es un día. Multiplica por el número de días.']],
                             steps: [`${watts} W is ${watts / 1000} kW. ${watts / 1000} × ${hours} × ${days} = ${num(kwh)} kWh.`, `${watts} W son ${watts / 1000} kW. ${watts / 1000} × ${hours} × ${days} = ${num(kwh)} kWh.`] };
                     }
                 ]
@@ -8018,26 +8136,35 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const x1 = dice(0, 4), run = dice(1, 5), m = oneOf([-4, -3, -2, 2, 3, 4, 5]), y1 = dice(-5, 9);
                         return { q: [`What is the slope of the line through (${x1}, ${y1}) and (${x1 + run}, ${y1 + m * run})?`, `¿Cuál es la pendiente de la recta que pasa por (${x1}, ${y1}) y (${x1 + run}, ${y1 + m * run})?`], signed: true, a: m,
+                            traps: [[-m, 'Check the sign. Take the points in the same order for y and for x.', 'Revisa el signo. Usa los puntos en el mismo orden para y y para x.'],
+                                [m * run, 'That is only the rise. Divide it by the run.', 'Eso es solo la subida. Divídela entre el avance.']],
                             steps: [`Rise ÷ run: the y value changes by ${m * run} and x by ${run}, so ${m * run} ÷ ${run} = ${m}.`, `Subida ÷ avance: y cambia ${m * run} y x cambia ${run}, así que ${m * run} ÷ ${run} = ${m}.`] };
                     },
                     () => {
                         const m = dice(2, 9), x = dice(2, 12), b = dice(1, 20);
                         return { q: [`Solve for x: ${m}x + ${b} = ${m * x + b}.`, `Resuelve para x: ${m}x + ${b} = ${m * x + b}.`], a: x,
+                            traps: [[m * x, 'That is the value of the whole x term. Divide once more.', 'Ese es el valor de todo el término con x. Divide una vez más.']],
                             steps: [`Take ${b} from both sides: ${m}x = ${m * x}. Then divide by ${m}: x = ${x}.`, `Resta ${b} en ambos lados: ${m}x = ${m * x}. Luego divide entre ${m}: x = ${x}.`] };
                     },
                     () => {
                         const [a, b, c] = oneOf([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]), k = c < 10 ? dice(1, 5) : dice(1, 2);
                         return { q: [`Sparky drives ${a * k} m east and then ${b * k} m north. How far is it from the start in a straight line?`, `Sparky avanza ${a * k} m al este y luego ${b * k} m al norte. ¿A qué distancia está del inicio en línea recta?`], unit: 'm', a: c * k,
+                            traps: [[(a + b) * k, 'That is the distance along the path. A straight line is shorter.', 'Esa es la distancia por el camino. En línea recta es menos.'],
+                                [(c * k) ** 2, 'That is the square of the distance. Take the square root.', 'Ese es el cuadrado de la distancia. Saca la raíz cuadrada.']],
                             steps: [`Pythagorean theorem: √(${a * k}² + ${b * k}²) = √${(c * k) ** 2} = ${c * k}.`, `Teorema de Pitágoras: √(${a * k}² + ${b * k}²) = √${(c * k) ** 2} = ${c * k}.`] };
                     },
                     () => {
                         const a = dice(2, 5), x = dice(-4, 5), c = dice(1, 9);
                         return { q: [`If f(x) = ${a}x² − ${c}, what is f(${x})?`, `Si f(x) = ${a}x² − ${c}, ¿cuánto es f(${x})?`], signed: true, a: a * x * x - c,
+                            traps: [[(a * x) ** 2 - c, 'Square x first, then multiply. Powers come before multiplying.', 'Primero eleva x al cuadrado y luego multiplica. Las potencias van antes.'],
+                                [-a * x * x - c, 'A negative number squared is positive.', 'Un número negativo al cuadrado es positivo.'],
+                                [a * x * 2 - c, 'Squared means times itself, not times 2.', 'Al cuadrado significa por sí mismo, no por 2.']],
                             steps: [`Square first: ${x < 0 ? `(${x})` : x}² = ${x * x}. Then ${a} × ${x * x} − ${c} = ${a * x * x - c}.`, `Primero el cuadrado: ${x < 0 ? `(${x})` : x}² = ${x * x}. Luego ${a} × ${x * x} − ${c} = ${a * x * x - c}.`] };
                     },
                     () => {
                         const a = dice(2, 9), k = dice(3, 9), b = a + dice(1, 6);
                         return { q: [`${a} trays hold ${a * k} seedlings. How many seedlings do ${b} trays hold?`, `${a} bandejas tienen ${a * k} plantitas. ¿Cuántas plantitas tienen ${b} bandejas?`], a: b * k,
+                            traps: [[a * k + (b - a), 'Each extra tray adds a full tray of seedlings, not just one.', 'Cada bandeja extra añade una bandeja llena, no una sola plantita.']],
                             steps: [`One tray holds ${a * k} ÷ ${a} = ${k}, so ${b} trays hold ${b} × ${k} = ${b * k}.`, `Una bandeja tiene ${a * k} ÷ ${a} = ${k}, así que ${b} bandejas tienen ${b} × ${k} = ${b * k}.`] };
                     }
                 ],
@@ -8046,36 +8173,49 @@ y(t) = 25 · t − 5 · t²</pre>
                         const a = dice(1, 4), b = dice(1, 8), p = dice(0, 3), q = p + dice(1, 4), f = x => a * x * x + b * x;
                         const slope = (f(q) - f(p)) / (q - p);
                         return { q: [`f(x) = ${a > 1 ? a : ''}x² + ${b > 1 ? b : ''}x. What is the average rate of change from x = ${p} to x = ${q}?`, `f(x) = ${a > 1 ? a : ''}x² + ${b > 1 ? b : ''}x. ¿Cuál es la tasa de cambio promedio de x = ${p} a x = ${q}?`], a: slope,
+                            traps: [[f(q) - f(p), 'That is the change in f. Divide by the change in x.', 'Ese es el cambio de f. Divide entre el cambio de x.'],
+                                [2 * a * q + b, 'That is the slope at one point. The average uses both ends.', 'Esa es la pendiente en un punto. El promedio usa los dos extremos.']],
                             steps: [`(f(${q}) − f(${p})) ÷ (${q} − ${p}) = (${f(q)} − ${f(p)}) ÷ ${q - p} = ${slope}.`, `(f(${q}) − f(${p})) ÷ (${q} − ${p}) = (${f(q)} − ${f(p)}) ÷ ${q - p} = ${slope}.`] };
                     },
                     () => {
                         const h = dice(1, 6), k = dice(5, 40), a = dice(1, 3), c = k - a * h * h;
                         return { q: [`What is the largest value of f(x) = −${a > 1 ? a : ''}x² + ${2 * a * h}x${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}?`, `¿Cuál es el valor máximo de f(x) = −${a > 1 ? a : ''}x² + ${2 * a * h}x${c ? ` ${c > 0 ? '+' : '−'} ${Math.abs(c)}` : ''}?`], a: k,
+                            traps: [[h, 'That is where the top is. Put it into f to get how high it is.', 'Ahí es donde está el máximo. Ponlo en f para saber cuánto vale.'],
+                                [c, 'That is f(0), where the graph crosses the y-axis.', 'Eso es f(0), donde la gráfica cruza el eje y.']],
                             steps: [`The top is at x = −b ÷ 2a = ${h}. Put that back in: f(${h}) = ${k}.`, `El punto más alto está en x = −b ÷ 2a = ${h}. Sustituye: f(${h}) = ${k}.`] };
                     },
                     () => {
                         const b = oneOf([2, 3, 5, 10]), k = dice(2, b === 2 ? 8 : b === 3 ? 5 : 4);
                         return { q: [`What is log base ${b} of ${b ** k}?`, `¿Cuánto es el logaritmo en base ${b} de ${b ** k}?`], a: k,
+                            traps: [[b ** k / b, 'A logarithm asks for the exponent. It is not a division.', 'Un logaritmo pregunta por el exponente. No es una división.']],
                             steps: [`Ask which power of ${b} gives ${b ** k}. ${b}^${k} = ${b ** k}, so the answer is ${k}.`, `Pregunta qué potencia de ${b} da ${b ** k}. ${b}^${k} = ${b ** k}, así que la respuesta es ${k}.`] };
                     },
                     () => {
                         const start = dice(2, 20) * 50, pct = oneOf([5, 10, 20, 50]), n = dice(2, 4), end = start * (1 + pct / 100) ** n;
                         return { q: [`A forest of ${start} trees grows ${pct}% every year. How many trees are there after ${n} years? Round to the nearest whole tree.`, `Un bosque de ${start} árboles crece ${pct}% cada año. ¿Cuántos árboles hay después de ${n} años? Redondea al entero más cercano.`], slack: 1, a: Math.round(end),
+                            traps: [[Math.round(start * (1 + pct / 100 * n)), 'That adds the same amount each year. The growth itself grows too.', 'Eso suma lo mismo cada año. El crecimiento también crece.'],
+                                [Math.round(end - start), 'That is only the new trees. Include the ones from the start.', 'Esos son solo los árboles nuevos. Incluye los del inicio.']],
                             steps: [`${start} × ${1 + pct / 100}^${n} = ${num(end)}, about ${Math.round(end)} trees.`, `${start} × ${1 + pct / 100}^${n} = ${num(end)}, unos ${Math.round(end)} árboles.`] };
                     },
                     () => {
                         const a = dice(2, 9), k = dice(2, 6), c = dice(10, 20);
                         return { q: [`A tide follows h(t) = ${a} sin(π t ÷ ${k}) + ${c}, with t in hours. What is its period, in hours?`, `Una marea sigue h(t) = ${a} sin(π t ÷ ${k}) + ${c}, con t en horas. ¿Cuál es su periodo, en horas?`], unit: 'h', a: 2 * k,
+                            traps: [[k, 'That is half a wave. A full cycle is 2π.', 'Esa es media onda. Un ciclo completo es 2π.'],
+                                [a, 'That is the amplitude, how far it goes up and down.', 'Esa es la amplitud, cuánto sube y baja.']],
                             steps: [`Period = 2π ÷ (π ÷ ${k}) = 2 × ${k} = ${2 * k}. The ${a} and the ${c} change the height, not the timing.`, `Periodo = 2π ÷ (π ÷ ${k}) = 2 × ${k} = ${2 * k}. El ${a} y el ${c} cambian la altura, no el tiempo.`] };
                     },
                     () => {
                         const first = dice(1, 5), r = oneOf([2, 3]), n = dice(4, 6);
                         return { q: [`A geometric sequence starts ${first}, ${first * r}, ${first * r * r}. What is term number ${n}?`, `Una sucesión geométrica empieza con ${first}, ${first * r}, ${first * r * r}. ¿Cuál es el término número ${n}?`], a: first * r ** (n - 1),
+                            traps: [[first * r ** n, 'That is one term too far. The first term has not been multiplied yet.', 'Es un término de más. El primero todavía no se ha multiplicado.'],
+                                [first + (n - 1) * (first * r - first), 'That adds the same amount each time. This sequence multiplies.', 'Eso suma lo mismo cada vez. Esta sucesión multiplica.']],
                             steps: [`Each term is ${r} times the one before. Term ${n} is ${first} × ${r}^${n - 1} = ${first * r ** (n - 1)}.`, `Cada término es ${r} veces el anterior. El término ${n} es ${first} × ${r}^${n - 1} = ${first * r ** (n - 1)}.`] };
                     },
                     () => {
                         const a = dice(2, 9), b = dice(2, 9), size = Math.hypot(a, b);
                         return { q: [`What is the magnitude of the vector ⟨${a}, −${b}⟩?`, `¿Cuál es la magnitud del vector ⟨${a}, −${b}⟩?`], d: 1, a: size,
+                            traps: [[a + b, 'That adds the parts. They meet at a right angle, so use the Pythagorean theorem.', 'Eso suma las partes. Forman un ángulo recto, así que usa el teorema de Pitágoras.'],
+                                [a * a + b * b, 'Now take the square root.', 'Ahora saca la raíz cuadrada.']],
                             steps: [`√(${a}² + (−${b})²) = √${a * a + b * b} = ${num(size)}.`, `√(${a}² + (−${b})²) = √${a * a + b * b} = ${num(size)}.`] };
                     }
                 ]
@@ -8085,26 +8225,36 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const v = dice(2, 12), s = dice(5, 40);
                         return { q: [`Sparky drives ${v * s} m in ${s} s. What is its average speed?`, `Sparky recorre ${v * s} m en ${s} s. ¿Cuál es su rapidez media?`], unit: 'm/s', a: v,
+                            traps: [[v * s * s, 'Divide the distance by the time.', 'Divide la distancia entre el tiempo.']],
                             steps: [`Speed = distance ÷ time = ${v * s} ÷ ${s} = ${v} m/s.`, `Rapidez = distancia ÷ tiempo = ${v * s} ÷ ${s} = ${v} m/s.`] };
                     },
                     () => {
                         const m = dice(2, 12), a = dice(2, 9);
                         return { q: [`What net force speeds up a ${m} kg pod at ${a} m/s²?`, `¿Qué fuerza neta acelera una cápsula de ${m} kg a ${a} m/s²?`], unit: 'N', a: m * a,
+                            traps: [[m + a, 'Force is mass times acceleration, not plus.', 'La fuerza es masa por aceleración, no más.']],
                             steps: [`F = m × a = ${m} × ${a} = ${m * a} N.`, `F = m × a = ${m} × ${a} = ${m * a} N.`] };
                     },
                     () => {
                         const m = 2 * dice(1, 8), v = dice(2, 10);
                         return { q: [`A ${m} kg rover moves at ${v} m/s. What is its kinetic energy?`, `Un robot de ${m} kg se mueve a ${v} m/s. ¿Cuál es su energía cinética?`], unit: 'J', a: m * v * v / 2,
+                            traps: [[m * v * v, 'Do not forget the ½ at the front.', 'No olvides el ½ del principio.'],
+                                [m * v / 2, 'The speed is squared.', 'La velocidad va al cuadrado.']],
                             steps: [`Ek = ½ × m × v² = ½ × ${m} × ${v * v} = ${m * v * v / 2} J.`, `Ek = ½ × m × v² = ½ × ${m} × ${v * v} = ${m * v * v / 2} J.`] };
                     },
                     () => {
                         const right = dice(20, 60), left = dice(5, right - 5), m = oneOf([1, 2, 5]), a = (right - left) / m;
                         return { q: [`A motor pushes a ${m} kg cart with ${right} N, and friction pushes back with ${left} N. What is the acceleration?`, `Un motor empuja un carrito de ${m} kg con ${right} N y la fricción empuja en contra con ${left} N. ¿Cuál es la aceleración?`], unit: 'm/s²', a,
+                            traps: [[right / m, 'Friction pushes back. Use the net force.', 'La fricción empuja en contra. Usa la fuerza neta.'],
+                                [right - left, 'That is the net force. Divide it by the mass.', 'Esa es la fuerza neta. Divídela entre la masa.'],
+                                [(right + left) / m, 'The forces point in opposite directions, so subtract.', 'Las fuerzas van en direcciones opuestas, así que se restan.']],
                             steps: [`Net force: ${right} − ${left} = ${right - left} N. Then a = F ÷ m = ${right - left} ÷ ${m} = ${a} m/s².`, `Fuerza neta: ${right} − ${left} = ${right - left} N. Luego a = F ÷ m = ${right - left} ÷ ${m} = ${a} m/s².`] };
                     },
                     () => {
                         const m1 = dice(1, 6), v = dice(2, 9), m2 = m1 * dice(1, 2), after = m1 * v / (m1 + m2);
                         return { q: [`A ${m1} kg cart at ${v} m/s hits a still ${m2} kg cart and they stick together. How fast do they move?`, `Un carrito de ${m1} kg a ${v} m/s choca con uno quieto de ${m2} kg y quedan pegados. ¿A qué velocidad se mueven?`], unit: 'm/s', d: 1, a: after,
+                            traps: [[m1 * v / m2, 'After the hit both carts move, so use the total mass.', 'Después del choque se mueven los dos, así que usa la masa total.'],
+                                [m1 * v, 'That is the momentum. Divide by the total mass.', 'Esa es la cantidad de movimiento. Divide entre la masa total.'],
+                                [v, 'The moving cart now drags the other one along, so it slows down.', 'El carrito ahora arrastra al otro, así que va más lento.']],
                             steps: [`Momentum stays the same: ${m1} × ${v} = ${m1 * v} kg·m/s. Divide by the total mass, ${m1 + m2} kg: ${num(after)} m/s.`, `La cantidad de movimiento se conserva: ${m1} × ${v} = ${m1 * v} kg·m/s. Divide entre la masa total, ${m1 + m2} kg: ${num(after)} m/s.`] };
                     }
                 ],
@@ -8112,36 +8262,48 @@ y(t) = 25 · t − 5 · t²</pre>
                     () => {
                         const h = dice(5, 60), v = Math.sqrt(2 * G * h);
                         return { q: [`A seed pod falls from rest from ${h} m. How fast is it going when it lands? Use g = 9.8 m/s² and ignore the air.`, `Una cápsula cae desde el reposo desde ${h} m. ¿A qué velocidad llega al suelo? Usa g = 9.8 m/s² e ignora el aire.`], unit: 'm/s', d: 1, a: v,
+                            traps: [[2 * G * h, 'That is v². Take the square root.', 'Eso es v². Saca la raíz cuadrada.'],
+                                [Math.sqrt(G * h), 'Check the 2 in v² = 2gh. It comes from the ½ in kinetic energy.', 'Revisa el 2 en v² = 2gh. Viene del ½ de la energía cinética.']],
                             steps: [`mgh = ½mv², so v = √(2gh) = √(2 × 9.8 × ${h}) = ${num(v)} m/s. The mass cancels.`, `mgh = ½mv², así que v = √(2gh) = √(2 × 9.8 × ${h}) = ${num(v)} m/s. La masa se cancela.`] };
                     },
                     () => {
                         const a = dice(1, 4), b = dice(2, 9), at = dice(1, 4);
                         return { q: [`A rover's position is x(t) = ${a > 1 ? a : ''}t³ + ${b}t, in meters. What is its velocity at t = ${at} s?`, `La posición de un robot es x(t) = ${a > 1 ? a : ''}t³ + ${b}t, en metros. ¿Cuál es su velocidad en t = ${at} s?`], unit: 'm/s', a: 3 * a * at * at + b,
+                            traps: [[a * at ** 3 + b * at, 'That is the position. Velocity is its derivative.', 'Esa es la posición. La velocidad es su derivada.'],
+                                [3 * a * at * at, 'The derivative of the second term is a constant, not 0.', 'La derivada del segundo término es una constante, no 0.']],
                             steps: [`Take the derivative: v(t) = ${3 * a}t² + ${b}. At ${at} s that is ${3 * a} × ${at * at} + ${b} = ${3 * a * at * at + b} m/s.`, `Deriva: v(t) = ${3 * a}t² + ${b}. En ${at} s es ${3 * a} × ${at * at} + ${b} = ${3 * a * at * at + b} m/s.`] };
                     },
                     () => {
                         const k = 3 * dice(1, 5), end = dice(2, 5);
                         return { q: [`A force F(x) = ${k}x² newtons pushes a cart from x = 0 to x = ${end} m. How much work does it do?`, `Una fuerza F(x) = ${k}x² newtons empuja un carrito de x = 0 a x = ${end} m. ¿Cuánto trabajo hace?`], unit: 'J', a: k / 3 * end ** 3,
+                            traps: [[k * end ** 3, 'That treats the force as constant. It grows with x, so integrate.', 'Eso toma la fuerza como constante. Crece con x, así que integra.'],
+                                [k * end * end, 'That is the force at the end. Work is the area under the curve.', 'Esa es la fuerza al final. El trabajo es el área bajo la curva.']],
                             steps: [`Work is the integral of F: ${k / 3}x³ from 0 to ${end}, which is ${k / 3} × ${end ** 3} = ${k / 3 * end ** 3} J.`, `El trabajo es la integral de F: ${k / 3}x³ de 0 a ${end}, o sea ${k / 3} × ${end ** 3} = ${k / 3 * end ** 3} J.`] };
                     },
                     () => {
                         const m = dice(1, 6), v = dice(2, 9), r = oneOf([1, 2, 4, 5]), f = m * v * v / r;
                         return { q: [`A ${m} kg drone flies in a circle of radius ${r} m at ${v} m/s. What force points to the center?`, `Un dron de ${m} kg vuela en un círculo de radio ${r} m a ${v} m/s. ¿Qué fuerza apunta al centro?`], unit: 'N', a: f,
+                            traps: [[m * v / r, 'The speed is squared in m × v² ÷ r.', 'La velocidad va al cuadrado en m × v² ÷ r.'],
+                                [m * v * v, 'Now divide by the radius.', 'Ahora divide entre el radio.']],
                             steps: [`F = m × v² ÷ r = ${m} × ${v * v} ÷ ${r} = ${f} N.`, `F = m × v² ÷ r = ${m} × ${v * v} ÷ ${r} = ${f} N.`] };
                     },
                     () => {
                         const i2 = dice(1, 5), k = dice(2, 4), w = dice(1, 6);
                         return { q: [`A skater spins at ${w} rad/s with a moment of inertia of ${i2 * k} kg·m². They pull in their arms and it drops to ${i2} kg·m². How fast do they spin now?`, `Alguien en patines gira a ${w} rad/s con un momento de inercia de ${i2 * k} kg·m². Al cerrar los brazos baja a ${i2} kg·m². ¿A qué velocidad gira ahora?`], unit: 'rad/s', a: k * w,
+                            traps: [[w / k, 'Pulling the arms in makes the spin faster, not slower.', 'Al cerrar los brazos se gira más rápido, no más lento.']],
                             steps: [`Angular momentum stays the same: ${i2 * k} × ${w} = ${i2} × ω, so ω = ${i2 * k * w} ÷ ${i2} = ${k * w} rad/s.`, `El momento angular se conserva: ${i2 * k} × ${w} = ${i2} × ω, así que ω = ${i2 * k * w} ÷ ${i2} = ${k * w} rad/s.`] };
                     },
                     () => {
                         const k = dice(2, 12) * 50, x = dice(1, 5) / 10;
                         return { q: [`A launcher spring has k = ${k} N/m and is pressed in ${x} m. How much energy does it store?`, `El resorte de un lanzador tiene k = ${k} N/m y se comprime ${x} m. ¿Cuánta energía guarda?`], unit: 'J', d: 1, a: k * x * x / 2,
+                            traps: [[k * x * x, 'Do not forget the ½ at the front.', 'No olvides el ½ del principio.'],
+                                [k * x / 2, 'The distance is squared.', 'La distancia va al cuadrado.']],
                             steps: [`U = ½ × k × x² = ½ × ${k} × ${num(x * x, 2)} = ${num(k * x * x / 2, 2)} J.`, `U = ½ × k × x² = ½ × ${k} × ${num(x * x, 2)} = ${num(k * x * x / 2, 2)} J.`] };
                     },
                     () => {
                         const v = dice(10, 40), up = v / G;
                         return { q: [`A pod is launched straight up at ${v} m/s. How many seconds does it take to come back to the same height? Use g = 9.8 m/s².`, `Una cápsula sale recta hacia arriba a ${v} m/s. ¿Cuántos segundos tarda en volver a la misma altura? Usa g = 9.8 m/s².`], unit: 's', d: 1, a: 2 * up,
+                            traps: [[up, 'That is only the way up. Coming down takes just as long.', 'Eso es solo la subida. Bajar tarda lo mismo.']],
                             steps: [`It stops at the top after ${v} ÷ 9.8 = ${num(up, 2)} s, and coming down takes just as long: ${num(2 * up)} s.`, `Se detiene arriba después de ${v} ÷ 9.8 = ${num(up, 2)} s, y bajar tarda lo mismo: ${num(2 * up)} s.`] };
                     }
                 ]
@@ -8151,7 +8313,7 @@ y(t) = 25 · t − 5 · t²</pre>
         const practice = {}; // for each lab: the open problem and what was typed. The counts are saved
         const practiceDone = {}; // for each lab: { middle: right answers, high: right answers }
         Object.keys(PRACTICE).forEach(lab => {
-            practice[lab] = { level: 'middle', bag: [], state: 'open' };
+            practice[lab] = { level: 'middle', bag: [], missed: [], state: 'open' };
             practiceDone[lab] = { middle: 0, high: 0 };
         });
 
@@ -8165,7 +8327,11 @@ y(t) = 25 · t − 5 · t²</pre>
                 p.bag = shuffled(makers.map((_, i) => i));
                 if (p.bag[p.bag.length - 1] === p.kind && p.bag.length > 1) p.bag.unshift(p.bag.pop());
             }
-            p.kind = p.bag.pop();
+            // A kind that was missed comes back with new numbers after two others
+            p.missed.forEach(m => { m.wait--; });
+            const back = p.missed.findIndex(m => m.wait < 0);
+            p.again = back >= 0;
+            p.kind = p.again ? p.missed.splice(back, 1)[0].kind : p.bag.pop();
             p.problem = makers[p.kind]();
             p.state = 'open';
             p.typed = '';
@@ -8209,6 +8375,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         <p id="practiceQ-${lab}" class="text-lg leading-7 text-ink">${inLang(q)}${d ? ` ${tr('Round to one decimal place.', 'Redondea a un decimal.')}` : ''}</p>
                         <button type="button" onclick="speakCard(this)" class="icon-btn -mr-2 -mt-1" aria-label="${tr('Listen', 'Escuchar')}">${icon('speech')}</button>
                     </div>
+                    ${p.again ? `<p class="text-[15px] text-ink2 !mt-1">${tr('You missed one like this earlier. Here it is with new numbers.', 'Antes fallaste uno parecido. Aquí está con números nuevos.')}</p>` : ''}
                     ${code ? `<pre class="code mono-font">${code}</pre>` : ''}
                     <div class="flex flex-wrap items-center gap-2">
                         <input data-key="answer" type="text" inputmode="${signed ? 'text' : 'decimal'}" maxlength="14" aria-label="${tr('Your answer', 'Tu respuesta')}" aria-describedby="practiceQ-${lab}" placeholder="${tr('Your answer', 'Tu respuesta')}" value="${escapeHtml(p.typed)}" oninput="practice['${lab}'].typed = this.value" ${open ? '' : 'readonly'} class="practice-input">
@@ -8220,7 +8387,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div role="status" class="fb ${p.state === 'right' ? 'fb-ok' : p.state === 'wrong' ? 'fb-no' : ''}">${{
                         open: tr('Type a number and press Check', 'Escribe un número y pulsa Comprobar'),
                         unread: tr('That is not a number yet. Use digits only, without units.', 'Eso todavía no es un número. Usa solo dígitos, sin unidades.'),
-                        wrong: tr('Not this time. Check each step and try again, or look at the steps.', 'Esta vez no. Revisa cada paso y prueba otra vez, o mira los pasos.'),
+                        wrong: p.mistake ? `${tr('Not quite.', 'Casi.')} ${inLang(p.mistake)}` : tr('Not this time. Check each step and try again, or look at the steps.', 'Esta vez no. Revisa cada paso y prueba otra vez, o mira los pasos.'),
                         right: `${tr('Correct', 'Correcto')}: ${work}`,
                         shown: `${tr('The answer is', 'La respuesta es')} ${work}`
                     }[p.state]}</div>
@@ -8235,6 +8402,7 @@ y(t) = 25 · t − 5 · t²</pre>
             if (p.level !== level) {
                 p.level = level;
                 p.bag = [];
+                p.missed = [];
                 p.kind = null;
                 makeProblem(lab);
             }
@@ -8250,7 +8418,11 @@ y(t) = 25 · t − 5 · t²</pre>
                 p.state = 'right';
                 practiceDone[lab][p.level]++;
                 saveProgress();
-            } else p.state = 'wrong';
+            } else {
+                p.state = 'wrong';
+                const trap = (p.problem.traps || []).find(([value]) => Math.abs(value - p.problem.a) > 0.06 && readings.some(typed => Math.abs(typed - value) <= Math.max(0.051, Math.abs(value) * 0.003)));
+                p.mistake = trap ? trap.slice(1) : null;
+            }
             playSoundEffect({ right: 'win', wrong: 'fail', unread: 'click' }[p.state]);
             renderPractice(lab, p.state === 'right' ? 'next' : 'answer');
             speakTextInstant(document.querySelector(`[data-practice="${lab}"] [role="status"]`).textContent);
@@ -8258,7 +8430,9 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function showPracticeSteps(lab) {
             playSoundEffect('click');
-            practice[lab].state = 'shown';
+            const p = practice[lab];
+            p.state = 'shown';
+            if (!p.missed.some(m => m.kind === p.kind)) p.missed.push({ kind: p.kind, wait: 2 });
             renderPractice(lab, 'next');
         }
 

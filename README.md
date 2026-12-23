@@ -9,12 +9,12 @@ Live at https://roborescue.onrender.com
 - 7 coding missions: moves, turns, jumps, loops and if statements on a 6 by 6 map
 - 5 bug hunts: a program that does not work, to test, understand and fix
 - 5 expert coding missions: loops in loops, repeat until, if blocked and a block of your own
-- Tools for programmers: run one step at a time, change the speed, undo, and see the program as Python, JavaScript or AP pseudocode. Programs are saved for each mission
+- Tools for programmers: run one step at a time with a sentence about what each step did, change the speed, undo, and see the program as Python, JavaScript or AP pseudocode. Programs are saved for each mission
 - 7 launch missions: force, mass, angle, wind and gravity, with a log and graph of every shot and the math behind it
 - Trees grow fruit for the shortest program or a landing in the middle of the soil
 - Today's map: a new puzzle every day, the same for everyone, easier on Monday and harder by Sunday
 - A map builder. A map travels inside its link, so nothing is uploaded
-- Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C. Each has endless practice problems at middle school and high school level
+- Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C. Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers
 - A progress page, with a code that moves your progress to another device
 - A 10-question quiz to take before and after playing, with a results table you can copy as CSV
 - A short tutorial on the first visit. It can be skipped, and it does not come back in that browser
@@ -43,7 +43,7 @@ The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and 
 
 - **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
 - **Missions:** they are in `LEVELS`, with Spanish in `LEVELS_ES`. `par` is the fewest blocks that solve the map. `solveMap(level)` in the browser console finds it for missions that use only the six basic blocks, up to 9 blocks long.
-- **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer and its steps.
+- **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer, its steps and `traps`: the answers that common mistakes give.
 - **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
 
   ```sh
