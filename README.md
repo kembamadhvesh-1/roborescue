@@ -14,7 +14,7 @@ Live at https://roborescue.onrender.com
 - Trees grow fruit for the shortest program or a landing in the middle of the soil
 - Today's map: a new puzzle every day, the same for everyone, easier on Monday and harder by Sunday
 - A map builder. A map travels inside its link, so nothing is uploaded
-- Labs for seven AP subjects, grouped by STEM: Biology and Environmental Science (science), Computer Science Principles and Cybersecurity (technology), Physics C (engineering), Precalculus and Statistics (math). Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all seven
+- Labs for seven AP subjects, grouped by STEM: Biology and Environmental Science (science), Computer Science Principles and Cybersecurity (technology), Physics C (engineering), Precalculus and Statistics (math). Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all seven, and brings back the kinds of problem a student missed until they get one right on the first try
 - A progress page, with a code that moves your progress to another device
 - Worksheets to print from the guide: ten practice problems, with the answers on their own page
 - An address for every lab, such as `/#statistics`, so a class can open it directly
@@ -46,7 +46,7 @@ The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and 
 - **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
 - **Missions:** they are in `LEVELS`, with Spanish in `LEVELS_ES`. `par` is the fewest blocks that solve the map. `solveMap(level)` in the browser console finds it for missions that use only the six basic blocks, up to 9 blocks long.
 - **Page addresses:** they are in `PAGE_ADDRESS`. A new page needs one, or Back will not return to it.
-- **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer, its steps and `traps`: the answers that common mistakes give.
+- **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer, its steps and `traps`: the answers that common mistakes give. Add new functions at the end of a list, because the saved list of missed problems remembers each one by its place.
 - **Biology and cybersecurity labs:** they are in `UNIT_LABS`, with one entry for each unit of the College Board course. `run` takes the slider values and returns the numbers, the drawing and the sentence below it. Their puzzles are in `CHOICE_PUZZLES`, and the firewall one in `FIREWALL_RULES`.
 - **Lab groups:** the menu in the page and `STEM_GROUPS` hold the same four groups. Keep the order of `COURSES` and `LAB_SOLVED`, because saved progress goes by position.
 - **Typed programs:** `readPython` in `index.html` turns the text into the same blocks the buttons make. It accepts only Sparky's commands and never runs the text as code.
