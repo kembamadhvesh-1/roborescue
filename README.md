@@ -16,6 +16,8 @@ Live at https://roborescue.onrender.com
 - A map builder. A map travels inside its link, so nothing is uploaded
 - Labs for five AP subjects: Computer Science Principles, Statistics, Environmental Science, Precalculus and Physics C. Each has endless practice problems at middle school and high school level, which explain the mistake behind common wrong answers. A mixed review on the progress page draws from all five
 - A progress page, with a code that moves your progress to another device
+- Worksheets to print from the guide: ten practice problems, with the answers on their own page
+- An address for every lab, such as `/#statistics`, so a class can open it directly
 - A 10-question quiz to take before and after playing, with a results table you can copy as CSV. The second quiz ends with a review of what was missed
 - A short tutorial on the first visit. It can be skipped, and it does not come back in that browser
 - A page after the tutorial that asks which related courses, AP or not, someone has taken and suggests labs to match
@@ -43,6 +45,7 @@ The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and 
 
 - **Text:** the English text is in the page. Its Spanish version is in `ES_TEXT`, or beside it in a `tr('English', 'Spanish')` call. If you change an English sentence that is a key in `ES_TEXT`, change the key too.
 - **Missions:** they are in `LEVELS`, with Spanish in `LEVELS_ES`. `par` is the fewest blocks that solve the map. `solveMap(level)` in the browser console finds it for missions that use only the six basic blocks, up to 9 blocks long.
+- **Page addresses:** they are in `PAGE_ADDRESS`. A new page needs one, or Back will not return to it.
 - **Practice problems:** they are in `PRACTICE`. Each function makes one problem with new numbers, its answer, its steps and `traps`: the answers that common mistakes give.
 - **Typed programs:** `readPython` in `index.html` turns the text into the same blocks the buttons make. It accepts only Sparky's commands and never runs the text as code.
 - **Styles:** the page uses [Tailwind CSS](https://v3.tailwindcss.com) classes, and their CSS is built into the page. After using a class that was not in the page before, rebuild it with [Node.js](https://nodejs.org):
