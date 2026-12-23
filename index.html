@@ -237,6 +237,17 @@
         .active-executing-block { outline: 4px solid #ffffff; outline-offset: 1px; z-index: 2; }
         .gap-mark { padding: 4px 12px; border-radius: 8px; border: 2px dashed var(--sun); color: #fff; font-size: 15px; line-height: 20px; }
         .program-code { padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.28); font-size: 15px; line-height: 24px; overflow-x: auto; }
+        .trace-table { margin: 10px 0 6px; }
+        .trace-table caption { text-align: left; white-space: nowrap; font-family: 'Atkinson Hyperlegible Next', sans-serif; font-weight: 600; padding-bottom: 2px; }
+        .trace-table th, .trace-table td { text-align: left; padding: 2px 24px 2px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+        .trace-table th { font-weight: 600; }
+        .guess-box { width: 96px; height: 44px; padding: 0 12px; border: 2px solid var(--ink3); border-radius: 10px; background: #fff; font-size: 16px; }
+        .code-editor {
+            display: block; width: 100%; padding: 12px 18px; border-radius: 12px; border: 2px solid var(--sun); resize: vertical;
+            background: rgba(0, 0, 0, 0.28); color: #fff; font-size: 16px; line-height: 24px; white-space: pre; overflow-x: auto;
+        }
+        .deck .fb { background: rgba(0, 0, 0, 0.28); color: #fff; }
+        .deck .fb-no { background: var(--no); color: var(--no-ink); }
         .program-code span { display: block; width: max-content; min-width: 100%; padding: 0 6px; border-radius: 6px; }
         .program-code .is-active { background: #ffffff; color: #0f2e36; }
         .program-code .is-stuck { background: #ff5a4a; color: #0f2e36; }
@@ -267,7 +278,7 @@
         /* Shot log */
         .shot-plot { display: block; width: 100%; max-width: 620px; margin-top: 12px; overflow: visible; }
         .shot-plot text { font: 500 12px 'JetBrains Mono', monospace; fill: #37545c; }
-        @media (max-width: 640px) { .shot-plot text { font-size: 17px; } }
+        @media (max-width: 640px) { .shot-plot:not(.small-plot) text { font-size: 17px; } }
         .shot-dot.is-hot { stroke: #0f2e36; stroke-width: 2; }
         .shot-table th { font-weight: 500; color: var(--ink3); text-align: right; padding: 4px 8px; font-size: 14px; }
         .shot-table td { text-align: right; padding: 6px 8px; border-top: 1px solid var(--line); font-size: 15px; white-space: nowrap; }
@@ -360,7 +371,7 @@
         }
     </style>
     <!-- Built from the classes in this file. After adding a new class, run: npm --prefix tools run css -->
-    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.\!mt-10{margin-top: 2.5rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-1{margin-left: 0.25rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-3{column-gap: 0.75rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
+    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.\!mt-10{margin-top: 2.5rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.ml-1{margin-left: 0.25rem}.ml-3{margin-left: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.mt-5{margin-top: 1.25rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.rotate-180{--tw-rotate: 180deg;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-3{column-gap: 0.75rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}.disabled\:opacity-40:disabled{opacity: 0.4}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
 </head>
 <body class="flex flex-col min-h-screen" data-tab="game">
     <a href="#main" class="skip">Skip to content</a>
@@ -500,7 +511,7 @@
                         <div>
                             <p id="introLine" class="text-lg leading-6">Help Sparky the robot replant the islands. Every mission you finish grows a tree.</p>
                             <span id="uiStarsEarnedLabel" class="sr-only">Missions completed</span>
-                            <span id="starsEarnedText" class="text-base font-semibold tabular-nums">0 of 19 trees planted</span>
+                            <span id="starsEarnedText" class="text-base font-semibold tabular-nums">0 of 24 trees planted</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button id="dailyBtn" onclick="openDailyMap()" class="btn btn-sm sky-btn">Today's map</button>
@@ -585,6 +596,8 @@
                             <button data-view="ap" onclick="setProgramView('ap')" class="lab-tab">AP® code</button>
                         </div>
                         <div id="programWorkspaceList" class="stack min-h-[96px] max-h-[420px] overflow-y-auto -mx-2 px-2 pt-2 pb-3"></div>
+                        <p id="blockMoveNote" role="status" class="sr-only"></p>
+                        <button id="editCodeBtn" onclick="pressEditCode()" class="text-btn hidden"></button>
                         <p id="programCodeNote" class="tag mt-2 hidden"></p>
                         <div id="runControls" class="run-controls">
                             <p id="stepNote" role="status" class="step-note"></p>
@@ -669,6 +682,11 @@
                     <details class="card p-5">
                         <summary id="uiMathTitle" class="display text-lg font-semibold cursor-pointer">Work out the landing with math</summary>
                         <div id="launchMath" class="space-y-3 mt-3 text-base text-ink2"></div>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-4">
+                            <label id="uiGuessLabel" for="rangeGuess" class="font-medium">I predict it lands at</label>
+                            <span class="inline-flex items-center gap-2"><input id="rangeGuess" type="text" inputmode="decimal" autocomplete="off" maxlength="6" class="guess-box"> m</span>
+                        </div>
+                        <p id="guessResult" role="status" class="fb mt-3 hidden"></p>
                     </details>
                     <div id="shotLog" class="card p-5 hidden"></div>
                 </div>
@@ -812,7 +830,8 @@
                         <div class="space-y-2">
                             <div class="flex items-start justify-between gap-3 min-h-[40px]">
                                 <h4 class="text-xl font-medium">Predict the output</h4>
-                                <div class="flex items-start gap-2 shrink-0">
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span id="traceNumber" class="text-[15px] text-ink2 tabular-nums whitespace-nowrap"></span>
                                     <button onclick="nextCodeTracePuzzle()" class="text-btn">
                                         Next
                                     </button>
@@ -964,7 +983,7 @@ DISPLAY(power)</pre>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-4">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                         <div class="border-t border-line pt-3">
                             <div class="tag">Mean</div>
                             <div id="liveStatMean" class="metric-value">5.0</div>
@@ -980,10 +999,16 @@ DISPLAY(power)</pre>
                             <div id="liveStatRange" class="metric-value">7</div>
                             <div class="text-[13px] text-ink3">Max − Min</div>
                         </div>
+                        <div class="border-t border-line pt-3">
+                            <div class="tag">Std. deviation</div>
+                            <div id="liveStatSd" class="metric-value">2.9</div>
+                            <div class="text-[13px] text-ink3">Typical distance from the mean</div>
+                        </div>
                     </div>
                     <div class="mono-font text-[13px] leading-6 text-ink2">
                         <div id="statsSortedLineup" class="text-ink">Sorted: [3, 3, (4), 5, 10]</div>
                         <div id="statsMathStep" class="text-ink">Mean: 25 ÷ 5 = 5.0 | Range: 10−3 = 7</div>
+                        <details class="mt-1"><summary id="sdSummary" class="cursor-pointer">Standard deviation, step by step</summary><div id="statsSdSteps" class="text-ink"></div></details>
                     </div>
                 </div>
             </div>
@@ -1104,6 +1129,7 @@ DISPLAY(power)</pre>
                                     <span id="probExperimentalPct" class="font-medium text-ink">0 (0.0%), expected 10%</span>
                                 </div>
                             </div>
+                            <div id="probGraph" class="hidden"></div>
                             <div id="probSpinnerFeedback" role="status" class="fb">
                                 Draw 100 or more pods and watch the percentage
                             </div>
@@ -1905,6 +1931,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         <button id="submitQuizBtn" onclick="submitQuizAttempt()" class="btn btn-primary btn-lg w-full">
                             Save this quiz
                         </button>
+                        <div id="quizReview" class="hidden"></div>
                     </div>
 
                     <!-- Right: Growth Analytics & Logs -->
@@ -2082,7 +2109,7 @@ y(t) = 25 · t − 5 · t²</pre>
             </div>
         </section>
 
-        <!-- PAST COURSES: opens once, after the tutorial. renderCourses() fills in the text -->
+        <!-- MY PROGRESS: renderProgress() fills in the text -->
         <section id="viewProgress" class="hidden">
             <div class="band">
                 <div class="wrap band-in">
@@ -2095,6 +2122,7 @@ y(t) = 25 · t − 5 · t²</pre>
             </div>
             <div id="progressBody" class="wrap lab-body"></div>
         </section>
+        <!-- PAST COURSES: opens once, after the tutorial. renderCourses() fills in the text -->
         <section id="viewCourses" class="hidden">
             <div class="band">
                 <div class="wrap band-in">
@@ -2943,6 +2971,21 @@ y(t) = 25 · t − 5 · t²</pre>
             "What will DISPLAY(angle) print when wall = 18?": "¿Qué muestra DISPLAY(angle) cuando wall = 18?",
             "Starts at 10, then accumulates 5 three times: 10 + 5 + 5 + 5 = 25.": "Empieza en 10 y suma 5 tres veces: 10 + 5 + 5 + 5 = 25.",
             "Starts at 2, adding 3 four times: 2 + 3 + 3 + 3 + 3 = 14.": "Empieza en 2 y suma 3 cuatro veces: 2 + 3 + 3 + 3 + 3 = 14.",
+            "Order matters. What does the program display?": "El orden importa. ¿Qué muestra el programa?",
+            "a ← b replaces the 5, so both variables hold 8. Swapping two values needs a third variable to keep the old one.": "a ← b reemplaza el 5, así que las dos variables valen 8. Para intercambiar dos valores hace falta una tercera variable que guarde el anterior.",
+            "One loop sits inside another. What does the program display?": "Hay un bucle dentro de otro. ¿Qué muestra el programa?",
+            "Each outer turn adds 4 from the inner loop and then 10 more, so 14 each time: 3 × 14 = 42.": "Cada vuelta de fuera suma 4 del bucle de dentro y luego 10 más, o sea 14 cada vez: 3 × 14 = 42.",
+            "The loop visits every item in the list. What does the program display?": "El bucle pasa por cada elemento de la lista. ¿Qué muestra el programa?",
+            "Only 4, 7 and 9 are greater than 3, so total is 4 + 7 + 9 = 20.": "Solo 4, 7 y 9 son mayores que 3, así que total es 4 + 7 + 9 = 20.",
+            "MOD gives the remainder. What does the program display?": "MOD da el resto. ¿Qué muestra el programa?",
+            "n MOD 3 is 0 for the multiples of 3: 3, 6, 9 and 12. The loop still runs when n is 12, because 12 > 12 is false.": "n MOD 3 es 0 para los múltiplos de 3: 3, 6, 9 y 12. El bucle todavía se ejecuta cuando n es 12, porque 12 > 12 es falso.",
+            "The list changes as it goes. What does the program display?": "La lista va cambiando. ¿Qué muestra el programa?",
+            "REMOVE takes out position 2, which holds 5. INSERT puts 4 in position 1 and moves the rest along, so position 3 holds 7.": "REMOVE quita la posición 2, que tiene 5. INSERT pone 4 en la posición 1 y mueve el resto, así que la posición 3 tiene 7.",
+            "This procedure uses its own answer. What does the program display?": "Este procedimiento usa su propia respuesta. ¿Qué muestra el programa?",
+            "The inside call runs first: grow(6) returns 12. Then grow(12) returns 12, because 12 > 10 and RETURN ends the procedure.": "Primero se ejecuta la llamada de dentro: grow(6) devuelve 12. Luego grow(12) devuelve 12, porque 12 > 10 y RETURN termina el procedimiento.",
+            "Std. deviation": "Desv. estándar",
+            "Typical distance from the mean": "Distancia típica a la media",
+            "Standard deviation, step by step": "Desviación estándar, paso a paso",
             "Since 18 > 15 evaluates to TRUE, the IF path triggers and sets angle ← 65.": "18 > 15 es TRUE, así que se ejecuta la parte IF y angle ← 65.",
             "Pick your prediction to check it": "Elige tu predicción para comprobarla",
             "AP® Statistics lab": "Laboratorio de AP® Statistics",
@@ -3273,7 +3316,6 @@ y(t) = 25 · t − 5 · t²</pre>
             "Start over": "Empezar de nuevo",
             "Skip to content": "Ir al contenido",
             "Quiz saved": "Prueba guardada",
-            "The averages and the list of saved quizzes are up to date.": "Los promedios y la lista de pruebas están al día.",
             "Q1 • Loops & Optimization": "P1 • Bucles",
             "Sparky needs to traverse 5 tiles forward under a 3-block limit. What represents optimal algorithm design?": "Sparky debe avanzar 5 casillas con un límite de 3 bloques. ¿Cuál es el mejor algoritmo?",
             "A) Stack 5 consecutive Move Forward blocks": "A) Poner 5 bloques Avanzar seguidos",
@@ -3463,6 +3505,7 @@ y(t) = 25 · t − 5 · t²</pre>
         let programBlocks = [];
         const myBlock = { id: 'my-block', children: [] };
         let selectedContainerId = null; // the loop, condition or My block that new blocks go into
+        let pickedBlockId = null; // the block that was tapped, which shows its move buttons
         let gap = null;          // an open spot in the middle of the program: { parentId, index }
         let stuckBlockId = null; // the block Sparky got stuck on, marked until the program changes
         let sparkyState = { x: 0, y: 0, dir: 0, hasBattery: false };
@@ -3546,6 +3589,8 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function startOver() {
             if (!confirm(tr('Clear all your trees, maps, saved programs, lab puzzles and practice counts? Saved quizzes stay.', '¿Borrar todos tus árboles, mapas, programas guardados, retos y ejercicios? Las pruebas guardadas se quedan.'))) return;
+            codeDraft = codeMistake = null;
+            drafts.clear();
             completedLevels = new Set();
             fruitLevels = new Set();
             dailyDone = {};
@@ -3954,6 +3999,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function loadLevel(idx) {
+            keepDraft();
             currentLevelIndex = idx;
             customLevel = null;
             shownIsland = islandOf(LEVELS[idx]);
@@ -3962,6 +4008,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         // Opens a map that is not a mission. The mission left open stays the one to come back to
         function loadCustomLevel(lvl) {
+            keepDraft();
             customLevel = lvl;
             showLevel();
         }
@@ -4197,6 +4244,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function addCodeBlock(type) {
             if (isRunningCode) return;
+            if (codeDraft !== null) { playSoundEffect('click'); insertBlockAsCode(type); return; }
             const lvl = currentLevel();
             if (countBlocks() >= lvl.maxBlocks) {
                 playSoundEffect('fail');
@@ -4204,6 +4252,8 @@ y(t) = 25 · t − 5 · t²</pre>
                     tr('No room for more blocks', 'No caben más bloques'),
                     levelTools(lvl).includes('REPEAT')
                         ? tr(`This mission allows up to ${lvl.maxBlocks} blocks. A repeat loop does the same work with fewer.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Un bucle repetir hace lo mismo con menos.`)
+                        : levelTools(lvl).includes('CALL')
+                            ? tr(`This mission allows up to ${lvl.maxBlocks} blocks. Put steps that come up more than once in My block.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Pon en Mi bloque los pasos que se repiten.`)
                         : tr(`This mission allows up to ${lvl.maxBlocks} blocks. Look for steps that a loop could repeat.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Busca pasos que un bucle pueda repetir.`),
                     tr('Space probes have very little memory, so engineers write short programs.', 'Las sondas espaciales tienen muy poca memoria, por eso los ingenieros escriben programas cortos.'),
                     false
@@ -4229,6 +4279,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function clearAllBlocks() {
             if (isRunningCode && !stepMode) return;
+            codeDraft = codeMistake = null;
             playSoundEffect('click');
             if (countBlocks()) rememberProgram();
             programBlocks = [];
@@ -4266,8 +4317,51 @@ y(t) = 25 · t − 5 · t²</pre>
             const atEnd = found.index + 1 === found.list.length;
             const same = gap && gap.parentId === found.parentId && gap.index === found.index + 1;
             gap = atEnd || same ? null : { parentId: found.parentId, index: found.index + 1 };
+            pickedBlockId = pickedBlockId === blockId && (atEnd || same) ? null : blockId;
             selectedContainerId = found.parentId;
             renderProgramWorkspace();
+        }
+
+        // Where a block lands when it moves one line up or down: past a plain block, into a loop, or out of one
+        function moveSpot(blockId, delta) {
+            const found = findBlock(blockId);
+            const { block, list, index, parentId } = found;
+            const levels = b => (isContainer(b.type) ? 1 + Math.max(0, ...b.children.map(levels)) : 0);
+            const uses = b => b.type === 'CALL' || b.children.some(uses);
+            const next = list[index + delta];
+            if (next) {
+                const goesIn = isContainer(next.type) && (!isContainer(block.type) || found.depth + 1 + levels(block) <= (currentLevel().nest ? MAX_NESTING : 1))
+                    && !(uses(block) && isInMyBlock(next.id));
+                if (goesIn) return { parentId: next.id, index: delta > 0 ? 0 : next.children.length };
+                return { parentId, index: index + delta };
+            }
+            if (!parentId || parentId === myBlock.id) return null;
+            const outer = findBlock(parentId);
+            return { parentId: outer.parentId, index: outer.index + (delta > 0 ? 1 : 0) };
+        }
+
+        function moveBlock(blockId, delta) {
+            if (isRunningCode || !findBlock(blockId)) return;
+            const spot = moveSpot(blockId, delta);
+            if (!spot) return;
+            playSoundEffect('click');
+            rememberProgram();
+            const { block, list, index } = findBlock(blockId);
+            const target = blockList(spot.parentId);
+            list.splice(index, 1);
+            target.splice(spot.index, 0, block);
+            gap = null;
+            selectedContainerId = spot.parentId;
+            programChanged();
+            pickedBlockId = blockId;
+            renderProgramWorkspace();
+            // At the top or bottom the pressed button switches off, so the keyboard goes to the other one
+            const row = document.getElementById('programWorkspaceList');
+            const pressed = row.querySelector(`[data-key="${delta < 0 ? 'up' : 'down'}-${blockId}"]`);
+            const other = row.querySelector(`[data-key="${delta < 0 ? 'down' : 'up'}-${blockId}"]`);
+            (pressed && !pressed.disabled ? pressed : other || document.getElementById('runCodeBtn')).focus({ preventScroll: true });
+            const at = findBlock(blockId);
+            document.getElementById('blockMoveNote').textContent = tr(`Moved to step ${at.index + 1}${at.parentId ? ' inside its block' : ''}`, `Movido al paso ${at.index + 1}${at.parentId ? ' dentro de su bloque' : ''}`);
         }
 
         function changeRepeatCount(blockId, delta) {
@@ -4293,6 +4387,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function undoProgram() {
             if (isRunningCode || !undoSteps.length) return;
+            codeDraft = codeMistake = null;
             playSoundEffect('click');
             [programBlocks, myBlock.children] = JSON.parse(undoSteps.pop());
             gap = null;
@@ -4304,6 +4399,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function programChanged() {
             stuckBlockId = null;
+            pickedBlockId = null;
             saveProgram();
             renderProgramWorkspace();
         }
@@ -4344,6 +4440,9 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function restoreProgram(lvl) {
+            codeMistake = null;
+            codeDraft = programView === 'python' && drafts.has(lvl.id) ? drafts.get(lvl.id) : null;
+            drafts.delete(lvl.id);
             const saved = readPrograms()[lvl.id] || lvl.starter;
             const [main, own] = Array.isArray(saved) ? saved : [];
             programBlocks = unpackBlocks(main, lvl);
@@ -4455,6 +4554,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function setProgramView(view) {
             playSoundEffect('click');
+            if (!applyCode()) return;
             programView = view;
             renderProgramWorkspace();
             saveProgress();
@@ -4504,7 +4604,22 @@ y(t) = 25 · t − 5 · t²</pre>
                 btn.classList.toggle('is-on', on);
                 btn.setAttribute('aria-pressed', String(on));
             });
+            const editBtn = document.getElementById('editCodeBtn');
+            editBtn.classList.toggle('hidden', programView !== 'python' || isRunningCode);
+            editBtn.textContent = codeDraft === null ? tr('Edit the code', 'Editar el código') : tr('Done typing', 'Terminar de escribir');
             const codeNote = document.getElementById('programCodeNote');
+            if (codeDraft !== null && programView === 'python') {
+                codeNote.classList.add('hidden');
+                if (!document.getElementById('codeEditor')) {
+                    list.innerHTML = `<textarea id="codeEditor" class="code-editor mono-font" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" oninput="typeCode(this)" onkeydown="codeKeys(event)"></textarea><div id="codeState" role="status"></div>`;
+                }
+                const editor = document.getElementById('codeEditor');
+                if (editor.value !== codeDraft) editor.value = codeDraft;
+                document.getElementById('codeEditor').setAttribute('aria-label', tr('Your program in Python', 'Tu programa en Python'));
+                showCodeState();
+                showDraftCount();
+                return;
+            }
             codeNote.classList.toggle('hidden', programView === 'blocks' || total === 0);
 
             const hasOwnBlock = levelTools(lvl).includes('CALL');
@@ -4522,10 +4637,12 @@ y(t) = 25 · t − 5 · t²</pre>
                 return;
             }
 
-            const removeBtn = id => `<button onclick="removeBlockById('${id}')" data-key="remove-${id}" class="block-tool w-8 h-8 -mr-1 ml-auto shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10" aria-label="${tr('Remove block', 'Quitar bloque')}">${icon('x')}</button>`;
-            const outline = id => `${activeBlockIds.has(id) ? 'active-executing-block' : ''} ${stuckBlockId === id ? 'stuck-block' : ''}`;
-            const label = (blk, text) => `<button onclick="insertAfter('${blk.id}')" data-key="after-${blk.id}" class="text-left flex-1 self-stretch" title="${tr('Add the next block after this one', 'Añadir el próximo bloque después de este')}">${text}${stuckBlockId === blk.id ? `<span class="block text-xs font-medium">${tr('Stopped here', 'Se detuvo aquí')}</span>` : ''}</button>`;
             const step = 'block-tool w-8 h-8 shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10';
+            const removeBtn = id => `<button onclick="removeBlockById('${id}')" data-key="remove-${id}" class="block-tool w-8 h-8 -mr-1 ml-auto shrink-0 rounded-md inline-flex items-center justify-center hover:bg-black/10" aria-label="${tr('Remove block', 'Quitar bloque')}">${icon('x')}</button>`;
+            const moveBtn = (id, delta) => `<button onclick="moveBlock('${id}', ${delta})" data-key="${delta < 0 ? 'up' : 'down'}-${id}" class="${step} disabled:opacity-40" aria-label="${delta < 0 ? tr('Move block up', 'Subir bloque') : tr('Move block down', 'Bajar bloque')}" ${moveSpot(id, delta) ? '' : 'disabled'}><span class="inline-flex ${delta > 0 ? 'rotate-180' : ''}">${icon('arrow-up')}</span></button>`;
+            const moveBtns = id => (id === pickedBlockId && !isRunningCode ? moveBtn(id, -1) + moveBtn(id, 1) : '');
+            const outline = id => `${activeBlockIds.has(id) ? 'active-executing-block' : ''} ${stuckBlockId === id ? 'stuck-block' : ''}`;
+            const label = (blk, text) => `<button onclick="insertAfter('${blk.id}')" data-key="after-${blk.id}" class="text-left flex-1 self-stretch" title="${tr('Move this block, or add the next one after it', 'Mover este bloque o añadir el próximo después')}">${text}${stuckBlockId === blk.id ? `<span class="block text-xs font-medium">${tr('Stopped here', 'Se detuvo aquí')}</span>` : ''}</button>`;
 
             const addButton = (id, text) => {
                 const isSelected = !gap && selectedContainerId === id;
@@ -4558,7 +4675,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 const el = document.createElement('div');
                 if (!isContainer(blk.type)) {
                     el.className = `block-item ${meta.color} ${outline(blk.id)}`;
-                    el.innerHTML = `${number}${icon(meta.icon)}${label(blk, meta.label)}${removeBtn(blk.id)}`;
+                    el.innerHTML = `${number}${icon(meta.icon)}${label(blk, meta.label)}${moveBtns(blk.id)}${removeBtn(blk.id)}`;
                     return el;
                 }
                 const turn = loopTurns.get(blk.id);
@@ -4570,7 +4687,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 el.className = `block-loop blk-logic p-1 ${outline(blk.id)}`;
                 el.innerHTML = `
                     <div class="flex items-center gap-2 pl-2 pr-1 min-h-[44px] text-base font-semibold">
-                        ${number}${icon(meta.icon)}${label(blk, meta.label)}${counter}${progress}${removeBtn(blk.id)}
+                        ${number}${icon(meta.icon)}${label(blk, meta.label)}${blk.type === 'REPEAT' && blk.id === pickedBlockId && !turn ? `<span class="tabular-nums">× ${blk.count}</span>` : ''}${moveBtns(blk.id) || counter}${progress}${removeBtn(blk.id)}
                     </div>
                     <div class="loop-body stack"></div>`;
                 const inner = el.lastElementChild;
@@ -4686,6 +4803,262 @@ y(t) = 25 · t − 5 · t²</pre>
             return lines;
         }
 
+
+        /* Writing the program as Python. The text is read into the same blocks, so running,
+         * limits and saving work the same way. Only the commands Sparky knows are allowed. */
+        let codeDraft = null;   // the text being typed, or null when nobody is typing
+        let codeMistake = null; // { line, say: [English, Spanish] }
+
+        // How many letters differ between two words, to guess what a typo was meant to be
+        function lettersApart(a, b) {
+            let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+            for (let i = 1; i <= a.length; i++) {
+                const next = [i];
+                for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                row = next;
+            }
+            return row[b.length];
+        }
+
+        // Half-typed text waits here when someone looks at another mission
+        const drafts = new Map();
+        function keepDraft() {
+            if (codeDraft !== null) drafts.set(currentLevel().id, codeDraft);
+        }
+
+        function readPython(text, lvl) {
+            const tools = levelTools(lvl);
+            const commands = { move_forward: 'MOVE', jump: 'JUMP', turn_left: 'LEFT', turn_right: 'RIGHT', my_block: 'CALL' };
+            const stop = (line, en, es) => { throw { line, say: [en, es] }; };
+            const lines = [];
+            text.replace(/\t/g, '    ').split(/\r?\n/).forEach((raw, i) => {
+                const line = raw.replace(/#.*$/, '').trimEnd();
+                if (line.trim()) lines.push({ number: i + 1, indent: line.length - line.trimStart().length, text: line.trim().replace(/\s+/g, ' ') });
+            });
+            let at = 0;
+            const make = (type, count, children) => ({ id: newBlockId(), type, count, children });
+            const allow = (type, line) => {
+                if (tools.includes(type)) return;
+                const names = { UNTIL: 'while not on_soil()', BLOCKED: 'if path_blocked()', REPEAT: 'for ... in range()', CALL: 'my_block()', IF_VINE: 'if vine_ahead()' };
+                stop(line.number, `This mission does not have ${names[type] || type}.`, `Esta misión no tiene ${names[type] || type}.`);
+            };
+            const needsColon = line => {
+                if (!line.text.endsWith(':')) stop(line.number, 'Put a colon : at the end of this line.', 'Pon dos puntos : al final de esta línea.');
+            };
+
+            // The indented lines under a line that ends in a colon
+            const readBody = (head, depth, own) => {
+                const first = lines[at];
+                if (!first || first.indent <= head.indent) stop(head.number, 'The lines inside need 4 spaces in front of them.', 'Las líneas de dentro necesitan 4 espacios delante.');
+                if (first.text === 'pass') {
+                    at++;
+                    if (lines[at] && lines[at].indent > head.indent) stop(lines[at].number, 'Take out pass before you add steps here.', 'Quita pass antes de añadir pasos aquí.');
+                    return [];
+                }
+                return readList(first.indent, depth, own);
+            };
+
+            const readList = (indent, depth, own) => {
+                const out = [];
+                while (at < lines.length && lines[at].indent >= indent) {
+                    const line = lines[at];
+                    if (line.indent > indent) stop(line.number, 'This line has too many spaces in front of it.', 'Esta línea tiene demasiados espacios delante.');
+                    at++;
+                    const word = (line.text.match(/^[A-Za-z_]\w*/) || [''])[0];
+                    if (['for', 'while', 'if', 'def', 'else'].includes(word)) needsColon(line);
+                    if (word === 'for' || word === 'while' || word === 'if') {
+                        const loop = line.text.match(/^for [A-Za-z_]\w* in range ?\( ?(-?\d+) ?\) ?:$/);
+                        const type = word === 'for' ? 'REPEAT' : /^while not on_soil ?\( ?\) ?:$/.test(line.text) ? 'UNTIL'
+                            : /^if path_blocked ?\( ?\) ?:$/.test(line.text) ? 'BLOCKED' : /^if vine_ahead ?\( ?\) ?:$/.test(line.text) ? 'IF_VINE' : null;
+                        if (word === 'for' && !loop) stop(line.number, 'Write it like this: for i in range(3):', 'Escríbelo así: for i in range(3):');
+                        if (!type) {
+                            if (word === 'while') stop(line.number, 'Sparky only knows this one: while not on_soil():', 'Sparky solo conoce este: while not on_soil():');
+                            stop(line.number, 'Sparky can only check vine_ahead() or path_blocked().', 'Sparky solo puede revisar vine_ahead() o path_blocked().');
+                        }
+                        allow(type, line);
+                        if (type === 'IF_VINE') {
+                            // This block is always the same four lines
+                            const shape = [['jump()', line.indent + 1], ['else:', line.indent], ['move_forward()', line.indent + 1]];
+                            const matches = shape.every(([wanted, from], i) => {
+                                const l = lines[at + i];
+                                return l && l.text.replace(/ (?=[(:)])/g, '') === wanted && (i === 1 ? l.indent === from : l.indent >= from);
+                            }) && !(lines[at + 3] && lines[at + 3].indent > line.indent);
+                            if (!matches) stop(line.number, 'After if vine_ahead(): Sparky needs jump(), then else: with move_forward().', 'Después de if vine_ahead(): Sparky necesita jump(), y luego else: con move_forward().');
+                            at += 3;
+                            out.push(make('IF_VINE', 1, []));
+                            continue;
+                        }
+                        if (depth >= (lvl.nest ? MAX_NESTING : 1)) {
+                            stop(line.number, lvl.nest ? `Loops and conditions can be ${MAX_NESTING} deep at most.` : 'This mission has no loops inside other loops.',
+                                lvl.nest ? `Los bucles y las condiciones llegan a ${MAX_NESTING} niveles como máximo.` : 'Esta misión no tiene bucles dentro de otros.');
+                        }
+                        const count = loop ? Number(loop[1]) : 1;
+                        if (loop && (count < 2 || count > 6)) stop(line.number, 'Here range() takes a number from 2 to 6.', 'Aquí range() acepta un número del 2 al 6.');
+                        out.push(make(type, count, readBody(line, depth + 1, own)));
+                    } else if (word === 'else') {
+                        stop(line.number, 'This else: has no if vine_ahead(): right above it.', 'Este else: no tiene un if vine_ahead(): justo antes.');
+                    } else if (word === 'def') {
+                        stop(line.number, 'Put def my_block(): at the very top, without spaces in front.', 'Pon def my_block(): al principio de todo, sin espacios delante.');
+                    } else if (word === 'pass') {
+                        stop(line.number, 'pass only goes in an empty loop or condition.', 'pass solo va en un bucle o una condición vacíos.');
+                    } else {
+                        const type = commands[word];
+                        if (type && new RegExp(`^${word} ?\\( ?\\)$`).test(line.text)) {
+                            allow(type, line);
+                            if (type === 'CALL' && own) stop(line.number, 'My block cannot use itself.', 'Mi bloque no puede usarse a sí mismo.');
+                            out.push(make(type, 1, []));
+                        } else if (type) {
+                            if (/^\w+ ?\( ?\d+ ?\)$/.test(line.text)) stop(line.number, `${word}() takes no number. Use a loop to repeat it.`, `${word}() no lleva número. Usa un bucle para repetirlo.`);
+                            stop(line.number, `Write ${word}() with both parentheses, alone on its line.`, `Escribe ${word}() con los dos paréntesis, solo en su línea.`);
+                        } else {
+                            const known = [...Object.keys(commands).filter(name => tools.includes(commands[name])), 'for', 'while', 'if'];
+                            const close = known.map(name => [lettersApart(word.toLowerCase().replace(/_/g, ''), name.replace(/_/g, '')), name]).sort((a, b) => a[0] - b[0])[0];
+                            const slips = word.length > 3 && word[0].toLowerCase() === close[1][0] ? 2 : 1; // two swapped letters count as 2
+                            const guess = word && close[0] <= Math.max(slips, Math.floor(close[1].length / 3)) ? close[1] : null;
+                            const shown = (word || line.text).slice(0, 24);
+                            if (guess) stop(line.number, `Sparky does not know "${shown}". Did you mean ${guess}?`, `Sparky no conoce "${shown}". ¿Querías escribir ${guess}?`);
+                            stop(line.number, `Sparky does not know "${shown}". Tap a command block to add a line that works.`, `Sparky no conoce "${shown}". Toca un comando para añadir una línea que funcione.`);
+                        }
+                    }
+                }
+                if (at < lines.length && lines[at].indent > 0 && depth === 0) stop(lines[at].number, 'The spaces in front of this line do not match the lines above.', 'Los espacios delante de esta línea no coinciden con los de arriba.');
+                return out;
+            };
+
+            try {
+                let own = [];
+                if (lines[0] && /^def\b/.test(lines[0].text)) {
+                    const head = lines[at++];
+                    needsColon(head);
+                    if (!/^def my_block ?\( ?\) ?:$/.test(head.text) || head.indent) stop(head.number, 'Write it like this: def my_block():', 'Escríbelo así: def my_block():');
+                    allow('CALL', head);
+                    own = readBody(head, 0, true);
+                }
+                if (at < lines.length && lines[at].indent) stop(lines[at].number, 'This line should start without spaces.', 'Esta línea debe empezar sin espacios.');
+                const main = readList(0, 0, false);
+                const total = countBlocks(main.concat(own));
+                if (total > lvl.maxBlocks) {
+                    const fewer = tools.includes('CALL') ? ['Put repeated steps in my_block().', 'Pon los pasos repetidos en my_block().'] : ['A loop can do the same with fewer.', 'Un bucle puede hacer lo mismo con menos.'];
+                    stop(0, `This uses ${total} blocks and the mission allows ${lvl.maxBlocks}. ${fewer[0]}`, `Esto usa ${total} bloques y la misión permite ${lvl.maxBlocks}. ${fewer[1]}`);
+                };
+                return { main, own, total };
+            } catch (mistake) {
+                if (!mistake.say) throw mistake;
+                return { mistake };
+            }
+        }
+
+        const pythonText = () => programAsCode('python').map(line => '    '.repeat(line.depth) + line.text).join('\n');
+
+        function pressEditCode() {
+            if (isRunningCode) return;
+            playSoundEffect('click');
+            if (codeDraft !== null) { applyCode(); return; }
+            codeDraft = pythonText();
+            codeMistake = null;
+            renderProgramWorkspace();
+            document.getElementById('codeEditor').focus();
+        }
+
+        // Turns the typed text into the program. Returns false, and says why, if a line does not work
+        function applyCode() {
+            if (codeDraft === null) return true;
+            const read = readPython(codeDraft, currentLevel());
+            if (read.mistake) {
+                codeMistake = read.mistake;
+                playSoundEffect('fail');
+                showCodeState();
+                markCodeLine(read.mistake.line);
+                speakTextInstant(document.getElementById('codeState').textContent);
+                return false;
+            }
+            codeDraft = codeMistake = null;
+            const kind = blocks => JSON.stringify(packBlocks(blocks));
+            if (kind(read.main) !== kind(programBlocks) || kind(read.own) !== kind(myBlock.children)) {
+                rememberProgram();
+                programBlocks = read.main;
+                myBlock.children = read.own;
+                selectedContainerId = null;
+                gap = null;
+                programChanged();
+            } else renderProgramWorkspace();
+            document.getElementById('editCodeBtn').focus({ preventScroll: true });
+            return true;
+        }
+
+        // Selects the line with the mistake, so the next key press replaces it
+        function markCodeLine(number) {
+            const box = document.getElementById('codeEditor');
+            const lines = box.value.split('\n');
+            box.focus({ preventScroll: true });
+            if (!number) return;
+            const from = lines.slice(0, number - 1).join('\n').length + (number > 1 ? 1 : 0);
+            box.setSelectionRange(from + lines[number - 1].length - lines[number - 1].trimStart().length, from + lines[number - 1].length);
+            box.scrollTop = Math.max(0, (number - 3) * 24);
+        }
+
+        function showCodeState() {
+            const el = document.getElementById('codeState');
+            if (!el) return;
+            el.className = `fb mt-2 ${codeMistake ? 'fb-no' : ''}`;
+            el.textContent = codeMistake ? `${codeMistake.line ? `${tr('Line', 'Línea')} ${codeMistake.line}: ` : ''}${tr(...codeMistake.say)}`
+                : tr('Type your program, or tap a command block to add its line. Lines inside a loop start with 4 spaces.', 'Escribe tu programa o toca un comando para añadir su línea. Las líneas dentro de un bucle empiezan con 4 espacios.');
+        }
+
+        function typeCode(box) {
+            codeDraft = box.value;
+            if (codeMistake) { codeMistake = null; showCodeState(); }
+            showDraftCount();
+        }
+
+        function showDraftCount() {
+            const read = readPython(codeDraft, currentLevel());
+            if (!read.mistake) document.getElementById('blockLimitCounter').textContent = `${read.total} / ${currentLevel().maxBlocks} ${tr('blocks', 'bloques')}`;
+        }
+
+        // Puts text where the cursor is, and keeps the browser's own undo working where it can
+        function insertCode(box, text) {
+            box.focus({ preventScroll: true });
+            if (!document.execCommand('insertText', false, text)) {
+                box.setRangeText(text, box.selectionStart, box.selectionEnd, 'end');
+                typeCode(box);
+            }
+        }
+
+        function codeKeys(e) {
+            const box = e.target;
+            const before = box.value.slice(0, box.selectionStart);
+            const line = before.slice(before.lastIndexOf('\n') + 1);
+            if (e.key === 'Enter' && !e.isComposing) {
+                e.preventDefault();
+                if (e.ctrlKey || e.metaKey) { if (applyCode()) pressRun(); return; }
+                insertCode(box, `\n${line.match(/^ */)[0]}${/:\s*$/.test(line) ? '    ' : ''}`);
+            } else if (e.key === 'Backspace' && box.selectionStart === box.selectionEnd && /^( {4})+$/.test(line)) {
+                e.preventDefault();
+                box.setSelectionRange(box.selectionStart - 4, box.selectionStart);
+                if (!document.execCommand('delete')) { box.setRangeText('', box.selectionStart, box.selectionEnd, 'end'); typeCode(box); }
+            }
+        }
+
+        // A tap on a command block while typing adds the line that does the same
+        function insertBlockAsCode(type) {
+            const box = document.getElementById('codeEditor');
+            const words = CODE_WORDS.python, heads = CODE_HEADS.python;
+            const end = box.value.indexOf('\n', box.selectionEnd);
+            box.setSelectionRange(end < 0 ? box.value.length : end, end < 0 ? box.value.length : end);
+            const before = box.value.slice(0, box.selectionStart);
+            const line = before.slice(before.lastIndexOf('\n') + 1);
+            const indent = line.match(/^ */)[0] + (/:\s*$/.test(line) ? '    ' : '');
+            const inner = `\n${indent}    `;
+            const text = type === 'IF_VINE' ? `${heads.IF_VINE}${inner}${words.JUMP}\n${indent}${heads.ELSE}${inner}${words.MOVE}`
+                : isContainer(type) ? `${heads[type](3, 'ijk'[Math.min(2, indent.length / 4 | 0)])}${inner}` : words[type];
+            if (line.trim() === 'pass') {
+                box.setSelectionRange(before.length - 4, before.length);
+                insertCode(box, isContainer(type) || type === 'IF_VINE' ? text : words[type]);
+            } else insertCode(box, line.trim() ? `\n${indent}${text}` : text);
+            typeCode(box);
+        }
+
         function selectLoopContainer(loopId) {
             if (isRunningCode) return;
             playSoundEffect('click');
@@ -4769,7 +5142,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         async function runSparkyCode(stepwise = false) {
-            if (isRunningCode) return;
+            if (isRunningCode || !applyCode()) return;
             const problem = programProblem();
             if (problem) {
                 playSoundEffect('fail');
@@ -5250,7 +5623,7 @@ y(t) = 25 · t − 5 · t²</pre>
                             const blocks = dailyDone[dayKey(d)];
                             return `<li><svg viewBox="-32 -76 64 80" aria-hidden="true"><use href="#${blocks ? 's-tree' : 's-plot'}"/></svg><span aria-hidden="true">${d.toLocaleDateString(locale, { day: 'numeric' })}</span><span class="sr-only">${d.toLocaleDateString(locale, { month: 'long', day: 'numeric' })}: ${blocks ? tr(`solved with ${blocks} blocks`, `resuelto con ${blocks} bloques`) : tr('not solved', 'sin resolver')}</span></li>`;
                         }).join('')}</ol>
-                        <button data-key="today" onclick="switchAppTab('game'); openDailyMap()" class="btn mt-4">${dailyDone[todayKey()] ? tr('Play today\'s map again', 'Jugar otra vez el mapa de hoy') : tr('Play today\'s map', 'Jugar el mapa de hoy')}</button>
+                        <button data-key="today" onclick="switchAppTab('game'); openDailyMap(); document.getElementById('main').focus({ preventScroll: true })" class="btn mt-4">${dailyDone[todayKey()] ? tr('Play today\'s map again', 'Jugar otra vez el mapa de hoy') : tr('Play today\'s map', 'Jugar el mapa de hoy')}</button>
                     </div>
                     <div>
                         <h3 class="text-[28px] leading-8 font-medium">${tr('Labs', 'Laboratorios')}</h3>
@@ -5259,6 +5632,7 @@ y(t) = 25 · t − 5 · t²</pre>
                             <tbody>${COURSES.map((c, i) => `<tr><th scope="row"><button data-key="lab-${c.tab}" onclick="leaveCourses('${c.tab}')" class="text-btn">${tr(...c.name)}</button></th><td>${tr(`${Object.values(LAB_SOLVED()[i]).filter(Boolean).length} of 3`, `${Object.values(LAB_SOLVED()[i]).filter(Boolean).length} de 3`)}</td><td>${practiceDone[c.tab].middle}</td><td>${practiceDone[c.tab].high}</td></tr>`).join('')}</tbody>
                         </table></div>
                     </div>
+                    <div class="no-print" data-practice="mixed"></div>
                     <div class="no-print max-w-3xl">
                         <h3 class="text-[28px] leading-8 font-medium">${tr('Move to another device', 'Pasar a otro dispositivo')}</h3>
                         <p class="text-base text-ink2 mt-1">${tr('Your progress is saved only in this browser. Copy your code here, then paste it on the other device. It adds to what is already there. Saved programs and quizzes stay behind.',
@@ -5274,6 +5648,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         <button data-key="print" onclick="window.print()" class="text-btn">${tr('Print this page', 'Imprimir esta página')}</button>
                         <button data-key="start-over" onclick="startOver()" class="text-btn">${tr('Start over', 'Empezar de nuevo')}</button>
                     </div>`;
+                renderPractice('mixed');
             });
         }
 
@@ -5591,6 +5966,8 @@ y(t) = 25 · t − 5 · t²</pre>
             shotLog = [];
             renderShotLog();
             setShotResult(null);
+            showGuessResult(null);
+            document.getElementById('rangeGuess').value = '';
             setPlanetaryGravity(9.81, 'Earth (9.8 m/s²)');
 
             setSeedMass(lvl.requiredMasses[0]);
@@ -5908,6 +6285,7 @@ y(t) = 25 · t − 5 · t²</pre>
             const facts = s => `${s.mass} kg, ${s.force} N, ${s.angle}°, ${planetName(s.gravity)}: ${s.landed ? `${s.range.toFixed(1)} m` : tr('did not land', 'no cayó en el mapa')}`;
             const masses = [...new Set(shotLog.map(s => s.mass))].sort();
             const pattern = shotPattern();
+            const guessed = shotLog.some(s => s.guess !== null);
             const axisBtn = (axis, text) => `<button data-key="axis-${axis}" onclick="setShotAxis('${axis}')" aria-pressed="${axis === shotAxis}" class="btn btn-sm ${axis === shotAxis ? 'is-on' : ''}">${text}</button>`;
             keepFocus(box, () => {
                 box.innerHTML = `
@@ -5929,8 +6307,8 @@ y(t) = 25 · t − 5 · t²</pre>
                     ${pattern ? `<p class="fb mt-3">${pattern}</p>` : ''}
                     <div class="overflow-x-auto mt-3">
                         <table class="shot-table w-full tabular-nums">
-                            <thead><tr>${[tr('Shot', 'Tiro'), tr('Range', 'Alcance'), tr('Force', 'Fuerza'), tr('Angle', 'Ángulo'), tr('Mass', 'Masa'), tr('Gravity', 'Gravedad'), tr('Peak', 'Altura')].map(name => `<th scope="col">${name}</th>`).join('')}</tr></thead>
-                            <tbody>${shotLog.map((s, i) => `<tr data-shot="${i}" onpointerenter="markShot(${i}, true)" onpointerleave="markShot(${i}, false)"><td>${s.number}</td><td>${s.landed ? `${s.range.toFixed(1)} m` : '–'}</td><td>${s.force} N</td><td>${s.angle}°</td><td>${s.mass} kg</td><td>${planetName(s.gravity)}</td><td>${s.peak.toFixed(1)} m</td></tr>`).reverse().join('')}</tbody>
+                            <thead><tr>${[tr('Shot', 'Tiro'), tr('Range', 'Alcance'), tr('Force', 'Fuerza'), tr('Angle', 'Ángulo'), tr('Mass', 'Masa'), tr('Gravity', 'Gravedad'), tr('Peak', 'Altura'), ...(guessed ? [tr('Predicted', 'Predicción')] : [])].map(name => `<th scope="col">${name}</th>`).join('')}</tr></thead>
+                            <tbody>${shotLog.map((s, i) => `<tr data-shot="${i}" onpointerenter="markShot(${i}, true)" onpointerleave="markShot(${i}, false)"><td>${s.number}</td><td>${s.landed ? `${s.range.toFixed(1)} m` : '–'}</td><td>${s.force} N</td><td>${s.angle}°</td><td>${s.mass} kg</td><td>${planetName(s.gravity)}</td><td>${s.peak.toFixed(1)} m</td>${guessed ? `<td>${s.guess === null ? '–' : `${s.guess} m`}</td>` : ''}</tr>`).reverse().join('')}</tbody>
                         </table>
                     </div>
                     <button data-key="clear-log" onclick="clearShotLog()" class="text-btn mt-3">${tr('Clear the log', 'Borrar el registro')}</button>`;
@@ -5953,6 +6331,39 @@ y(t) = 25 · t − 5 · t²</pre>
                 <p>${lvl.wind
                     ? tr(`Finish it with a calculator. This formula has no wind in it, and here the wind adds ${(lvl.wind / mass).toFixed(2)} m/s² sideways, so the pod will land ${lvl.wind > 0 ? 'farther' : 'closer'}.`, `Termina con una calculadora. Esta fórmula no incluye el viento, y aquí el viento añade ${(lvl.wind / mass).toFixed(2)} m/s² de lado, así que la cápsula caerá más ${lvl.wind > 0 ? 'lejos' : 'cerca'}.`)
                     : tr('Finish it with a calculator, then launch to see how close you were.', 'Termina con una calculadora y luego lanza para ver qué tan cerca estuviste.')}${lvl.wall ? ` ${tr('It also does not know about the wall, so check the height too.', 'Tampoco sabe de la pared, así que revisa también la altura.')}` : ''}</p>`;
+        }
+
+        // The student's own prediction. Accepts a decimal comma, and ignores anything that is not a distance
+        function readGuess() {
+            const text = document.getElementById('rangeGuess').value.trim().replace(',', '.');
+            return /^\d{1,3}(\.\d*)?$/.test(text) ? Number(text) : null;
+        }
+
+        let guessResult = null; // kept as a function so it can switch language
+        function showGuessResult(text) {
+            guessResult = text;
+            const el = document.getElementById('guessResult');
+            el.classList.toggle('hidden', !text);
+            el.textContent = text ? text() : '';
+        }
+
+        function checkGuess(guess, range, landed) {
+            if (guess === null) { showGuessResult(null); return; }
+            document.getElementById('rangeGuess').value = '';
+            const { wind } = currentLevel();
+            const off = Math.abs(guess - range);
+            const start = () => tr(`You predicted ${guess} m and it landed at ${range.toFixed(1)} m, ${off.toFixed(1)} m away.`, `Predijiste ${guess} m y cayó a ${range.toFixed(1)} m, a ${off.toFixed(1)} m de distancia.`);
+            if (!landed) {
+                showGuessResult(() => tr('This pod never landed on open ground, so there is nothing to compare. Predict again on the next launch.', 'Esta cápsula no cayó en terreno libre, así que no hay nada que comparar. Predice otra vez en el próximo tiro.'));
+            } else if (off <= 1.5) {
+                showGuessResult(() => `${start()} ${wind
+                    ? tr('That is a very close prediction, even with the wind.', 'Es una predicción muy buena, incluso con el viento.')
+                    : tr('Your math works. The small gap is there because the pod starts half a meter up and the computer moves it in tiny steps.', 'Tus cuentas funcionan. La pequeña diferencia se debe a que la cápsula empieza a medio metro de altura y la computadora la mueve en pasos muy pequeños.')}`);
+            } else if (wind) {
+                showGuessResult(() => `${start()} ${tr('The formula leaves out the wind, so part of that gap is the wind at work.', 'La fórmula no cuenta el viento, así que parte de esa diferencia es obra del viento.')}`);
+            } else {
+                showGuessResult(() => `${start()} ${tr('Check that you squared the speed, doubled the angle and divided by the right gravity.', 'Revisa si elevaste la velocidad al cuadrado, duplicaste el ángulo y dividiste entre la gravedad correcta.')}`);
+            }
         }
 
         let flightId = 0;
@@ -6063,7 +6474,10 @@ y(t) = 25 · t − 5 · t²</pre>
             const maxTarget = lvl.targetX + lvl.targetWidth / 2;
             const { mass, force, angle: launchAngle } = physicsState;
             const number = shotLog.length ? shotLog[shotLog.length - 1].number + 1 : 1;
-            shotLog.push({ number, mass, force, angle: launchAngle, gravity: currentGravity, landed: outcome === 'GROUND' && finalX >= 0, range: finalX, peak: maxH });
+            const landed = outcome === 'GROUND' && finalX >= 0;
+            const guess = readGuess();
+            shotLog.push({ number, mass, force, angle: launchAngle, gravity: currentGravity, landed, range: finalX, peak: maxH, guess });
+            checkGuess(guess, finalX, landed);
             if (shotLog.length > 12) shotLog.shift();
             renderShotLog();
 
@@ -6336,29 +6750,108 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         let currentTracePuzzleIdx = 0;
+        // vars and rows are the trace table: the value of each variable after every step that changes one.
+        // traps explain the wrong choices, as [English, Spanish]
         const TRACE_PUZZLES = [
             {
                 prompt: 'Trace the loop in your head. What does the program display?',
                 code: `power ← 10\nREPEAT 3 TIMES {\n    power ← power + 5\n}\nDISPLAY(power)`,
                 options: [15, 25, 30],
                 correct: 25,
-                explanation: 'Starts at 10, then accumulates 5 three times: 10 + 5 + 5 + 5 = 25.'
+                explanation: 'Starts at 10, then accumulates 5 three times: 10 + 5 + 5 + 5 = 25.',
+                traps: { 15: ['That is power after one turn. The loop runs 3 times.', 'Eso es power después de una vuelta. El bucle se repite 3 veces.'], 30: ['30 needs four turns. The loop runs 3 times.', '30 necesita cuatro vueltas. El bucle se repite 3 veces.'] },
+                vars: ['power'], rows: [[10], [15], [20], [25]]
             },
             {
                 prompt: 'What will DISPLAY(trees) output?',
                 code: `trees ← 2\nREPEAT 4 TIMES {\n    trees ← trees + 3\n}\nDISPLAY(trees)`,
                 options: [12, 14, 24],
                 correct: 14,
-                explanation: 'Starts at 2, adding 3 four times: 2 + 3 + 3 + 3 + 3 = 14.'
+                explanation: 'Starts at 2, adding 3 four times: 2 + 3 + 3 + 3 + 3 = 14.',
+                traps: { 12: ['12 is only what the loop adds. trees started at 2.', '12 es solo lo que suma el bucle. trees empezó en 2.'], 24: ['Each turn adds 3 to trees. Nothing gets multiplied.', 'Cada vuelta suma 3 a trees. No se multiplica nada.'] },
+                vars: ['trees'], rows: [[2], [5], [8], [11], [14]]
             },
             {
                 prompt: 'What will DISPLAY(angle) print when wall = 18?',
                 code: `wall ← 18\nIF (wall > 15) {\n    angle ← 65\n} ELSE {\n    angle ← 45\n}\nDISPLAY(angle)`,
                 options: [18, 45, 65],
                 correct: 65,
-                explanation: 'Since 18 > 15 evaluates to TRUE, the IF path triggers and sets angle ← 65.'
+                explanation: 'Since 18 > 15 evaluates to TRUE, the IF path triggers and sets angle ← 65.',
+                traps: { 18: ['18 is the value of wall. The program displays angle.', '18 es el valor de wall. El programa muestra angle.'], 45: ['ELSE runs only when the condition is false. Is 18 greater than 15?', 'ELSE se ejecuta solo si la condición es falsa. ¿18 es mayor que 15?'] },
+                vars: ['wall', 'angle'], rows: [[18, ''], [18, 65]]
+            },
+            {
+                prompt: 'Order matters. What does the program display?',
+                code: `a ← 5\nb ← 8\na ← b\nb ← a\nDISPLAY(b)`,
+                options: [5, 8, 13],
+                correct: 8,
+                explanation: 'a ← b replaces the 5, so both variables hold 8. Swapping two values needs a third variable to keep the old one.',
+                traps: { 5: ['By the time b ← a runs, a is not 5 any more.', 'Cuando se ejecuta b ← a, a ya no vale 5.'], 13: ['Nothing is added here. The arrow replaces the old value.', 'Aquí no se suma nada. La flecha reemplaza el valor anterior.'] },
+                vars: ['a', 'b'], rows: [[5, ''], [5, 8], [8, 8], [8, 8]]
+            },
+            {
+                prompt: 'One loop sits inside another. What does the program display?',
+                code: `count ← 0\nREPEAT 3 TIMES {\n    REPEAT 4 TIMES {\n        count ← count + 1\n    }\n    count ← count + 10\n}\nDISPLAY(count)`,
+                options: [17, 22, 42],
+                correct: 42,
+                explanation: 'Each outer turn adds 4 from the inner loop and then 10 more, so 14 each time: 3 × 14 = 42.',
+                traps: { 17: ['The inner loop starts again on every outer turn, so it adds 4 each time.', 'El bucle de dentro empieza de nuevo en cada vuelta del de fuera, así que suma 4 cada vez.'], 22: ['The + 10 is inside the outer loop, so it happens 3 times.', 'El + 10 está dentro del bucle de fuera, así que ocurre 3 veces.'] },
+                vars: ['count'], rows: [[0], [4], [14], [18], [28], [32], [42]],
+                note: ['The table skips the 4 small steps of the inner loop.', 'La tabla se salta los 4 pasos pequeños del bucle de dentro.']
+            },
+            {
+                prompt: 'The loop visits every item in the list. What does the program display?',
+                code: `total ← 0\nnums ← [4, 7, 2, 9]\nFOR EACH n IN nums {\n    IF (n > 3) {\n        total ← total + n\n    }\n}\nDISPLAY(total)`,
+                options: [3, 20, 22],
+                correct: 20,
+                explanation: 'Only 4, 7 and 9 are greater than 3, so total is 4 + 7 + 9 = 20.',
+                traps: { 3: ['That counts the numbers. The program adds the values themselves.', 'Eso cuenta los números. El programa suma los valores.'], 22: ['2 is not greater than 3, so the IF skips it.', '2 no es mayor que 3, así que el IF lo salta.'] },
+                vars: ['n', 'total'], rows: [['', 0], [4, 4], [7, 11], [2, 11], [9, 20]]
+            },
+            {
+                prompt: 'MOD gives the remainder. What does the program display?',
+                code: `n ← 1\nfound ← 0\nREPEAT UNTIL (n > 12) {\n    IF (n MOD 3 = 0) {\n        found ← found + 1\n    }\n    n ← n + 1\n}\nDISPLAY(found)`,
+                options: [3, 4, 12],
+                correct: 4,
+                explanation: 'n MOD 3 is 0 for the multiples of 3: 3, 6, 9 and 12. The loop still runs when n is 12, because 12 > 12 is false.',
+                traps: { 3: ['Check the last turn. The loop stops when n > 12, so n = 12 still counts.', 'Revisa la última vuelta. El bucle para cuando n > 12, así que n = 12 todavía cuenta.'], 12: ['The loop runs 12 times, but found grows only when the remainder is 0.', 'El bucle se repite 12 veces, pero found crece solo cuando el resto es 0.'] },
+                vars: ['n', 'found'], rows: [[1, 0], [3, 1], [6, 2], [9, 3], [12, 4]],
+                note: ['The table shows only the turns where found changes.', 'La tabla muestra solo las vueltas en que cambia found.']
+            },
+            {
+                prompt: 'The list changes as it goes. What does the program display?',
+                code: `pods ← [3, 5, 7, 9]\nREMOVE(pods, 2)\nINSERT(pods, 1, 4)\nDISPLAY(pods[3])`,
+                options: [3, 7, 9],
+                correct: 7,
+                explanation: 'REMOVE takes out position 2, which holds 5. INSERT puts 4 in position 1 and moves the rest along, so position 3 holds 7.',
+                traps: { 3: ['3 moved to position 2 when 4 went in at the front.', '3 pasó a la posición 2 cuando entró el 4 al principio.'], 9: ['AP CSP lists start at 1. 9 is in position 4.', 'Las listas de AP CSP empiezan en 1. 9 está en la posición 4.'] },
+                vars: ['pods'], rows: [['[3, 5, 7, 9]'], ['[3, 7, 9]'], ['[4, 3, 7, 9]']]
+            },
+            {
+                prompt: 'This procedure uses its own answer. What does the program display?',
+                code: `PROCEDURE grow(h) {\n    IF (h > 10) {\n        RETURN(h)\n    }\n    RETURN(h * 2)\n}\nx ← grow(grow(6))\nDISPLAY(x)`,
+                options: [6, 12, 24],
+                correct: 12,
+                explanation: 'The inside call runs first: grow(6) returns 12. Then grow(12) returns 12, because 12 > 10 and RETURN ends the procedure.',
+                traps: { 6: ['6 is not greater than 10, so grow(6) returns 6 × 2.', '6 no es mayor que 10, así que grow(6) devuelve 6 × 2.'], 24: ['The second call gets 12. That is greater than 10, so RETURN(h) ends it before the doubling.', 'La segunda llamada recibe 12. Es mayor que 10, así que RETURN(h) termina antes de duplicar.'] },
+                vars: ['h', tr => tr('returns', 'devuelve')], rows: [[6, 12], [12, 12]]
             }
         ];
+
+        // Written out step by step, the way it is done on paper
+        function traceTable(p) {
+            return `<table class="trace-table mono-font"><caption>${tr('Trace table', 'Tabla de seguimiento')}</caption><thead><tr>${p.vars.map(v => `<th scope="col">${typeof v === 'function' ? v(tr) : v}</th>`).join('')}</tr></thead>
+                <tbody>${p.rows.map(row => `<tr>${row.map(v => `<td>${v === '' ? '–' : v}</td>`).join('')}</tr>`).join('')}</tbody></table>${p.note ? tr(...p.note) : ''}`;
+        }
+
+        function showTraceTable() {
+            playSoundEffect('click');
+            const p = TRACE_PUZZLES[currentTracePuzzleIdx];
+            const fb = document.getElementById('tracePuzzleFeedback');
+            say(fb, 'fb', () => `${t(p.explanation)}${traceTable(p)}`, true);
+            fb.tabIndex = -1;
+            fb.focus({ preventScroll: true });
+        }
 
         function renderCodeTracePuzzle() {
             const p = TRACE_PUZZLES[currentTracePuzzleIdx];
@@ -6372,6 +6865,7 @@ y(t) = 25 · t − 5 · t²</pre>
             `).join('');
             const fb = document.getElementById('tracePuzzleFeedback');
             say(fb, 'fb', () => t('Pick your prediction to check it'));
+            say(document.getElementById('traceNumber'), 'text-[15px] text-ink2 tabular-nums whitespace-nowrap', () => tr(`${currentTracePuzzleIdx + 1} of ${TRACE_PUZZLES.length}`, `${currentTracePuzzleIdx + 1} de ${TRACE_PUZZLES.length}`));
         }
 
         function nextCodeTracePuzzle() {
@@ -6387,10 +6881,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 playSoundEffect('win');
                 apActivitiesSolved.b = true;
                 updateApActivitiesBadge();
-                say(fb, 'fb fb-ok', () => `<b>DISPLAY: ${p.correct}</b>. ${tr('Correct', 'Correcto')}. ${t(p.explanation)}`, true);
+                say(fb, 'fb fb-ok', () => `<b>DISPLAY: ${p.correct}</b>. ${tr('Correct', 'Correcto')}. ${t(p.explanation)}${traceTable(p)}`, true);
             } else {
                 playSoundEffect('fail');
-                say(fb, 'fb fb-no', () => tr(`Not <code class="mono-font">${guess}</code>. Write down the value after each step and try again.`, `No es <code class="mono-font">${guess}</code>. Escribe el valor después de cada paso y prueba otra vez.`));
+                say(fb, 'fb fb-no', () => `<p>${tr('Not', 'No es')} <code class="mono-font">${guess}</code>. ${tr(...p.traps[guess])}</p><button onclick="showTraceTable()" class="text-btn">${tr('Show each step', 'Ver cada paso')}</button>`);
             }
         }
 
@@ -6529,6 +7023,19 @@ y(t) = 25 · t − 5 · t²</pre>
             document.getElementById('liveStatMedian').textContent = median;
             document.getElementById('liveStatRange').textContent = range;
 
+            // Sample standard deviation, as on the AP exam: divide by one less than the number of days
+            const gaps = vals.map(v => v - sum / 5);
+            const squares = gaps.reduce((a, d) => a + d * d, 0);
+            const sd = Math.sqrt(squares / 4);
+            document.getElementById('liveStatSd').textContent = sd.toFixed(1);
+            const short = n => String(Number(n.toFixed(2))).replace('-', '−');
+            document.getElementById('statsSdSteps').innerHTML = [
+                `${tr('1. Distance of each day from the mean', '1. Distancia de cada día a la media')}: ${gaps.map(short).join(', ')}`,
+                `${tr('2. Square them and add', '2. Elévalas al cuadrado y suma')}: ${gaps.map(d => short(d * d)).join(' + ')} = ${short(squares)}`,
+                `${tr('3. Divide by one less than the 5 days', '3. Divide entre uno menos que los 5 días')}: ${short(squares)} ÷ 4 = ${short(squares / 4)}`,
+                `${tr('4. Take the square root', '4. Saca la raíz cuadrada')}: s = √${short(squares / 4)} ≈ ${sd.toFixed(1)}`
+            ].map(line => `<div>${line}</div>`).join('');
+
             document.getElementById('statsSortedLineup').textContent = `${tr('Sorted', 'En orden')}: [${sorted[0]}, ${sorted[1]}, (${sorted[2]}), ${sorted[3]}, ${sorted[4]}]`;
             document.getElementById('statsMathStep').textContent = `${tr('Mean', 'Media')}: (${vals.join('+')}) ÷ 5 = ${sum} ÷ 5 = ${mean} | ${tr('Range', 'Rango')}: ${sorted[4]}−${sorted[0]} = ${range}`;
 
@@ -6653,11 +7160,33 @@ y(t) = 25 · t − 5 · t²</pre>
 
         let seedBagTotalDraws = 0;
         let seedBagGoldenHits = 0;
+        let seedBagPath = []; // [draws so far, percentage golden], one point after every draw
+
+        // The running percentage. It jumps around early on, then settles near 10%
+        function drawSeedBagGraph() {
+            const box = document.getElementById('probGraph');
+            box.classList.toggle('hidden', !seedBagPath.length);
+            if (!seedBagPath.length) return;
+            const last = seedBagPath[seedBagPath.length - 1];
+            const xMax = Math.max(100, last[0]), yMax = 40;
+            const X = v => 40 + v / xMax * 270, Y = v => 152 - Math.min(yMax, v) / yMax * 140;
+            const every = Math.ceil(seedBagPath.length / 300);
+            const points = seedBagPath.filter((p, i) => i < 60 || i % every === 0 || p === last);
+            box.innerHTML = `<svg viewBox="0 0 320 190" class="shot-plot small-plot" role="img" aria-label="${tr(`Graph of the golden percentage after each draw. After ${last[0]} draws it is ${last[1].toFixed(1)}%. The expected value is 10%.`, `Gráfica del porcentaje dorado después de cada cápsula. Después de ${last[0]} es ${last[1].toFixed(1)}%. Lo esperado es 10%.`)}">
+                ${[0, 20, 40].map(v => `<path d="M40 ${Y(v)}H310" stroke="${v ? INK.grid : INK.axis}"/><text x="34" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`).join('')}
+                <path d="M40 ${Y(10)}H310" stroke="${INK.ink}" stroke-dasharray="4 4"/>
+                <path d="M${points.map(([n, pct]) => `${X(n).toFixed(1)} ${Y(pct).toFixed(1)}`).join('L')}" fill="none" stroke="${INK.clay}" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="${X(last[0])}" cy="${Y(last[1])}" r="4" fill="${INK.clay}"/>
+                <text x="310" y="${Y(30) + 4}" text-anchor="end">- - ${tr('expected 10%', 'se espera 10%')}</text>
+                <text x="40" y="168" text-anchor="middle">0</text><text x="310" y="168" text-anchor="end">${xMax}</text>
+                <text x="175" y="184" text-anchor="middle">${tr('Pods drawn', 'Cápsulas sacadas')}</text></svg>`;
+        }
 
         function showSeedBagCounts() {
             const pct = seedBagTotalDraws ? ((seedBagGoldenHits / seedBagTotalDraws) * 100).toFixed(1) : '0.0';
             document.getElementById('probTotalTrials').textContent = tr(`${seedBagTotalDraws} pods`, `${seedBagTotalDraws} cápsulas`);
             document.getElementById('probExperimentalPct').textContent = tr(`${seedBagGoldenHits} (${pct}%), expected 10%`, `${seedBagGoldenHits} (${pct}%), se espera 10%`);
+            drawSeedBagGraph();
         }
 
         function runSeedBagDraws(numDraws) {
@@ -6666,6 +7195,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 seedBagTotalDraws++;
                 const roll = Math.floor(Math.random() * 10) + 1;
                 if (roll === 10) seedBagGoldenHits++;
+                seedBagPath.push([seedBagTotalDraws, seedBagGoldenHits / seedBagTotalDraws * 100]);
             }
 
             const draws = seedBagTotalDraws;
@@ -6687,6 +7217,7 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             seedBagTotalDraws = 0;
             seedBagGoldenHits = 0;
+            seedBagPath = [];
             showSeedBagCounts();
             const fb = document.getElementById('probSpinnerFeedback');
             say(fb, 'fb', () => t('Draw 100 or more pods and watch the percentage'));
@@ -7681,6 +8212,8 @@ y(t) = 25 · t − 5 · t²</pre>
         function renderQuizQuestions() {
             const container = document.getElementById('quizQuestionsContainer');
             if (!container) return;
+            // When someone starts a new quiz, the last review goes away
+            container.onchange = () => { if (quizReview) { quizReview = null; renderQuizReview(); } };
             const picked = Array.from(container.querySelectorAll('input:checked')).map(el => `input[name="${el.name}"][data-opt-idx="${el.dataset.optIdx}"]`);
             container.innerHTML = QUIZ_DATA.map((item, idx) => {
                 const qNum = idx + 1;
@@ -7740,6 +8273,51 @@ y(t) = 25 · t − 5 · t²</pre>
             renderResearchAnalytics();
         }
 
+        // Why each right answer is right, and where to work on it
+        const QUIZ_REVIEW = [
+            { tab: 'game', why: ['A loop needs only 2 blocks: the repeat and the move inside it. Stacking 5 moves breaks the 3-block limit.', 'Un bucle necesita solo 2 bloques: el repetir y el avanzar de dentro. Apilar 5 movimientos rompe el límite de 3.'] },
+            { tab: 'game', why: ['The condition checks what is ahead, and the program picks one of two moves because of it.', 'La condición mira qué hay delante, y según eso el programa elige uno de dos movimientos.'] },
+            { tab: 'game', why: ['a = F ÷ m. Twice the mass needs twice the force to get the same acceleration.', 'a = F ÷ m. El doble de masa necesita el doble de fuerza para tener la misma aceleración.'] },
+            { tab: 'game', why: ['A steeper launch turns more of the speed into height, so the pod clears the cliff.', 'Un lanzamiento más empinado convierte más velocidad en altura, así que la cápsula pasa por encima.'] },
+            { tab: 'apcsp', why: ['The right side runs first with the old value: 40 + 20 = 60. Then the arrow stores 60.', 'Primero se calcula la derecha con el valor anterior: 40 + 20 = 60. Luego la flecha guarda 60.'] },
+            { tab: 'apcsp', why: ['AP CSP lists start at 1, so items[1] is "Acorn" and items[2] is "Coconut".', 'Las listas de AP CSP empiezan en 1, así que items[1] es "Acorn" e items[2] es "Coconut".'] },
+            { tab: 'apstats', why: ['Add the days, then share equally: 2 + 3 + 4 + 5 + 6 = 20, and 20 ÷ 5 = 4.', 'Suma los días y reparte por igual: 2 + 3 + 4 + 5 + 6 = 20, y 20 ÷ 5 = 4.'] },
+            { tab: 'apstats', why: ['The median only looks at the middle of the sorted list, so one extreme value barely moves it.', 'La mediana solo mira el centro de la lista ordenada, así que un valor extremo casi no la mueve.'] },
+            { tab: 'apes', why: ['Roots hold the soil, and the plants catch mud before the rain carries it to the water.', 'Las raíces sujetan la tierra, y las plantas atrapan el lodo antes de que la lluvia lo lleve al agua.'] },
+            { tab: 'apes', why: ['Solar power puts less CO₂ into the air, and growing trees take out some that is already there.', 'La energía solar pone menos CO₂ en el aire, y los árboles que crecen sacan parte del que ya hay.'] }
+        ];
+        let quizReview = null; // { stage, missed: [question index] } of the quiz just saved. Never stored
+
+        // After the last quiz: every miss with its answer. After the first quiz: only where to go, so the second one stays fair
+        function renderQuizReview() {
+            const box = document.getElementById('quizReview');
+            box.classList.toggle('hidden', !quizReview);
+            if (!quizReview) { box.innerHTML = ''; return; }
+            const { stage, missed } = quizReview;
+            const place = tab => (tab === 'game' ? tr('Missions', 'Misiones') : tr(...COURSES.find(c => c.tab === tab).name));
+            const go = tab => `<button onclick="leaveCourses('${tab}')" class="text-btn">${place(tab)}</button>`;
+            const tabs = [...new Set(missed.map(i => QUIZ_REVIEW[i].tab))];
+            const close = `<button onclick="closeQuizReview()" class="btn mt-5">${tr('Close the review', 'Cerrar el repaso')}</button>`;
+            box.innerHTML = `<div class="card p-5"><h3 id="quizReviewTitle" tabindex="-1" class="text-2xl font-medium">${!missed.length ? tr('Every answer was right', 'Todas las respuestas fueron correctas')
+                : stage === 'PRE' ? tr('Where to go next', 'Por dónde seguir') : tr('Review what you missed', 'Repasa lo que fallaste')}</h3>
+                ${!missed.length ? `<p class="mt-2 text-ink2">${tr('Try a harder mission, or a high school problem in any lab.', 'Prueba una misión más difícil o un problema de secundaria en cualquier laboratorio.')}</p>`
+                : stage === 'PRE' ? `<p class="mt-2 text-ink2">${tr('These have the ideas you missed. The answers come after the second quiz.', 'Aquí están las ideas que fallaste. Las respuestas salen después de la segunda prueba.')}</p>
+                    <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2">${tabs.map(go).join('')}</p>`
+                : `<ol class="mt-3">${missed.map(i => `<li class="border-t border-line py-4">
+                        <p class="font-semibold">${i + 1}. ${t(QUIZ_DATA[i].q)}</p>
+                        <p class="mt-1">${t(QUIZ_DATA[i].opts.find(o => o.val === 1).text)}</p>
+                        <p class="mt-1 text-ink2">${tr(...QUIZ_REVIEW[i].why)}</p>
+                        <p class="mt-1">${go(QUIZ_REVIEW[i].tab)}</p></li>`).join('')}</ol>`}
+                ${close}</div>`;
+        }
+
+        function closeQuizReview() {
+            playSoundEffect('click');
+            quizReview = null;
+            renderQuizReview();
+            document.getElementById('submitQuizBtn').focus({ preventScroll: true });
+        }
+
         function submitQuizAttempt() {
             const skipped = QUIZ_DATA.map((_, i) => i + 1).filter(i => !document.querySelector(`input[name="q${i}"]:checked`));
             const warning = document.getElementById('quizWarning');
@@ -7759,10 +8337,13 @@ y(t) = 25 · t − 5 · t²</pre>
             const stage = document.getElementById('quizTypeSelect').value;
 
             let score = 0;
+            quizReview = { stage, missed: [] };
             for (let i = 1; i <= 10; i++) {
                 const checked = document.querySelector(`input[name="q${i}"]:checked`);
                 if (checked && checked.value === '1') score += 1;
+                else quizReview.missed.push(i - 1);
             }
+            renderQuizReview();
 
             // The first real quiz replaces the made-up examples
             researchLog = readQuizzes() || (hasExampleData ? [] : researchLog);
@@ -7776,7 +8357,7 @@ y(t) = 25 · t − 5 · t²</pre>
             showModal(
                 t('Quiz saved'),
                 `${who}, ${t(stage === 'PRE' ? 'Before playing' : 'After playing').toLowerCase()}: ${score} / ${QUIZ_MAX_SCORE} (${Math.round((score / QUIZ_MAX_SCORE) * 100)}%).`,
-                t('The averages and the list of saved quizzes are up to date.'),
+                tr('Close this to see your review under the quiz.', 'Cierra esto para ver tu repaso debajo de la prueba.'),
                 false
             );
         }
@@ -8157,7 +8738,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         const a = dice(2, 5), x = dice(-4, 5), c = dice(1, 9);
                         return { q: [`If f(x) = ${a}x² − ${c}, what is f(${x})?`, `Si f(x) = ${a}x² − ${c}, ¿cuánto es f(${x})?`], signed: true, a: a * x * x - c,
                             traps: [[(a * x) ** 2 - c, 'Square x first, then multiply. Powers come before multiplying.', 'Primero eleva x al cuadrado y luego multiplica. Las potencias van antes.'],
-                                [-a * x * x - c, 'A negative number squared is positive.', 'Un número negativo al cuadrado es positivo.'],
+                                [x < 0 ? -a * x * x - c : a * x * x + c, ...(x < 0 ? ['A negative number squared is positive.', 'Un número negativo al cuadrado es positivo.'] : [`Take ${c} away at the end. Do not add it.`, `Al final resta ${c}. No lo sumes.`])],
                                 [a * x * 2 - c, 'Squared means times itself, not times 2.', 'Al cuadrado significa por sí mismo, no por 2.']],
                             steps: [`Square first: ${x < 0 ? `(${x})` : x}² = ${x * x}. Then ${a} × ${x * x} − ${c} = ${a * x * x - c}.`, `Primero el cuadrado: ${x < 0 ? `(${x})` : x}² = ${x * x}. Luego ${a} × ${x * x} − ${c} = ${a * x * x - c}.`] };
                     },
@@ -8317,12 +8898,17 @@ y(t) = 25 · t − 5 · t²</pre>
             practiceDone[lab] = { middle: 0, high: 0 };
         });
 
+        // Mixed review draws from every lab at once, so part of the work is spotting which idea a question needs
+        practice.mixed = { level: 'middle', bag: [], missed: [], state: 'open' };
+        const makersOf = (lab, level) => (lab === 'mixed' ? Object.entries(PRACTICE) : [[lab, PRACTICE[lab]]])
+            .flatMap(([from, levels]) => levels[level].map(make => ({ from, make })));
+
         const inLang = pair => (Array.isArray(pair) ? tr(...pair) : pair || '');
 
         // Every kind of problem comes up once before any of them repeats
         function makeProblem(lab) {
             const p = practice[lab];
-            const makers = PRACTICE[lab][p.level];
+            const makers = makersOf(lab, p.level);
             if (!p.bag.length) {
                 p.bag = shuffled(makers.map((_, i) => i));
                 if (p.bag[p.bag.length - 1] === p.kind && p.bag.length > 1) p.bag.unshift(p.bag.pop());
@@ -8332,7 +8918,8 @@ y(t) = 25 · t − 5 · t²</pre>
             const back = p.missed.findIndex(m => m.wait < 0);
             p.again = back >= 0;
             p.kind = p.again ? p.missed.splice(back, 1)[0].kind : p.bag.pop();
-            p.problem = makers[p.kind]();
+            p.problem = makers[p.kind].make();
+            p.from = makers[p.kind].from;
             p.state = 'open';
             p.typed = '';
         }
@@ -8354,10 +8941,12 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function renderPractice(lab, focusOn) {
             const box = document.querySelector(`[data-practice="${lab}"]`);
+            if (!box) return;
+            const mixed = lab === 'mixed';
             const p = practice[lab];
             if (!p.problem) makeProblem(lab);
             const { q, code, unit, d, a, signed, steps } = p.problem;
-            const done = practiceDone[lab];
+            const done = practiceDone[p.from];
             const level = (name, text) => `<button data-key="${name}" onclick="setPracticeLevel('${lab}', '${name}')" aria-pressed="${p.level === name}" class="seg ${p.level === name ? 'is-on' : ''}">${text}</button>`;
             const answer = `${num(a, d || 3)}${unit ? `${unit === '%' ? '' : ' '}${inLang(unit)}` : ''}`;
             const work = `<b>${answer}</b>. ${inLang(steps)}`;
@@ -8365,8 +8954,8 @@ y(t) = 25 · t − 5 · t²</pre>
             box.innerHTML = `
                 <div class="flex flex-wrap items-end justify-between gap-3 max-w-3xl">
                     <div>
-                        <h3 class="text-[28px] leading-8 font-medium">${tr('Endless practice', 'Práctica sin fin')}</h3>
-                        <p class="text-base text-ink2 mt-1">${tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
+                        <h3 class="text-[28px] leading-8 font-medium">${mixed ? tr('Mixed review', 'Repaso mixto') : tr('Endless practice', 'Práctica sin fin')}</h3>
+                        <p class="text-base text-ink2 mt-1">${mixed ? tr('Problems from all five labs, in any order. Work out which idea each one needs first.', 'Problemas de los cinco laboratorios, en cualquier orden. Piensa primero qué idea necesita cada uno.') : tr('New numbers every time. Work it out on paper, then check.', 'Números nuevos cada vez. Resuélvelo en papel y luego comprueba.')}</p>
                     </div>
                     <div class="flex gap-2" role="group" aria-label="${tr('Difficulty', 'Dificultad')}">${level('middle', tr('Middle school', 'Escuela intermedia'))}${level('high', tr('High school', 'Secundaria'))}</div>
                 </div>
@@ -8391,8 +8980,9 @@ y(t) = 25 · t − 5 · t²</pre>
                         right: `${tr('Correct', 'Correcto')}: ${work}`,
                         shown: `${tr('The answer is', 'La respuesta es')} ${work}`
                     }[p.state]}</div>
+                    ${mixed && !open ? `<p class="text-[15px] text-ink2">${tr('This one came from', 'Este venía de')} <button type="button" data-key="from" onclick="leaveCourses('${p.from}')" class="text-btn">${tr(...COURSES.find(c => c.tab === p.from).name)}</button></p>` : ''}
                 </form>
-                <p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)}</p>`;
+                ${mixed ? '' : `<p class="text-[15px] text-ink2 mt-3">${tr(`Solved here: ${done.middle} middle school, ${done.high} high school`, `Resueltos aquí: ${done.middle} de escuela intermedia, ${done.high} de secundaria`)} <button data-key="mix" onclick="openMixedReview()" class="text-btn ml-3">${tr('Mix all five labs', 'Mezclar los cinco laboratorios')}</button></p>`}`;
             if (focusOn) box.querySelector(`[data-key="${focusOn}"]`).focus({ preventScroll: true });
         }
 
@@ -8416,8 +9006,9 @@ y(t) = 25 · t − 5 · t²</pre>
             if (!readings.length) p.state = 'unread';
             else if (readings.some(value => isRight(p.problem, value))) {
                 p.state = 'right';
-                practiceDone[lab][p.level]++;
+                practiceDone[p.from][p.level]++;
                 saveProgress();
+                if (lab === 'mixed') { renderPractice(p.from); renderProgress(); }
             } else {
                 p.state = 'wrong';
                 const trap = (p.problem.traps || []).find(([value]) => Math.abs(value - p.problem.a) > 0.06 && readings.some(typed => Math.abs(typed - value) <= Math.max(0.051, Math.abs(value) * 0.003)));
@@ -8440,6 +9031,13 @@ y(t) = 25 · t − 5 · t²</pre>
             playSoundEffect('click');
             makeProblem(lab);
             renderPractice(lab, 'answer');
+        }
+
+        function openMixedReview() {
+            openProgress();
+            const box = document.querySelector('[data-practice="mixed"]');
+            box.scrollIntoView();
+            box.querySelector('[data-key="answer"]').focus({ preventScroll: true });
         }
 
         const renderAllPractice = () => Object.keys(PRACTICE).forEach(lab => renderPractice(lab));
@@ -8666,6 +9264,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 uiFlatLabel: ['Flat (15°)', 'Bajo (15°)'],
                 uiSteepLabel: ['Steep (80°)', 'Alto (80°)'],
                 launchPodBtn: ['Launch seed pod', 'Lanzar cápsula'],
+                uiGuessLabel: ['I predict it lands at', 'Predigo que cae a'],
                 uiMathTitle: ['Work out the landing with math', 'Calcula dónde caerá'],
                 uiPhysicsTip: [
                     'Change one thing at a time. Keep the angle at 45° while you test each seed pod mass, so you know what caused the difference.',
@@ -8706,6 +9305,8 @@ y(t) = 25 · t − 5 · t²</pre>
             if (isBuilding()) draftChanged();
             setRunLabel();
             setShotResult(shotResult);
+            showGuessResult(guessResult);
+            renderQuizReview();
             renderShotLog();
             renderLaunchMath();
             updatePhysicsStatusBadges();
