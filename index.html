@@ -3588,6 +3588,8 @@ y(t) = 25 · t − 5 · t²</pre>
 
         function startOver() {
             if (!confirm(tr('Clear all your trees, maps, saved programs, lab puzzles and practice counts? Saved quizzes stay.', '¿Borrar todos tus árboles, mapas, programas guardados, retos y ejercicios? Las pruebas guardadas se quedan.'))) return;
+            codeDraft = codeMistake = null;
+            drafts.clear();
             completedLevels = new Set();
             fruitLevels = new Set();
             dailyDone = {};
@@ -3996,6 +3998,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function loadLevel(idx) {
+            keepDraft();
             currentLevelIndex = idx;
             customLevel = null;
             shownIsland = islandOf(LEVELS[idx]);
@@ -4004,6 +4007,7 @@ y(t) = 25 · t − 5 · t²</pre>
 
         // Opens a map that is not a mission. The mission left open stays the one to come back to
         function loadCustomLevel(lvl) {
+            keepDraft();
             customLevel = lvl;
             showLevel();
         }
@@ -4433,7 +4437,9 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function restoreProgram(lvl) {
-            codeDraft = codeMistake = null;
+            codeMistake = null;
+            codeDraft = programView === 'python' && drafts.has(lvl.id) ? drafts.get(lvl.id) : null;
+            drafts.delete(lvl.id);
             const saved = readPrograms()[lvl.id] || lvl.starter;
             const [main, own] = Array.isArray(saved) ? saved : [];
             programBlocks = unpackBlocks(main, lvl);
@@ -4603,8 +4609,9 @@ y(t) = 25 · t − 5 · t²</pre>
                 codeNote.classList.add('hidden');
                 if (!document.getElementById('codeEditor')) {
                     list.innerHTML = `<textarea id="codeEditor" class="code-editor mono-font" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" oninput="typeCode(this)" onkeydown="codeKeys(event)"></textarea><div id="codeState" role="status"></div>`;
-                    document.getElementById('codeEditor').value = codeDraft;
                 }
+                const editor = document.getElementById('codeEditor');
+                if (editor.value !== codeDraft) editor.value = codeDraft;
                 document.getElementById('codeEditor').setAttribute('aria-label', tr('Your program in Python', 'Tu programa en Python'));
                 showCodeState();
                 showDraftCount();
@@ -4808,6 +4815,12 @@ y(t) = 25 · t − 5 · t²</pre>
                 row = next;
             }
             return row[b.length];
+        }
+
+        // Half-typed text waits here when someone looks at another mission
+        const drafts = new Map();
+        function keepDraft() {
+            if (codeDraft !== null) drafts.set(currentLevel().id, codeDraft);
         }
 
         function readPython(text, lvl) {
