@@ -511,7 +511,7 @@
                         <div>
                             <p id="introLine" class="text-lg leading-6">Help Sparky the robot replant the islands. Every mission you finish grows a tree.</p>
                             <span id="uiStarsEarnedLabel" class="sr-only">Missions completed</span>
-                            <span id="starsEarnedText" class="text-base font-semibold tabular-nums">0 of 19 trees planted</span>
+                            <span id="starsEarnedText" class="text-base font-semibold tabular-nums">0 of 24 trees planted</span>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             <button id="dailyBtn" onclick="openDailyMap()" class="btn btn-sm sky-btn">Today's map</button>
@@ -2109,7 +2109,7 @@ y(t) = 25 · t − 5 · t²</pre>
             </div>
         </section>
 
-        <!-- PAST COURSES: opens once, after the tutorial. renderCourses() fills in the text -->
+        <!-- MY PROGRESS: renderProgress() fills in the text -->
         <section id="viewProgress" class="hidden">
             <div class="band">
                 <div class="wrap band-in">
@@ -2122,6 +2122,7 @@ y(t) = 25 · t − 5 · t²</pre>
             </div>
             <div id="progressBody" class="wrap lab-body"></div>
         </section>
+        <!-- PAST COURSES: opens once, after the tutorial. renderCourses() fills in the text -->
         <section id="viewCourses" class="hidden">
             <div class="band">
                 <div class="wrap band-in">
@@ -4251,6 +4252,8 @@ y(t) = 25 · t − 5 · t²</pre>
                     tr('No room for more blocks', 'No caben más bloques'),
                     levelTools(lvl).includes('REPEAT')
                         ? tr(`This mission allows up to ${lvl.maxBlocks} blocks. A repeat loop does the same work with fewer.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Un bucle repetir hace lo mismo con menos.`)
+                        : levelTools(lvl).includes('CALL')
+                            ? tr(`This mission allows up to ${lvl.maxBlocks} blocks. Put steps that come up more than once in My block.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Pon en Mi bloque los pasos que se repiten.`)
                         : tr(`This mission allows up to ${lvl.maxBlocks} blocks. Look for steps that a loop could repeat.`, `Esta misión permite un máximo de ${lvl.maxBlocks} bloques. Busca pasos que un bucle pueda repetir.`),
                     tr('Space probes have very little memory, so engineers write short programs.', 'Las sondas espaciales tienen muy poca memoria, por eso los ingenieros escriben programas cortos.'),
                     false
@@ -4934,7 +4937,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 if (at < lines.length && lines[at].indent) stop(lines[at].number, 'This line should start without spaces.', 'Esta línea debe empezar sin espacios.');
                 const main = readList(0, 0, false);
                 const total = countBlocks(main.concat(own));
-                if (total > lvl.maxBlocks) stop(0, `This uses ${total} blocks and the mission allows ${lvl.maxBlocks}. A loop can do the same with fewer.`, `Esto usa ${total} bloques y la misión permite ${lvl.maxBlocks}. Un bucle puede hacer lo mismo con menos.`);
+                if (total > lvl.maxBlocks) {
+                    const fewer = tools.includes('CALL') ? ['Put repeated steps in my_block().', 'Pon los pasos repetidos en my_block().'] : ['A loop can do the same with fewer.', 'Un bucle puede hacer lo mismo con menos.'];
+                    stop(0, `This uses ${total} blocks and the mission allows ${lvl.maxBlocks}. ${fewer[0]}`, `Esto usa ${total} bloques y la misión permite ${lvl.maxBlocks}. ${fewer[1]}`);
+                };
                 return { main, own, total };
             } catch (mistake) {
                 if (!mistake.say) throw mistake;
@@ -5617,7 +5623,7 @@ y(t) = 25 · t − 5 · t²</pre>
                             const blocks = dailyDone[dayKey(d)];
                             return `<li><svg viewBox="-32 -76 64 80" aria-hidden="true"><use href="#${blocks ? 's-tree' : 's-plot'}"/></svg><span aria-hidden="true">${d.toLocaleDateString(locale, { day: 'numeric' })}</span><span class="sr-only">${d.toLocaleDateString(locale, { month: 'long', day: 'numeric' })}: ${blocks ? tr(`solved with ${blocks} blocks`, `resuelto con ${blocks} bloques`) : tr('not solved', 'sin resolver')}</span></li>`;
                         }).join('')}</ol>
-                        <button data-key="today" onclick="switchAppTab('game'); openDailyMap()" class="btn mt-4">${dailyDone[todayKey()] ? tr('Play today\'s map again', 'Jugar otra vez el mapa de hoy') : tr('Play today\'s map', 'Jugar el mapa de hoy')}</button>
+                        <button data-key="today" onclick="switchAppTab('game'); openDailyMap(); document.getElementById('main').focus({ preventScroll: true })" class="btn mt-4">${dailyDone[todayKey()] ? tr('Play today\'s map again', 'Jugar otra vez el mapa de hoy') : tr('Play today\'s map', 'Jugar el mapa de hoy')}</button>
                     </div>
                     <div>
                         <h3 class="text-[28px] leading-8 font-medium">${tr('Labs', 'Laboratorios')}</h3>
@@ -6344,7 +6350,7 @@ y(t) = 25 · t − 5 · t²</pre>
         function checkGuess(guess, range, landed) {
             if (guess === null) { showGuessResult(null); return; }
             document.getElementById('rangeGuess').value = '';
-            const { wind, wall } = currentLevel();
+            const { wind } = currentLevel();
             const off = Math.abs(guess - range);
             const start = () => tr(`You predicted ${guess} m and it landed at ${range.toFixed(1)} m, ${off.toFixed(1)} m away.`, `Predijiste ${guess} m y cayó a ${range.toFixed(1)} m, a ${off.toFixed(1)} m de distancia.`);
             if (!landed) {
@@ -6353,7 +6359,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 showGuessResult(() => `${start()} ${wind
                     ? tr('That is a very close prediction, even with the wind.', 'Es una predicción muy buena, incluso con el viento.')
                     : tr('Your math works. The small gap is there because the pod starts half a meter up and the computer moves it in tiny steps.', 'Tus cuentas funcionan. La pequeña diferencia se debe a que la cápsula empieza a medio metro de altura y la computadora la mueve en pasos muy pequeños.')}`);
-            } else if (wind && !wall) {
+            } else if (wind) {
                 showGuessResult(() => `${start()} ${tr('The formula leaves out the wind, so part of that gap is the wind at work.', 'La fórmula no cuenta el viento, así que parte de esa diferencia es obra del viento.')}`);
             } else {
                 showGuessResult(() => `${start()} ${tr('Check that you squared the speed, doubled the angle and divided by the right gravity.', 'Revisa si elevaste la velocidad al cuadrado, duplicaste el ángulo y dividiste entre la gravedad correcta.')}`);
@@ -8732,7 +8738,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         const a = dice(2, 5), x = dice(-4, 5), c = dice(1, 9);
                         return { q: [`If f(x) = ${a}x² − ${c}, what is f(${x})?`, `Si f(x) = ${a}x² − ${c}, ¿cuánto es f(${x})?`], signed: true, a: a * x * x - c,
                             traps: [[(a * x) ** 2 - c, 'Square x first, then multiply. Powers come before multiplying.', 'Primero eleva x al cuadrado y luego multiplica. Las potencias van antes.'],
-                                [-a * x * x - c, 'A negative number squared is positive.', 'Un número negativo al cuadrado es positivo.'],
+                                [x < 0 ? -a * x * x - c : a * x * x + c, ...(x < 0 ? ['A negative number squared is positive.', 'Un número negativo al cuadrado es positivo.'] : [`Take ${c} away at the end. Do not add it.`, `Al final resta ${c}. No lo sumes.`])],
                                 [a * x * 2 - c, 'Squared means times itself, not times 2.', 'Al cuadrado significa por sí mismo, no por 2.']],
                             steps: [`Square first: ${x < 0 ? `(${x})` : x}² = ${x * x}. Then ${a} × ${x * x} − ${c} = ${a * x * x - c}.`, `Primero el cuadrado: ${x < 0 ? `(${x})` : x}² = ${x * x}. Luego ${a} × ${x * x} − ${c} = ${a * x * x - c}.`] };
                     },
