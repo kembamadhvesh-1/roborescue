@@ -1764,7 +1764,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                     <td class="p-3 font-medium text-ink mono-font">Torque (τ)</td>
                                     <td class="p-3 text-ink2">A straight push or pull, or a <b>twist</b> like turning a wrench or a door handle.</td>
                                 </tr>
-                                <tr onclick="loadPhysicsCSandbox(0)" class="hover:bg-raised cursor-pointer transition-colors">
+                                <tr onclick="loadPhysicsCSandbox(1)" class="hover:bg-raised cursor-pointer transition-colors">
                                     <td class="p-3 font-medium text-ink mono-font"><button class="text-left underline decoration-dotted underline-offset-4">Velocity (v)</button></td>
                                     <td class="p-3 font-medium text-ink mono-font">Angular Velocity (ω)</td>
                                     <td class="p-3 text-ink2">How fast it moves forward (m/s), or how fast it spins (rad/s or RPM).</td>
@@ -3240,15 +3240,15 @@ y(t) = 25 · t − 5 · t²</pre>
             "3. Range (Variability)": "3. Rango (variabilidad)",
             "Range and spread": "Rango y dispersión",
             "The biggest value minus the smallest. It shows how spread out the days are.": "El valor más grande menos el más pequeño. Muestra qué tan separados están los días.",
-            "4. Probability Limits": "4. Límites de la probabilidad",
-            "Expected and measured chance": "Probabilidad esperada y medida",
-            "Chance runs from 0% (impossible) to 100% (certain).": "La probabilidad va de 0% (imposible) a 100% (seguro).",
+            "4. Standard deviation (Spread)": "4. Desviación estándar (dispersión)",
+            "Standard deviation": "Desviación estándar",
+            "The typical distance of a day from the mean. Days far from the mean make it bigger.": "La distancia típica de un día a la media. Los días lejos de la media la hacen más grande.",
             "5. Visual Distributions": "5. Distribuciones",
             "The shape of the data": "La forma de los datos",
             "A graph shows the shape of the data: where it peaks and which way it leans.": "Una gráfica muestra la forma de los datos: dónde está el pico y hacia qué lado se inclina.",
-            "6. Matched-Pairs Analysis": "6. Datos en pares",
-            "Matched pairs": "Datos en pares",
-            "Measure the same people before and after, then compare each person with themselves.": "Mide a las mismas personas antes y después, y compara a cada una consigo misma.",
+            "6. Shifting every value": "6. Mover todos los valores",
+            "Shifting every value": "Mover todos los valores",
+            "These are the days from card 3 with 2 more trees each. The mean and median go up by 2, but the range and standard deviation stay the same.": "Son los días de la tarjeta 3 con 2 árboles más cada uno. La media y la mediana suben 2, pero el rango y la desviación estándar no cambian.",
             "Goal 1: mean of 6.0, all days different": "Meta 1: media de 6.0 y todos los días distintos",
             "Set the sliders so the <b>mean is exactly 6.0</b> and <b>no two days have the same number</b>.": "Mueve los controles para que la <b>media sea exactamente 6.0</b> y <b>no haya dos días iguales</b>.",
             "Solved. Every day is different and the mean is 6.0.": "Resuelto. Todos los días son distintos y la media es 6.0.",
@@ -7163,14 +7163,16 @@ y(t) = 25 · t − 5 · t²</pre>
                 explanation: 'MOD gives the remainder after division. AND, OR and NOT combine true and false values.',
                 inputLabel: 'Energy Value (MOD 2):',
                 min: 1, max: 30, defaultVal: 14,
-                getCode: (v) => `energy ← ${v}\nrem ← energy MOD 2\ncanJump ← (rem = 0) AND NOT(false)\nDISPLAY("Remainder: " + rem + " | canJump: " + canJump)`,
+                getCode: (v) => `energy ← ${v}\nrem ← energy MOD 2\nisEven ← (rem = 0)\nisBig ← (energy > 20)\nDISPLAY(isEven AND isBig)\nDISPLAY(isEven OR isBig)\nDISPLAY(NOT isEven)`,
                 execute: (v) => {
                     const rem = v % 2;
-                    const can = rem === 0;
+                    const even = rem === 0, big = v > 20;
                     return [
                         `> ${v} MOD 2 = ${rem}`,
-                        `> (${rem} = 0) → ${can}`,
-                        `DISPLAY: "Remainder: ${rem} | canJump: ${can}"`
+                        `> isEven ← ${even}, isBig ← ${big}`,
+                        `DISPLAY: ${even && big}`,
+                        `DISPLAY: ${even || big}`,
+                        `DISPLAY: ${!even}`
                     ];
                 }
             },
@@ -7511,10 +7513,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 preset: [6, 7, 6, 7, 6]
             },
             {
-                title: '4. Probability Limits',
-                header: 'Expected and measured chance',
-                body: 'Chance runs from 0% (impossible) to 100% (certain).',
-                preset: [2, 8, 6, 4, 9]
+                title: '4. Standard deviation (Spread)',
+                header: 'Standard deviation',
+                body: 'The typical distance of a day from the mean. Days far from the mean make it bigger.',
+                preset: [1, 9, 5, 2, 8]
             },
             {
                 title: '5. Visual Distributions',
@@ -7523,10 +7525,10 @@ y(t) = 25 · t − 5 · t²</pre>
                 preset: [2, 5, 11, 6, 3]
             },
             {
-                title: '6. Matched-Pairs Analysis',
-                header: 'Matched pairs',
-                body: 'Measure the same people before and after, then compare each person with themselves.',
-                preset: [2, 4, 6, 9, 11]
+                title: '6. Shifting every value',
+                header: 'Shifting every value',
+                body: 'These are the days from card 3 with 2 more trees each. The mean and median go up by 2, but the range and standard deviation stay the same.',
+                preset: [8, 9, 8, 9, 8]
             }
         ];
 
@@ -10478,7 +10480,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     <path d="M196 176C236 176 240 82 300 82S364 176 420 176z" fill="#8fd06c" stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"/>${[[228, 26], [250, 62], [272, 85], [294, 93], [316, 87], [338, 62], [360, 34]].map(([x, h]) => `<rect x="${x - 11}" y="${176 - h}" width="22" height="${h}" fill="#ffc93c" stroke="#0f2e36" stroke-width="1.5"/>`).join('')}<path d="M196 176C236 176 240 82 300 82S364 176 420 176" fill="none" stroke="#0f2e36" stroke-width="3"/><path d="M244 82H356" stroke="#ff7d48" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="82" r="8" fill="#fff" stroke="#0f2e36" stroke-width="3"/>`,
                 listTitle: ['8 units of AP® Calculus AB', '8 unidades de AP® Calculus AB'],
                 listNote: ['The percent is each unit\'s share of the multiple-choice questions on the AB exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen AB que toca a cada unidad.'],
-                source: ['Units follow the College Board\'s AP® Calculus AB and BC course description, effective fall 2020.', 'Las unidades siguen la descripción del curso AP® Calculus AB y BC de College Board, vigente desde otoño de 2020.'],
+                source: ['Units follow the College Board\'s AP® Calculus AB and BC course description, updated for 2026–27.', 'Las unidades siguen la descripción del curso AP® Calculus AB y BC de College Board, actualizada para 2026–27.'],
                 puzzles: ['Three calculus puzzles', 'Tres retos de cálculo'],
                 puzzlesIntro: ['Fence the largest garden, read a derivative and estimate a distance.', 'Cerca el jardín más grande, lee una derivada y estima una distancia.'],
                 units: [
