@@ -1545,7 +1545,7 @@ DISPLAY(power)</pre>
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                     <div>
                         <h3 class="text-[32px] leading-9 font-medium">Three modeling problems</h3>
-                        <p class="text-base text-ink2 mt-1">Find a pod in mid-flight, split a launch vector and find when a forest grows fastest.</p>
+                        <p class="text-base text-ink2 mt-1">Find a pod in mid-flight, split a launch vector and find the tree count where a forest grows fastest.</p>
                     </div>
                     <div class="text-sm text-ink2 tabular-nums shrink-0">
                         <span id="apPrecalcActivitiesScoreBadge" class="display text-xl font-semibold text-ink">0 of 3 solved</span>
@@ -3297,7 +3297,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "3. Soil Anchoring (Unit 4)": "3. Sujetar el suelo (unidad 4)",
             "Tree roots keep the topsoil in place during storms.": "Las raíces mantienen la capa fértil del suelo en su lugar durante las tormentas.",
             "4. Biodiversity Corridors (Unit 2)": "4. Corredores de biodiversidad (unidad 2)",
-            "Planting many species links habitats, so animals can move between them.": "Plantar muchas especies conecta los hábitats, así los animales pueden moverse entre ellos.",
+            "A strip of habitat between patches links them, so animals can move between them.": "Una franja de hábitat entre zonas aisladas las une, así los animales pueden moverse entre ellas.",
             "5. Riparian Filtration (Unit 8)": "5. Filtros en la orilla (unidad 8)",
             "Plants on the riverbank catch mud and farm runoff before it reaches the water.": "Las plantas de la orilla atrapan el lodo y los residuos agrícolas antes de que lleguen al agua.",
             "6. Global Carbon Sinks (Unit 9)": "6. Sumideros de carbono (unidad 9)",
@@ -3329,7 +3329,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "What it means": "Qué significa",
             "Graph of the current function": "Gráfica de la función actual",
             "Three modeling problems": "Tres problemas de modelos",
-            "Find a pod in mid-flight, split a launch vector and find when a forest grows fastest.": "Encuentra una cápsula en el aire, separa un vector de lanzamiento y halla cuándo crece más rápido un bosque.",
+            "Find a pod in mid-flight, split a launch vector and find the tree count where a forest grows fastest.": "Encuentra una cápsula en el aire, separa un vector de lanzamiento y halla con cuántos árboles crece más rápido un bosque.",
             "Find the pod at 2 seconds": "Encuentra la cápsula a los 2 segundos",
             "Sparky's seed pod follows the parametric equations below. What is the pod's exact position <b>(x(t), y(t))</b> at <b>t = 2 seconds</b>?": "La cápsula de Sparky sigue estas ecuaciones paramétricas. ¿Cuál es su posición exacta <b>(x(t), y(t))</b> en <b>t = 2 segundos</b>?",
             "Put t = 2 into both x(t) and y(t)": "Pon t = 2 en x(t) y en y(t)",
@@ -3353,7 +3353,7 @@ y(t) = 25 · t − 5 · t²</pre>
             "2. Logistic Carrying Capacity": "2. Crecimiento logístico",
             "A forest grows fast at first, then levels off at the most trees the island can hold, L. The logistic function is P(t) = L / (1 + 9e^(−kt)).": "Un bosque crece rápido al principio y luego se nivela en el máximo de árboles que cabe en la isla, L. La función logística es P(t) = L / (1 + 9e^(−kt)).",
             "Carrying Capacity (L):": "Capacidad de carga (L):",
-            "Growth Rate Constant (k%):": "Ritmo de crecimiento (k%):",
+            "Growth Rate Constant (k):": "Ritmo de crecimiento (k):",
             "Inflection Point (L/2)": "Punto de inflexión (L/2)",
             "Horizontal Asymptote": "Asíntota horizontal",
             "3. Unit Circle Velocity Vectors": "3. Vectores y círculo unitario",
@@ -7351,10 +7351,10 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 prompt: 'One loop sits inside another. What does the program display?',
                 code: `count ← 0\nREPEAT 3 TIMES {\n    REPEAT 4 TIMES {\n        count ← count + 1\n    }\n    count ← count + 10\n}\nDISPLAY(count)`,
-                options: [17, 22, 42],
+                options: [22, 34, 42],
                 correct: 42,
                 explanation: 'Each outer turn adds 4 from the inner loop and then 10 more, so 14 each time: 3 × 14 = 42.',
-                traps: { 17: ['The inner loop starts again on every outer turn, so it adds 4 each time.', 'El bucle de dentro empieza de nuevo en cada vuelta del de fuera, así que suma 4 cada vez.'], 22: ['The + 10 is inside the outer loop, so it happens 3 times.', 'El + 10 está dentro del bucle de fuera, así que ocurre 3 veces.'] },
+                traps: { 34: ['The inner loop starts again on every outer turn, so it adds 4 each time.', 'El bucle de dentro empieza de nuevo en cada vuelta del de fuera, así que suma 4 cada vez.'], 22: ['The + 10 is inside the outer loop, so it happens 3 times.', 'El + 10 está dentro del bucle de fuera, así que ocurre 3 veces.'] },
                 vars: ['count'], rows: [[0], [4], [14], [18], [28], [32], [42]],
                 note: ['The table skips the 4 small steps of the inner loop.', 'La tabla se salta los 4 pasos pequeños del bucle de dentro.']
             },
@@ -7790,7 +7790,7 @@ y(t) = 25 · t − 5 · t²</pre>
             { title: '1. Reforestation (Unit 5)', text: 'New trees hold the soil with their roots and store carbon.', trees: 35, solar: 50, buffer: 12 },
             { title: '2. Solar Energy (Unit 6)', text: 'Solar panels make electricity without burning fossil fuels.', trees: 20, solar: 95, buffer: 8 },
             { title: '3. Soil Anchoring (Unit 4)', text: 'Tree roots keep the topsoil in place during storms.', trees: 30, solar: 60, buffer: 20 },
-            { title: '4. Biodiversity Corridors (Unit 2)', text: 'Planting many species links habitats, so animals can move between them.', trees: 40, solar: 70, buffer: 18 },
+            { title: '4. Biodiversity Corridors (Unit 2)', text: 'A strip of habitat between patches links them, so animals can move between them.', trees: 40, solar: 70, buffer: 18 },
             { title: '5. Riparian Filtration (Unit 8)', text: 'Plants on the riverbank catch mud and farm runoff before it reaches the water.', trees: 25, solar: 65, buffer: 24 },
             { title: '6. Global Carbon Sinks (Unit 9)', text: 'Forests take CO₂ out of the air and store it for decades.', trees: 48, solar: 90, buffer: 20 }
         ];
@@ -8027,7 +8027,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 text: 'A forest grows fast at first, then levels off at the most trees the island can hold, L. The logistic function is P(t) = L / (1 + 9e^(−kt)).',
                 p1Label: 'Carrying Capacity (L):',
                 p1Min: 100, p1Max: 500, p1Val: 300, p1Unit: ' trees',
-                p2Label: 'Growth Rate Constant (k%):',
+                p2Label: 'Growth Rate Constant (k):',
                 p2Min: 15, p2Max: 65, p2Val: 35, p2Unit: '%',
                 m1Title: 'Inflection Point (L/2)',
                 m2Title: 'Horizontal Asymptote'
@@ -8505,7 +8505,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 // Spinning chair: I = 2mr², angular momentum held constant
                 const r = p2 / 4; // the slider moves in steps of 0.25 m, up to an arm's length
                 const inertia = 2 * p1 * r * r;
-                const omega = 4.5 / inertia;
+                const omega = 18 / inertia;
                 set('physCParam1Val', tr(`${p1} kg per hand`, `${p1} kg por mano`));
                 set('physCParam2Val', `r = ${r.toFixed(2)} m (${p2 <= 2 ? tr('pulled in', 'cerca') : tr('wide', 'abiertos')})`);
                 set('physCLiveFormulaBadge', `I = 2·m·r² = ${inertia.toFixed(2)} kg·m²  |  ω = L / I = ${omega.toFixed(1)} rad/s`);
@@ -10143,7 +10143,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad.'],
                 source: ['Units follow the College Board\'s AP® Biology course description, effective fall 2025.', 'Las unidades siguen la descripción del curso AP® Biology de College Board, vigente desde otoño de 2025.'],
                 puzzles: ['Three biology puzzles', 'Tres retos de biología'],
-                puzzlesIntro: ['Test a prediction about flowers, read a family tree and find a mutation that changes nothing.', 'Pon a prueba una predicción sobre flores, lee un árbol evolutivo y halla una mutación que no cambia nada.'],
+                puzzlesIntro: ['Test a prediction about flowers, read an evolutionary tree and find a mutation that changes nothing.', 'Pon a prueba una predicción sobre flores, lee un árbol evolutivo y halla una mutación que no cambia nada.'],
                 units: [
                     { name: ['Chemistry of Life', 'Química de la vida'], meta: '8–11%', bench: ['Build a chain', 'Arma una cadena'],
                         text: ['Cells join small units, called monomers, into long chains such as starch and proteins. Each new bond releases one water molecule. Breaking a bond uses one water molecule up.', 'Las células unen piezas pequeñas, llamadas monómeros, en cadenas largas como el almidón y las proteínas. Cada enlace nuevo libera una molécula de agua. Romper un enlace gasta una molécula de agua.'],
@@ -11337,7 +11337,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     ask: ['Compare χ² with the critical value', 'Compara χ² con el valor crítico'],
                     says: [['<b>Correct.</b> If the ratio were 3 to 1, a gap this big would happen by chance less than 5% of the time. Something else may be going on.', '<b>Correcto.</b> Si la proporción fuera 3 a 1, una diferencia así saldría por azar menos del 5% de las veces. Puede estar pasando otra cosa.'],
                         ['The comparison is right, but above the critical value means the data do not fit the prediction.', 'La comparación es correcta, pero superar el valor crítico significa que los datos no encajan con la predicción.'], ['Close does not count. The rule is set before the test: above 3.84, reject.', 'Estar cerca no cuenta. La regla se fija antes de la prueba: por encima de 3.84, se rechaza.']] },
-                b: { title: ['Read the family tree', 'Lee el árbol evolutivo'], right: 1,
+                b: { title: ['Read the evolutionary tree', 'Lee el árbol evolutivo'], right: 1,
                     text: ['Each fork is a shared ancestor, with older ones on the left. Which animal is the <b>closest relative of the bat</b>?', 'Cada bifurcación es un ancestro común, con los más antiguos a la izquierda. ¿Qué animal es el <b>pariente más cercano del murciélago</b>?'],
                     picture: () => `<svg class="unit-art" viewBox="0 0 320 190" role="img" aria-label="${tr('The lizard and the bird share a recent fork. The mouse and the bat share a recent fork. Those two pairs join at an older fork, and the fish joins at the oldest.', 'El lagarto y el pájaro comparten una bifurcación reciente. El ratón y el murciélago comparten otra. Esos dos pares se unen en una más antigua, y el pez en la más antigua de todas.')}"><path d="M10 124H36M36 172V76M36 172H196M36 76H84M84 40V112M84 40H140M84 112H140M140 22V58M140 22H196M140 58H196M140 94V130M140 94H196M140 130H196" fill="none" stroke="var(--lab)" stroke-width="4" stroke-linecap="round"/>${[[27, 'Lizard', 'Lagarto'], [63, 'Bird', 'Pájaro'], [99, 'Bat', 'Murciélago'], [135, 'Mouse', 'Ratón'], [177, 'Fish', 'Pez']].map(([y, en, es]) => svgText(204, y, tr(en, es))).join('')}</svg>`,
                     options: [['Bird', 'Pájaro'], ['Mouse', 'Ratón'], ['Lizard', 'Lagarto']], ask: ['Find the most recent fork that includes the bat', 'Busca la bifurcación más reciente que incluye al murciélago'],
