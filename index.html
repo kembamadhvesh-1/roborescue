@@ -11,6 +11,11 @@
     <meta name="apple-mobile-web-app-title" content="STEMsphere">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 12V7' stroke='%231f7145' stroke-width='2.5'/%3E%3Cpath d='M16 8C10 9 7 6 7 2c5-1 9 1 9 6zM16 7c0-4 3-6 8-6 0 4-3 7-8 6z' fill='%233f9a57'/%3E%3Crect x='3' y='11' width='26' height='19' rx='8' fill='%23ff7d48'/%3E%3Ccircle cx='11' cy='20' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='20' r='4' fill='%23fff'/%3E%3Ccircle cx='12' cy='20' r='1.900' fill='%230f2e36'/%3E%3Ccircle cx='22' cy='20' r='1.900' fill='%230f2e36'/%3E%3C/svg%3E">
     <!-- The fonts are in the fonts folder, so no visitor's browser has to contact Google. Text shows right away while they load -->
+    <!-- The buttons need the script at the end of this file. Until it arrives, show "Loading" instead of a page that jumps and does not respond -->
+    <script>
+        document.documentElement.classList.add('booting');
+        try { document.documentElement.classList.toggle('booting-es', JSON.parse(localStorage.getItem('stemsphere-v1')).lang === 'es'); } catch (e) { /* nothing saved yet */ }
+    </script>
     <style>
         @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 600; font-display: swap; src: url(fonts/atkinson-hyperlegible-next-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
         @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 600; font-display: swap; src: url(fonts/atkinson-hyperlegible-next-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -330,9 +335,10 @@
         .band-text { padding: 32px 0 36px; }
         .band h2 { font-size: 34px; line-height: 1.1; font-weight: 600; text-wrap: balance; }
         .band p { font-size: 18px; line-height: 28px; max-width: 60ch; margin-top: 12px; }
-        .goals { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 20px; font-size: 16px; line-height: 24px; }
-        .goals li { display: flex; align-items: center; gap: 8px; }
-        .goals .icon { color: var(--sun); stroke-width: 2.5; }
+        .jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .jump { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 14px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 12px; font-size: 16px; font-weight: 500; transition: border-color 150ms var(--ease); }
+        .jump:hover { border-color: #fff; }
+        .jump .icon { width: 18px; height: 18px; }
         .band-art { display: block; width: 460px; height: 220px; overflow: visible; }
         @media (max-width: 899px) { .band-art { display: none; } }
         @media (min-width: 900px) {
@@ -349,6 +355,20 @@
             width: 11rem; height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line);
             background: #fff; color: var(--ink); font-size: 17px;
         }
+
+        /* Before the script at the end of the page has arrived */
+        .booting main, .booting header button { visibility: hidden; }
+        .booting main { position: relative; }
+        .booting main::before { content: 'Loading…'; visibility: visible; position: absolute; top: 24px; left: 0; right: 0; text-align: center; font-size: 18px; animation: appear 1ms 500ms both; }
+        .booting-es main::before { content: 'Cargando…'; }
+        @keyframes appear { from { opacity: 0; } }
+
+        /* The course list is long on a phone, so its buttons stay in reach */
+        .courses-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; background: var(--card); border-top: 1px solid var(--line); }
+        #coursesBody input { scroll-margin-bottom: 96px; }
+        @media (max-height: 430px) { .courses-bar { position: static; } }
+        /* On a phone the tree count and the buttons share a row when they fit */
+        @media (max-width: 640px) { .intro-text { display: contents; } .intro-text p { width: 100%; } }
 
         /* My progress */
         .progress-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; text-align: left; border-radius: 10px; }
@@ -383,6 +403,8 @@
         .concept:hover { background: var(--page); }
         .concept[aria-pressed="true"] { background: var(--lab-soft); }
         .concept[aria-pressed="true"] .concept-title { color: var(--lab); }
+        /* Below this width the lab comes after the list, and it repeats the description, so the list stays short */
+        @media (max-width: 1023px) { .concept { padding-block: 10px; } .concept-text { display: none !important; } }
         /* On wide screens the chosen topic opens straight into the workbench beside it */
         @media (min-width: 1024px) {
             .concept[aria-pressed="true"] { border-radius: 14px 0 0 14px; }
@@ -419,7 +441,7 @@
         }
     </style>
     <!-- Built from the classes in this file. After adding a new class, run: npm --prefix tools run css -->
-    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.\!mt-10{margin-top: 2.5rem !important}.\!mt-14{margin-top: 3.5rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.mb-6{margin-bottom: 1.5rem}.ml-1{margin-left: 0.25rem}.ml-3{margin-left: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-14{margin-top: 3.5rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.mt-5{margin-top: 1.25rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.min-w-0{min-width: 0px}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.rotate-180{--tw-rotate: 180deg;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1{gap: 0.25rem}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-10{column-gap: 2.5rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-3{column-gap: 0.75rem}.gap-x-4{column-gap: 1rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.\!py-1{padding-top: 0.25rem !important;padding-bottom: 0.25rem !important}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-3{padding-top: 0.75rem;padding-bottom: 0.75rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.\!pr-1{padding-right: 0.25rem !important}.\!pt-0{padding-top: 0px !important}.\!pt-4{padding-top: 1rem !important}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pb-5{padding-bottom: 1.25rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.\!text-\[13px\]{font-size: 13px !important}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.\!font-semibold{font-weight: 600 !important}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.lowercase{text-transform: lowercase}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.\!text-ink{color: var(--ink) !important}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.opacity-30{opacity: 0.3}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}.disabled\:opacity-40:disabled{opacity: 0.4}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}.lg\:pr-6{padding-right: 1.5rem}}</style>
+    <style id="tailwind">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}*,::before,::after{box-sizing: border-box;border-width: 0;border-style: solid;border-color: #e5e7eb}::before,::after{--tw-content: ''}html,:host{line-height: 1.5;-webkit-text-size-adjust: 100%;-moz-tab-size: 4;tab-size: 4;font-family: ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";font-feature-settings: normal;font-variation-settings: normal;-webkit-tap-highlight-color: transparent}body{margin: 0;line-height: inherit}hr{height: 0;color: inherit;border-top-width: 1px}abbr:where([title]){text-decoration: underline dotted}h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: inherit}a{color: inherit;text-decoration: inherit}b,strong{font-weight: bolder}code,kbd,samp,pre{font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-feature-settings: normal;font-variation-settings: normal;font-size: 1em}small{font-size: 80%}sub,sup{font-size: 75%;line-height: 0;position: relative;vertical-align: baseline}sub{bottom: -0.25em}sup{top: -0.5em}table{text-indent: 0;border-color: inherit;border-collapse: collapse}button,input,optgroup,select,textarea{font-family: inherit;font-feature-settings: inherit;font-variation-settings: inherit;font-size: 100%;font-weight: inherit;line-height: inherit;letter-spacing: inherit;color: inherit;margin: 0;padding: 0}button,select{text-transform: none}button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance: button;background-color: transparent;background-image: none}:-moz-focusring{outline: auto}:-moz-ui-invalid{box-shadow: none}progress{vertical-align: baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height: auto}[type='search']{-webkit-appearance: textfield;outline-offset: -2px}::-webkit-search-decoration{-webkit-appearance: none}::-webkit-file-upload-button{-webkit-appearance: button;font: inherit}summary{display: list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin: 0}fieldset{margin: 0;padding: 0}legend{padding: 0}ol,ul,menu{list-style: none;margin: 0;padding: 0}dialog{padding: 0}textarea{resize: vertical}input::placeholder,textarea::placeholder{opacity: 1;color: #9ca3af}button,[role="button"]{cursor: pointer}:disabled{cursor: default}img,svg,video,canvas,audio,iframe,embed,object{display: block;vertical-align: middle}img,video{max-width: 100%;height: auto}[hidden]:where(:not([hidden="until-found"])){display: none}.\!container{width: 100% !important}.container{width: 100%}@media (min-width: 640px){.\!container{max-width: 640px !important}.container{max-width: 640px}}@media (min-width: 768px){.\!container{max-width: 768px !important}.container{max-width: 768px}}@media (min-width: 1024px){.\!container{max-width: 1024px !important}.container{max-width: 1024px}}@media (min-width: 1280px){.\!container{max-width: 1280px !important}.container{max-width: 1280px}}@media (min-width: 1536px){.\!container{max-width: 1536px !important}.container{max-width: 1536px}}.sr-only{position: absolute;width: 1px;height: 1px;padding: 0;margin: -1px;overflow: hidden;clip: rect(0,0,0,0);white-space: nowrap;border-width: 0}.visible{visibility: visible}.static{position: static}.fixed{position: fixed}.absolute{position: absolute}.relative{position: relative}.sticky{position: sticky}.inset-0{inset: 0px}.bottom-0{bottom: 0px}.left-0{left: 0px}.right-0{right: 0px}.top-0{top: 0px}.z-40{z-index: 40}.z-50{z-index: 50}.-mx-2{margin-left: -0.5rem;margin-right: -0.5rem}.\!mt-1{margin-top: 0.25rem !important}.\!mt-14{margin-top: 3.5rem !important}.-mb-4{margin-bottom: -1rem}.-mr-1{margin-right: -0.25rem}.-mr-2{margin-right: -0.5rem}.-mt-1{margin-top: -0.25rem}.-mt-1\.5{margin-top: -0.375rem}.mb-1{margin-bottom: 0.25rem}.mb-2{margin-bottom: 0.5rem}.mb-3{margin-bottom: 0.75rem}.mb-6{margin-bottom: 1.5rem}.ml-1{margin-left: 0.25rem}.ml-3{margin-left: 0.75rem}.ml-auto{margin-left: auto}.mr-1{margin-right: 0.25rem}.mr-2{margin-right: 0.5rem}.mr-auto{margin-right: auto}.mt-0\.5{margin-top: 0.125rem}.mt-1{margin-top: 0.25rem}.mt-14{margin-top: 3.5rem}.mt-2{margin-top: 0.5rem}.mt-3{margin-top: 0.75rem}.mt-4{margin-top: 1rem}.mt-5{margin-top: 1.25rem}.block{display: block}.flex{display: flex}.inline-flex{display: inline-flex}.table{display: table}.\!grid{display: grid !important}.grid{display: grid}.contents{display: contents}.hidden{display: none}.aspect-\[4\/3\]{aspect-ratio: 4/3}.h-11{height: 2.75rem}.h-4{height: 1rem}.h-44{height: 11rem}.h-5{height: 1.25rem}.h-8{height: 2rem}.h-\[260px\]{height: 260px}.h-\[280px\]{height: 280px}.h-full{height: 100%}.max-h-\[420px\]{max-height: 420px}.max-h-full{max-height: 100%}.min-h-\[104px\]{min-height: 104px}.min-h-\[40px\]{min-height: 40px}.min-h-\[44px\]{min-height: 44px}.min-h-\[60px\]{min-height: 60px}.min-h-\[64px\]{min-height: 64px}.min-h-\[96px\]{min-height: 96px}.min-h-screen{min-height: 100vh}.\!w-64{width: 16rem !important}.w-10{width: 2.5rem}.w-5{width: 1.25rem}.w-6{width: 1.5rem}.w-8{width: 2rem}.w-full{width: 100%}.min-w-0{min-width: 0px}.max-w-2xl{max-width: 42rem}.max-w-3xl{max-width: 48rem}.max-w-\[75ch\]{max-width: 75ch}.max-w-md{max-width: 28rem}.flex-1{flex: 1 1 0%}.flex-none{flex: none}.shrink-0{flex-shrink: 0}.flex-grow{flex-grow: 1}.grow{flex-grow: 1}.rotate-180{--tw-rotate: 180deg;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor: pointer}.resize{resize: both}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.grid-cols-5{grid-template-columns: repeat(5,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-end{align-items: flex-end}.items-center{align-items: center}.items-baseline{align-items: baseline}.items-stretch{align-items: stretch}.justify-end{justify-content: flex-end}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1{gap: 0.25rem}.gap-1\.5{gap: 0.375rem}.gap-10{gap: 2.5rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-4{gap: 1rem}.gap-5{gap: 1.25rem}.gap-6{gap: 1.5rem}.gap-8{gap: 2rem}.gap-x-10{column-gap: 2.5rem}.gap-x-12{column-gap: 3rem}.gap-x-2{column-gap: 0.5rem}.gap-x-3{column-gap: 0.75rem}.gap-x-4{column-gap: 1rem}.gap-x-5{column-gap: 1.25rem}.gap-x-6{column-gap: 1.5rem}.gap-x-8{column-gap: 2rem}.gap-y-1{row-gap: 0.25rem}.gap-y-10{row-gap: 2.5rem}.gap-y-12{row-gap: 3rem}.gap-y-2{row-gap: 0.5rem}.gap-y-3{row-gap: 0.75rem}.gap-y-6{row-gap: 1.5rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-line > :not([hidden]) ~ :not([hidden]){border-color: var(--line)}.self-start{align-self: flex-start}.self-stretch{align-self: stretch}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.overflow-y-auto{overflow-y: auto}.whitespace-nowrap{white-space: nowrap}.text-wrap{text-wrap: wrap}.rounded-3xl{border-radius: 1.5rem}.rounded-\[20px\]{border-radius: 20px}.rounded-lg{border-radius: 0.5rem}.rounded-md{border-radius: 0.375rem}.rounded-xl{border-radius: 0.75rem}.rounded-t{border-top-left-radius: 0.25rem;border-top-right-radius: 0.25rem}.border{border-width: 1px}.border-2{border-width: 2px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-dashed{border-style: dashed}.border-\[\#ffc93c\]{--tw-border-opacity: 1;border-color: rgb(255 201 60 / var(--tw-border-opacity,1))}.border-line{border-color: var(--line)}.border-white\/40{border-color: rgb(255 255 255 / 0.4)}.bg-\[\#0f2e36\]{--tw-bg-opacity: 1;background-color: rgb(15 46 54 / var(--tw-bg-opacity,1))}.bg-\[\#0f2e36\]\/60{background-color: rgb(15 46 54 / 0.6)}.bg-\[\#8fb3b8\]{--tw-bg-opacity: 1;background-color: rgb(143 179 184 / var(--tw-bg-opacity,1))}.bg-\[\#d6eff0\]{--tw-bg-opacity: 1;background-color: rgb(214 239 240 / var(--tw-bg-opacity,1))}.bg-card{background-color: var(--card)}.bg-leaf{background-color: var(--lab)}.bg-page{background-color: var(--page)}.bg-raised{background-color: var(--raised)}.p-1{padding: 0.25rem}.p-2{padding: 0.5rem}.p-3{padding: 0.75rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.\!py-1{padding-top: 0.25rem !important;padding-bottom: 0.25rem !important}.px-1{padding-left: 0.25rem;padding-right: 0.25rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-4{padding-left: 1rem;padding-right: 1rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-3{padding-top: 0.75rem;padding-bottom: 0.75rem}.py-4{padding-top: 1rem;padding-bottom: 1rem}.py-5{padding-top: 1.25rem;padding-bottom: 1.25rem}.py-6{padding-top: 1.5rem;padding-bottom: 1.5rem}.\!pr-1{padding-right: 0.25rem !important}.\!pt-0{padding-top: 0px !important}.\!pt-4{padding-top: 1rem !important}.pb-12{padding-bottom: 3rem}.pb-2{padding-bottom: 0.5rem}.pb-3{padding-bottom: 0.75rem}.pb-5{padding-bottom: 1.25rem}.pl-2{padding-left: 0.5rem}.pr-1{padding-right: 0.25rem}.pt-0\.5{padding-top: 0.125rem}.pt-1{padding-top: 0.25rem}.pt-2{padding-top: 0.5rem}.pt-3{padding-top: 0.75rem}.pt-4{padding-top: 1rem}.pt-5{padding-top: 1.25rem}.text-left{text-align: left}.text-center{text-align: center}.text-right{text-align: right}.\!text-\[13px\]{font-size: 13px !important}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-\[13px\]{font-size: 13px}.text-\[15px\]{font-size: 15px}.text-\[22px\]{font-size: 22px}.text-\[28px\]{font-size: 28px}.text-\[32px\]{font-size: 32px}.text-\[34px\]{font-size: 34px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.\!font-semibold{font-weight: 600 !important}.font-bold{font-weight: 700}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.lowercase{text-transform: lowercase}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height: 1rem}.leading-5{line-height: 1.25rem}.leading-6{line-height: 1.5rem}.leading-7{line-height: 1.75rem}.leading-8{line-height: 2rem}.leading-9{line-height: 2.25rem}.leading-\[38px\]{line-height: 38px}.leading-relaxed{line-height: 1.625}.\!text-ink{color: var(--ink) !important}.text-\[\#ffc93c\]{--tw-text-opacity: 1;color: rgb(255 201 60 / var(--tw-text-opacity,1))}.text-ink{color: var(--ink)}.text-ink2{color: var(--ink2)}.text-ink3{color: var(--ink3)}.text-white{--tw-text-opacity: 1;color: rgb(255 255 255 / var(--tw-text-opacity,1))}.underline{text-decoration-line: underline}.line-through{text-decoration-line: line-through}.decoration-dotted{text-decoration-style: dotted}.underline-offset-4{text-underline-offset: 4px}.accent-\[var\(--lab\)\]{accent-color: var(--lab)}.accent-leaf{accent-color: var(--lab)}.opacity-30{opacity: 0.3}.outline{outline-style: solid}.ring{--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.hover\:border-white:hover{--tw-border-opacity: 1;border-color: rgb(255 255 255 / var(--tw-border-opacity,1))}.hover\:bg-black\/10:hover{background-color: rgb(0 0 0 / 0.1)}.hover\:bg-raised:hover{background-color: var(--raised)}.disabled\:opacity-40:disabled{opacity: 0.4}@media (min-width: 640px){.sm\:absolute{position: absolute}.sm\:left-3{left: 0.75rem}.sm\:top-3{top: 0.75rem}.sm\:ml-2{margin-left: 0.5rem}.sm\:ml-auto{margin-left: auto}.sm\:mt-0{margin-top: 0px}.sm\:block{display: block}.sm\:aspect-\[16\/9\]{aspect-ratio: 16/9}.sm\:min-h-\[44px\]{min-height: 44px}.sm\:max-w-\[90\%\]{max-width: 90%}.sm\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction: row}.sm\:items-end{align-items: flex-end}.sm\:items-center{align-items: center}.sm\:gap-x-6{column-gap: 1.5rem}.sm\:rounded-xl{border-radius: 0.75rem}.sm\:bg-white{--tw-bg-opacity: 1;background-color: rgb(255 255 255 / var(--tw-bg-opacity,1))}.sm\:p-5{padding: 1.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.sm\:pl-12{padding-left: 3rem}.sm\:text-\[28px\]{font-size: 28px}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:leading-7{line-height: 1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}}@media (min-width: 1024px){.lg\:col-span-12{grid-column: span 12 / span 12}.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns: repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns: repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction: row}.lg\:items-center{align-items: center}}</style>
 </head>
 <body class="flex flex-col min-h-screen" data-tab="game">
     <a href="#main" class="skip" onclick="skipToContent(event)">Skip to content</a>
@@ -582,7 +604,7 @@
             <div class="shore">
                 <div class="wrap">
                     <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-2 pb-2">
-                        <div>
+                        <div class="intro-text">
                             <p id="introLine" class="text-lg leading-6">Help Sparky the robot replant the islands. Every mission you finish grows a tree.</p>
                             <span id="uiStarsEarnedLabel" class="sr-only">Missions completed</span>
                             <span id="starsEarnedText" class="text-base font-semibold tabular-nums">0 of 24 trees planted</span>
@@ -778,11 +800,7 @@
                     <div class="band-text">
                         <h2>AP® Computer Science Principles lab</h2>
                         <p>Go from Sparky's blocks to the pseudocode used in AP® Computer Science Principles. Pick one of 7 ideas, change the input and run the code.</p>
-                        <ul class="goals" aria-label="You will practice">
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Lists that start at 1</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>The assignment arrow (←)</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Boolean logic and procedures</span></li>
-                        </ul>
+                        <nav class="jumps" data-jumps="apcsp"></nav>
                     </div>
                     <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><use href="#s-sparky" transform="translate(66 176) rotate(0) scale(1.3)"/><g transform="translate(180 176)"><rect x="-40" y="-52" width="80" height="52" rx="6" fill="#f3d58a" stroke="#0f2e36" stroke-width="2.500"/><path d="M-38-34h76M-38-17h76" stroke="#d1a64c" stroke-width="2.500"/><rect x="-15" y="-41" width="30" height="30" rx="8" fill="#fff"/><text y="-19" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="22" font-weight="600" fill="#0f2e36">1</text><g transform="translate(0 -52)"><path d="M-12-14c0 10 6 14 12 14s12-4 12-14z" fill="#c98645"/><path d="M-15-13c0-8 7-12 15-12s15 4 15 12z" fill="#7a4e2c"/><path d="M0-25v-6" stroke="#7a4e2c" stroke-width="3"/></g></g><g transform="translate(280 176)"><rect x="-40" y="-52" width="80" height="52" rx="6" fill="#f3d58a" stroke="#0f2e36" stroke-width="2.500"/><path d="M-38-34h76M-38-17h76" stroke="#d1a64c" stroke-width="2.500"/><rect x="-15" y="-41" width="30" height="30" rx="8" fill="#fff"/><text y="-19" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="22" font-weight="600" fill="#0f2e36">2</text><g transform="translate(0 -52)"><path d="M-19 0a19 19 0 0 1 38 0z" fill="#7a4e2c"/><circle cx="-5" cy="-9" r="2" fill="#0f2e36"/><circle cx="5" cy="-9" r="2" fill="#0f2e36"/></g></g><g transform="translate(380 176)"><rect x="-40" y="-52" width="80" height="52" rx="6" fill="#f3d58a" stroke="#0f2e36" stroke-width="2.500"/><path d="M-38-34h76M-38-17h76" stroke="#d1a64c" stroke-width="2.500"/><rect x="-15" y="-41" width="30" height="30" rx="8" fill="#fff"/><text y="-19" text-anchor="middle" font-family="Gabarito,sans-serif" font-size="22" font-weight="600" fill="#0f2e36">3</text><g transform="translate(0 -52)"><path d="M-19 0C-19-22-8-32 0-38 8-32 19-22 19 0z" fill="#ffc93c"/><path d="M0-36V0M-10-24C-12-14-11-6-10 0M10-24c2 10 1 18 0 24" stroke="#c98a12" stroke-width="2.500" fill="none"/></g></g></svg>
                 </div>
@@ -982,11 +1000,7 @@ DISPLAY(power)</pre>
                     <div class="band-text">
                         <h2>AP® Statistics lab</h2>
                         <p>Sparky plants trees for five days. Move the sliders and see how the mean, median and range react.</p>
-                        <ul class="goals" aria-label="You will practice">
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Mean and median</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Range and outliers</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Law of large numbers</span></li>
-                        </ul>
+                        <nav class="jumps" data-jumps="apstats"></nav>
                     </div>
                     <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><circle cx="120" cy="162" r="11" fill="#ffc93c"/><circle cx="150" cy="162" r="11" fill="#ffc93c"/><circle cx="150" cy="137" r="11" fill="#ffc93c"/><circle cx="150" cy="112" r="11" fill="#ffc93c"/><circle cx="180" cy="162" r="11" fill="#ffc93c"/><circle cx="180" cy="137" r="11" fill="#ffc93c"/><circle cx="180" cy="112" r="11" fill="#ffc93c"/><circle cx="180" cy="87" r="11" fill="#ffc93c"/><circle cx="180" cy="62" r="11" fill="#ffc93c"/><circle cx="210" cy="162" r="11" fill="#ffc93c"/><circle cx="210" cy="137" r="11" fill="#ffc93c"/><circle cx="210" cy="112" r="11" fill="#ffc93c"/><circle cx="210" cy="87" r="11" fill="#ffc93c"/><circle cx="210" cy="62" r="11" fill="#ffc93c"/><circle cx="210" cy="37" r="11" fill="#ffc93c"/><circle cx="240" cy="162" r="11" fill="#ffc93c"/><circle cx="240" cy="137" r="11" fill="#ffc93c"/><circle cx="240" cy="112" r="11" fill="#ffc93c"/><circle cx="240" cy="87" r="11" fill="#ffc93c"/><circle cx="270" cy="162" r="11" fill="#ffc93c"/><circle cx="270" cy="137" r="11" fill="#ffc93c"/><circle cx="300" cy="162" r="11" fill="#ffc93c"/><circle cx="420" cy="162" r="11" fill="#fff"/><use href="#s-sparky" transform="translate(50 176) rotate(0) scale(1.2)"/></svg>
                 </div>
@@ -1228,11 +1242,7 @@ DISPLAY(power)</pre>
                     <div class="band-text">
                         <h2>AP® Environmental Science lab</h2>
                         <p>Plant trees, add solar panels and widen the riverbank buffer, then watch what happens to the island.</p>
-                        <ul class="goals" aria-label="You will practice">
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Carbon storage (22 kg per tree)</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Riverbank runoff filters</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Biodiversity and clean energy</span></li>
-                        </ul>
+                        <nav class="jumps" data-jumps="apes"></nav>
                     </div>
                     <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><path d="M118 176h2000v44H138z" fill="#e8c77c"/><path d="M112 176h2000v9H116z" fill="#8fd06c"/><path d="M-2000 188h2124l14 32H-2000z" fill="#74c5ee"/><path d="M14 200q8-6 16 0t16 0M64 208q8-6 16 0t16 0" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M128 176q-1-14-5-22M128 176q1-12 5-18" stroke="#8fd06c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M139 176q-1-14-5-22M139 176q1-12 5-18" stroke="#8fd06c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M150 176q-1-14-5-22M150 176q1-12 5-18" stroke="#8fd06c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M161 176q-1-14-5-22M161 176q1-12 5-18" stroke="#8fd06c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M172 176q-1-14-5-22M172 176q1-12 5-18" stroke="#8fd06c" stroke-width="3" fill="none" stroke-linecap="round"/><use href="#s-tree-light" transform="translate(204 177) rotate(0) scale(1.5)"/><use href="#s-tree-light" transform="translate(262 177) rotate(0) scale(2)"/><use href="#s-tree-light" transform="translate(322 177) rotate(0) scale(1.6)"/><g transform="translate(372 176)"><path d="M8 0v-14" stroke="#0f2e36" stroke-width="3"/><path d="M-8-12 6-38h26L18-12z" fill="#74c5ee" stroke="#0f2e36" stroke-width="2"/></g><g transform="translate(414 176)"><path d="M8 0v-14" stroke="#0f2e36" stroke-width="3"/><path d="M-8-12 6-38h26L18-12z" fill="#74c5ee" stroke="#0f2e36" stroke-width="2"/></g></svg>
                 </div>
@@ -1448,11 +1458,7 @@ DISPLAY(power)</pre>
                     <div class="band-text">
                         <h2>AP® Precalculus lab</h2>
                         <p>The seed launcher and the growing forest are both functions. Pick one of 4 models and change its values on the graph.</p>
-                        <ul class="goals" aria-label="You will practice">
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Quadratic and logistic functions</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Splitting vectors with trig</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Parametric motion (x(t), y(t))</span></li>
-                        </ul>
+                        <nav class="jumps" data-jumps="apprecalc"></nav>
                     </div>
                     <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><path d="M235 26v150" stroke="#fff" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="104" cy="128" r="4" fill="#ffc93c"/><circle cx="116" cy="111" r="4" fill="#ffc93c"/><circle cx="128" cy="95" r="4" fill="#ffc93c"/><circle cx="140" cy="82" r="4" fill="#ffc93c"/><circle cx="152" cy="69" r="4" fill="#ffc93c"/><circle cx="164" cy="59" r="4" fill="#ffc93c"/><circle cx="176" cy="50" r="4" fill="#ffc93c"/><circle cx="188" cy="43" r="4" fill="#ffc93c"/><circle cx="200" cy="37" r="4" fill="#ffc93c"/><circle cx="212" cy="33" r="4" fill="#ffc93c"/><circle cx="224" cy="31" r="4" fill="#ffc93c"/><circle cx="236" cy="30" r="4" fill="#ffc93c"/><circle cx="248" cy="31" r="4" fill="#ffc93c"/><circle cx="260" cy="34" r="4" fill="#ffc93c"/><circle cx="272" cy="38" r="4" fill="#ffc93c"/><circle cx="284" cy="44" r="4" fill="#ffc93c"/><circle cx="296" cy="51" r="4" fill="#ffc93c"/><circle cx="308" cy="60" r="4" fill="#ffc93c"/><circle cx="320" cy="71" r="4" fill="#ffc93c"/><circle cx="332" cy="84" r="4" fill="#ffc93c"/><circle cx="344" cy="98" r="4" fill="#ffc93c"/><circle cx="356" cy="114" r="4" fill="#ffc93c"/><use href="#s-sparky" transform="translate(58 176) rotate(0) scale(1.2)"/><path d="m52 118 36-34" stroke="#0f2e36" stroke-width="19" stroke-linecap="round"/><path d="m52 118 36-34" stroke="#ff7d48" stroke-width="13" stroke-linecap="round"/><path d="M340 176c4-12 20-16 40-16s36 4 40 16z" fill="#b98558"/><use href="#s-tree-light" transform="translate(384 164) rotate(0) scale(1.1)"/></svg>
                 </div>
@@ -1655,11 +1661,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     <div class="band-text">
                         <h2>AP® Physics C: Mechanics lab</h2>
                         <p>See <b>derivatives as stop-motion</b> and <b>integrals as counting graph squares</b>, and match every straight-line rule (F = m × a) to its spinning twin (τ = I × α).</p>
-                        <ul class="goals" aria-label="You will practice">
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Derivatives and integrals</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Straight-line and spinning twins</span></li>
-                            <li><svg class="icon"><use href="#i-check"/></svg><span>Explanations for grades 6–12</span></li>
-                        </ul>
+                        <nav class="jumps" data-jumps="apphysicsc"></nav>
                     </div>
                     <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><rect x="110" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="158" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="158" y="142" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="206" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="206" y="142" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="206" y="124" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="254" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="254" y="142" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="254" y="124" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="254" y="106" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="302" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="302" y="142" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="302" y="124" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="302" y="106" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="302" y="88" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="350" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="350" y="142" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="350" y="124" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="350" y="106" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="350" y="88" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="350" y="70" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="160" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="142" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="124" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="106" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="88" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="70" width="44" height="14" rx="3" fill="#ffc93c"/><rect x="398" y="52" width="44" height="14" rx="3" fill="#ffc93c"/><path d="M72 170 456 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><use href="#s-sparky" transform="translate(285 87) rotate(-20.6) scale(1.15)"/></svg>
                 </div>
@@ -2110,13 +2112,43 @@ y(t) = 25 · t − 5 · t²</pre>
             <div class="band">
                 <div class="wrap band-in">
                     <div class="band-text">
-                        <h2>Guide for teachers</h2>
-                        <p>The school standards that the missions and labs practice.</p>
+                        <h2>Guide</h2>
+                        <p>Find an AP® unit, print a worksheet, or see the school standards behind the missions and labs.</p>
                     </div>
                     <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true"><use href="#s-sparky" transform="translate(330 184) rotate(0) scale(1.6)"/><use href="#s-tree-light" transform="translate(220 184) rotate(0) scale(1.8)"/></svg>
                 </div>
             </div>
             <div class="wrap lab-body">
+            <div id="guideUnits"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-3">
+                        <h3 class="text-[28px] leading-8 font-medium">Print a worksheet</h3>
+                        <p class="text-base text-ink2 !mt-1">Ten practice problems with new numbers every time. The answers print on their own page.</p>
+                        <div class="flex flex-wrap items-center gap-2 border-t border-line pt-4">
+                            <select id="sheetLab" aria-label="Lab for the worksheet" class="bg-card border-2 border-line rounded-xl px-3 h-11 text-[15px]"></select>
+                            <select id="sheetLevel" aria-label="Difficulty" class="bg-card border-2 border-line rounded-xl px-3 h-11 text-[15px]"></select>
+                            <button onclick="printWorksheet()" class="btn">Print worksheet</button>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                    <h3 class="text-[28px] leading-8 font-medium">Ideas for class</h3>
+                    <p class="text-base text-ink3 !mt-1">None of these need accounts or names</p>
+                    <ul class="space-y-4 text-base text-ink2">
+                        <li class="border-t border-line pt-4">
+                            <span><b>Warm-up:</b> everyone gets the same Today's map, easier on Monday and harder by the weekend. Compare the shortest programs.</span>
+                        </li>
+                        <li class="border-t border-line pt-4">
+                            <span><b>Trade maps:</b> students build a map, copy its link and see if a classmate can match the shortest program.</span>
+                        </li>
+                        <li class="border-t border-line pt-4">
+                            <span><b>Straight to a lab:</b> open the lab you want and share the address at the top of the browser. The link opens that same lab.</span>
+                        </li>
+                        <li class="border-t border-line pt-4">
+                            <span><b>Exit ticket:</b> three problems from Endless practice in any lab, at middle school or high school level.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div class="space-y-3">
                     <h3 class="text-[28px] leading-8 font-medium">Algorithms and programming</h3>
@@ -2169,15 +2201,6 @@ y(t) = 25 · t − 5 · t²</pre>
                             <span>Break a problem into parts with <b>procedures</b>. Expert 4 has students define their own block once and call it several times.</span>
                         </li>
                     </ul>
-                    <div class="space-y-3 !mt-10">
-                        <h3 class="text-[28px] leading-8 font-medium">Print a worksheet</h3>
-                        <p class="text-base text-ink2 !mt-1">Ten practice problems with new numbers every time. The answers print on their own page.</p>
-                        <div class="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-                            <select id="sheetLab" aria-label="Lab for the worksheet" class="bg-card border-2 border-line rounded-xl px-3 h-11 text-[15px]"></select>
-                            <select id="sheetLevel" aria-label="Difficulty" class="bg-card border-2 border-line rounded-xl px-3 h-11 text-[15px]"></select>
-                            <button onclick="printWorksheet()" class="btn">Print worksheet</button>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="space-y-3">
@@ -2189,27 +2212,8 @@ y(t) = 25 · t − 5 · t²</pre>
                             <span><b>Analyze data</b> on how net force, mass and acceleration are related. Every launch goes into a shot log with a table and a graph, and students can work out the landing with math first.</span>
                         </li>
                     </ul>
-                    <div class="space-y-3 !mt-10">
-                    <h3 class="text-[28px] leading-8 font-medium">Ideas for class</h3>
-                    <p class="text-base text-ink3 !mt-1">None of these need accounts or names</p>
-                    <ul class="space-y-4 text-base text-ink2">
-                        <li class="border-t border-line pt-4">
-                            <span><b>Warm-up:</b> everyone gets the same Today's map, easier on Monday and harder by the weekend. Compare the shortest programs.</span>
-                        </li>
-                        <li class="border-t border-line pt-4">
-                            <span><b>Trade maps:</b> students build a map, copy its link and see if a classmate can match the shortest program.</span>
-                        </li>
-                        <li class="border-t border-line pt-4">
-                            <span><b>Straight to a lab:</b> open the lab you want and share the address at the top of the browser. The link opens that same lab.</span>
-                        </li>
-                        <li class="border-t border-line pt-4">
-                            <span><b>Exit ticket:</b> three problems from Endless practice in any lab, at middle school or high school level.</span>
-                        </li>
-                    </ul>
-                </div>
                 </div>
             </div>
-            <div id="guideUnits"></div>
             </div>
         </section>
 
@@ -3099,10 +3103,8 @@ y(t) = 25 · t − 5 · t²</pre>
             "Listen": "Escuchar",
             "Help Sparky the robot replant the islands. Every mission you finish grows a tree.": "Ayuda al robot Sparky a replantar las islas. Cada misión que terminas hace crecer un árbol.",
             "These numbers work. Move the sliders to find your own answer.": "Estos números sirven. Mueve los controles para encontrar tu propia respuesta.",
-            "You will practice": "Vas a practicar",
             "Labs": "Laboratorios",
-            "Guide for teachers": "Guía para docentes",
-            "The school standards that the missions and labs practice.": "Los estándares escolares que se practican en las misiones y los laboratorios.",
+            "Find an AP® unit, print a worksheet, or see the school standards behind the missions and labs.": "Busca una unidad de AP®, imprime una hoja de ejercicios o mira los estándares escolares que se practican en las misiones y los laboratorios.",
             "Results": "Resultados",
             "Next": "Siguiente",
             "Reset": "Reiniciar",
@@ -3114,9 +3116,6 @@ y(t) = 25 · t − 5 · t²</pre>
             "Side view of the seed launcher, the river and the target soil": "Vista lateral del lanzador, el río y la tierra de siembra",
             "AP® Computer Science Principles lab": "Laboratorio de AP® Computer Science Principles",
             "Go from Sparky's blocks to the pseudocode used in AP® Computer Science Principles. Pick one of 7 ideas, change the input and run the code.": "Pasa de los bloques de Sparky al pseudocódigo de AP® Computer Science Principles, que se escribe en inglés. Elige una de las 7 ideas, cambia la entrada y ejecuta el código.",
-            "Lists that start at 1": "Listas que empiezan en 1",
-            "The assignment arrow (←)": "La flecha de asignación (←)",
-            "Boolean logic and procedures": "Lógica booleana y procedimientos",
             "7 building blocks of AP® CSP": "7 bases de AP® CSP",
             "What it does": "Qué hace",
             "Drag to change the input": "Arrastra para cambiar la entrada",
@@ -3193,9 +3192,6 @@ y(t) = 25 · t − 5 · t²</pre>
             "Pick your prediction to check it": "Elige tu predicción para comprobarla",
             "AP® Statistics lab": "Laboratorio de AP® Statistics",
             "Sparky plants trees for five days. Move the sliders and see how the mean, median and range react.": "Sparky planta árboles durante cinco días. Mueve los controles y mira cómo cambian la media, la mediana y el rango.",
-            "Mean and median": "Media y mediana",
-            "Range and outliers": "Rango y valores atípicos",
-            "Law of large numbers": "Ley de los grandes números",
             "6 big ideas in statistics": "6 ideas clave de estadística",
             "Five days of planting": "Cinco días de plantación",
             "Sparky's 5-day tree tracker": "Registro de árboles de 5 días de Sparky",
@@ -3259,9 +3255,6 @@ y(t) = 25 · t − 5 · t²</pre>
             "Solved. When every day is the same, the range is 0.": "Resuelto. Cuando todos los días son iguales, el rango es 0.",
             "AP® Environmental Science lab": "Laboratorio de AP® Environmental Science",
             "Plant trees, add solar panels and widen the riverbank buffer, then watch what happens to the island.": "Planta árboles, añade paneles solares y ensancha la franja de plantas del río. Luego mira qué le pasa a la isla.",
-            "Carbon storage (22 kg per tree)": "Almacenar carbono (22 kg por árbol)",
-            "Riverbank runoff filters": "Filtros naturales en la orilla",
-            "Biodiversity and clean energy": "Biodiversidad y energía limpia",
             "6 core ideas in APES": "6 ideas clave de APES",
             "Island ecosystem": "Ecosistema de la isla",
             "Trees planted": "Árboles plantados",
@@ -3327,9 +3320,6 @@ y(t) = 25 · t − 5 · t²</pre>
             "<b>Muddy river.</b> Bare soil let most of the mud wash into the water. Try Bank B.": "<b>Río con lodo.</b> Sin plantas, casi todo el lodo llegó al agua. Prueba la orilla B.",
             "AP® Precalculus lab": "Laboratorio de AP® Precalculus",
             "The seed launcher and the growing forest are both functions. Pick one of 4 models and change its values on the graph.": "El lanzador de semillas y el bosque que crece son funciones. Elige uno de los 4 modelos y cambia sus valores en la gráfica.",
-            "Quadratic and logistic functions": "Funciones cuadráticas y logísticas",
-            "Splitting vectors with trig": "Separar vectores con trigonometría",
-            "Parametric motion (x(t), y(t))": "Movimiento paramétrico (x(t), y(t))",
             "4 models to graph": "4 modelos para graficar",
             "What it means": "Qué significa",
             "Graph of the current function": "Gráfica de la función actual",
@@ -3380,9 +3370,6 @@ y(t) = 25 · t − 5 · t²</pre>
             "<b>Correct.</b> A logistic curve grows fastest at half its carrying capacity: 400 ÷ 2 = <b>200 trees</b>.": "<b>Correcto.</b> Una curva logística crece más rápido en la mitad de su capacidad de carga: 400 ÷ 2 = <b>200 árboles</b>.",
             "AP® Physics C: Mechanics lab": "Laboratorio de AP® Physics C: Mechanics",
             "See <b>derivatives as stop-motion</b> and <b>integrals as counting graph squares</b>, and match every straight-line rule (F = m × a) to its spinning twin (τ = I × α).": "Mira las <b>derivadas como fotogramas</b> y las <b>integrales como contar cuadros de una gráfica</b>, y une cada regla en línea recta (F = m × a) con su gemela de giro (τ = I × α).",
-            "Derivatives and integrals": "Derivadas e integrales",
-            "Straight-line and spinning twins": "Gemelos: línea recta y giro",
-            "Explanations for grades 6–12": "Explicaciones para grados 6–12",
             "Explain it for": "Explícalo para",
             "The same physics, explained at three levels": "La misma física, explicada en tres niveles",
             "Grades 6–8": "Grados 6–8",
@@ -3656,7 +3643,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         <span class="concept-title display font-semibold text-lg leading-6">${title}</span>
                         <span class="text-[13px] text-ink2 shrink-0 hidden sm:block">${meta}</span>
                     </span>
-                    <span class="block text-[15px] leading-5 text-ink2 mt-1">${text}</span>
+                    <span class="concept-text block text-[15px] leading-5 text-ink2 mt-1">${text}</span>
                 </button>`;
         }
 
@@ -3835,6 +3822,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function initApp() {
+            document.documentElement.classList.remove('booting');
             const saved = loadProgress();
             collectFixedText();
             soundEnabled = false; // no clicks while the page sets itself up
@@ -3937,8 +3925,8 @@ y(t) = 25 · t − 5 · t²</pre>
             {
                 target: 'header',
                 title: ['Explore the rest', 'Explora lo demás'],
-                text: ['The menu opens the labs, the quiz and the guide. The buttons next to it change the language, read aloud and sound effects. Below it you can play today\'s map, build your own or see your progress.',
-                    'El menú abre los laboratorios, la prueba y la guía. Los botones de al lado cambian el idioma, la lectura en voz alta y los sonidos. Debajo puedes jugar el mapa de hoy, crear el tuyo o ver tu progreso.']
+                text: ['The menu opens the labs, the quiz and the guide. The buttons next to it change the language, read aloud and sound effects. My progress shows your trees. After your first tree you can also play a new map every day or build your own.',
+                    'El menú abre los laboratorios, la prueba y la guía. Los botones de al lado cambian el idioma, la lectura en voz alta y los sonidos. Mi progreso muestra tus árboles. Después de tu primer árbol también puedes jugar un mapa nuevo cada día o crear el tuyo.']
             }
         ];
         let tourStep = 0;
@@ -4165,7 +4153,7 @@ y(t) = 25 · t − 5 · t²</pre>
                                 </div>
                             </div>`).join('')}
                         </div>
-                        <div class="flex flex-wrap gap-2">
+                        <div class="courses-bar">
                             <button data-key="none" onclick="leaveCourses('game')" class="btn btn-lg">${tr('None yet', 'Ninguno todavía')}</button>
                             <button data-key="next" id="coursesNext" onclick="showCoursesStep(true)" class="btn btn-lg btn-primary" ${takenCourses.size ? '' : 'disabled'}>${tr('Continue', 'Continuar')}</button>
                         </div>
@@ -4260,6 +4248,7 @@ y(t) = 25 · t − 5 · t²</pre>
             });
 
             document.getElementById('introLine').classList.toggle('hidden', completedLevels.size > 0);
+            ['dailyBtn', 'buildBtn'].forEach(id => document.getElementById(id).classList.toggle('hidden', isNewPlayer()));
             document.getElementById('dailyBtn').innerHTML = `${dailyDone[todayKey()] ? icon('check') : ''}${tr('Today\'s map', 'Mapa de hoy')}`;
             document.getElementById('starsEarnedText').textContent = tr(
                 `${completedLevels.size} of ${LEVELS.length} trees planted`,
@@ -9857,7 +9846,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 view: 'viewApBio', key: 'bio', solved: { a: false, b: false, c: false },
                 title: ['AP® Biology lab', 'Laboratorio de AP® Biology'],
                 intro: ['Eight units, from water to ecosystems. Pick one, move the sliders and see how living things respond.', 'Ocho unidades, del agua a los ecosistemas. Elige una, mueve los controles y mira cómo responden los seres vivos.'],
-                goals: [['Cells, enzymes and feedback', 'Células, enzimas y retroalimentación'], ['Heredity and mutations', 'Herencia y mutaciones'], ['Natural selection and populations', 'Selección natural y poblaciones']],
                 art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(160 177) scale(1.7)"/><use href="#s-tree-light" transform="translate(410 177) scale(1.4)"/>
                     ${[[226, '#f4b6c6'], [262, '#ffffff'], [298, '#f4b6c6'], [334, '#f4b6c6']].map(([x, c], i) => `<g transform="translate(${x} ${176 - i % 2 * 0})"><path d="M0 0v-${34 + i % 2 * 14}M0-8q10-2 12-12-12 0-12 12" fill="#8fd06c" stroke="#8fd06c" stroke-width="3"/><g transform="translate(0 -${40 + i % 2 * 14})" fill="${c}"><circle cx="-7" r="7"/><circle cx="7" r="7"/><circle cy="-7" r="7"/><circle cy="7" r="7"/></g><circle cy="-${40 + i % 2 * 14}" r="5" fill="#ffc93c"/></g>`).join('')}`,
                 listTitle: ['8 units of AP® Biology', '8 unidades de AP® Biology'],
@@ -9991,7 +9979,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 view: 'viewApCyber', key: 'cyber', solved: { a: false, b: false, c: false },
                 title: ['AP® Cybersecurity lab', 'Laboratorio de AP® Cybersecurity'],
                 intro: ['Protect Sparky\'s base. Five units on people, places, networks, devices and data, all with made-up systems.', 'Protege la base de Sparky. Cinco unidades sobre personas, lugares, redes, dispositivos y datos, siempre con sistemas inventados.'],
-                goals: [['Weigh risks and choose defenses', 'Medir riesgos y elegir defensas'], ['Firewalls and file permissions', 'Cortafuegos y permisos de archivos'], ['Find an attack in a log', 'Hallar un ataque en un registro']],
                 art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.5)"/>
                     <path d="M214 176v-88h170v88z" fill="#e3edf9" stroke="#0f2e36" stroke-width="3"/><path d="M204 88 299 44l95 44z" fill="#ff7d48" stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"/><rect x="272" y="124" width="54" height="42" rx="7" fill="#ffc93c" stroke="#0f2e36" stroke-width="3"/><path d="M284 124v-10a15 15 0 0 1 30 0v10" fill="none" stroke="#0f2e36" stroke-width="5"/><circle cx="299" cy="142" r="5" fill="#0f2e36"/><path d="M299 142v12" stroke="#0f2e36" stroke-width="4"/>`,
                 listTitle: ['5 units of AP® Cybersecurity', '5 unidades de AP® Cybersecurity'],
@@ -10065,7 +10052,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 view: 'viewApChem', key: 'chem', solved: { a: false, b: false, c: false },
                 title: ['AP® Chemistry lab', 'Laboratorio de AP® Chemistry'],
                 intro: ['Nine units, from atoms to batteries. Pick one, move the sliders and see how matter responds.', 'Nueve unidades, de los átomos a las baterías. Elige una, mueve los controles y mira cómo responde la materia.'],
-                goals: [['Balance reactions and count particles', 'Ajustar reacciones y contar partículas'], ['Reaction speed, heat and equilibrium', 'Velocidad, calor y equilibrio'], ['Titrations and batteries', 'Titulaciones y baterías']],
                 art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.5)"/>
                     <g stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"><path d="M218 78v30l-34 60q-4 8 6 8h84q10 0 6-8l-34-60V78z" fill="#fff"/><path d="M201 138l-17 30q-4 8 6 8h84q10 0 6-8l-17-30z" fill="#74c5ee"/><path d="M212 78h40" stroke-width="6" stroke-linecap="round"/><path d="M316 92v66a18 18 0 0 0 36 0V92z" fill="#fff"/><path d="M316 126v32a18 18 0 0 0 36 0v-32z" fill="#ff7d48"/><path d="M311 92h46" stroke-width="6" stroke-linecap="round"/><path d="M378 92v66a18 18 0 0 0 36 0V92z" fill="#fff"/><path d="M378 112v46a18 18 0 0 0 36 0v-46z" fill="#ffc93c"/><path d="M373 92h46" stroke-width="6" stroke-linecap="round"/></g><g fill="#fff"><circle cx="222" cy="158" r="5"/><circle cx="244" cy="150" r="4"/><circle cx="334" cy="146" r="4"/></g>`,
                 listTitle: ['9 units of AP® Chemistry', '9 unidades de AP® Chemistry'],
@@ -10196,7 +10182,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 view: 'viewApCalc', key: 'calc', solved: { a: false, b: false, c: false },
                 title: ['AP® Calculus AB lab', 'Laboratorio de AP® Calculus AB'],
                 intro: ['Eight units on how things change and how change adds up. Pick one, move the sliders and watch the graph.', 'Ocho unidades sobre cómo cambian las cosas y cómo se acumula el cambio. Elige una, mueve los controles y mira la gráfica.'],
-                goals: [['Limits and slopes at one point', 'Límites y pendientes en un punto'], ['Rates, highs and lows', 'Ritmos, máximos y mínimos'], ['Areas and volumes', 'Áreas y volúmenes']],
                 art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.4)"/>
                     <path d="M196 176C236 176 240 82 300 82S364 176 420 176z" fill="#8fd06c" stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"/>${[[228, 26], [250, 62], [272, 85], [294, 93], [316, 87], [338, 62], [360, 34]].map(([x, h]) => `<rect x="${x - 11}" y="${176 - h}" width="22" height="${h}" fill="#ffc93c" stroke="#0f2e36" stroke-width="1.5"/>`).join('')}<path d="M196 176C236 176 240 82 300 82S364 176 420 176" fill="none" stroke="#0f2e36" stroke-width="3"/><path d="M244 82H356" stroke="#ff7d48" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="82" r="8" fill="#fff" stroke="#0f2e36" stroke-width="3"/>`,
                 listTitle: ['8 units of AP® Calculus AB', '8 unidades de AP® Calculus AB'],
@@ -10305,7 +10290,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 view: 'viewApEm', key: 'em', first: 8, solved: { a: false, b: false, c: false },
                 title: ['AP® Physics C: Electricity and Magnetism lab', 'Laboratorio de AP® Physics C: Electricity and Magnetism'],
                 intro: ['Six units on charges, circuits and magnets. They start at 8, because Mechanics is units 1 to 7. Pick one and move the sliders.', 'Seis unidades sobre cargas, circuitos e imanes. Empiezan en la 8, porque Mechanics tiene las unidades 1 a 7. Elige una y mueve los controles.'],
-                goals: [['Electric forces and potential', 'Fuerzas y potencial eléctrico'], ['Capacitors and circuits', 'Condensadores y circuitos'], ['Magnetic forces and induction', 'Fuerzas magnéticas e inducción']],
                 art: `<path d="M100 176h2000v44H120z" fill="#e8c77c"/><path d="M94 176h2000v9H98z" fill="#8fd06c"/><path d="M-2000 188h2106l14 32H-2000z" fill="#74c5ee"/><use href="#s-tree-light" transform="translate(150 177) scale(1.5)"/>
                     <g stroke="#0f2e36" stroke-width="3" stroke-linejoin="round"><rect x="206" y="128" width="84" height="48" rx="6" fill="#ff7d48"/><path d="M206 128h28v48h-28z" fill="#fff"/><path d="M222 128v-10h14v10M262 128v-10h14v10" fill="#e6ebee"/><path d="M229 118V84H336M269 118V104H316V112" fill="none"/><path d="M344 128a28 28 0 1 1 36 0q-4 5-4 14h-28q0-9-4-14z" fill="#ffc93c"/><path d="M348 142h28v18h-28z" fill="#e6ebee"/><path d="M316 112V151H348" fill="none"/></g><path d="M352 112l6 10 8-14 6 10" fill="none" stroke="#0f2e36" stroke-width="2.5"/><path d="M216 152h9M246 152h12M252 146v12" stroke="#0f2e36" stroke-width="3"/>`,
                 listTitle: ['6 units of AP® Physics C: E&M', '6 unidades de AP® Physics C: E&M'],
@@ -10887,16 +10871,33 @@ y(t) = 25 · t − 5 · t²</pre>
             lab.units.forEach(unit => { unit.now = unit.sliders.map(s => s.value); });
         });
 
+        // Links under a lab's title, because its last sections are several screens down on a phone
+        function renderJumps(tab) {
+            const nav = document.querySelector(`[data-jumps="${tab}"]`);
+            nav.setAttribute('aria-label', tr('Parts of this lab', 'Partes de este laboratorio'));
+            nav.innerHTML = [['units', 'AP® units', 'Unidades de AP®'], ['puzzles', 'Puzzles', 'Retos'], ['practice', 'Practice', 'Práctica']]
+                .map(([part, ...name]) => `<button data-key="jump-${part}" onclick="jumpTo('${tab}', '${part}')" class="jump">${tr(...name)}${icon('chevron-down')}</button>`).join('');
+        }
+
+        function jumpTo(tab, part) {
+            const nav = document.querySelector(`[data-jumps="${tab}"]`), view = nav.closest('section');
+            const box = part === 'units' ? view.querySelector(`[data-units="${tab}"]`) || view.querySelector('.lab-body') : view.querySelector(part === 'puzzles' ? '.practice' : `[data-practice="${tab}"]`);
+            const heading = box.querySelector('h3');
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+            heading.scrollIntoView();
+        }
+
         // The list of units on the left and an empty bench on the right
         const unitColumns = tab => {
             const lab = unitLab(tab);
             return `
                 <div class="lg:col-span-5 space-y-3">
                     <h3 class="text-lg font-medium">${tr(...lab.listTitle)}</h3>
-                    <div class="concept-list" id="${lab.key}Concepts">${lab.units.map((u, i) => conceptRow(`pickUnit.${tab}`, i, lab.at, inLang(u.meta), `${(lab.first || 1) + i}. ${tr(...u.name)}`, tr(...u.bench)).replace('<button ', `<button data-key="unit-${i}" `)).join('')}</div>
-                    <p class="text-[15px] leading-5 text-ink2 lg:pr-6">${tr(...lab.listNote)} ${tr(...lab.source)} ${tr('AP® is a trademark of the College Board, which did not make or approve this lab.', 'AP® es una marca de College Board, que no creó ni aprobó este laboratorio.')}</p>
+                    <div class="concept-list" id="${lab.key}Concepts">${lab.units.map((u, i) => conceptRow(`pickUnit.${tab}`, i, lab.at, inLang(u.meta), `${(lab.first || 1) + i}. ${tr(...u.name)}`, tr(...u.bench)).replace('<button ', `<button data-key="unit-${i}" `).replace('hidden sm:block', '')).join('')}</div>
                 </div>
-                <div class="lg:col-span-7 bench space-y-5" id="${lab.key}Bench"></div>`;
+                <div class="lg:col-span-7 bench space-y-5" id="${lab.key}Bench"></div>
+                <p class="text-[15px] leading-5 text-ink2 lg:col-span-12 max-w-[75ch]">${tr(...lab.listNote)} ${tr(...lab.source)} ${tr('AP® is a trademark of the College Board, which did not make or approve this lab.', 'AP® es una marca de College Board, que no creó ni aprobó este laboratorio.')}</p>`;
         };
 
         function renderExtraUnits(tab) {
@@ -10906,6 +10907,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     <h3 class="text-[32px] leading-9 font-medium">${tr('Experiments by AP® unit', 'Experimentos por unidad de AP®')}</h3>
                     <p class="text-base text-ink2 mt-1 mb-6">${tr('Pick a unit, move the sliders and watch what changes.', 'Elige una unidad, mueve los controles y mira qué cambia.')}</p>
                     <div class="lab-grid grid grid-cols-1 lg:grid-cols-12 gap-y-6">${unitColumns(tab)}</div></div>`;
+                renderJumps(tab);
                 renderUnitBench(tab);
             });
         }
@@ -10919,7 +10921,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         <div class="band-text">
                             <h2>${tr(...lab.title)}</h2>
                             <p>${tr(...lab.intro)}</p>
-                            <ul class="goals" aria-label="${tr('You will practice', 'Vas a practicar')}">${lab.goals.map(g => `<li>${icon('check')}<span>${tr(...g)}</span></li>`).join('')}</ul>
+                            <nav class="jumps" data-jumps="${tab}"></nav>
                         </div>
                         <svg class="band-art" viewBox="0 0 460 220" aria-hidden="true">${lab.art}</svg>
                     </div></div>
@@ -10932,6 +10934,7 @@ y(t) = 25 · t − 5 · t²</pre>
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="${lab.key}Puzzles"></div>
                         <div data-practice="${tab}" class="!mt-14"></div>
                     </div></div>`;
+                renderJumps(tab);
                 renderUnitBench(tab);
                 renderUnitPuzzles(tab);
                 renderPractice(tab);
@@ -11895,5 +11898,6 @@ y(t) = 25 · t − 5 · t²</pre>
                 .catch(error => console.warn('Offline copy not saved:', error));
         }
     </script>
+    <script>document.documentElement.classList.remove('booting');</script>
 </body>
 </html>
