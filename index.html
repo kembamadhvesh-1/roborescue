@@ -357,10 +357,14 @@
         }
 
         /* Before the script at the end of the page has arrived */
+        html { --wait: 'Loading…'; }
+        .booting-es, html:lang(es) { --wait: 'Cargando…'; }
         .booting main, .booting header button { visibility: hidden; }
         .booting main { position: relative; }
-        .booting main::before { content: 'Loading…'; visibility: visible; position: absolute; top: 24px; left: 0; right: 0; text-align: center; font-size: 18px; animation: appear 1ms 500ms both; }
-        .booting-es main::before { content: 'Cargando…'; }
+        .booting main::before { content: var(--wait); visibility: visible; position: absolute; top: 24px; left: 0; right: 0; text-align: center; font-size: 18px; animation: appear 1ms 500ms both; }
+        /* The missions work, and the labs, quiz, guide and progress page are still arriving */
+        .labs-waiting main > section:not(#viewGame, #viewCourses) { position: relative; min-height: 100vh; visibility: hidden; }
+        .labs-waiting main > section:not(#viewGame, #viewCourses)::before { content: var(--wait); visibility: visible; position: absolute; top: 24px; left: 16px; right: 16px; text-align: center; font-size: 18px; }
         @keyframes appear { from { opacity: 0; } }
 
         /* The course list is long on a phone, so its buttons stay in reach */
@@ -2595,6 +2599,7 @@ y(t) = 25 · t − 5 · t²</pre>
                     drawPhysicsScene();
                 }, 40);
             }
+            if (!labsReady) return; // startLabs draws them
             if (tab === 'apstats') {
                 setTimeout(() => {
                     updateStatsPlayground();
@@ -3612,6 +3617,12 @@ y(t) = 25 · t − 5 · t²</pre>
             document.querySelectorAll('.skip, header, main, #customModalOverlay').forEach(visit);
         }
 
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        const num = (n, d = 1) => String(Number(n.toFixed(d)));
+
         // Feedback that changes as you play. Each line is kept as a function, so it can switch language too
         const feedback = new Map();
         function say(el, cls, text, aloud = false) {
@@ -3723,11 +3734,14 @@ y(t) = 25 · t − 5 · t²</pre>
         // Progress, language and saved quizzes stay in this browser. Nothing is sent anywhere.
         const SAVE_KEY = 'stemsphere-v1';
         let lastSave = null;
+        // The labs, the quiz and practice are in the second script, so a slow phone can start a mission before that part has arrived.
+        // Until then their saved progress waits in labsWaiting and is written back unchanged
+        let labsReady = false, labsWaiting = {};
         function saveProgress() {
             const data = {
                 lang: currentLang, sound: soundEnabled, tts: ttsEnabled, level: currentLevelIndex, done: [...completedLevels],
                 fruit: [...fruitLevels], daily: dailyDone, speed: speedIndex, view: programView,
-                labs: LAB_SOLVED(), practice: practiceDone, missed: [...missedKinds]
+                ...(labsReady ? { labs: LAB_SOLVED(), practice: practiceDone, missed: [...missedKinds] } : labsWaiting)
             };
             const text = JSON.stringify(data);
             if (text === lastSave) return; // nothing new here, so do not overwrite what another tab saved
@@ -3767,6 +3781,11 @@ y(t) = 25 · t − 5 · t²</pre>
             });
             if (SPEEDS[saved.speed]) speedIndex = saved.speed;
             if (['python', 'js', 'ap'].includes(saved.view)) programView = saved.view;
+            if (labsReady) restoreLabs(saved);
+            else labsWaiting = { labs: saved.labs, practice: saved.practice, missed: saved.missed };
+        }
+
+        function restoreLabs(saved) {
             if (Array.isArray(saved.labs)) {
                 LAB_SOLVED()
                     .forEach((solved, i) => ['a', 'b', 'c'].forEach(k => { solved[k] = Boolean(saved.labs[i] && saved.labs[i][k]); }));
@@ -3792,8 +3811,9 @@ y(t) = 25 · t − 5 · t²</pre>
             if (text === lastSave || !Array.isArray(saved.fruit)) return; // nothing new, or a save from before fruit existed
             lastSave = text;
             restoreProgress({ ...saved, speed: null, view: null });
-            updateAllBadges();
             renderLevelButtons();
+            if (!labsReady) return;
+            updateAllBadges();
             renderAllPractice();
             renderProgress();
         }
@@ -3822,40 +3842,23 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function initApp() {
-            document.documentElement.classList.remove('booting');
+            document.documentElement.classList.replace('booting', 'labs-waiting');
             const saved = loadProgress();
             collectFixedText();
             soundEnabled = false; // no clicks while the page sets itself up
-            renderApCspCards();
-            renderStatsConceptsGrid();
-            renderApesConceptsGrid();
-            renderPrecalcConceptsGrid();
-            renderPhysicsCSandboxCards();
-            renderUnitLabs();
-            renderCodeTracePuzzle();
-            renderQuizQuestions();
-
-            loadApSandboxDemo(0);
-            updateStatsPlayground();
-            loadSampleResearchData();
-            loadApesTopic(0);
-            loadPrecalcTopic(0);
-            loadPhysicsCSandbox(0);
-
-            // Loading each lab with its starting values must not count as solving it
             restoreProgress(saved);
-            updateAllBadges();
             loadLevel(LEVELS[saved.level] ? saved.level : 0);
             soundEnabled = saved.sound !== false;
             showSoundButton();
             ttsEnabled = saved.tts !== false;
             document.getElementById('ttsToggleBtn').setAttribute('aria-pressed', String(ttsEnabled));
-            renderAllPractice();
-            renderSheetChoices();
-            renderGuideUnits();
             if (saved.lang === 'es') switchLanguage('es');
             lastSave = localStorageText();
             document.addEventListener('click', showLabOnTap);
+            // A dropped connection sends no event, so after a while offer a way out
+            setTimeout(() => {
+                if (!labsReady) document.documentElement.style.setProperty('--wait', JSON.stringify(tr('Still loading. If nothing happens, check your connection and refresh the page.', 'Todavía cargando. Si no pasa nada, revisa tu conexión y vuelve a cargar la página.')));
+            }, 20000);
             window.addEventListener('pagehide', saveProgress);
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden) saveProgress();
@@ -3873,6 +3876,7 @@ y(t) = 25 · t − 5 · t²</pre>
             });
             const redraw = () => {
                 drawPhysicsScene();
+                if (!labsReady) return;
                 updatePrecalcSimulation();
                 updatePhysicsCSimulation();
             };
@@ -5846,6 +5850,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         function renderProgress() {
+            if (!labsReady) return;
             const set = (id, text) => { document.getElementById(id).textContent = text; };
             const trees = completedLevels.size, fruit = fruitLevels.size;
             set('progressTitle', tr('My progress', 'Mi progreso'));
@@ -6829,7 +6834,298 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* ==========================================================
-         * 7. AP CSP LAB & SANDBOX ENGINE
+         * 7. TEXT-TO-SPEECH HELPERS & MULTILINGUAL UI
+         * ========================================================== */
+        function readCurrentMissionBriefing() {
+            const lvl = currentLevel();
+            speakTextInstant(`${lvlText(lvl, 'title')}. ${tr('Concept', 'Concepto')}: ${lvlText(lvl, 'concept')}. ${lvlText(lvl, 'description')}`, true);
+        }
+
+        function speakCurrentApCspConcept() {
+            const item = AP_CSP_CONCEPTS[currentApConceptIndex];
+            speakTextInstant(`${t(item.title)}. ${t(item.explanation)}`, true);
+        }
+
+        function speakCurrentStatsSpotlight() {
+            const h = document.getElementById('statsSpotlightHeader').textContent;
+            const b = document.getElementById('statsSpotlightBody').textContent;
+            speakTextInstant(`${h}. ${b}`, true);
+        }
+
+        function speakCurrentApesSpotlight() {
+            const t = document.getElementById('apesSpotlightTitle').textContent;
+            const b = document.getElementById('apesSpotlightText').textContent;
+            speakTextInstant(`${t}. ${b}`, true);
+        }
+
+        function speakModalContent() {
+            const t = document.getElementById('modalTitle').textContent;
+            const m = document.getElementById('modalMessage').textContent;
+            const s = document.getElementById('modalScienceTakeaway').textContent;
+            speakTextInstant(`${t}. ${m}. ${s}`, true);
+        }
+
+        function speakQuizQuestion(btn) {
+            const card = btn.closest('.quiz-item');
+            if (!card) return;
+            const q = card.querySelector('p')?.textContent || '';
+            const opts = Array.from(card.querySelectorAll('label')).map(l => l.textContent.trim()).join('. ');
+            speakTextInstant(`${q}. ${opts}`, true);
+        }
+
+        let hintsSeen = 0;
+        function openHintModal() {
+            playSoundEffect('click');
+            const lvl = currentLevel();
+            // The first press gives a nudge, the next one gives the steps
+            hintsSeen += 1;
+            if (hintsSeen === 1) {
+                showModal(tr('Hint', 'Pista'), lvlText(lvl, 'nudge'), tr('Try it first. Press Hint again to see the steps.', 'Inténtalo primero. Pulsa Pista otra vez para ver los pasos.'), false);
+            } else {
+                showModal(tr('Steps', 'Pasos'), lvlText(lvl, 'hint'), lvlText(lvl, 'concept'), false, tr('Big idea', 'Idea principal'));
+            }
+        }
+
+        let focusBeforeModal = null;
+        function handleModalKeys(e) {
+            const overlay = document.getElementById('customModalOverlay');
+            if (overlay.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeCustomModal();
+            if (e.key !== 'Tab') return;
+            const stops = Array.from(overlay.querySelectorAll('button')).filter(b => b.offsetParent);
+            const last = stops[stops.length - 1];
+            const active = document.activeElement;
+            if (e.shiftKey && (active === stops[0] || !stops.includes(active))) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && (active === last || !overlay.contains(active))) { e.preventDefault(); stops[0].focus(); }
+        }
+
+        function showModal(title, message, takeaway, showNextBtn, label) {
+            label = label || (showNextBtn ? tr('Why it works', 'Por qué funciona') : tr('Tip', 'Consejo'));
+            const overlay = document.getElementById('customModalOverlay');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalScienceTakeaway').innerHTML = `<b>${label}</b><br>${takeaway}`;
+
+            const nextBtn = document.getElementById('modalNextBtn');
+            if (showNextBtn && !customLevel && currentLevelIndex < LEVELS.length - 1) {
+                nextBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+
+            // The tree is there only when a mission was just finished
+            document.getElementById('modalTree').style.display = showNextBtn ? '' : 'none';
+            if (showNextBtn) newTreeId = customLevel ? null : currentLevel().id;
+
+            if (overlay.classList.contains('hidden')) focusBeforeModal = document.activeElement;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            document.getElementById('modalTitle').focus();
+
+            if (ttsEnabled) {
+                speakTextInstant(`${title}. ${message}. ${label}: ${takeaway}`);
+            }
+        }
+
+        function closeCustomModal() {
+            playSoundEffect('click');
+            stopSpeech();
+            const overlay = document.getElementById('customModalOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            if (newTreeId) {
+                renderLevelButtons();
+                setTimeout(() => { newTreeId = null; }, 800);
+            }
+            // The run button is disabled while Sparky moves, which drops the focus, so fall back to it.
+            const lost = !focusBeforeModal || !focusBeforeModal.isConnected || focusBeforeModal === document.body;
+            const target = lost ? [...document.querySelectorAll('#runCodeBtn, #launchPodBtn')].find(b => b.offsetParent) : focusBeforeModal;
+            if (target) target.focus({ preventScroll: true });
+        }
+
+        function goToNextLevel() {
+            closeCustomModal();
+            if (currentLevelIndex < LEVELS.length - 1) {
+                loadLevel(currentLevelIndex + 1);
+                // Back to the top, to see the new tree grow and read the next mission
+                const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+            }
+        }
+
+        // Redraws everything in the labs that is built from data
+        function renderLabs() {
+            if (!labsReady) return;
+            renderApCspCards();
+            renderStatsConceptsGrid();
+            renderApesConceptsGrid();
+            renderPrecalcConceptsGrid();
+            renderPhysicsCSandboxCards();
+            renderUnitLabs();
+            renderQuizQuestions();
+            renderResearchAnalytics();
+            renderAllPractice();
+            renderSheetChoices();
+            renderGuideUnits();
+            namePage();
+            renderProgress();
+
+            const csp = AP_CSP_CONCEPTS[currentApConceptIndex];
+            const set = (id, text) => { document.getElementById(id).textContent = text; };
+            set('apSandboxTitle', t(csp.title));
+            set('apSandboxExplanation', t(csp.explanation));
+            set('apInputLabel', t(csp.inputLabel));
+            set('apSliderMinLabel', `${tr('Min', 'Mín')}: ${csp.min}`);
+            set('apSliderMaxLabel', `${tr('Max', 'Máx')}: ${csp.max}`);
+            executeApSandbox(true);
+            set('tracePuzzlePrompt', t(TRACE_PUZZLES[currentTracePuzzleIdx].prompt));
+
+            set('statsSpotlightHeader', t(AP_STATS_TOPICS[currentStatsTopic].header));
+            set('statsSpotlightBody', t(AP_STATS_TOPICS[currentStatsTopic].body));
+            set('statsChallengeTitle', t(STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx].title));
+            document.getElementById('statsChallengePrompt').innerHTML = t(STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx].prompt);
+            showSeedBagCounts();
+
+            set('apesSpotlightTitle', t(APES_TOPICS[currentApesTopic].title));
+            set('apesSpotlightText', t(APES_TOPICS[currentApesTopic].text));
+            set('apesCrisisTitle', t(APES_SLIDER_CRISES[currentApesCrisisIdx].title));
+            document.getElementById('apesCrisisPrompt').innerHTML = t(APES_SLIDER_CRISES[currentApesCrisisIdx].prompt);
+
+            showPrecalcText();
+            showPhysicsCText();
+            updateStatsPlayground();
+            updateApesSimulation();
+            updatePrecalcSimulation();
+            updatePhysicsCSimulation();
+        }
+
+        function toggleLanguage() {
+            playSoundEffect('click');
+            switchLanguage(currentLang === 'en' ? 'es' : 'en');
+            speakTextInstant(tr('English language enabled', 'Idioma español activado'), true);
+            saveProgress();
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const isEs = currentLang === 'es';
+            document.documentElement.lang = currentLang;
+
+            const labels = {
+                langToggleLabel: ['EN', 'ES'],
+                tabBtnGame: ['Missions', 'Misiones'],
+                tabBtnLabs: ['Labs', 'Laboratorios'],
+                stemScience: ['Science', 'Ciencia'],
+                stemTechnology: ['Technology', 'Tecnología'],
+                stemEngineering: ['Engineering', 'Ingeniería'],
+                stemMath: ['Math', 'Matemáticas'],
+                tabBtnApCsp: ['AP® Computer Science Principles', 'AP® Computer Science Principles (Informática)'],
+                tabBtnApStats: ['AP® Statistics', 'AP® Statistics (Estadística)'],
+                tabBtnApes: ['AP® Environmental Science', 'AP® Environmental Science (Ciencias ambientales)'],
+                tabBtnApPrecalc: ['AP® Precalculus', 'AP® Precalculus (Precálculo)'],
+                tabBtnApPhysicsC: ['AP® Physics C: Mechanics', 'AP® Physics C: Mechanics (Mecánica)'],
+                tabBtnApBio: ['AP® Biology', 'AP® Biology (Biología)'],
+                tabBtnApCyber: ['AP® Cybersecurity', 'AP® Cybersecurity (Ciberseguridad)'],
+                tabBtnApChem: ['AP® Chemistry', 'AP® Chemistry (Química)'],
+                tabBtnApCalc: ['AP® Calculus AB', 'AP® Calculus AB (Cálculo)'],
+                tabBtnApEm: ['AP® Physics C: Electricity and Magnetism', 'AP® Physics C: Electricity and Magnetism (Electricidad y magnetismo)'],
+                tabBtnResearch: ['Quiz', 'Prueba'],
+                tabBtnStandards: ['Guide', 'Guía'],
+                uiSubHeader: ['Coding missions and STEM labs for middle school and high school', 'Misiones de código y laboratorios STEM para escuela intermedia y secundaria'],
+                uiSelectMissionLabel: ['Mission', 'Misión'],
+                uiStarsEarnedLabel: ['Missions completed', 'Misiones completadas'],
+                uiReadMissionBtn: ['Listen', 'Escuchar'],
+                uiStemHintBtn: ['Hint', 'Pista'],
+                uiGridMapTitle: ["Sparky's island map", 'Mapa de la isla de Sparky'],
+                uiLegendBattery: ['Battery', 'Batería'],
+                uiLegendSoil: ['Goal soil', 'Tierra de siembra'],
+                uiLegendVine: ['Thorny vine', 'Liana espinosa'],
+                resetMapBtn: ['Reset', 'Reiniciar'],
+                uiToolboxTitle: ['Command blocks', 'Bloques de comandos'],
+                btnLblMove: ['Move forward', 'Avanzar'],
+                btnLblJump: ['Jump 2 tiles', 'Saltar 2 casillas'],
+                btnLblLeft: ['Turn left', 'Girar izquierda'],
+                btnLblRight: ['Turn right', 'Girar derecha'],
+                btnLblRepeat: ['Repeat loop', 'Bucle repetir'],
+                btnLblIfVine: ['If vine, jump', 'Si hay liana, saltar'],
+                btnLblUntil: ['Repeat until soil', 'Repetir hasta la tierra'],
+                btnLblBlocked: ['If blocked', 'Si hay bloqueo'],
+                btnLblCall: ['My block', 'Mi bloque'],
+                undoBtn: ['Undo', 'Deshacer'],
+                buildBtn: ['Build a map', 'Crear un mapa'],
+                progressBtn: ['My progress', 'Mi progreso'],
+                uiCodeMemoryTitle: ["Sparky's program", 'Programa de Sparky'],
+                uiCodeMemorySub: ['Runs from top to bottom', 'Se ejecuta de arriba a abajo'],
+                uiClearBlocksBtn: ['Clear', 'Borrar'],
+                uiClearTrailsBtn: ['Clear trails', 'Borrar rutas'],
+                uiLauncherTitle: ['Seed pod launcher', 'Lanzador de semillas'],
+                uiGravityLabel: ['Gravity (g)', 'Gravedad (g)'],
+                planetBtnEarth: ['Earth', 'Tierra'],
+                planetBtnMars: ['Mars', 'Marte'],
+                planetBtnMoon: ['Moon', 'Luna'],
+                uiMassLabel: ['Seed pod mass (m)', 'Masa de la cápsula (m)'],
+                uiForceLabel: ['Launch force (F)', 'Fuerza de lanzamiento (F)'],
+                uiAngleLabel: ['Launch angle (θ)', 'Ángulo de lanzamiento (θ)'],
+                uiFlatLabel: ['Flat (15°)', 'Bajo (15°)'],
+                uiSteepLabel: ['Steep (80°)', 'Alto (80°)'],
+                launchPodBtn: ['Launch seed pod', 'Lanzar cápsula'],
+                uiGuessLabel: ['I predict it lands at', 'Predigo que cae a'],
+                uiMathTitle: ['Work out the landing with math', 'Calcula dónde caerá'],
+                uiPhysicsTip: [
+                    'Change one thing at a time. Keep the angle at 45° while you test each seed pod mass, so you know what caused the difference.',
+                    'Cambia una sola cosa a la vez. Deja el ángulo en 45° mientras pruebas cada masa, así sabrás qué causó la diferencia.'
+                ],
+                uiModalNext: ['Next mission', 'Siguiente misión'],
+                uiModalClose: ['Close', 'Cerrar'],
+                uiModalLabel: ['Sparky says', 'Sparky dice']
+            };
+            Object.entries(labels).forEach(([id, pair]) => {
+                document.getElementById(id).textContent = pair[isEs ? 1 : 0];
+            });
+            document.getElementById('massBtn1').innerHTML = `${tr('Acorn', 'Bellota')}<br>1 kg`;
+            document.getElementById('massBtn2').innerHTML = `${tr('Coconut', 'Coco')}<br>2 kg`;
+            document.getElementById('massBtn3').innerHTML = `${tr('MegaPod', 'MegaPod')}<br>3 kg`;
+            document.getElementById('uiNewtonNote').innerHTML = tr(
+                '<b>F = m × a.</b> Double the mass needs double the force for the same acceleration.',
+                '<b>F = m × a.</b> El doble de masa necesita el doble de fuerza para la misma aceleración.'
+            );
+
+            document.getElementById('gravityValueLabel').textContent = planetText(gravityLabel);
+            [['Kinetic', 'Cinética'], ['Potential', 'Potencial'], ['Range', 'Alcance'], ['Peak height', 'Altura máxima']].forEach(pair => {
+                ['telemetryEnergy', 'telemetryFlight'].forEach(id => {
+                    const el = document.getElementById(id);
+                    el.textContent = el.textContent.replace(pair[isEs ? 0 : 1], pair[isEs ? 1 : 0]);
+                });
+            });
+
+            fixedText.forEach(apply => apply());
+            keepFocus(document.getElementById('coursesBody'), renderCourses);
+            renderLabs();
+            feedback.forEach(show => show());
+
+            updateCodingBadges();
+            renderLevelButtons();
+            renderProgramWorkspace();
+            renderMissionText();
+            if (isBuilding()) draftChanged();
+            setRunLabel();
+            setShotResult(shotResult);
+            showGuessResult(guessResult);
+            if (labsReady) renderQuizReview();
+            renderShotLog();
+            renderLaunchMath();
+            updatePhysicsStatusBadges();
+        }
+
+        // Not window.onload: that would wait for the fonts, and a filtered network can hold them up
+        initApp();
+    </script>
+    <script>document.documentElement.classList.remove('booting');</script>
+
+    <!-- The labs, the quiz and practice: more than half of this file. The missions above already work while it is on its way -->
+    <script>
+        /* ==========================================================
+         * 8. AP CSP LAB & SANDBOX ENGINE
          * ========================================================== */
         let currentApConceptIndex = 0;
         const AP_CSP_CONCEPTS = [
@@ -6984,7 +7280,7 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* ==========================================================
-         * 8. AP CSP ACTIVITIES ENGINE (A, B, C)
+         * 8.5. AP CSP ACTIVITIES ENGINE (A, B, C)
          * ========================================================== */
         let apActivitiesSolved = { a: false, b: false, c: false };
 
@@ -8504,10 +8800,6 @@ y(t) = 25 · t − 5 · t²</pre>
             picked.forEach(sel => { container.querySelector(sel).checked = true; }); // keep answers when the language changes
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
-
         let researchLog = [];
         let hasExampleData = false;
         const QUIZ_MAX_SCORE = 10;
@@ -8696,7 +8988,6 @@ y(t) = 25 · t − 5 · t²</pre>
         // traps are the answers that common mistakes give, each with a line about that mistake
         const dice = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
         const oneOf = list => list[dice(0, list.length - 1)];
-        const num = (n, d = 1) => String(Number(n.toFixed(d)));
         const sum = list => list.reduce((a, b) => a + b, 0);
         const shuffled = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
         const G = 9.8;
@@ -11607,290 +11898,41 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* ==========================================================
-         * 12. TEXT-TO-SPEECH HELPERS & MULTILINGUAL UI
+         * 12. START THE LABS
          * ========================================================== */
-        function readCurrentMissionBriefing() {
-            const lvl = currentLevel();
-            speakTextInstant(`${lvlText(lvl, 'title')}. ${tr('Concept', 'Concepto')}: ${lvlText(lvl, 'concept')}. ${lvlText(lvl, 'description')}`, true);
-        }
-
-        function speakCurrentApCspConcept() {
-            const item = AP_CSP_CONCEPTS[currentApConceptIndex];
-            speakTextInstant(`${t(item.title)}. ${t(item.explanation)}`, true);
-        }
-
-        function speakCurrentStatsSpotlight() {
-            const h = document.getElementById('statsSpotlightHeader').textContent;
-            const b = document.getElementById('statsSpotlightBody').textContent;
-            speakTextInstant(`${h}. ${b}`, true);
-        }
-
-        function speakCurrentApesSpotlight() {
-            const t = document.getElementById('apesSpotlightTitle').textContent;
-            const b = document.getElementById('apesSpotlightText').textContent;
-            speakTextInstant(`${t}. ${b}`, true);
-        }
-
-        function speakModalContent() {
-            const t = document.getElementById('modalTitle').textContent;
-            const m = document.getElementById('modalMessage').textContent;
-            const s = document.getElementById('modalScienceTakeaway').textContent;
-            speakTextInstant(`${t}. ${m}. ${s}`, true);
-        }
-
-        function speakQuizQuestion(btn) {
-            const card = btn.closest('.quiz-item');
-            if (!card) return;
-            const q = card.querySelector('p')?.textContent || '';
-            const opts = Array.from(card.querySelectorAll('label')).map(l => l.textContent.trim()).join('. ');
-            speakTextInstant(`${q}. ${opts}`, true);
-        }
-
-        let hintsSeen = 0;
-        function openHintModal() {
-            playSoundEffect('click');
-            const lvl = currentLevel();
-            // The first press gives a nudge, the next one gives the steps
-            hintsSeen += 1;
-            if (hintsSeen === 1) {
-                showModal(tr('Hint', 'Pista'), lvlText(lvl, 'nudge'), tr('Try it first. Press Hint again to see the steps.', 'Inténtalo primero. Pulsa Pista otra vez para ver los pasos.'), false);
-            } else {
-                showModal(tr('Steps', 'Pasos'), lvlText(lvl, 'hint'), lvlText(lvl, 'concept'), false, tr('Big idea', 'Idea principal'));
-            }
-        }
-
-        let focusBeforeModal = null;
-        function handleModalKeys(e) {
-            const overlay = document.getElementById('customModalOverlay');
-            if (overlay.classList.contains('hidden')) return;
-            if (e.key === 'Escape') closeCustomModal();
-            if (e.key !== 'Tab') return;
-            const stops = Array.from(overlay.querySelectorAll('button')).filter(b => b.offsetParent);
-            const last = stops[stops.length - 1];
-            const active = document.activeElement;
-            if (e.shiftKey && (active === stops[0] || !stops.includes(active))) { e.preventDefault(); last.focus(); }
-            else if (!e.shiftKey && (active === last || !overlay.contains(active))) { e.preventDefault(); stops[0].focus(); }
-        }
-
-        function showModal(title, message, takeaway, showNextBtn, label) {
-            label = label || (showNextBtn ? tr('Why it works', 'Por qué funciona') : tr('Tip', 'Consejo'));
-            const overlay = document.getElementById('customModalOverlay');
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalMessage').textContent = message;
-            document.getElementById('modalScienceTakeaway').innerHTML = `<b>${label}</b><br>${takeaway}`;
-
-            const nextBtn = document.getElementById('modalNextBtn');
-            if (showNextBtn && !customLevel && currentLevelIndex < LEVELS.length - 1) {
-                nextBtn.classList.remove('hidden');
-            } else {
-                nextBtn.classList.add('hidden');
-            }
-
-            // The tree is there only when a mission was just finished
-            document.getElementById('modalTree').style.display = showNextBtn ? '' : 'none';
-            if (showNextBtn) newTreeId = customLevel ? null : currentLevel().id;
-
-            if (overlay.classList.contains('hidden')) focusBeforeModal = document.activeElement;
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-            document.getElementById('modalTitle').focus();
-
-            if (ttsEnabled) {
-                speakTextInstant(`${title}. ${message}. ${label}: ${takeaway}`);
-            }
-        }
-
-        function closeCustomModal() {
-            playSoundEffect('click');
-            stopSpeech();
-            const overlay = document.getElementById('customModalOverlay');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
-            if (newTreeId) {
-                renderLevelButtons();
-                setTimeout(() => { newTreeId = null; }, 800);
-            }
-            // The run button is disabled while Sparky moves, which drops the focus, so fall back to it.
-            const lost = !focusBeforeModal || !focusBeforeModal.isConnected || focusBeforeModal === document.body;
-            const target = lost ? [...document.querySelectorAll('#runCodeBtn, #launchPodBtn')].find(b => b.offsetParent) : focusBeforeModal;
-            if (target) target.focus({ preventScroll: true });
-        }
-
-        function goToNextLevel() {
-            closeCustomModal();
-            if (currentLevelIndex < LEVELS.length - 1) {
-                loadLevel(currentLevelIndex + 1);
-                // Back to the top, to see the new tree grow and read the next mission
-                const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
-            }
-        }
-
-        // Redraws everything in the labs that is built from data
-        function renderLabs() {
+        function startLabs() {
+            const sound = soundEnabled;
+            soundEnabled = false; // no clicks while the labs set themselves up
             renderApCspCards();
             renderStatsConceptsGrid();
             renderApesConceptsGrid();
             renderPrecalcConceptsGrid();
             renderPhysicsCSandboxCards();
             renderUnitLabs();
+            renderCodeTracePuzzle();
             renderQuizQuestions();
-            renderResearchAnalytics();
+
+            loadApSandboxDemo(0);
+            updateStatsPlayground();
+            loadSampleResearchData();
+            loadApesTopic(0);
+            loadPrecalcTopic(0);
+            loadPhysicsCSandbox(0);
+
+            // Loading each lab with its starting values must not count as solving it
+            labsReady = true;
+            restoreLabs(labsWaiting);
+            soundEnabled = sound;
+            updateAllBadges();
             renderAllPractice();
             renderSheetChoices();
             renderGuideUnits();
-            namePage();
             renderProgress();
-
-            const csp = AP_CSP_CONCEPTS[currentApConceptIndex];
-            const set = (id, text) => { document.getElementById(id).textContent = text; };
-            set('apSandboxTitle', t(csp.title));
-            set('apSandboxExplanation', t(csp.explanation));
-            set('apInputLabel', t(csp.inputLabel));
-            set('apSliderMinLabel', `${tr('Min', 'Mín')}: ${csp.min}`);
-            set('apSliderMaxLabel', `${tr('Max', 'Máx')}: ${csp.max}`);
-            executeApSandbox(true);
-            set('tracePuzzlePrompt', t(TRACE_PUZZLES[currentTracePuzzleIdx].prompt));
-
-            set('statsSpotlightHeader', t(AP_STATS_TOPICS[currentStatsTopic].header));
-            set('statsSpotlightBody', t(AP_STATS_TOPICS[currentStatsTopic].body));
-            set('statsChallengeTitle', t(STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx].title));
-            document.getElementById('statsChallengePrompt').innerHTML = t(STATS_SLIDER_CHALLENGES[currentStatsChallengeIdx].prompt);
-            showSeedBagCounts();
-
-            set('apesSpotlightTitle', t(APES_TOPICS[currentApesTopic].title));
-            set('apesSpotlightText', t(APES_TOPICS[currentApesTopic].text));
-            set('apesCrisisTitle', t(APES_SLIDER_CRISES[currentApesCrisisIdx].title));
-            document.getElementById('apesCrisisPrompt').innerHTML = t(APES_SLIDER_CRISES[currentApesCrisisIdx].prompt);
-
-            showPrecalcText();
-            showPhysicsCText();
-            updateStatsPlayground();
-            updateApesSimulation();
-            updatePrecalcSimulation();
-            updatePhysicsCSimulation();
+            if (currentLang === 'es') renderLabs();
+            document.documentElement.classList.remove('labs-waiting');
         }
 
-        function toggleLanguage() {
-            playSoundEffect('click');
-            switchLanguage(currentLang === 'en' ? 'es' : 'en');
-            speakTextInstant(tr('English language enabled', 'Idioma español activado'), true);
-            saveProgress();
-        }
-
-        function switchLanguage(lang) {
-            currentLang = lang;
-            const isEs = currentLang === 'es';
-            document.documentElement.lang = currentLang;
-
-            const labels = {
-                langToggleLabel: ['EN', 'ES'],
-                tabBtnGame: ['Missions', 'Misiones'],
-                tabBtnLabs: ['Labs', 'Laboratorios'],
-                stemScience: ['Science', 'Ciencia'],
-                stemTechnology: ['Technology', 'Tecnología'],
-                stemEngineering: ['Engineering', 'Ingeniería'],
-                stemMath: ['Math', 'Matemáticas'],
-                tabBtnApCsp: ['AP® Computer Science Principles', 'AP® Computer Science Principles (Informática)'],
-                tabBtnApStats: ['AP® Statistics', 'AP® Statistics (Estadística)'],
-                tabBtnApes: ['AP® Environmental Science', 'AP® Environmental Science (Ciencias ambientales)'],
-                tabBtnApPrecalc: ['AP® Precalculus', 'AP® Precalculus (Precálculo)'],
-                tabBtnApPhysicsC: ['AP® Physics C: Mechanics', 'AP® Physics C: Mechanics (Mecánica)'],
-                tabBtnApBio: ['AP® Biology', 'AP® Biology (Biología)'],
-                tabBtnApCyber: ['AP® Cybersecurity', 'AP® Cybersecurity (Ciberseguridad)'],
-                tabBtnApChem: ['AP® Chemistry', 'AP® Chemistry (Química)'],
-                tabBtnApCalc: ['AP® Calculus AB', 'AP® Calculus AB (Cálculo)'],
-                tabBtnApEm: ['AP® Physics C: Electricity and Magnetism', 'AP® Physics C: Electricity and Magnetism (Electricidad y magnetismo)'],
-                tabBtnResearch: ['Quiz', 'Prueba'],
-                tabBtnStandards: ['Guide', 'Guía'],
-                uiSubHeader: ['Coding missions and STEM labs for middle school and high school', 'Misiones de código y laboratorios STEM para escuela intermedia y secundaria'],
-                uiSelectMissionLabel: ['Mission', 'Misión'],
-                uiStarsEarnedLabel: ['Missions completed', 'Misiones completadas'],
-                uiReadMissionBtn: ['Listen', 'Escuchar'],
-                uiStemHintBtn: ['Hint', 'Pista'],
-                uiGridMapTitle: ["Sparky's island map", 'Mapa de la isla de Sparky'],
-                uiLegendBattery: ['Battery', 'Batería'],
-                uiLegendSoil: ['Goal soil', 'Tierra de siembra'],
-                uiLegendVine: ['Thorny vine', 'Liana espinosa'],
-                resetMapBtn: ['Reset', 'Reiniciar'],
-                uiToolboxTitle: ['Command blocks', 'Bloques de comandos'],
-                btnLblMove: ['Move forward', 'Avanzar'],
-                btnLblJump: ['Jump 2 tiles', 'Saltar 2 casillas'],
-                btnLblLeft: ['Turn left', 'Girar izquierda'],
-                btnLblRight: ['Turn right', 'Girar derecha'],
-                btnLblRepeat: ['Repeat loop', 'Bucle repetir'],
-                btnLblIfVine: ['If vine, jump', 'Si hay liana, saltar'],
-                btnLblUntil: ['Repeat until soil', 'Repetir hasta la tierra'],
-                btnLblBlocked: ['If blocked', 'Si hay bloqueo'],
-                btnLblCall: ['My block', 'Mi bloque'],
-                undoBtn: ['Undo', 'Deshacer'],
-                buildBtn: ['Build a map', 'Crear un mapa'],
-                progressBtn: ['My progress', 'Mi progreso'],
-                uiCodeMemoryTitle: ["Sparky's program", 'Programa de Sparky'],
-                uiCodeMemorySub: ['Runs from top to bottom', 'Se ejecuta de arriba a abajo'],
-                uiClearBlocksBtn: ['Clear', 'Borrar'],
-                uiClearTrailsBtn: ['Clear trails', 'Borrar rutas'],
-                uiLauncherTitle: ['Seed pod launcher', 'Lanzador de semillas'],
-                uiGravityLabel: ['Gravity (g)', 'Gravedad (g)'],
-                planetBtnEarth: ['Earth', 'Tierra'],
-                planetBtnMars: ['Mars', 'Marte'],
-                planetBtnMoon: ['Moon', 'Luna'],
-                uiMassLabel: ['Seed pod mass (m)', 'Masa de la cápsula (m)'],
-                uiForceLabel: ['Launch force (F)', 'Fuerza de lanzamiento (F)'],
-                uiAngleLabel: ['Launch angle (θ)', 'Ángulo de lanzamiento (θ)'],
-                uiFlatLabel: ['Flat (15°)', 'Bajo (15°)'],
-                uiSteepLabel: ['Steep (80°)', 'Alto (80°)'],
-                launchPodBtn: ['Launch seed pod', 'Lanzar cápsula'],
-                uiGuessLabel: ['I predict it lands at', 'Predigo que cae a'],
-                uiMathTitle: ['Work out the landing with math', 'Calcula dónde caerá'],
-                uiPhysicsTip: [
-                    'Change one thing at a time. Keep the angle at 45° while you test each seed pod mass, so you know what caused the difference.',
-                    'Cambia una sola cosa a la vez. Deja el ángulo en 45° mientras pruebas cada masa, así sabrás qué causó la diferencia.'
-                ],
-                uiModalNext: ['Next mission', 'Siguiente misión'],
-                uiModalClose: ['Close', 'Cerrar'],
-                uiModalLabel: ['Sparky says', 'Sparky dice']
-            };
-            Object.entries(labels).forEach(([id, pair]) => {
-                document.getElementById(id).textContent = pair[isEs ? 1 : 0];
-            });
-            document.getElementById('massBtn1').innerHTML = `${tr('Acorn', 'Bellota')}<br>1 kg`;
-            document.getElementById('massBtn2').innerHTML = `${tr('Coconut', 'Coco')}<br>2 kg`;
-            document.getElementById('massBtn3').innerHTML = `${tr('MegaPod', 'MegaPod')}<br>3 kg`;
-            document.getElementById('uiNewtonNote').innerHTML = tr(
-                '<b>F = m × a.</b> Double the mass needs double the force for the same acceleration.',
-                '<b>F = m × a.</b> El doble de masa necesita el doble de fuerza para la misma aceleración.'
-            );
-
-            document.getElementById('gravityValueLabel').textContent = planetText(gravityLabel);
-            [['Kinetic', 'Cinética'], ['Potential', 'Potencial'], ['Range', 'Alcance'], ['Peak height', 'Altura máxima']].forEach(pair => {
-                ['telemetryEnergy', 'telemetryFlight'].forEach(id => {
-                    const el = document.getElementById(id);
-                    el.textContent = el.textContent.replace(pair[isEs ? 0 : 1], pair[isEs ? 1 : 0]);
-                });
-            });
-
-            fixedText.forEach(apply => apply());
-            keepFocus(document.getElementById('coursesBody'), renderCourses);
-            renderLabs();
-            feedback.forEach(show => show());
-
-            updateCodingBadges();
-            renderLevelButtons();
-            renderProgramWorkspace();
-            renderMissionText();
-            if (isBuilding()) draftChanged();
-            setRunLabel();
-            setShotResult(shotResult);
-            showGuessResult(guessResult);
-            renderQuizReview();
-            renderShotLog();
-            renderLaunchMath();
-            updatePhysicsStatusBadges();
-        }
-
-        // Not window.onload: that would wait for the fonts, and a filtered network can hold them up
-        initApp();
+        startLabs();
 
         // sw.js saves the site on this device for offline use. It needs a web address, not a file opened from a folder
         if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -11898,6 +11940,5 @@ y(t) = 25 · t − 5 · t²</pre>
                 .catch(error => console.warn('Offline copy not saved:', error));
         }
     </script>
-    <script>document.documentElement.classList.remove('booting');</script>
 </body>
 </html>
