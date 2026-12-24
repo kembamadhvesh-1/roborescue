@@ -59,7 +59,7 @@ The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and 
 
   - **Colors:** they are CSS variables at the top of `index.html`. Each section sets its own `--lab` color, and orange (`--go`) is only for the main action.
 
-- **Loading:** the page is hidden behind the word "Loading" (`booting` on the `html` element) until the script at the end of `index.html` has arrived, because no button works before that.
+- **Loading:** `index.html` has two scripts. The first runs the missions. The second, about half of the file, holds the labs, the quiz and practice, so a slow phone can start a mission before it arrives. Code in the first script may use something from the second only after `labsReady` is true. Until then, `labsWaiting` keeps the saved lab progress. The page shows "Loading" before the first script (`booting` on the `html` element) and in the labs before the second (`labs-waiting`).
 - **Lab links:** `renderJumps` puts the AP units, Puzzles and Practice links under each lab's title.
 - **Files:** if the page starts using a new file, or a font or icon changes, update the list in `sw.js` and raise the number in `CACHE`. Changes to `index.html` need nothing extra.
 
