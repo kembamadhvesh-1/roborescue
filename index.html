@@ -852,6 +852,8 @@
             </div>
             </div>
 
+            <div class="wrap lab-body !pt-0" data-units="apcsp"></div>
+
             <!-- Puzzles -->
             <div class="practice">
             <div class="wrap space-y-6">
@@ -1317,6 +1319,8 @@ DISPLAY(power)</pre>
 
             <!-- Interactive APES Crisis Rescue Scenarios (A, B, C) -->
             </div>
+
+            <div class="wrap lab-body !pt-0" data-units="apes"></div>
 
             <!-- Puzzles -->
             <div class="practice">
@@ -1836,6 +1840,8 @@ y(t) = 25 · t − 5 · t²</pre>
                 </div>
             </div>
             </div>
+
+            <div class="wrap lab-body !pt-0" data-units="apphysicsc"></div>
 
             <!-- Puzzles -->
             <div class="practice">
@@ -10416,7 +10422,308 @@ y(t) = 25 · t − 5 · t²</pre>
         }
 
         /* Labs with their own main bench also get one experiment for each AP unit, below it */
+        // Mechanics: shapes that race down a ramp, with I ÷ (mr²)
+        const ROLLERS = [[['Sliding block', 'Bloque'], 0], [['Solid ball', 'Bola maciza'], 0.4], [['Solid disk', 'Disco macizo'], 0.5], [['Hoop', 'Aro'], 1]];
+
         const EXTRA_UNITS = {
+            apphysicsc: {
+                key: 'mechUnit', listTitle: ['7 units of AP® Physics C: Mechanics', '7 unidades de AP® Physics C: Mechanics'],
+                listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad.'],
+                source: ['Units follow the College Board\'s AP® Physics C: Mechanics course description, effective fall 2024.', 'Las unidades siguen la descripción del curso AP® Physics C: Mechanics de College Board, vigente desde otoño de 2024.'],
+                units: [
+                    { name: ['Kinematics', 'Cinemática'], meta: '10–15%', bench: ['The area is the displacement', 'El área es el desplazamiento'],
+                        text: ['On a velocity graph, the slope is the acceleration and the area is the displacement. Area below the time axis counts as negative, because the rover is backing up.', 'En una gráfica de velocidad, la pendiente es la aceleración y el área es el desplazamiento. El área debajo del eje del tiempo cuenta como negativa, porque el robot va hacia atrás.'],
+                        sliders: [{ label: ['Starting velocity', 'Velocidad inicial'], min: -10, max: 10, value: 6, show: v => `${signed(v)} m/s` }, { label: ['Acceleration', 'Aceleración'], min: -4, max: 4, step: 0.5, value: -2, show: v => `${signed(v)} m/s²` }, { label: ['Time', 'Tiempo'], min: 0, max: 6, step: 0.5, value: 4, show: v => `${v} s` }],
+                        run: ([v0, a, t]) => {
+                            const v = v0 + a * t, x = v0 * t + a * t * t / 2, turn = a ? -v0 / a : -1, top = Math.max(10, Math.ceil(Math.max(Math.abs(v0), Math.abs(v0 + 6 * a)) / 5) * 5);
+                            return {
+                                metrics: [[['Velocity now', 'Velocidad ahora'], `${signed(v)} m/s`], [['Displacement', 'Desplazamiento'], `${signed(x, 2)} m`], [['Slope', 'Pendiente'], `${signed(a)} m/s²`]],
+                                art: plane([0, 6], [-top, top], ['Time (s)', 'Tiempo (s)'], ['Velocity (m/s)', 'Velocidad (m/s)'], g => (t ? `<path d="M${g.X(0)} ${g.Y(0)}V${g.Y(v0).toFixed(1)}L${g.X(t).toFixed(1)} ${g.Y(v).toFixed(1)}V${g.Y(0)}z" fill="#ffc93c"/>` : '') + g.curve(s => v0 + a * s) + g.dot(t, v)),
+                                note: turn > 0 && turn < t ? [`The rover stops for an instant at ${num(turn, 2)} s and then goes the other way. The two yellow areas have opposite signs, so they partly cancel.`, `El robot se detiene un instante a los ${num(turn, 2)} s y luego va al revés. Las dos áreas amarillas tienen signos opuestos, así que se cancelan en parte.`]
+                                    : a === 0 ? ['No acceleration, so the line is flat and the area is a rectangle: velocity × time.', 'Sin aceleración la línea es plana y el área es un rectángulo: velocidad × tiempo.']
+                                        : ['The yellow area is the displacement: v₀t + ½at².', 'El área amarilla es el desplazamiento: v₀t + ½at².']
+                            };
+                        } },
+                    { name: ['Force and Translational Dynamics', 'Fuerza y dinámica de traslación'], meta: '20–25%', bench: ['Will the box slide?', '¿Resbalará la caja?'],
+                        text: ['On a ramp, gravity pulls a box down the slope with mg sin θ. Static friction holds it until that pull passes μₛ mg cos θ. Once the box slides, kinetic friction takes over. Here μₖ is 80% of μₛ.', 'En una rampa, la gravedad tira de la caja cuesta abajo con mg sen θ. La fricción estática la sostiene hasta que ese tirón supera μₛ mg cos θ. Cuando resbala actúa la fricción cinética. Aquí μₖ es el 80% de μₛ.'],
+                        sliders: [{ label: ['Angle of the ramp', 'Ángulo de la rampa'], min: 0, max: 45, value: 25, show: v => `${v}°` }, { label: ['Static friction (μₛ)', 'Fricción estática (μₛ)'], min: 0, max: 20, value: 8, show: v => num(v / 20, 2) }, { label: ['Mass', 'Masa'], min: 1, max: 20, value: 5, show: v => `${v} kg` }],
+                        run: ([deg, mu20, m]) => {
+                            const th = deg * Math.PI / 180, mu = mu20 / 20, pull = m * G * Math.sin(th), press = m * G * Math.cos(th), slides = pull > mu * press + 1e-9, rub = slides ? 0.8 * mu * press : pull, a = (pull - rub) / m;
+                            const big = f => Math.max(0, f) / (m * G) * 80, base = Math.min(400, 150 / Math.tan(th)), rise = base * Math.tan(th);
+                            const mid = [440 - base / 2, 190 - rise / 2];
+                            return {
+                                metrics: [[['Pull down the ramp', 'Tirón cuesta abajo'], `${num(pull)} N`], [['Friction', 'Fricción'], `${num(rub)} N`], [['Acceleration', 'Aceleración'], `${num(a, 2)} m/s²`]],
+                                art: `<path d="M${(440 - base).toFixed(1)} 190H440V${(190 - rise).toFixed(1)}z" fill="#e6c67d" stroke="#0f2e36" stroke-width="2" stroke-linejoin="round"/>
+                                    <g transform="translate(${mid[0].toFixed(1)} ${mid[1].toFixed(1)}) rotate(${-deg})"><rect x="-26" y="-42" width="52" height="42" fill="#ffc93c" stroke="#0f2e36" stroke-width="2.5"/>
+                                    ${big(pull) > 12 ? arrowPath(-26, -21, big(pull) + 12, 180, '#ff7d48') : ''}${big(rub) > 12 ? arrowPath(26, -21, big(rub) + 12, 0, 'var(--lab)') : ''}</g>
+                                    ${svgText(4, 20, tr('Orange: gravity along the ramp', 'Naranja: gravedad en la rampa'))}${svgText(4, 42, tr('Dark red: friction', 'Rojo oscuro: fricción'))}`,
+                                note: !slides ? deg === 0 ? ['On flat ground nothing pulls the box sideways, so there is no friction either.', 'En suelo plano nada tira de la caja hacia un lado, así que tampoco hay fricción.']
+                                    : ['The box stays put. Static friction grows to match the pull exactly, up to its limit. The mass cancels, so a heavier box holds just as well.', 'La caja no se mueve. La fricción estática crece hasta igualar el tirón, con un límite. La masa se cancela, así que una caja más pesada aguanta igual.']
+                                    : ['The box slides. The mass cancels, so changing it does not change the acceleration.', 'La caja resbala. La masa se cancela, así que cambiarla no cambia la aceleración.']
+                            };
+                        } },
+                    { name: ['Work, Energy, and Power', 'Trabajo, energía y potencia'], meta: '15–25%', bench: ['Two valleys and a hill', 'Dos valles y una colina'],
+                        text: ['The curve is the potential energy of a 1 kg cart. The dashed line is its total energy. The gap between them is kinetic energy. The force is minus the slope of the curve: F = −dU/dx.', 'La curva es la energía potencial de un carrito de 1 kg. La línea punteada es su energía total. La distancia entre las dos es la energía cinética. La fuerza es menos la pendiente de la curva: F = −dU/dx.'],
+                        sliders: [{ label: ['Total energy', 'Energía total'], min: 1, max: 8, step: 0.5, value: 3, show: v => `${v} J` }, { label: ['Position', 'Posición'], min: -30, max: 30, value: 15, show: v => `${signed(v / 10)} m` }],
+                        run: ([e, tenth]) => {
+                            const U = s => (s * s - 4) ** 2 / 4, x = tenth / 10, u = U(x), k = e - u, force = -x * (x * x - 4), can = k >= 0;
+                            return {
+                                metrics: [[['Potential energy', 'Energía potencial'], `${num(u, 2)} J`], [['Speed', 'Rapidez'], can ? `${num(Math.sqrt(2 * k), 2)} m/s` : tr('Cannot be here', 'No puede estar')], [['Force', 'Fuerza'], `${signed(force, 2)} N`]],
+                                art: plane([-3, 3], [0, 9], ['Position (m)', 'Posición (m)'], ['Energy (J)', 'Energía (J)'], g => `<path d="M62 ${g.Y(e).toFixed(1)}H462" stroke="#0f2e36" stroke-width="2" stroke-dasharray="6 5"/>${can ? `<path d="M${g.X(x).toFixed(1)} ${g.Y(u).toFixed(1)}V${g.Y(e).toFixed(1)}" stroke="#ffc93c" stroke-width="8"/>` : ''}${g.curve(U)}${g.dot(x, u, can ? '#ff7d48' : '#ffffff')}`),
+                                note: !can ? ['The curve is above the total energy here. The cart turns around before it can reach this spot.', 'Aquí la curva está por encima de la energía total. El carrito da la vuelta antes de llegar.']
+                                    : e < 4 ? ['The hill in the middle needs 4 J. With less, the cart is stuck in one valley.', 'La colina del centro pide 4 J. Con menos, el carrito se queda en un valle.']
+                                        : e === 4 ? ['With exactly 4 J the cart would only just creep up to the top of the hill, where its speed is 0.', 'Con 4 J exactos el carrito apenas llegaría a lo alto de la colina, donde su rapidez es 0.']
+                                            : ['There is more than 4 J, so the cart can cross the hill and visit both valleys.', 'Hay más de 4 J, así que el carrito puede cruzar la colina y visitar los dos valles.']
+                            };
+                        } },
+                    { name: ['Linear Momentum', 'Momento lineal'], meta: '10–20%', bench: ['Bounce or stick', 'Rebotar o quedar pegados'],
+                        text: ['The yellow cart hits a green one at rest. Momentum is conserved every time. Kinetic energy is conserved only if the bounce is perfect. Bounciness is the speed they separate at divided by the speed they met at.', 'El carrito amarillo choca con uno verde en reposo. El momento siempre se conserva. La energía cinética solo se conserva si el rebote es perfecto. El rebote es la rapidez con que se separan entre la rapidez con que se acercaban.'],
+                        sliders: [{ label: ['Yellow mass', 'Masa amarilla'], min: 1, max: 10, value: 2, show: v => `${v} kg` }, { label: ['Green mass', 'Masa verde'], min: 1, max: 10, value: 4, show: v => `${v} kg` }, { label: ['Bounciness', 'Rebote'], min: 0, max: 10, value: 5, show: v => `${v * 10}%` }],
+                        run: ([m1, m2, bounce]) => {
+                            const v = 6, e = bounce / 10, a = v * (m1 - e * m2) / (m1 + m2), b = v * m1 * (1 + e) / (m1 + m2), left = (m1 * a * a + m2 * b * b) / (m1 * v * v), size = m => 22 + m * 3.4;
+                            const cart = (x, y, m, color) => `<rect x="${x - size(m) / 2}" y="${y - size(m)}" width="${size(m)}" height="${size(m)}" rx="4" fill="${color}" stroke="#0f2e36" stroke-width="2.5"/>`, go = (x, y, s) => (Math.abs(s) > 0.6 ? arrowPath(x, y, Math.abs(s) * 9 + 11, s > 0 ? 0 : 180) : '');
+                            return {
+                                metrics: [[['Yellow after', 'Amarillo después'], `${signed(a, 2)} m/s`], [['Green after', 'Verde después'], `${signed(b, 2)} m/s`], [['Kinetic energy left', 'Energía que queda'], `${num(100 * left)}%`]],
+                                art: `<path d="M20 96H460M20 196H460" stroke="#0f2e36" stroke-width="2.5"/>${svgText(4, 20, tr('Before', 'Antes'))}${svgText(4, 126, tr('After', 'Después'))}${cart(120, 96, m1, '#ffc93c')}${go(124 + size(m1) / 2, 84, v)}${cart(320, 96, m2, '#8fd06c')}${cart(180, 196, m1, '#ffc93c')}${a > 0 ? go(182 + size(m1) / 2, 184, Math.min(a, 6)) : go(178 - size(m1) / 2, 184, a)}${cart(320, 196, m2, '#8fd06c')}${go(324 + size(m2) / 2, 184, b)}`,
+                                note: bounce === 0 ? ['They stick and move together. That loses the most kinetic energy, which turns into heat, sound and dents.', 'Quedan pegados y se mueven juntos. Así se pierde más energía cinética, que pasa a calor, sonido y abolladuras.']
+                                    : bounce === 10 ? m1 === m2 ? ['Equal masses and a perfect bounce: the yellow cart stops and the green one leaves with all of its speed.', 'Masas iguales y rebote perfecto: el amarillo se detiene y el verde sale con toda su rapidez.'] : ['A perfect bounce keeps all of the kinetic energy.', 'Un rebote perfecto conserva toda la energía cinética.']
+                                        : [`The momentum is ${num(m1 * v)} kg·m/s before and after. Some kinetic energy is lost.`, `El momento es ${num(m1 * v)} kg·m/s antes y después. Se pierde algo de energía cinética.`]
+                            };
+                        } },
+                    { name: ['Torque and Rotational Dynamics', 'Torque y dinámica de rotación'], meta: '10–15%', bench: ['A bucket on a pulley', 'Un cubo en una polea'],
+                        text: ['A bucket hangs from a rope wound around a solid disk. The rope pulls on the disk with a torque, τ = Iα, and a solid disk has I = ½MR². Friction in the axle is ignored.', 'Un cubo cuelga de una cuerda enrollada en un disco macizo. La cuerda ejerce un torque sobre el disco, τ = Iα, y un disco macizo tiene I = ½MR². Se ignora la fricción del eje.'],
+                        sliders: [{ label: ['Bucket mass (m)', 'Masa del cubo (m)'], min: 1, max: 10, value: 2, show: v => `${v} kg` }, { label: ['Disk mass (M)', 'Masa del disco (M)'], min: 0, max: 20, value: 4, show: v => `${v} kg` }, { label: ['Disk radius (R)', 'Radio del disco (R)'], min: 1, max: 5, value: 2, show: v => `${num(v / 10)} m` }],
+                        run: ([m, big, r10]) => {
+                            const r = r10 / 10, a = m * G / (m + big / 2), pull = m * (G - a), R = 18 + r10 * 9, x = 240 + R;
+                            return {
+                                metrics: [[['Bucket acceleration', 'Aceleración del cubo'], `${num(a, 2)} m/s²`], [['Rope tension', 'Tensión de la cuerda'], `${num(pull)} N`], [['Angular acceleration', 'Aceleración angular'], `${num(a / r)} rad/s²`]],
+                                art: `<path d="M190 6H290" stroke="#0f2e36" stroke-width="5"/><path d="M240 6V76" stroke="#0f2e36" stroke-width="5"/><circle cx="240" cy="76" r="${R}" fill="#d6eff0" fill-opacity="${big ? 0.95 : 0.4}" stroke="#0f2e36" stroke-width="${2 + big / 4}"/><circle cx="240" cy="76" r="5" fill="#0f2e36"/>
+                                    <path d="M${x} 76V158" stroke="#0f2e36" stroke-width="2.5"/><rect x="${x - 10 - m}" y="158" width="${20 + 2 * m}" height="${18 + m * 1.4}" rx="3" fill="#ffc93c" stroke="#0f2e36" stroke-width="2.5"/>${arrowPath(x + 34, 130, 18 + a * 5, 90, '#ff7d48')}${svgText(x + 48, 150, 'a')}`,
+                                note: big === 0 ? ['With a massless disk the bucket is in free fall at 9.8 m/s² and the rope is slack.', 'Con un disco sin masa el cubo cae libre a 9.8 m/s² y la cuerda no tira.']
+                                    : ['The tension is less than the bucket\'s weight, or the bucket could not speed up. The radius changes how fast the disk spins, but not how fast the bucket falls.', 'La tensión es menor que el peso del cubo; si no, no podría acelerar. El radio cambia lo rápido que gira el disco, pero no lo rápido que cae el cubo.']
+                            };
+                        } },
+                    { name: ['Energy and Momentum of Rotating Systems', 'Energía y momento de sistemas que giran'], meta: '10–15%', bench: ['Which one wins the race?', '¿Cuál gana la carrera?'],
+                        text: ['Four objects start from rest at the top of a ramp. Three of them roll without slipping, and the block slides with no friction. Energy that goes into spinning cannot go into moving forward.', 'Cuatro objetos salen del reposo en lo alto de una rampa. Tres ruedan sin resbalar y el bloque se desliza sin fricción. La energía que se usa en girar no se usa en avanzar.'],
+                        sliders: [{ label: ['Object', 'Objeto'], min: 0, max: 3, value: 1, show: v => tr(...ROLLERS[v][0]) }, { label: ['Height of the ramp', 'Altura de la rampa'], min: 1, max: 10, value: 2, show: v => `${v} m` }],
+                        run: ([pick, h]) => {
+                            const speed = beta => Math.sqrt(2 * G * h / (1 + beta)), beta = ROLLERS[pick][1], share = beta / (1 + beta), top = speed(0);
+                            return {
+                                metrics: [[['Speed at the bottom', 'Rapidez abajo'], `${num(speed(beta), 2)} m/s`], [['Energy in moving', 'Energía de avance'], `${Math.round(100 * (1 - share))}%`], [['Energy in spinning', 'Energía de giro'], `${Math.round(100 * share)}%`]],
+                                art: `${svgText(4, 20, tr('Speed at the bottom', 'Rapidez abajo'))}${ROLLERS.map(([name, b], i) => `${svgText(4, 58 + i * 42, tr(...name))}<rect x="170" y="${40 + i * 42}" width="${(speed(b) / top * 216).toFixed(1)}" height="26" fill="${i === pick ? 'var(--lab)' : '#ffc93c'}" stroke="#0f2e36" stroke-width="2"/>${svgText(178 + speed(b) / top * 216, 58 + i * 42, num(speed(b)))}`).join('')}`,
+                                note: pick === 0 ? ['Sliding without friction, the block does not spin at all. All the energy goes into speed, so it wins.', 'Al deslizarse sin fricción, el bloque no gira. Toda la energía va a la rapidez, así que gana.']
+                                    : ['Mass and radius cancel out. Only the shape matters: the farther the mass sits from the center, the slower it rolls.', 'La masa y el radio se cancelan. Solo importa la forma: cuanto más lejos del centro está la masa, más lento rueda.']
+                            };
+                        } },
+                    { name: ['Oscillations', 'Oscilaciones'], meta: '10–15%', bench: ['A cart on a spring', 'Un carrito en un resorte'],
+                        text: ['A spring pulls a cart back toward the middle with F = −kx. The motion is x = A cos(ωt), with ω = √(k ÷ m). One full cycle takes T = 2π√(m ÷ k).', 'Un resorte devuelve el carrito hacia el centro con F = −kx. El movimiento es x = A cos(ωt), con ω = √(k ÷ m). Un ciclo completo dura T = 2π√(m ÷ k).'],
+                        sliders: [{ label: ['Mass', 'Masa'], min: 1, max: 10, value: 2, show: v => `${v} kg` }, { label: ['Spring constant (k)', 'Constante del resorte (k)'], min: 5, max: 100, step: 5, value: 20, show: v => `${v} N/m` }, { label: ['Amplitude (A)', 'Amplitud (A)'], min: 1, max: 10, value: 6, show: v => `${v} cm` }],
+                        run: ([m, k, amp]) => {
+                            const w = Math.sqrt(k / m), T = 2 * Math.PI / w;
+                            return {
+                                metrics: [[['Period (T)', 'Periodo (T)'], `${num(T, 2)} s`], [['Top speed (Aω)', 'Rapidez máxima (Aω)'], `${num(amp * w)} cm/s`], [['Total energy', 'Energía total'], `${num(k * (amp / 100) ** 2 / 2 * 1000)} mJ`]],
+                                art: plane([0, 10], [-10, 10], ['Time (s)', 'Tiempo (s)'], ['Position (cm)', 'Posición (cm)'], g => g.curve(t => amp * Math.cos(w * t)) + (T <= 10 ? `<path d="M${g.X(T).toFixed(1)} 38V172" stroke="#ff7d48" stroke-width="2.5" stroke-dasharray="5 5"/>` : '') + g.dot(0, amp)),
+                                note: [`The orange line marks one full cycle, ${num(T, 2)} s. A bigger swing goes faster but also farther, so the amplitude does not change the period.`, `La línea naranja marca un ciclo completo, ${num(T, 2)} s. Una oscilación más grande va más rápido, pero también más lejos, así que la amplitud no cambia el periodo.`]
+                            };
+                        } }
+                ]
+            },
+            apes: {
+                key: 'envUnit', listTitle: ['9 units of AP® Environmental Science', '9 unidades de AP® Environmental Science'],
+                listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam. The experiments are simplified models.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad. Los experimentos son modelos simplificados.'],
+                source: ['Units follow the College Board\'s AP® Environmental Science course description, effective fall 2026.', 'Las unidades siguen la descripción del curso AP® Environmental Science de College Board, vigente desde otoño de 2026.'],
+                units: [
+                    { name: ['The Living World: Ecosystems', 'El mundo vivo: ecosistemas'], meta: '6–8%', bench: ['Climb the food chain', 'Sube por la cadena alimenticia'],
+                        text: ['Plants use some of the energy they capture for their own respiration. What is left is net primary productivity: NPP = GPP − R. Only about 10% of the energy at one level reaches the next.', 'Las plantas gastan en su propia respiración parte de la energía que captan. Lo que queda es la productividad primaria neta: PPN = PPB − R. Solo cerca del 10% de la energía de un nivel llega al siguiente.'],
+                        sliders: [{ label: ['Energy captured by plants (GPP)', 'Energía captada por las plantas (PPB)'], min: 2000, max: 20000, step: 1000, value: 10000, show: v => `${v.toLocaleString('en-US')} kcal` }, { label: ['Used in respiration (R)', 'Usada en la respiración (R)'], min: 20, max: 80, step: 5, value: 50, show: v => `${v}%` }, { label: ['Passed to the next level', 'Pasa al siguiente nivel'], min: 5, max: 20, value: 10, show: v => `${v}%` }],
+                        run: ([gpp, used, pass]) => {
+                            const npp = gpp * (1 - used / 100), all = range(4).map(i => npp * (pass / 100) ** i), names = [['Plants', 'Plantas'], ['Plant eaters', 'Herbívoros'], ['Predators', 'Depredadores'], ['Top predators', 'Superiores']], show = v => (v >= 10 ? Math.round(v).toLocaleString('en-US') : num(v));
+                            return {
+                                metrics: [[['NPP', 'PPN'], `${show(npp)} kcal`], [['Plant eaters get', 'Los herbívoros reciben'], `${show(all[1])} kcal`], [['Top predators get', 'Los superiores reciben'], `${show(all[3])} kcal`]],
+                                art: `${svgText(4, 20, tr('Energy at each level (kcal)', 'Energía en cada nivel (kcal)'))}${all.map((v, i) => { const y = 176 - i * 42, w = Math.max(3, v / npp * 220); return `${svgText(4, y + 20, tr(...names[i]))}<rect x="166" y="${y}" width="${w.toFixed(1)}" height="28" fill="${['#8fd06c', '#ffc93c', '#ff9e73', '#ff7d48'][i]}" stroke="#0f2e36" stroke-width="2"/>${svgText(176 + w, y + 20, show(v))}`; }).join('')}`,
+                                note: [`After three steps only ${num(100 * (pass / 100) ** 3, 2)}% of the plant energy is left. The rest was used to live or lost as heat, so top predators are rare.`, `Después de tres pasos solo queda el ${num(100 * (pass / 100) ** 3, 2)}% de la energía de las plantas. El resto se usó para vivir o se perdió como calor, así que los depredadores superiores son pocos.`]
+                            };
+                        } },
+                    { name: ['The Living World: Biodiversity', 'El mundo vivo: biodiversidad'], meta: '6–8%', bench: ['How many species fit here?', '¿Cuántas especies caben aquí?'],
+                        text: ['Species arrive on an island and others die out. The number settles where the two rates are equal. New arrivals come faster to an island near the mainland, and small islands lose species faster.', 'A una isla llegan especies y otras desaparecen. El número se estabiliza donde los dos ritmos son iguales. A una isla cercana al continente llegan más rápido, y las islas pequeñas pierden especies más rápido.'],
+                        sliders: [{ label: ['Distance from the mainland', 'Distancia al continente'], min: 10, max: 200, step: 10, value: 60, show: v => `${v} km` }, { label: ['Size of the island', 'Tamaño de la isla'], min: 10, max: 500, step: 10, value: 100, show: v => `${v} km²` }],
+                        run: ([far, size]) => {
+                            const come = 10 * Math.exp(-far / 120), go = 10 * (10 / size) ** 0.3, s = 100 * come / (come + go), rate = come * go / (come + go);
+                            return {
+                                metrics: [[['Species that settle', 'Especies estables'], Math.round(s)], [['Arrivals each year', 'Llegadas al año'], num(rate)], [['Losses each year', 'Pérdidas al año'], num(rate)]],
+                                art: plane([0, 100], [0, 10], ['Species on the island', 'Especies en la isla'], ['Species a year', 'Especies al año'], g => g.curve(x => come * (1 - x / 100)) + g.curve(x => go * x / 100, { color: '#ff7d48' }) + `<path d="M${g.X(s).toFixed(1)} ${g.Y(rate).toFixed(1)}V172" stroke="#0f2e36" stroke-width="2" stroke-dasharray="5 5"/>` + g.dot(s, rate, '#ffc93c')),
+                                note: ['The green line is arrivals and the orange line is losses. They cross where the number of species stops changing. Parks cut off by roads act like islands too.', 'La línea verde son las llegadas y la naranja las pérdidas. Se cruzan donde el número de especies deja de cambiar. Los parques rodeados de carreteras también actúan como islas.']
+                            };
+                        } },
+                    { name: ['Populations', 'Poblaciones'], meta: '10–15%', bench: ['When will the country double?', '¿Cuándo se duplicará el país?'],
+                        text: ['Births and deaths are counted per 1,000 people. Their difference divided by 10 is the growth rate as a percent. The rule of 70 estimates the doubling time: 70 ÷ growth rate.', 'Los nacimientos y las muertes se cuentan por cada 1000 personas. Su diferencia entre 10 es la tasa de crecimiento en porcentaje. La regla del 70 estima el tiempo de duplicación: 70 ÷ tasa.'],
+                        sliders: [{ label: ['Births per 1,000 people', 'Nacimientos por 1000 personas'], min: 6, max: 45, value: 24 }, { label: ['Deaths per 1,000 people', 'Muertes por 1000 personas'], min: 4, max: 20, value: 8 }],
+                        run: ([born, die]) => {
+                            const pct = (born - die) / 10, after = t => 10 * (1 + pct / 100) ** t, top = Math.max(20, Math.ceil(after(100) / 20) * 20), double = pct > 0 ? 70 / pct : 0;
+                            return {
+                                metrics: [[['Growth rate', 'Tasa de crecimiento'], `${signed(pct)}%`], [['Doubling time', 'Se duplica en'], pct > 0 ? tr(`${Math.round(double)} years`, `${Math.round(double)} años`) : tr('Never', 'Nunca')], [['After 100 years', 'Después de 100 años'], tr(`${num(after(100))} million`, `${num(after(100))} millones`)]],
+                                art: unitGraph(range(101).map(i => [i, after(i)]), 100, top, ['Years', 'Años'], ['People (millions)', 'Personas (millones)'], { mark: pct > 0 && double <= 100 ? [double, after(double)] : null }),
+                                note: pct > 0 ? ['The country starts with 10 million people. The rates stay the same here, but in real countries births usually fall as health care, income and girls\' education improve.', 'El país empieza con 10 millones de personas. Aquí las tasas no cambian, pero en los países reales los nacimientos suelen bajar cuando mejoran la salud, los ingresos y la educación de las niñas.']
+                                    : pct === 0 ? ['Births match deaths, so the population stays at 10 million.', 'Los nacimientos igualan a las muertes, así que la población sigue en 10 millones.']
+                                        : ['Deaths are higher than births, so the population shrinks unless people move in.', 'Hay más muertes que nacimientos, así que la población baja si no llega gente de fuera.']
+                            };
+                        } },
+                    { name: ['Earth Systems and Resources', 'Sistemas y recursos de la Tierra'], meta: '10–15%', bench: ['Why are there seasons?', '¿Por qué hay estaciones?'],
+                        text: ['Earth is tilted 23.5°. The tilt changes how high the noon sun gets during the year. When the sun is low, the same light spreads over more ground, so each square meter gets less.', 'La Tierra está inclinada 23.5°. Esa inclinación cambia la altura del sol de mediodía durante el año. Cuando el sol está bajo, la misma luz se reparte en más suelo y cada metro cuadrado recibe menos.'],
+                        sliders: [{ label: ['Latitude', 'Latitud'], min: -60, max: 60, step: 5, value: 35, show: v => (v ? `${Math.abs(v)}° ${v > 0 ? 'N' : 'S'}` : tr('Equator', 'Ecuador')) }, { label: ['Month', 'Mes'], min: 1, max: 12, value: 6, show: v => new Date(2025, v - 1, 21).toLocaleDateString(tr('en-US', 'es-US'), { month: 'long', day: 'numeric' }) }],
+                        run: ([lat, month]) => {
+                            const day = [21, 52, 80, 111, 141, 172, 202, 233, 264, 294, 325, 355][month - 1], tilt = 23.5 * Math.sin(2 * Math.PI * (day - 80) / 365), high = 90 - Math.abs(lat - tilt), rad = high * Math.PI / 180;
+                            const c = -Math.tan(lat * Math.PI / 180) * Math.tan(tilt * Math.PI / 180), hours = 24 / Math.PI * Math.acos(Math.max(-1, Math.min(1, c))), light = Math.sin(rad), beam = 38 / light, ux = Math.cos(rad), uy = Math.sin(rad);
+                            return {
+                                metrics: [[['Noon sun', 'Sol de mediodía'], `${num(high)}°`], [['Light per square meter', 'Luz por metro cuadrado'], `${Math.round(100 * light)}%`], [['Daylight', 'Horas de luz'], `${num(hours)} h`]],
+                                art: `<path d="M${(170 - beam / 2).toFixed(1)} 178L${(170 - beam / 2 + ux * 125).toFixed(1)} ${(178 - uy * 125).toFixed(1)}L${(170 + beam / 2 + ux * 125).toFixed(1)} ${(178 - uy * 125).toFixed(1)}L${(170 + beam / 2).toFixed(1)} 178z" fill="#ffe08a"/><path d="M20 178H460" stroke="#1f7145" stroke-width="5"/><path d="M${(170 - beam / 2).toFixed(1)} 178H${(170 + beam / 2).toFixed(1)}" stroke="#ff7d48" stroke-width="8"/>${svgText(4, 20, tr('One beam of light', 'Un rayo de luz'))}${svgText(170, 206, tr('Orange: ground it covers', 'Naranja: suelo que cubre'), 'text-anchor="middle"')}`,
+                                note: Math.abs(lat) <= 5 ? ['Near the equator the noon sun is always high and days are close to 12 hours, so the seasons barely differ in temperature.', 'Cerca del ecuador el sol de mediodía siempre está alto y los días duran unas 12 horas, así que la temperatura casi no cambia con las estaciones.']
+                                    : Math.abs(tilt) < 5 ? ['Close to an equinox, day and night are nearly equal everywhere.', 'Cerca de un equinoccio, el día y la noche duran casi lo mismo en todas partes.']
+                                        : lat * tilt > 0 ? ['This half of Earth tilts toward the sun, so light is stronger and days are longer. The distance to the sun is not the reason.', 'Esta mitad de la Tierra se inclina hacia el sol, así que la luz es más fuerte y los días más largos. La razón no es la distancia al sol.']
+                                            : ['This half of Earth tilts away from the sun, so light spreads out and days are shorter.', 'Esta mitad de la Tierra se inclina en contra del sol, así que la luz se reparte más y los días son más cortos.']
+                            };
+                        } },
+                    { name: ['Land and Water Use', 'Uso de la tierra y el agua'], meta: '10–15%', bench: ['How many fish can you take?', '¿Cuántos peces se pueden sacar?'],
+                        text: ['A bay has room for 1,000 tonnes of fish, and they regrow fastest when the bay is half full. The most you can take every year without shrinking the stock is the maximum sustainable yield.', 'En una bahía caben 1000 toneladas de peces, y se recuperan más rápido cuando está a la mitad. Lo máximo que se puede sacar cada año sin reducir la población es el rendimiento máximo sostenible.'],
+                        sliders: [{ label: ['Catch each year', 'Captura al año'], min: 0, max: 200, step: 10, value: 80, show: v => `${v} t` }, { label: ['Fish at the start', 'Peces al inicio'], min: 100, max: 1000, step: 50, value: 800, show: v => `${v} t` }],
+                        run: ([take, start]) => {
+                            const all = [start];
+                            for (let i = 0; i < 400; i++) { const n = all[i]; all.push(Math.max(0, n + (0.4 * n * (1 - n / 1000) - (n > 0 ? take : 0)) / 10)); }
+                            const end = all[400], gone = all.findIndex(n => n <= 0), low = take <= 100 ? 500 - Math.sqrt(250000 - 2500 * take) : 0;
+                            return {
+                                metrics: [[['After 40 years', 'Después de 40 años'], `${Math.round(end)} t`], [['Regrowth at the start', 'Recuperación al inicio'], `${Math.round(0.4 * start * (1 - start / 1000))} t`], [['Total caught', 'Total capturado'], `${Math.round(take * (gone > 0 ? gone / 10 : 40)).toLocaleString('en-US')} t`]],
+                                art: unitGraph(all.map((n, i) => [i / 10, n]), 40, 1000, ['Years', 'Años'], ['Fish in the bay (tonnes)', 'Peces en la bahía (toneladas)'], { mark: [40, end] }),
+                                note: gone > 0 ? take > 100 ? [`The bay can regrow 100 t a year at most. Taking more empties it in about ${Math.ceil(gone / 10)} years.`, `La bahía recupera como mucho 100 t al año. Sacar más la vacía en unos ${Math.ceil(gone / 10)} años.`] : ['This catch would work in a full bay, but there were too few fish at the start to keep up.', 'Esta captura funcionaría en una bahía llena, pero al inicio había muy pocos peces para reponerse.']
+                                    : take === 100 ? ['This is the maximum sustainable yield, 100 t. It leaves no safety margin: one bad year and the stock crashes.', 'Este es el rendimiento máximo sostenible, 100 t. No deja margen: un mal año y la población se hunde.']
+                                        : take === 0 ? ['With no fishing the stock fills the bay.', 'Sin pesca, los peces llenan la bahía.'] : start <= low + 1 ? ['The stock is right at the edge. Any more fishing would empty the bay.', 'La población está justo en el límite. Pescar más vaciaría la bahía.'] : ['The fish regrow as fast as they are caught, so this catch can go on for good.', 'Los peces se reponen tan rápido como se capturan, así que esta captura puede seguir siempre.']
+                            };
+                        } },
+                    { name: ['Energy Resources and Consumption', 'Recursos y consumo de energía'], meta: '10–15%', bench: ['Where does the heat go?', '¿Adónde va el calor?'],
+                        text: ['A power plant burns fuel to boil water and spin a turbine. Most of the energy usually leaves as waste heat. Cogeneration pipes part of that heat to nearby buildings.', 'Una central quema combustible para hervir agua y mover una turbina. La mayor parte de la energía suele irse como calor. La cogeneración lleva parte de ese calor a edificios cercanos.'],
+                        sliders: [{ label: ['Efficiency of the plant', 'Eficiencia de la central'], min: 30, max: 60, value: 35, show: v => `${v}%` }, { label: ['Waste heat put to use', 'Calor aprovechado'], min: 0, max: 80, step: 5, value: 0, show: v => `${v}%` }],
+                        run: ([eff, reuse]) => {
+                            const heat = (100 - eff) * reuse / 100, lost = 100 - eff - heat, W = v => v * 4.4, bar = (x, v, color) => (v > 0 ? `<rect x="${(20 + W(x)).toFixed(1)}" y="70" width="${W(v).toFixed(1)}" height="62" fill="${color}" stroke="#0f2e36" stroke-width="2.5"/>` : '');
+                            const key = (y, color, name, v) => `<rect x="20" y="${y - 13}" width="16" height="16" fill="${color}" stroke="#0f2e36" stroke-width="1.5"/>${svgText(46, y, `${name} ${num(v)}`)}`;
+                            return {
+                                metrics: [[['Useful in all', 'Útil en total'], `${num(eff + heat)}%`], [['Lost as heat', 'Perdido en calor'], `${num(lost)}%`], [['Fuel for 100 MJ of electricity', 'Combustible para 100 MJ de electricidad'], `${Math.round(10000 / eff)} MJ`]],
+                                art: `${svgText(4, 20, tr('From every 100 MJ of fuel', 'De cada 100 MJ de combustible'))}${bar(0, eff, '#ffc93c')}${bar(eff, heat, '#ff7d48')}${bar(eff + heat, lost, '#e8f1f1')}${key(160, '#ffc93c', tr('Electricity', 'Electricidad'), eff)}${key(184, '#ff7d48', tr('Heat for buildings', 'Calor para edificios'), heat)}${key(208, '#e8f1f1', tr('Waste heat', 'Calor perdido'), lost)}`,
+                                note: reuse ? ['The plant makes the same electricity, but less fuel is wasted because buildings use some of the heat.', 'La central produce la misma electricidad, pero se desperdicia menos combustible porque los edificios usan parte del calor.']
+                                    : eff < 45 ? ['A typical coal plant turns about a third of its fuel into electricity. Now use some of the waste heat.', 'Una central de carbón típica convierte en electricidad cerca de un tercio del combustible. Ahora aprovecha parte del calor.']
+                                        : ['Natural gas plants that use two turbines in a row can pass 50%. No heat engine can reach 100%.', 'Las centrales de gas con dos turbinas seguidas pueden pasar del 50%. Ningún motor térmico llega al 100%.']
+                            };
+                        } },
+                    { name: ['Atmospheric Pollution', 'Contaminación del aire'], meta: '7–10%', bench: ['A lid on the city', 'Una tapa sobre la ciudad'],
+                        text: ['Smoky air from the city starts 2 °C warmer than the air around it, so it rises. Rising air cools 1 °C every 100 m, and it stops where it matches the air outside. In a thermal inversion, warm air sits above cool air.', 'El aire con humo de la ciudad empieza 2 °C más caliente que el de alrededor, así que sube. Al subir se enfría 1 °C cada 100 m y se detiene donde iguala al aire de afuera. En una inversión térmica hay aire caliente sobre aire frío.'],
+                        sliders: [{ label: ['Air at the ground', 'Aire en el suelo'], min: 0, max: 30, value: 15, show: v => `${v} °C` }, { label: ['Air 1,000 m up', 'Aire a 1000 m'], min: 0, max: 30, value: 9, show: v => `${v} °C` }],
+                        run: ([low, high]) => {
+                            const change = high - low, stop = change <= -10 ? 1000 : Math.min(1000, 2000 / (10 + change)), warm = change > 0, y = 190 - stop / 1000 * 150;
+                            return {
+                                metrics: [[['Smoke rises to', 'El humo sube a'], stop >= 1000 ? '1,000 m +' : `${Math.round(stop)} m`], [['Pollution near the ground', 'Contaminación abajo'], stop >= 1000 ? tr('Lowest', 'La menor') : `× ${num(1000 / stop)}`], [['Inversion', 'Inversión'], warm ? tr('Yes', 'Sí') : 'No']],
+                                art: `<rect x="60" y="40" width="400" height="150" fill="#d6eff0"/><rect x="60" y="${y.toFixed(1)}" width="400" height="${(190 - y).toFixed(1)}" fill="#8a7a6b" fill-opacity="${Math.min(0.8, 0.12 + 60 / stop).toFixed(2)}"/>${[[90, 44], [130, 60], [176, 34], [300, 52], [346, 38], [390, 26]].map(([x, h]) => `<rect x="${x}" y="${190 - h * 0.55}" width="34" height="${h * 0.55}" fill="#0f2e36"/>`).join('')}
+                                    <path d="M60 190H460" stroke="#0f2e36" stroke-width="3"/>${svgText(52, 52, '1 km', 'text-anchor="end"')}${svgText(52, 194, '0', 'text-anchor="end"')}${svgText(262, 26, `${high} °C`, 'text-anchor="middle"')}${svgText(262, 213, `${low} °C`, 'text-anchor="middle"')}`,
+                                note: warm ? ['Warm air above acts like a lid. Smoke stops low, so pollution builds up near the ground until the weather changes.', 'El aire caliente de arriba actúa como una tapa. El humo se queda abajo y la contaminación se acumula hasta que cambia el tiempo.']
+                                    : stop >= 1000 ? ['The air gets cool quickly with height, so smoke keeps rising and spreads out.', 'El aire se enfría rápido con la altura, así que el humo sigue subiendo y se reparte.']
+                                        : ['There is no lid of warm air. The smoke rises for a while and then spreads sideways.', 'No hay una tapa de aire caliente. El humo sube un rato y luego se extiende a los lados.']
+                            };
+                        } },
+                    { name: ['Aquatic and Terrestrial Pollution', 'Contaminación del agua y del suelo'], meta: '7–10%', bench: ['A river after a sewage leak', 'Un río tras una fuga de aguas negras'],
+                        text: ['Bacteria that eat sewage use up the oxygen in a river. Air and plants slowly put it back. The drop and recovery downstream is called the oxygen sag curve. Many fish need about 5 mg/L.', 'Las bacterias que comen aguas negras gastan el oxígeno del río. El aire y las plantas lo reponen poco a poco. La bajada y recuperación río abajo se llama curva de caída de oxígeno. Muchos peces necesitan unos 5 mg/L.'],
+                        sliders: [{ label: ['Sewage in the water', 'Aguas negras en el río'], min: 0, max: 40, value: 15, show: v => `${v} mg/L` }, { label: ['How fast oxygen returns', 'Ritmo al que vuelve el oxígeno'], min: 0, max: 2, value: 1, show: v => tr(...[['Slow river', 'Río lento'], ['Medium river', 'Río medio'], ['Fast river', 'Río rápido']][v]) }],
+                        run: ([load, kind]) => {
+                            const kd = 0.3, kr = [0.4, 0.7, 1.2][kind], oxygen = d => Math.max(0, 9 - kd * load / (kr - kd) * (Math.exp(-kd * d) - Math.exp(-kr * d))), all = range(201).map(i => oxygen(i / 10)), least = Math.min(...all), at = all.indexOf(least) / 10, dead = all.filter(v => v < 5).length / 10;
+                            return {
+                                metrics: [[['Lowest oxygen', 'Oxígeno mínimo'], `${num(least)} mg/L`], [['Reached after', 'Se alcanza en'], load ? tr(`${num(at)} days`, `${num(at)} días`) : '–'], [['Time below 5 mg/L', 'Tiempo bajo 5 mg/L'], tr(`${num(dead)} days`, `${num(dead)} días`)]],
+                                art: plane([0, 20], [0, 10], ['Days downstream', 'Días río abajo'], ['Oxygen (mg/L)', 'Oxígeno (mg/L)'], g => `<path d="M62 ${g.Y(5)}H462" stroke="#ff7d48" stroke-width="2.5" stroke-dasharray="6 5"/>${g.curve(oxygen)}${g.dot(at, least)}`),
+                                note: least <= 0 ? ['The oxygen runs out. Nearly all fish and insects die here, and only organisms that live without oxygen remain.', 'El oxígeno se acaba. Aquí mueren casi todos los peces e insectos y solo quedan organismos que viven sin oxígeno.']
+                                    : least < 5 ? ['Below the orange line many fish suffocate or leave. Farther downstream the river recovers on its own.', 'Debajo de la línea naranja muchos peces se asfixian o se van. Más abajo el río se recupera solo.']
+                                        : ['The oxygen dips but stays above 5 mg/L, so most fish can stay.', 'El oxígeno baja, pero sigue sobre 5 mg/L, así que la mayoría de los peces puede quedarse.']
+                            };
+                        } },
+                    { name: ['Global Change', 'Cambio global'], meta: '15–20%', bench: ['Turn up the CO₂', 'Sube el CO₂'],
+                        text: ['Before factories, air held about 280 ppm of CO₂. Each doubling warms Earth by about the same amount. Scientists call that amount climate sensitivity, and the likely range is 2.5 to 4 °C.', 'Antes de las fábricas, el aire tenía unas 280 ppm de CO₂. Cada vez que se duplica, la Tierra se calienta más o menos lo mismo. Esa cantidad se llama sensibilidad climática, y el rango probable es de 2.5 a 4 °C.'],
+                        sliders: [{ label: ['CO₂ in the air', 'CO₂ en el aire'], min: 280, max: 1120, step: 10, value: 420, show: v => `${v} ppm` }, { label: ['Warming for each doubling', 'Calentamiento por duplicación'], min: 5, max: 8, value: 6, show: v => `${num(v / 2)} °C` }],
+                        run: ([ppm, half]) => {
+                            const warm = p => half / 2 * Math.log2(p / 280);
+                            return {
+                                metrics: [[['Warming in the long run', 'Calentamiento a largo plazo'], `${num(warm(ppm))} °C`], [['Compared with 280 ppm', 'Comparado con 280 ppm'], `× ${num(ppm / 280, 2)}`], [['In Fahrenheit', 'En Fahrenheit'], `${num(warm(ppm) * 1.8)} °F`]],
+                                art: plane([280, 1120], [0, 8], ['CO₂ (ppm)', 'CO₂ (ppm)'], ['Warming (°C)', 'Calentamiento (°C)'], g => [560, 1120].map(p => `<path d="M${g.X(p)} 172V${g.Y(warm(p)).toFixed(1)}" stroke="#4a656e" stroke-width="2" stroke-dasharray="5 5"/>`).join('') + g.curve(warm) + g.dot(ppm, warm(ppm))),
+                                note: ppm >= 410 && ppm <= 440 ? ['This is close to today\'s level. The full warming takes centuries because the oceans heat slowly, so Earth has not felt all of it yet.', 'Este valor es parecido al actual. El calentamiento completo tarda siglos porque los océanos se calientan despacio, así que la Tierra aún no lo ha sentido todo.']
+                                    : ppm === 280 ? ['This is the level before factories. It is the starting point for the graph.', 'Este es el nivel de antes de las fábricas. Es el punto de partida de la gráfica.']
+                                        : ['The dashed lines mark one and two doublings. The oceans also absorb part of the CO₂, which makes the water more acidic.', 'Las líneas punteadas marcan una y dos duplicaciones. Los océanos también absorben parte del CO₂, lo que hace el agua más ácida.']
+                            };
+                        } }
+                ]
+            },
+            apcsp: {
+                key: 'cspUnit', word: ['Big Idea', 'Gran idea'], listTitle: ['5 big ideas of AP® CSP', '5 grandes ideas de AP® CSP'],
+                listNote: ['The percent is each big idea\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada gran idea.'],
+                source: ['Big ideas follow the College Board\'s AP® Computer Science Principles course description, effective fall 2023.', 'Las grandes ideas siguen la descripción del curso AP® Computer Science Principles de College Board, vigente desde otoño de 2023.'],
+                units: [
+                    { name: ['Creative Development', 'Desarrollo creativo'], meta: '10–13%', bench: ['Find the test that fails', 'Encuentra la prueba que falla'],
+                        text: ['A ride should let in anyone 120 cm or taller. The code runs without an error message, but it has a logic error. Try different heights until the program gives the wrong answer.', 'Un juego debe dejar pasar a quien mida 120 cm o más. El código corre sin mensajes de error, pero tiene un error de lógica. Prueba alturas hasta que el programa dé una respuesta equivocada.'],
+                        sliders: [{ label: ['Height to test', 'Altura de prueba'], min: 110, max: 130, value: 128, show: v => `${v} cm` }],
+                        run: ([h]) => {
+                            const does = h > 120, should = h >= 120, word = v => (v ? tr('Let in', 'Pasa') : tr('Turn away', 'No pasa'));
+                            return {
+                                metrics: [[['Program says', 'El programa dice'], word(does)], [['It should say', 'Debería decir'], word(should)], [['Test', 'Prueba'], does === should ? tr('Passes', 'Pasa') : tr('Fails', 'Falla')]],
+                                art: `<rect x="10" y="10" width="460" height="140" rx="12" fill="#fff" stroke="#cddcdd" stroke-width="2"/>${[`height ← ${h}`, 'IF (height > 120) {', '    DISPLAY("Let in")', '} ELSE {', '    DISPLAY("Turn away")', '}'].map((line, i) => svgText(26, 36 + i * 21, line, 'xml:space="preserve"')).join('')}
+                                    <path d="M40 180H440" stroke="#4a656e" stroke-width="2"/>${svgText(40, 208, '110', 'text-anchor="middle"')}${svgText(240, 208, '120', 'text-anchor="middle"')}${svgText(440, 208, '130', 'text-anchor="middle"')}<circle cx="${40 + (h - 110) * 20}" cy="180" r="10" fill="${does === should ? '#8fd06c' : '#ff7d48'}" stroke="#0f2e36" stroke-width="2.5"/>`,
+                                note: does === should ? ['This test passes, but one passing test does not prove the code is right. Test values at the edge of the condition.', 'Esta prueba pasa, pero una prueba correcta no demuestra que el código esté bien. Prueba valores justo en el borde de la condición.']
+                                    : ['You found it. At exactly 120 the condition height > 120 is false. The fix is height ≥ 120.', 'Lo encontraste. Con 120 exactos la condición height > 120 es falsa. La solución es height ≥ 120.']
+                            };
+                        } },
+                    { name: ['Data', 'Datos'], meta: '17–22%', bench: ['Turn a sound into numbers', 'Convierte un sonido en números'],
+                        text: ['A sound wave is smooth, or analog. A computer measures it at regular moments, called samples, and rounds each one to a level it can store. More bits for each sample give more levels.', 'Una onda de sonido es continua, o analógica. La computadora la mide a intervalos regulares, llamados muestras, y redondea cada una a un nivel que puede guardar. Más bits por muestra dan más niveles.'],
+                        sliders: [{ label: ['Samples', 'Muestras'], min: 4, max: 64, step: 4, value: 16 }, { label: ['Bits for each sample', 'Bits por muestra'], min: 1, max: 8, value: 3 }],
+                        run: ([n, bits]) => {
+                            const wave = x => 0.62 * Math.sin(2 * Math.PI * x) + 0.33 * Math.sin(6 * Math.PI * x), levels = 2 ** bits, keep = v => Math.round((v + 1) / 2 * (levels - 1)) / (levels - 1) * 2 - 1, w = 1 / n;
+                            const steps = range(n).map(i => keep(wave((i + 0.5) * w))), off = sum(range(320).map(i => Math.abs(wave((i + 0.5) / 320) - steps[Math.floor((i + 0.5) / 320 * n)]))) / 320;
+                            return {
+                                metrics: [[['Levels', 'Niveles'], levels], [['Size', 'Tamaño'], `${n * bits} bits`], [['Average error', 'Error medio'], `${num(100 * off / 2)}%`]],
+                                art: plane([0, 1], [-1, 1], ['Time', 'Tiempo'], ['Sound wave', 'Onda de sonido'], g => `<path d="M${steps.map((v, i) => `${g.X(i * w).toFixed(1)} ${g.Y(v).toFixed(1)}H${g.X((i + 1) * w).toFixed(1)}`).join('L')}" fill="none" stroke="#ff7d48" stroke-width="3.5"/>${g.curve(wave, { width: 2.5 })}`),
+                                note: bits <= 2 ? ['With so few levels the orange steps cannot follow the wave, however many samples you take.', 'Con tan pocos niveles los escalones naranjas no pueden seguir la onda, por muchas muestras que tomes.']
+                                    : n <= 12 ? ['There are too few samples, so quick wiggles are missed. Those details cannot be recovered later.', 'Hay muy pocas muestras, así que se pierden los cambios rápidos. Esos detalles no se pueden recuperar después.']
+                                        : ['The orange copy is close to the blue wave. Better copies need more bits, so there is a tradeoff between quality and size.', 'La copia naranja se parece a la onda azul. Una copia mejor necesita más bits, así que hay que elegir entre calidad y tamaño.']
+                            };
+                        } },
+                    { name: ['Algorithms and Programming', 'Algoritmos y programación'], meta: '30–35%', bench: ['Race two searches', 'Compite con dos búsquedas'],
+                        text: ['A linear search checks items one by one. A binary search checks the middle and throws away half, but the list must be sorted. The numbers show the most checks each one could need.', 'Una búsqueda lineal revisa los elementos uno por uno. Una binaria revisa el del medio y descarta la mitad, pero la lista debe estar ordenada. Se cuentan las revisiones que podría necesitar cada una como máximo.'],
+                        sliders: [{ label: ['Items in the list', 'Elementos en la lista'], min: 1, max: 20, value: 10, show: v => (2 ** v).toLocaleString('en-US') }],
+                        run: ([power]) => {
+                            const n = 2 ** power, slow = n, fast = power + 1, time = c => (c / 1000 < 1 ? `${c} ms` : c < 60000 ? `${num(c / 1000)} s` : `${num(c / 60000)} min`);
+                            return {
+                                metrics: [[['Linear search', 'Búsqueda lineal'], slow.toLocaleString('en-US')], [['Binary search', 'Búsqueda binaria'], fast], [['Times faster', 'Veces más rápida'], slow / fast > 100 ? Math.round(slow / fast).toLocaleString('en-US') : num(slow / fast, 1)]],
+                                art: `${svgText(4, 20, tr('Time at 1 ms for each check', 'Tiempo a 1 ms por revisión'))}${svgText(4, 62, tr('Linear', 'Lineal'))}<rect x="20" y="74" width="440" height="30" fill="#ffc93c" stroke="#0f2e36" stroke-width="2"/>${svgText(460, 62, time(slow), 'text-anchor="end"')}${svgText(4, 144, tr('Binary', 'Binaria'))}<rect x="20" y="156" width="${Math.max(3, Math.min(440, 440 * fast / slow)).toFixed(1)}" height="30" fill="var(--lab)" stroke="#0f2e36" stroke-width="2"/>${svgText(460, 144, time(fast), 'text-anchor="end"')}`,
+                                note: power <= 2 ? ['On a tiny list the two are about the same, so the simpler one is fine.', 'En una lista muy corta las dos son parecidas, así que basta con la más simple.']
+                                    : ['Doubling the list doubles the work of a linear search, but adds only one check to a binary search.', 'Duplicar la lista duplica el trabajo de la búsqueda lineal, pero solo suma una revisión a la binaria.']
+                            };
+                        } },
+                    { name: ['Computer Systems and Networks', 'Sistemas informáticos y redes'], meta: '11–15%', bench: ['Add more processors', 'Añade más procesadores'],
+                        text: ['Parallel computing shares work among processors. Some steps must still run one after another. Speedup is the time with one processor divided by the time with many. The whole job takes 100 s with one.', 'La computación paralela reparte el trabajo entre procesadores. Algunos pasos tienen que ir en orden. La aceleración es el tiempo con un procesador entre el tiempo con varios. Con uno, el trabajo entero tarda 100 s.'],
+                        sliders: [{ label: ['Processors', 'Procesadores'], min: 1, max: 32, value: 4 }, { label: ['Steps that must run in order', 'Pasos que van en orden'], min: 0, max: 60, step: 5, value: 20, show: v => `${v} s` }],
+                        run: ([n, fixed]) => {
+                            const time = c => fixed + (100 - fixed) / c, up = c => 100 / time(c), top = Math.ceil(Math.max(4, up(32)));
+                            return {
+                                metrics: [[['Time', 'Tiempo'], `${num(time(n))} s`], [['Speedup', 'Aceleración'], `× ${num(up(n), 2)}`], [['Best possible speedup', 'Aceleración máxima'], fixed ? `× ${num(100 / fixed, 2)}` : tr('No limit', 'Sin límite')]],
+                                art: plane([1, 32], [0, top], ['Processors', 'Procesadores'], ['Speedup', 'Aceleración'], g => (fixed && 100 / fixed <= top ? `<path d="M62 ${g.Y(100 / fixed).toFixed(1)}H462" stroke="#4a656e" stroke-width="2" stroke-dasharray="5 5"/>` : '') + g.curve(up) + g.dot(n, up(n))),
+                                note: fixed === 0 ? ['Everything can be shared, so twice the processors take half the time. Real programs almost never reach this.', 'Todo se puede repartir, así que el doble de procesadores tarda la mitad. Los programas reales casi nunca llegan a esto.']
+                                    : ['The curve flattens. However many processors you add, the steps that must run in order still take the same time.', 'La curva se aplana. Por muchos procesadores que añadas, los pasos que van en orden tardan lo mismo.']
+                            };
+                        } },
+                    { name: ['Impact of Computing', 'Impacto de la computación'], meta: '21–26%', bench: ['A plant app that plays favorites', 'Una app de plantas con favoritos'],
+                        text: ['An app learns to name trees from photos. If nearly all the photos come from one forest, it does worse everywhere else. That is computing bias, and it can start with the data. The numbers here are a made-up model.', 'Una app aprende a nombrar árboles con fotos. Si casi todas vienen de un solo bosque, falla más en los demás lugares. Eso es sesgo informático, y puede empezar en los datos. Los números son de un modelo inventado.'],
+                        sliders: [{ label: ['Photos from the north forest', 'Fotos del bosque norte'], min: 0, max: 100, step: 5, value: 90, show: v => `${v}%` }, { label: ['Photos in all', 'Fotos en total'], min: 200, max: 4000, step: 200, value: 1000, show: v => v.toLocaleString('en-US') }],
+                        run: ([pct, all]) => {
+                            const right = photos => 95 - 75 * Math.exp(-photos / 400), north = right(all * pct / 100), south = right(all * (100 - pct) / 100), gap = Math.abs(north - south), bar = (y, name, v, color) => `${svgText(20, y - 10, name)}<rect x="20" y="${y}" width="440" height="30" fill="#e8f1f1"/><rect x="20" y="${y}" width="${(v * 4.4).toFixed(1)}" height="30" fill="${color}" stroke="#0f2e36" stroke-width="2"/>${svgText(460, y - 10, `${Math.round(v)}%`, 'text-anchor="end"')}`;
+                            return {
+                                metrics: [[['North trees right', 'Aciertos en el norte'], `${Math.round(north)}%`], [['South trees right', 'Aciertos en el sur'], `${Math.round(south)}%`], [['Gap', 'Diferencia'], tr(`${Math.round(gap)} points`, `${Math.round(gap)} puntos`)]],
+                                art: `${svgText(4, 20, tr('Trees named correctly', 'Árboles bien nombrados'))}${bar(72, tr('North forest', 'Bosque norte'), north, 'var(--lab)')}${bar(156, tr('South forest', 'Bosque sur'), south, '#ffc93c')}`,
+                                note: gap < 5 ? ['Both forests get nearly the same quality. Balanced data helped, and so does testing each group on its own.', 'Los dos bosques reciben casi la misma calidad. Ayudaron los datos equilibrados, y también ayuda probar cada grupo por separado.']
+                                    : ['The average score can hide this gap. Collecting more photos of the same kind helps less than adding the ones that are missing.', 'La nota media puede ocultar esta diferencia. Juntar más fotos del mismo tipo ayuda menos que añadir las que faltan.']
+                            };
+                        } }
+                ]
+            },
             apstats: {
                 key: 'statUnit', listTitle: ['5 units of AP® Statistics', '5 unidades de AP® Statistics'],
                 listNote: ['The percent is each unit\'s share of the multiple-choice questions on the exam.', 'El porcentaje es la parte de las preguntas de opción múltiple del examen que toca a cada unidad.'],
@@ -10640,7 +10947,7 @@ y(t) = 25 · t − 5 · t²</pre>
                 </div>
                 <div class="space-y-2 border-t border-line pt-4">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="font-medium text-ink text-base">${tr('Unit', 'Unidad')} ${(lab.first || 1) + lab.at}: ${tr(...unit.name)}</div>
+                        <div class="font-medium text-ink text-base">${tr(...(lab.word || ['Unit', 'Unidad']))} ${(lab.first || 1) + lab.at}: ${tr(...unit.name)}</div>
                         <button data-key="listen" onclick="speakUnit('${tab}')" class="btn btn-sm shrink-0">${icon('speech')}${tr('Listen', 'Escuchar')}</button>
                     </div>
                     <p class="text-ink2 leading-relaxed text-[15px]">${tr(...unit.text)}</p>
@@ -11246,12 +11553,12 @@ y(t) = 25 · t − 5 · t²</pre>
             fill('sheetLevel', option('middle', levelName) + option('high', levelName), 'middle');
         }
 
-        // The guide lists every AP unit in the labs that have unit experiments, and each one opens its experiment
+        // The guide lists every AP unit, and each one opens its experiment
         function renderGuideUnits() {
-            const tabs = STEM_GROUPS.flatMap(group => group.courses).filter(c => unitLab(c.tab));
+            const tabs = STEM_GROUPS.flatMap(group => group.courses);
             document.getElementById('guideUnits').innerHTML = `
                 <h3 class="text-[28px] leading-8 font-medium">${tr('Find an AP® unit', 'Busca una unidad de AP®')}</h3>
-                <p class="text-base text-ink2 mt-1">${tr('These labs follow the College Board units, with one experiment for each. Open a course, then pick a unit.', 'Estos laboratorios siguen las unidades de College Board, con un experimento en cada una. Abre un curso y elige una unidad.')}</p>
+                <p class="text-base text-ink2 mt-1">${tr('Every lab has one experiment for each College Board unit. Open a course, then pick a unit.', 'Cada laboratorio tiene un experimento para cada unidad de College Board. Abre un curso y elige una unidad.')}</p>
                 <div class="mt-4 border-b border-line">${tabs.map(({ tab, name }) => `
                     <details class="border-t border-line">
                         <summary class="display text-xl font-semibold cursor-pointer py-3">${tr(...name)}</summary>
