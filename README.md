@@ -57,7 +57,10 @@ The app is in `index.html`. The fonts, the icons, `manifest.json` (the name and 
   npm --prefix tools run css
   ```
 
-  - **Colors:** they are CSS variables at the top of `index.html`. Each section sets its own `--lab` color, and orange (`--go`) is only for the main action.
+  - **Colors and corners:** they are CSS variables at the top of `index.html`. Lagoon (`--lab`) and Sparky's orange (`--go`, only for the main action) are the same in every section. Corners are `--r` or `--r-lg`.
+
+- **Sparky's moods:** each mood is a symbol, such as `s-sparky-happy`, built from the shared body, head and leaves. `react(mood, text)` changes Sparky beside the mission until the program or shot changes. `coachAdvice` holds the lines for the rest of the time.
+- **Celebrations:** `cheer()` is for a right answer. `showModal` with its next button on opens the full-screen ending of a mission. Neither moves anything for people who turned on reduced motion.
 
 - **Loading:** `index.html` has two scripts. The first runs the missions. The second, about half of the file, holds the labs, the quiz and practice, so a slow phone can start a mission before it arrives. Code in the first script may use something from the second only after `labsReady` is true. Until then, `labsWaiting` keeps the saved lab progress. The page shows "Loading" before the first script (`booting` on the `html` element) and in the labs before the second (`labs-waiting`).
 - **Lab links:** `renderJumps` puts the AP units, Puzzles and Practice links under each lab's title.
